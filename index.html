@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Performance Dashboard · v4.98.0</title>
+<title>Bay Board · v4.98.0</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- fonts load without holding up the page (the system font shows for a moment) -->
@@ -3517,7 +3517,7 @@ details.set-weeks #manageWeeksTable td{padding:9px 10px}
     <div class="brand">
       <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V12M10 20V5M16 20V9M22 20V3"/></svg></div>
       <div class="brand-text">
-        <h1 id="dashboardTitle" title="Click to go home">Performance Dashboard</h1>
+        <h1 id="dashboardTitle" title="Click to go home">Bay Board</h1>
         <p><span id="versionLabelInline"></span></p>
       </div>
       <div id="liveBadge" class="live-badge upload-stamp" title="Latest upload">No uploads yet</div>
@@ -9684,7 +9684,7 @@ async function exportCurrentPageToPDF(){
   const pageHeight = doc.internal.pageSize.getHeight();
   let y = 56;
 
-  const title = sanitizeForPdf(document.getElementById('viewTitle').textContent || 'Performance Dashboard');
+  const title = sanitizeForPdf(document.getElementById('viewTitle').textContent || 'Bay Board');
   const sub = sanitizeForPdf(document.getElementById('viewSub').textContent || '');
 
   function addFooter(){
@@ -9694,7 +9694,7 @@ async function exportCurrentPageToPDF(){
       doc.setDrawColor(226,230,237); doc.setLineWidth(0.5);
       doc.line(margin, pageHeight-32, pageWidth-margin, pageHeight-32);
       doc.setFont('helvetica','normal'); doc.setFontSize(8); doc.setTextColor(140,150,166);
-      doc.text('Performance Dashboard', margin, pageHeight-20);
+      doc.text('Bay Board', margin, pageHeight-20);
       doc.text('Page '+p+' of '+pageCount, pageWidth-margin, pageHeight-20, {align:'right'});
     }
   }
@@ -9851,7 +9851,7 @@ async function exportCurrentPageToWord(){
   showToast('Building Word document\u2026');
   const fullTables=await buildFullExportTables();
 
-  const title = document.getElementById('viewTitle').textContent || 'Performance Dashboard';
+  const title = document.getElementById('viewTitle').textContent || 'Bay Board';
   const sub = document.getElementById('viewSub').textContent || '';
 
   let bodyHtml = '<h1>'+escapeHtml(title)+'</h1>';
@@ -10663,7 +10663,7 @@ function showAuthGate(mode, message){
     login:'This dashboard is private. Sign in with the name and password your administrator gave you.',
   };
   gate.innerHTML = `<form class="auth-card" novalidate>
-    <div class="auth-brand"><span class="auth-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V11M10 19V5M16 19V9M22 19V2"/></svg></span><div><strong>Performance Dashboard</strong><span>Sign in to continue</span></div></div>
+    <div class="auth-brand"><span class="auth-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l9-6 9 6v12"/><path d="M7 21v-9h10v9M7 15h10M7 18h10"/></svg></span><div><strong>Bay Board</strong><span>Light industrial recruiting · sign in to continue</span></div></div>
     <h1>${titles[mode]}</h1>
     <p class="auth-intro">${intro[mode]}</p>
     ${mode==='connect' ? `
@@ -10767,7 +10767,7 @@ function showDvGate(err){
   setLocked(true); document.getElementById('authGate')?.remove();
   const m=String(err&&err.message||err||''), notInvited=/NOT_INVITED/.test(m), off=/ACCOUNT_DISABLED/.test(m);
   const gate=document.createElement('div'); gate.id='authGate'; gate.className='auth-gate';
-  gate.innerHTML=`<div class="auth-card"><div class="auth-brand"><span class="auth-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V11M10 19V5M16 19V9M22 19V2"/></svg></span><div><strong>Performance Dashboard</strong><span>Power Apps</span></div></div>
+  gate.innerHTML=`<div class="auth-card"><div class="auth-brand"><span class="auth-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l9-6 9 6v12"/><path d="M7 21v-9h10v9M7 15h10M7 18h10"/></svg></span><div><strong>Bay Board</strong><span>Power Apps</span></div></div>
     <h1>${notInvited?'You don’t have access yet':off?'Your account is switched off':'Could not open the dashboard'}</h1>
     <p class="auth-intro">${escapeHtml(cleanErr(m).replace(/^(NOT_INVITED|ACCOUNT_DISABLED):\s*/,''))}</p>
     <button class="btn btn-primary auth-submit" type="button" id="dvRetry">Try again</button></div>`;
@@ -11083,7 +11083,7 @@ async function downloadBackupXlsx(readable){
   if(readable&&!(await NamePolicy.getKey(true))){ showToast('Names can’t be decrypted: '+(NamePolicy.keyErr||'the key isn’t available.')); return; }
   bkState={busy:true}; renderServerDownload();
   try{ const {wb,counts}=await buildBackupXlsx(readable,t=>setLoading(t)); setLoading('Writing the file…');
-    XLSX.writeFile(wb,'dashboard-backup-'+(readable?'readable-names-':'')+ltToday()+'.xlsx');
+    XLSX.writeFile(wb,'bay-board-backup-'+(readable?'readable-names-':'')+ltToday()+'.xlsx');
     bkState={log:[{t:`Backup downloaded — ${fmtNum(counts.rows)} candidate rows, ${fmtNum(counts.settings)} settings, ${counts.users} users${readable?', names readable':''}.`}]}; }
   catch(e){ bkState={log:[{t:'Backup failed: '+cleanErr(e),bad:true}],error:true}; }
   finally{ setLoading(null); renderServerDownload(); }
@@ -13571,7 +13571,7 @@ function wireBackupPanel(host){
   const btn=host.querySelector('#fullBackupBtn');
   if(btn) btn.onclick=async()=>{ const msg=host.querySelector('#fullBackupMsg'); btn.disabled=true;
     try{ const B=await buildFullBackup(t=>{ msg.textContent=t; setLoading(t); });
-      setLoading('Packing the file…'); const blob=await gzipText(JSON.stringify(B)); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='dashboard-backup-'+ltToday()+'.json.gz'; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },1000);
+      setLoading('Packing the file…'); const blob=await gzipText(JSON.stringify(B)); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='bay-board-backup-'+ltToday()+'.json.gz'; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },1000);
       msg.textContent='Done — '+fmtNum(B.master.length)+' candidate rows, '+B.users.length+' users, '+fmtNum(B.kv.length)+' stored items'+(B.skipped?' · not included: '+B.skipped.join('; '):'')+'.'; }
     catch(e){ msg.textContent='Backup failed: '+cleanErr(e); }
     finally{ btn.disabled=false; setLoading(null); } };
@@ -14862,7 +14862,7 @@ const AppUpdate=(()=>{
  return {check};
 })();
 async function init(){
-  document.title = 'Performance Dashboard · v'+APP_VERSION;
+  document.title = 'Bay Board · v'+APP_VERSION;
   { const h=document.getElementById('dashboardTitle'); if(h) h.title='Go to your home page'; }
   document.getElementById('footerCopyrightYear').textContent = new Date().getFullYear();
   if(EMBEDDED_WEEKS && Array.isArray(EMBEDDED_WEEKS) && EMBEDDED_WEEKS.length){
@@ -17567,7 +17567,7 @@ document.addEventListener('click',e=>{
     moon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>',
     sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
     menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
-    logo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V12M10 20V5M16 20V9M22 20V3"/></svg>'
+    logo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V9l9-6 9 6v12"/><path d="M7 21v-9h10v9M7 15h10M7 18h10"/></svg>'
   };
   // page tab rows that move into the menu: the buttons, and how to read their label
   const TABS={
@@ -17640,8 +17640,8 @@ document.addEventListener('click',e=>{
     }
     let foot='';
     if(signedIn()){ const u=Server.user; foot=`<div class="ios-foot"><span class="ios-av">${esc((u.name||'?').trim().charAt(0).toUpperCase())}</span><button type="button" class="ios-who" data-ios-set="account" title="My account"><b>${esc(u.name)}</b><small>${u.role==='super_admin'?'Super admin':u.role==='admin'?'Admin':'Member'}</small></button><button type="button" class="ios-theme" id="iosThemeBtn" title="${document.documentElement.classList.contains('ios-dark')?'Light theme':'Dark theme'}" aria-label="Switch theme">${document.documentElement.classList.contains('ios-dark')?IC.sun:IC.moon}</button><button type="button" class="ios-out" id="iosSignOut" title="Sign out" aria-label="Sign out">${IC.out}</button></div>`; }
-    const title=(document.getElementById('dashboardTitle')?.textContent||'Performance Dashboard').trim();
-    return `<button type="button" class="ios-brand" data-ios-view="performance"><i>${IC.logo}</i><span><b>${esc(title)}</b><small>${esc(document.getElementById('versionLabelInline')?.textContent||'')}</small></span></button><nav class="ios-list" aria-label="Menu">${items.join('')}</nav>${foot}`;
+    const title=(document.getElementById('dashboardTitle')?.textContent||'Bay Board').trim();
+    return `<button type="button" class="ios-brand" data-ios-view="performance"><i>${IC.logo}</i><span><b>${esc(title)}</b><small>Light industrial recruiting</small></span></button><nav class="ios-list" aria-label="Menu">${items.join('')}</nav>${foot}`;
   }
   let host=null, last='';
   // Settings: everyday things first, rarely used tools folded under "Advanced"
