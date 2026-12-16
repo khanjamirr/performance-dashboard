@@ -3657,6 +3657,66 @@ html body [data-tm-cand]:hover .lt-c-bar,html body [data-tm-cand]:focus-visible 
 .tm-tip-r span:first-child{font-variant-numeric:tabular-nums;color:#3a3a3c}.tm-tip-r span:last-child{color:#8e8e93;white-space:nowrap}
 .tm-tip-hd{border-top:0;color:#8e8e93;font-size:11px;text-transform:uppercase;letter-spacing:.04em;padding-top:0}
 .tm-tip-more,.tm-tip-none{color:#8e8e93;font-size:12px;margin:8px 0 0}
+
+/* menu: instant feedback on press */
+html body #app .ios-press{background:rgba(0,122,255,.12)!important}
+
+/* candidate card: close button, scrollable list, clickable tracker days */
+.tm-tip-h{position:sticky;top:-12px;background:#fff;padding-top:2px;z-index:1}
+.tm-tip-x{border:0;background:rgba(120,120,128,.14);border-radius:50%;width:24px;height:24px;flex:0 0 24px;font-size:11px;cursor:pointer;color:#3a3a3c;margin-left:4px}
+.tm-tip{overscroll-behavior:contain}
+.tm-tip-h span{margin-left:auto}
+html body #app td.dt-c.dt-open{cursor:pointer}
+html body #app td.dt-c.dt-open:hover b{text-decoration:underline;text-underline-offset:3px}
+
+html body .rv-note{color:#8e8e93;font-size:12px;white-space:nowrap}
+
+/* Settings → Data: Upload | Saved weeks | Backup & restore (the weeks list lives in the next pane) */
+html body [data-dsub="upload"] details.set-weeks,
+html body [data-dsub="upload"] .ds-backup,
+html body [data-dsub="backup"] details.set-weeks,
+html body [data-dsub="backup"] #view-folderUploads,
+html body [data-dsub="weeks"] #settingsPane-sync{display:none!important}
+html body [data-dsub="weeks"] #settingsPane-fetched > :not(details.set-weeks):not(:has(details.set-weeks)){display:none!important}
+html body details.set-weeks > summary{pointer-events:none;list-style:none}
+html body details.set-weeks > summary::-webkit-details-marker{display:none}
+html body details.set-weeks > summary::marker{content:''}
+html body details.set-weeks > summary::before,html body details.set-weeks > summary svg{display:none!important}
+html body #settingsPane-sync .ds-backup{margin-bottom:16px}
+html body #dataSeg{display:none!important}
+
+/* My account sheet */
+#acctSheet{position:fixed;inset:0;z-index:9500;display:none;align-items:flex-start;justify-content:center;background:rgba(0,0,0,.28);padding:6vh 16px;overflow:auto;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+#acctSheet.on{display:flex}
+#acctSheet .acct-card{width:min(560px,100%);background:#f2f2f7;border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.25);padding:14px 16px 6px}
+#acctSheet .acct-h{display:flex;align-items:center;justify-content:space-between;padding:4px 4px 10px}
+#acctSheet .acct-h b{font-size:17px}
+#acctSheet .acct-x{border:0;background:rgba(120,120,128,.16);border-radius:50%;width:28px;height:28px;cursor:pointer;color:#3a3a3c}
+#acctSheet .panel{margin:0 0 12px!important;padding:16px!important;border-radius:14px!important}
+#acctSheet .set-row{flex-wrap:wrap;gap:10px}
+#acctSheet input{font-size:16px}
+@media (max-width:760px){ #acctSheet{padding:0;align-items:flex-end} #acctSheet .acct-card{border-radius:18px 18px 0 0;max-height:92vh;overflow:auto;padding-bottom:calc(10px + env(safe-area-inset-bottom))} }
+
+/* recruiter history: 4 number tiles, schedules vs goal chart, interviews by day */
+html body .rh-kpis{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:12px;margin:0 0 14px}
+html body .rh-kpi{background:#fff;border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:4px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+html body .rh-kpi>span{font-size:12px;color:#8e8e93;font-weight:600}
+html body .rh-kpi strong{font-size:26px;line-height:1.15;color:#1c1c1e}
+html body .rh-kpi strong small{font-size:14px;color:#8e8e93;font-weight:500}
+html body .rh-kpi em{font-style:normal;font-size:12.5px;font-weight:600}
+html body .rh-kpi .rh-bar{margin:4px 0 2px}
+html body .rh-n{color:#8e8e93!important;font-weight:500!important}
+html body .rh-key{display:inline-block;width:10px;height:10px;border-radius:3px;margin:0 4px 0 8px;vertical-align:-1px}
+html body .rh-key-g{background:rgba(120,120,128,.25)}html body .rh-key-s{background:#34c759}
+html body .rh-t td small{font-size:12px;font-weight:600;margin-left:4px}
+html body #historyTable td:nth-child(n+5) small{display:inline}
+html body .rh-iv .rh-day td{background:#f2f2f7;padding:8px 12px!important}
+html body .rh-iv .rh-day b{margin-right:10px}html body .rh-iv .rh-day span{color:#8e8e93;font-size:12.5px}
+html body .rh-o{font-style:normal;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:rgba(120,120,128,.12);color:#636366}
+html body .rh-o-s{background:rgba(52,199,89,.14);color:#1f8a3b}html body .rh-o-n{background:rgba(255,59,48,.12);color:#d70015}
+html body #historyInterviews .rh-ph{flex-wrap:wrap}
+@media (max-width:760px){ html body .rh-kpis{grid-template-columns:1fr 1fr} html body .rh-kpi-goal{grid-column:1 / -1} }
+html body #historyTable td{white-space:nowrap}
 </style>
 
 </head>
@@ -3744,7 +3804,7 @@ html body [data-tm-cand]:hover .lt-c-bar,html body [data-tm-cand]:focus-visible 
           <div id="uploadHistory"></div>
           <div id="serverDownload"></div>
         </div>
-        <div id="settingsPane-divisions" class="hidden"><div id="divisionNameSettings"></div></div><div id="settingsPane-recruiters" class="hidden"><p class="hint set-lead">Ticked recruiters show on the dashboard. Untick someone who has left or doesn’t recruit — they’re hidden, and if they aren’t on a team their target no longer counts anywhere. Changes save straight away.</p><div id="settingsRecruiterVisibilityList"></div></div><div id="settingsPane-fetched" class="hidden"><div id="view-manage"></div></div><div id="settingsPane-candidates" class="hidden"></div>
+        <div id="settingsPane-divisions" class="hidden"><div id="divisionNameSettings"></div></div><div id="settingsPane-recruiters" class="hidden"><p class="hint set-lead">Ticked recruiters show on the dashboard. Untick someone who has left or doesn’t recruit — they’re hidden, and their target stops counting from the day you untick them (earlier days keep their target). Tick them back and their target counts again from that day. Changes save straight away.</p><div id="settingsRecruiterVisibilityList"></div></div><div id="settingsPane-fetched" class="hidden"><div id="view-manage"></div></div><div id="settingsPane-candidates" class="hidden"></div>
         <div id="settingsPane-branches" class="hidden"><div id="view-branchDivisions"></div></div>
         <div id="settingsPane-goals" class="hidden"><div id="goalsEditor"></div></div>
         <div id="settingsPane-users" class="hidden"><div id="usersAdmin"></div><div id="teamAssignmentsAdmin"></div></div>
@@ -6404,6 +6464,7 @@ const SET_GROUP={sync:'sync',fetched:'sync',recruiters:'recruiters',divisions:'r
 const SET_PANES={sync:['sync','fetched'],recruiters:['recruiters','divisions','branches'],users:['users'],activity:['activity'],goals:['goals'],account:['account'],candidates:['candidates']};
 let setTeamSub='recruiters';
 function switchSettingsTab(tabName){
+  if(tabName==='account'){ openAccountSheet(); return; }
   if(settingsActiveTab==='candidates' && tabName!=='candidates'){ const x=document.getElementById('topbarExtra'); if(x) x.innerHTML=''; }
   const group=SET_GROUP[tabName]||tabName;
   if(group==='recruiters'&&tabName!=='recruiters') setTeamSub=tabName;
@@ -6422,7 +6483,7 @@ function switchSettingsTab(tabName){
   if(group==='goals') renderGoalsEditor();
   if(group==='candidates') renderSettingsCandidates();
   ['sync','fetched','candidates','branches','recruiters','divisions','goals','users','activity','account'].forEach(t=>{
-    document.getElementById('settingsPane-'+t).classList.toggle('hidden', !show.includes(t));
+    const pn=document.getElementById('settingsPane-'+t); if(t==='account'&&pn.closest('#acctSheet')) return; pn.classList.toggle('hidden', !show.includes(t));
   });
   // the Recruiters / Divisions / Branches switch
   let seg=document.getElementById('setTeamSeg');
@@ -6449,7 +6510,22 @@ function renderSettingsCandidates(){
   if(!Server.can('candidates') && !Server.can('master')){ pane.querySelector('#view-candidates').innerHTML='<div class="panel"><p class="hint" style="margin:0">Ask an admin for the Candidates right.</p></div>'; return; }
   candHubView==='master' ? renderMasterView() : renderCandidatesView();
 }
+// My account is a small sheet (opened from your name at the bottom of the menu), not a Settings page
+function openAccountSheet(){
+  let sh=document.getElementById('acctSheet');
+  if(!sh){ sh=document.createElement('div'); sh.id='acctSheet'; sh.setAttribute('role','dialog'); sh.setAttribute('aria-modal','true'); sh.setAttribute('aria-label','My account');
+    sh.innerHTML='<div class="acct-card"><div class="acct-h"><b>My account</b><button type="button" class="acct-x" aria-label="Close">✕</button></div><div class="acct-body"></div></div>';
+    sh.addEventListener('click',e=>{ if(e.target===sh||e.target.closest('.acct-x')) closeAccountSheet(); });
+    document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&sh.classList.contains('on')) closeAccountSheet(); });
+    document.body.appendChild(sh); }
+  const pane=document.getElementById('settingsPane-account'); if(pane&&pane.parentElement!==sh.querySelector('.acct-body')) sh.querySelector('.acct-body').appendChild(pane);
+  try{ renderMyAccount(); }catch(e){}
+  if(pane) pane.classList.remove('hidden');
+  sh.classList.add('on'); document.body.classList.remove('ios-menu-open');
+}
+function closeAccountSheet(){ document.getElementById('acctSheet')?.classList.remove('on'); }
 function openSettingsModal(tabName){
+  if(tabName==='account') return openAccountSheet();
   if(currentView!=='settings') viewBeforeSettings = currentView;
   currentView = 'settings';
   document.querySelectorAll('#navList button').forEach(b=>b.classList.remove('active'));
@@ -8792,6 +8868,12 @@ async function renderRecruiterTimeline(names){
   host.querySelectorAll('[data-dt-fold]').forEach(b=>b.onclick=()=>{ const k=gKey+'|'+b.dataset.dtFold; recTl.folded.has(k)?recTl.folded.delete(k):recTl.folded.add(k); renderRecruiterTimeline(names); });
   host.querySelectorAll('[data-dt-sort]').forEach(b=>b.onclick=()=>{ const k=b.dataset.dtSort; recTl.dtSort=S.k===k?{k,dir:-S.dir}:{k,dir:k==='name'?1:-1}; renderRecruiterTimeline(names); });
   host.querySelector('#dtMark')?.addEventListener('click',()=>{ recTl.markAbsent=!markOn; renderRecruiterTimeline(names); });
+  if(!markOn && tmCanHover()){
+    host.querySelectorAll('td.dt-c[data-dt-day]').forEach(td=>{ const v=+(td.querySelector('b')?.textContent||0); if(!v) return; td.classList.add('dt-open');
+      td.onclick=()=>{ const n=td.dataset.dtN, d=td.dataset.dtDay;
+        CandPop.show(td,{title:n, sub:new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric',timeZone:'UTC'}), pin:true,
+          load:async()=>(await candNamedRows(d,d)).filter(c=>c.recruiter===n)}); }; });
+  }
   if(markOn){
     // instant: flip the cell, save in the background, then redraw from memory
     const redraw=()=>{ clearTimeout(recTl.markT); recTl.markT=setTimeout(()=>renderRecruiterTimeline(names),250); };
@@ -9370,43 +9452,77 @@ function renderRecruiterHistorySimple(el, name, all, rows, ranges){
   const div=getEffectiveRecruiterDivision(name, last?last.w.weekEndDate:null)||'Unassigned';
   const branch=last&&last.x.branch||'–';
   const agg=list=>{ const t={s:0,g:0,i:0,sh:0,ns:0}; list.forEach(({x})=>{ t.s+=x.schedules||0; t.g+=x.goal||0; t.i+=x.scheduledDateOf||0; t.sh+=x.shows||0; t.ns+=x.noShows||0; }); return t; };
-  const rate=(a,b)=>b>=3?Math.round(a/b*100):null;
+  const pc=(a,b)=>b?Math.round(a/b*100):null;
   const band=(p,good,ok,low)=>p==null?'n':low?(p<good?'g':p<ok?'a':'r'):(p>=good?'g':p>=ok?'a':'r');
-  const goalTile=(title,sub,list)=>{ const t=agg(list), p=t.g?Math.round(t.s/t.g*100):null, sr=rate(t.sh,t.i), nr=rate(t.ns,t.i);
-    return `<div class="rh-card"><div class="rh-card-h"><b>${title}</b><span>${sub}</span></div>
-      <div class="rh-goal"><strong>${fmtNum(t.s)}</strong><span>/ ${fmtNum(t.g)} schedules</span><em class="rh-${band(p,90,70)}">${p==null?'–':p+'%'}</em></div>
-      <div class="rh-bar"><i class="rh-${band(p,90,70)}" style="width:${Math.min(100,p||0)}%"></i></div>
-      <div class="rh-rates"><span>Show rate <b class="rh-${band(sr,70,60)}">${sr==null?'–':sr+'%'}</b></span><span>No-show rate <b class="rh-${band(nr,20,30,true)}">${nr==null?'–':nr+'%'}</b></span></div></div>`; };
-  const thisWk=all.filter(r=>r.w.weekEndDate===weekOfDate(today).weekEnd), lastWk=all.length?[all[all.length-1]]:[];
-  const cur=thisWk.length?thisWk:lastWk, curLbl=thisWk.length?'This week':'Latest week', curSub=cur.length?'Wk '+cur[0].w.weekNumber+(thisWk.length?' · so far':''):'';
-  const hit=rows.filter(r=>r.x.goal&&r.x.schedules>=r.x.goal).length;
-  const remarks=Remarks.forRecruiter(name);
-  const rowsDesc=rows.slice().reverse();
+  const T=agg(rows), gp=pc(T.s,T.g), sr=pc(T.sh,T.i), nr=pc(T.ns,T.i);
+  const short=d=>fmtDate(d).replace(/, \d{4}$/,'');
+  const allDesc=all.slice().reverse();
   el.classList.remove('hp-mode-charts','hp-mode-table');
   el.innerHTML=`<div class="rh">
     <header class="rh-head"><div><h2>${escapeHtml(name)}</h2><p>${escapeHtml(branch)} · ${escapeHtml(div)} · active ${all.length} week${all.length===1?'':'s'}</p></div>
       <label class="ios-pick"><span>Show</span><select id="historyRange">${Object.entries(ranges).map(([k,l])=>`<option value="${k}" ${String(historyState.range)===k?'selected':''}>${l}</option>`).join('')}</select></label></header>
-    ${rows.length?`<div class="rh-cards">${goalTile(curLbl,curSub,cur)}${goalTile('Last 4 weeks','',all.slice(-4))}${goalTile(ranges[historyState.range],`goal hit ${hit} of ${rows.length} weeks`,rows)}</div>
-    <section class="panel rh-panel"><div class="rh-ph"><h3>% of schedule goal, week by week</h3><span>green 90%+ · amber 70–89% · red under 70%</span></div><div class="rh-chart"><canvas id="historyGoal"></canvas></div></section>
-    <section class="panel rh-panel" data-section="hist.weeks"><div class="rh-ph"><h3>Week by week</h3><span>${rows.length} week${rows.length===1?'':'s'}</span></div>
-      <div class="rh-tw"><table class="rh-t" id="historyTable"><thead><tr><th>Week</th><th>Branch</th><th>Schedules / goal</th><th>Show rate</th><th>No-show rate</th></tr></thead><tbody>
-      ${rowsDesc.map(({w,x})=>{ const p=x.goal?Math.round(x.schedules/x.goal*100):null, sr=rate(x.shows||0,x.scheduledDateOf||0), nr=rate(x.noShows||0,x.scheduledDateOf||0), now=w.weekEndDate===weekOfDate(today).weekEnd;
-        return `<tr><td><b>Wk ${w.weekNumber}</b><small>${fmtDate(weekOfDate(w.weekEndDate).weekStart).replace(/, \d{4}$/,'')} – ${fmtDate(w.weekEndDate).replace(/, \d{4}$/,'')}${now?' · so far':''}</small></td><td>${escapeHtml(x.branch||'–')}</td>
+    ${all.length?`<div class="rh-kpis">
+      <div class="rh-kpi rh-kpi-goal"><span>Schedules vs goal</span><strong>${fmtNum(T.s)}<small> / ${fmtNum(T.g)}</small></strong><div class="rh-bar"><i class="rh-${band(gp,90,70)}" style="width:${Math.min(100,gp||0)}%"></i></div><em class="rh-${band(gp,90,70)}">${gp==null?'–':gp+'% of goal'}</em></div>
+      <div class="rh-kpi"><span>Interviews</span><strong>${fmtNum(T.i)}</strong><em class="rh-n">${escapeHtml(ranges[historyState.range]||'')}</em></div>
+      <div class="rh-kpi"><span>Shows</span><strong>${fmtNum(T.sh)}</strong><em class="rh-${band(sr,70,60)}">${sr==null?'–':sr+'% of interviews'}</em></div>
+      <div class="rh-kpi"><span>No-shows</span><strong>${fmtNum(T.ns)}</strong><em class="rh-${band(nr,20,30,true)}">${nr==null?'–':nr+'% of interviews'}</em></div></div>
+    ${rows.length?`<section class="panel rh-panel"><div class="rh-ph"><h3>Schedules vs goal</h3><span><i class="rh-key rh-key-g"></i>goal <i class="rh-key rh-key-s"></i>schedules · green 90%+ · amber 70–89% · red under 70%</span></div><div class="rh-chart"><canvas id="historyGoal"></canvas></div></section>`:''}
+    <section class="panel rh-panel" data-section="hist.weeks"><div class="rh-ph"><h3>Week by week</h3><span>all ${all.length} week${all.length===1?'':'s'}</span></div>
+      <div class="rh-tw"><table class="rh-t" id="historyTable"><thead><tr><th>Week</th><th>Branch</th><th>Schedules / goal</th><th>Interviews</th><th>Shows</th><th>No-shows</th></tr></thead><tbody>
+      ${allDesc.map(({w,x})=>{ const p=pc(x.schedules||0,x.goal||0), i=x.scheduledDateOf||0, s1=pc(x.shows||0,i), n1=pc(x.noShows||0,i), now=w.weekEndDate===weekOfDate(today).weekEnd;
+        return `<tr><td><b>Wk ${w.weekNumber}</b><small>${short(weekOfDate(w.weekEndDate).weekStart)} – ${short(w.weekEndDate)}${now?' · so far':''}</small></td><td>${escapeHtml(x.branch||'–')}</td>
           <td><div class="rh-sg"><span><b>${fmtNum(x.schedules||0)}</b> / ${fmtNum(x.goal||0)}</span><em class="rh-pill rh-${band(p,90,70)}">${p==null?'–':p+'%'}</em></div></td>
-          <td><b class="rh-${band(sr,70,60)}">${sr==null?'–':sr+'%'}</b></td><td><b class="rh-${band(nr,20,30,true)}">${nr==null?'–':nr+'%'}</b></td></tr>`; }).join('')}</tbody></table></div></section>
-    ${remarks.length||Remarks.canAdd()?`<section class="panel rh-panel"><div class="rh-ph"><h3>Remarks</h3><span>${remarks.length}</span>${Remarks.canAdd()?'<button type="button" class="la-link" id="historyRemarks" style="margin-left:auto">+ Add a remark</button>':''}</div>
-      ${remarks.length?`<ul class="rh-rem">${remarks.slice(0,8).map(r=>`<li><b>Wk ${weekOfDate(r.week_end_date).number}</b> · ${escapeHtml(r.author||'')} — ${escapeHtml(r.remark)}</li>`).join('')}</ul>`:'<p class="hint" style="margin:0">No remarks yet.</p>'}</section>`:''}`
-    :`<div class="panel"><p class="hint">No activity for ${escapeHtml(name)} in ${escapeHtml(ranges[historyState.range].toLowerCase())}.</p></div>`}
+          <td><b>${fmtNum(i)}</b></td>
+          <td><b>${fmtNum(x.shows||0)}</b> <small class="rh-${band(s1,70,60)}">${s1==null?'':s1+'%'}</small></td>
+          <td><b>${fmtNum(x.noShows||0)}</b> <small class="rh-${band(n1,20,30,true)}">${n1==null?'':n1+'%'}</small></td></tr>`; }).join('')}</tbody></table></div></section>`
+    :`<div class="panel"><p class="hint">No activity for ${escapeHtml(name)} yet.</p></div>`}
   </div>`;
-  el.insertAdjacentHTML('beforeend','<section class="panel hp-panel rh-panel" data-section="hist.today" id="historyToday"></section>'); renderHistoryToday(name);
+  if(all.length){ el.insertAdjacentHTML('beforeend','<section class="panel rh-panel" id="historyInterviews"></section>'); renderHistoryInterviews(name, all); }
   { const tb=document.getElementById('topBack'); tb.querySelector('span').textContent='Back to '+(VIEW_META[historyState.from]||VIEW_META.performance).title; tb.classList.remove('hidden'); tb.onclick=()=>leaveHistoryPage(false); document.body.classList.add('on-history'); }
   el.querySelector('#historyRange').onchange=e=>{ historyState.range=e.target.value; renderHistoryView(); };
-  el.querySelector('#historyRemarks')?.addEventListener('click',()=>openRemarksModal(name, last?last.w.weekEndDate:defaultWeekEnd()));
   if(!rows.length) return;
-  const pct=rows.map(r=>r.x.goal?Math.round(r.x.schedules/r.x.goal*100):0);
-  charts.historyGoal=safeChart(document.getElementById('historyGoal'),{type:'bar',data:{labels:rows.map(r=>'Wk '+r.w.weekNumber),datasets:[{label:'% of goal',data:pct,backgroundColor:pct.map(p=>p>=90?'#34c759':p>=70?'#ffb340':'#ff5a52'),borderRadius:5,maxBarThickness:26}]},
-    options:{responsive:true,maintainAspectRatio:false,plugins:{noValueLabels:rows.length>14,legend:{display:false},tooltip:{callbacks:{title:it=>rows[it[0].dataIndex]?'Wk '+rows[it[0].dataIndex].w.weekNumber+' · '+fmtDate(rows[it[0].dataIndex].w.weekEndDate):'',label:it=>{ const x=rows[it.dataIndex].x; return ` ${x.schedules||0} of ${x.goal||0} schedules (${it.raw}%)`; }}}},
-      scales:{x:{grid:{display:false},ticks:{color:'#8e8e93',maxRotation:0,autoSkip:true}},y:{beginAtZero:true,suggestedMax:120,grid:{color:'rgba(60,60,67,.07)'},border:{display:false},ticks:{color:'#8e8e93',callback:v=>v+'%',maxTicksLimit:5}}}}});
+  const sched=rows.map(r=>r.x.schedules||0), goal=rows.map(r=>r.x.goal||0), pct=rows.map(r=>pc(r.x.schedules||0,r.x.goal||0));
+  charts.historyGoal=safeChart(document.getElementById('historyGoal'),{type:'bar',data:{labels:rows.map(r=>'Wk '+r.w.weekNumber),datasets:[
+      {label:'Goal',data:goal,backgroundColor:'rgba(120,120,128,.18)',borderRadius:5,barPercentage:.85,categoryPercentage:.8,order:2,maxBarThickness:36,grouped:false},
+      {label:'Schedules',data:sched,backgroundColor:pct.map(p=>p==null?'#c7c7cc':p>=90?'#34c759':p>=70?'#ffb340':'#ff5a52'),borderRadius:5,barPercentage:.5,categoryPercentage:.8,order:1,maxBarThickness:20,grouped:false}]},
+    options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{noValueLabels:true,legend:{display:false},tooltip:{callbacks:{title:it=>rows[it[0].dataIndex]?'Wk '+rows[it[0].dataIndex].w.weekNumber+' · '+fmtDate(rows[it[0].dataIndex].w.weekEndDate):'',
+        label:it=>it.datasetIndex===1?` Schedules ${it.raw}${pct[it.dataIndex]!=null?' ('+pct[it.dataIndex]+'% of goal)':''}`:` Goal ${it.raw}`}}},
+      scales:{x:{offset:true,grid:{display:false,offset:true},ticks:{color:'#8e8e93',maxRotation:0,autoSkip:true}},y:{beginAtZero:true,grid:{color:'rgba(60,60,67,.07)'},border:{display:false},ticks:{color:'#8e8e93',maxTicksLimit:5}}}}});
+}
+// Interviews (Date Of) for one week, day by day, with each candidate's outcome
+async function renderHistoryInterviews(name, all){
+  const host=document.getElementById('historyInterviews'); if(!host) return;
+  const weeks=all.map(r=>r.w.weekEndDate).reverse();
+  if(!historyState.ivWeek || historyState.ivFor!==name || !weeks.includes(historyState.ivWeek)){ historyState.ivFor=name; historyState.ivWeek=weeks[0]; }
+  const we=historyState.ivWeek, wk=weekOfDate(we), short=d=>fmtDate(d).replace(/, \d{4}$/,'');
+  const head=extra=>`<div class="rh-ph"><h3>Interviews by day</h3><span>${extra||''}</span>
+    <label class="ios-pick" style="margin-left:auto"><span>Week</span><select id="ivWeek">${weeks.map(w=>`<option value="${w}" ${w===we?'selected':''}>Wk ${weekOfDate(w).number} · ${short(weekOfDate(w).weekStart)} – ${short(w)}</option>`).join('')}</select></label></div>`;
+  const bind=()=>host.querySelector('#ivWeek')?.addEventListener('change',e=>{ historyState.ivWeek=e.target.value; renderHistoryInterviews(name, all); });
+  const row=all.find(r=>r.w.weekEndDate===we);
+  host.innerHTML=head()+'<p class="hint">Loading…</p>'; bind();
+  if(!canSeeCandidates()){   // no Candidates access: the week's counts, without names
+    const x=row?row.x:{}; host.innerHTML=head(`${fmtNum(x.scheduledDateOf||0)} interviews · ${fmtNum(x.shows||0)} shows · ${fmtNum(x.noShows||0)} no-shows`)+'<p class="hint" style="margin:0">Interview names by day need Candidates access.</p>'; bind(); return; }
+  let got=null; try{ got=await candFromWeekLists(we); }catch(e){}
+  if(!got){ try{ got=candCompute(await loadCandidateWeek(we),we); }catch(e){} }
+  if(!host.isConnected || historyState.ivFor!==name || historyState.ivWeek!==we) return;
+  const L=(got&&got.lists)||{}, mine=k=>(L[k]||[]).filter(c=>c.recruiter===name);
+  const iv=mine('interviews'), key=c=>(c.eid&&c.eid!=='–'?String(c.eid):String(c._n!==undefined?c._n:c.name))+'|'+c.date;
+  const shows=new Set(mine('shows').map(key)), nos=new Set(mine('noShows').map(key));
+  // real names (the hover cards show them too)
+  const keyOk=Server.isAdmin()||Server.can('candidates')||Server.can('master')||Server.can('upload');
+  if(keyOk&&iv.some(c=>NamePolicy.isTok(c._n!==undefined?c._n:c.name))) await NamePolicy.getKey().catch(()=>null);
+  for(const c of iv){ const raw=c._n!==undefined?c._n:c.name; c.full=NamePolicy.isTok(raw)?(NamePolicy.cache.get(raw)||(keyOk?await NamePolicy.dec(raw).catch(()=>null):null)||'Name locked'):NamePolicy.isHash(raw)?'Name not saved':raw; }
+  if(!host.isConnected || historyState.ivWeek!==we) return;
+  const byDay={}; iv.forEach(c=>{ (byDay[c.date]=byDay[c.date]||[]).push(c); });
+  const days=Object.keys(byDay).sort();
+  const nShow=iv.filter(c=>shows.has(key(c))).length, nNo=iv.filter(c=>nos.has(key(c))).length;
+  host.innerHTML=head(`${fmtNum(iv.length)} interview${iv.length===1?'':'s'} · ${fmtNum(nShow)} shows · ${fmtNum(nNo)} no-shows`)+(days.length?`<div class="rh-tw"><table class="rh-t rh-iv"><thead><tr><th>EID</th><th>Name</th><th>Branch</th><th>Outcome</th></tr></thead>
+    ${days.map(d=>{ const list=byDay[d].sort((a,b)=>String(a.full).localeCompare(String(b.full))), s1=list.filter(c=>shows.has(key(c))).length, n1=list.filter(c=>nos.has(key(c))).length;
+      return `<tbody><tr class="rh-day"><td colspan="4"><b>${new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric',timeZone:'UTC'})}</b><span>${list.length} interview${list.length===1?'':'s'} · ${s1} show${s1===1?'':'s'} · ${n1} no-show${n1===1?'':'s'}</span></td></tr>
+        ${list.map(c=>{ const o=shows.has(key(c))?'<em class="rh-o rh-o-s">Show</em>':nos.has(key(c))?'<em class="rh-o rh-o-n">No-show</em>':'<em class="rh-o">Pending</em>';
+          return `<tr><td>${escapeHtml(c.eid||'–')}</td><td>${escapeHtml(c.full||'–')}</td><td>${escapeHtml(c.branch||'–')}</td><td>${o}</td></tr>`; }).join('')}</tbody>`; }).join('')}</table></div>`
+    :`<p class="hint" style="margin:0">No interviews in this week.</p>`);
+  bind();
 }
 function renderHistoryView(){
   const el=document.getElementById('view-history'); if(!el) return;
@@ -10244,11 +10360,14 @@ function renderRecruiterVisibility(listId){
   if(names.length===0){
     listEl.innerHTML = '<div class="muted-note">No recruiters found yet.</div>';
   } else {
+    const offLog=recruiterOffLog(), fmtOff=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
     listEl.innerHTML = names.map(name=>{
       const checked = !excludedRecruitersSet.has(name);
+      const per=(offLog[name]||[]).slice(-1)[0];
+      const note=!checked&&per&&!per.to?`Target stopped ${fmtOff(per.from)}`:checked&&per&&per.to?`Target counting again from ${fmtOff(tgShift(per.to,1))}`:!checked?'Target not counted':'';
       return `<label style="display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--border);font-size:13px;cursor:pointer;">
         <input type="checkbox" class="recruiter-visibility-cb" data-name="${escapeHtml(name)}" ${checked?'checked':''}>
-        ${escapeHtml(name)}
+        <span style="flex:1">${escapeHtml(name)}</span>${note?`<small class="rv-note">${note}</small>`:''}
       </label>`;
     }).join('');
     listEl.querySelectorAll('.recruiter-visibility-cb').forEach(cb=>{
@@ -10257,8 +10376,17 @@ function renderRecruiterVisibility(listId){
         if(cb.checked) excludedRecruitersSet.delete(name);
         else excludedRecruitersSet.add(name);
         const snapshot=Array.from(excludedRecruitersSet);
-        recruiterVisibilitySaveQueue=recruiterVisibilitySaveQueue.catch(()=>{}).then(()=>storageSet('excludedRecruiters',snapshot));
+        // dated: the target stops from today / starts again from today
+        const today=ltToday(), log=JSON.parse(JSON.stringify(recruiterOffLog())), per=(log[name]=log[name]||[]);
+        const open=per.find(p=>!p.to);
+        if(!cb.checked){ if(!open) per.push({from:today,to:null}); }
+        else if(open){ open.to=tgShift(today,-1); if(open.to<open.from) per.splice(per.indexOf(open),1); }
+        if(!per.length) delete log[name];
+        Map.prototype.set.call(KV,'recruiterOffLog',log); try{ _attGoalCache.clear(); }catch(e){}
+        recruiterVisibilitySaveQueue=recruiterVisibilitySaveQueue.catch(()=>{}).then(()=>Promise.all([storageSet('excludedRecruiters',snapshot), storageSet('recruiterOffLog',log)]));
         await recruiterVisibilitySaveQueue;
+        renderRecruiterVisibility(listId);
+        try{ refreshUI(); }catch(e){}
         if(currentView==='recruiters') renderPeopleView('recruiters');
         if(currentView==='performance' && performancePeriodType==='weekly') renderWeeklyView();
       });
@@ -10497,17 +10625,19 @@ KV.get=function(k){ const vRaw=Map.prototype.get.call(this,k);
   if(typeof k!=='string'||!k.startsWith('goals:')) return vRaw;
   const v0=goalsFor(k.slice(6));
   const we=k.slice(6), f=typeof clipGoalFactor==='function'?clipGoalFactor(we):1;
-  const att=Map.prototype.get.call(this,'attendance'), hasAtt=!!(att&&typeof att==='object'&&Object.keys(att).length);
+  const att0=Map.prototype.get.call(this,'attendance'), offL=Map.prototype.get.call(this,'recruiterOffLog');
+  const att={...((att0&&typeof att0==='object')?att0:{})}; if(offL&&typeof offL==='object') Object.keys(offL).forEach(n=>{ if(!att[n]) att[n]={}; });
+  const hasAtt=!!Object.keys(att).length, attSig=att0+'|'+JSON.stringify(offL||{});
   const baseOf=n=>{ const raw=v0&&v0[n]; return raw!==undefined&&raw!==null&&raw!==''&&Number.isFinite(Number(raw))?Number(raw):DEFAULT_WEEKLY_GOAL; };
   if(f!==1){   // a week cut by an exact date range: goal ÷ 5 for each working day inside the range they were present
     const R=activeRange(), ws=tgShift(we,-6), names=new Set([...Object.keys(v0||{}), ...Object.keys(((weeksData||[]).find(w=>w.weekEndDate===we)||{}).byRecruiter||{})]), o={};
-    names.forEach(n=>{ let d=0; for(let i=1;i<=5;i++){ const x=tgShift(ws,i); if(x>=R.from&&x<=R.to&&!(hasAtt&&isAbsent(n,x))) d++; } o[n]=Math.round(baseOf(n)*d/5); });
+    names.forEach(n=>{ let d=0; for(let i=1;i<=5;i++){ const x=tgShift(ws,i); if(x>=R.from&&x<=R.to&&!(hasAtt&&(isAbsent(n,x)||recruiterOffOn(n,x)))) d++; } o[n]=Math.round(baseOf(n)*d/5); });
     return o; }
   if(!hasAtt) return v0;
-  const c=_attGoalCache.get(we); if(c&&c.v===v0&&c.att===att) return c.out;
+  const c=_attGoalCache.get(we); if(c&&c.v===v0&&c.att===attSig&&c.a0===att0) return c.out;
   let out=v0, any=false; const copy={...(v0||{})};
   Object.keys(att).forEach(n=>{ const ab=absentWeekdays(n,we); if(!ab) return; copy[n]=Math.round(baseOf(n)*(5-ab)/5); any=true; });   // whole numbers
-  if(any) out=copy; _attGoalCache.set(we,{v:v0,att,out}); return out; };
+  if(any) out=copy; _attGoalCache.set(we,{v:v0,att:attSig,a0:att0,out}); return out; };
 const Server = {
   client:null, token:null, user:null, since:0, pollTimer:null, failures:0, own:new Map(), ownMasterUntil:0, status:'connecting',
   cfg:null,
@@ -11012,7 +11142,7 @@ async function afterLogin(boot, lightReady){
       const lv=Server.can('onboarding')?((()=>{ try{ return JSON.parse(sessionStorage.getItem(NAV_KEY())||'{}').view; }catch(e){ return null; } })()==='orderentry'&&Server.can('orderentry')?'orderentry':'onboarding'):'orderentry';
       currentView=lv;
       applyPermissions(); currentView=lv;
-      document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 16 Dec 2026';
+      document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 16 Dec 2026 (b)';
       refreshUI();
     }catch(e){ console.error(e); showToast('Could not load: '+cleanErr(e)); }
     finally{ setLoading(null); }
@@ -11039,7 +11169,7 @@ async function afterLogin(boot, lightReady){
     deleteSourceFilesAfterImport = lsGet('ipd_delete_sources')!=='0';
     if(!(await restoreNav())) applyDefaultView();
     applyPermissions(); renderDefaultViewPref();
-    document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 16 Dec 2026';
+    document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 16 Dec 2026 (b)';
     refreshUI();
     setLoading(null);
     if(boot) Server.startPollingFrom(Server.since); else await Server.startPolling();
@@ -13214,10 +13344,10 @@ async function renderUsersAdmin(){
       <td class="mod-chips">${summary(u)}</td>
       <td>${u.active?'<span class="ua-status on">Active</span>':'<span class="ua-status">Disabled</span>'}</td>
       <td class="ua-when" title="${u.last_login_at?escapeHtml(new Date(u.last_login_at).toLocaleString()):''}">${when(u.last_login_at)}</td>
-      <td class="ua-actions">${Server.isSuperAdmin() || u.role==='user' || u.id===Server.user.id ? `<button class="btn btn-secondary btn-sm" data-edit-user="${u.id}" title="Name, password, active, user type${u.role==='user'?' and role':''}">Edit</button>` : '<span class="hint">Super admin only</span>'}
+      <td class="ua-actions">${Server.isSuperAdmin() || u.role==='user' || String(u.id)===String(Server.user.id) ? `<button class="btn btn-secondary btn-sm" data-edit-user="${u.id}" title="Name, password, active, user type${u.role==='user'?' and role':''}">Edit</button>` : '<span class="hint">Super admin only</span>'}
         <button class="btn btn-secondary btn-sm" data-team-user="${u.id}" title="Choose which recruiters are on this person’s team">Team</button>
         ${u.role==='user'?`<button class="btn btn-secondary btn-sm" data-dup-user="${u.id}" title="New user with the same rights">Duplicate</button>`:''}
-        ${u.role==='super_admin' || u.id===Server.user.id || (!Server.isSuperAdmin() && u.role!=='user')?'':`<button class="btn btn-link-danger btn-sm" data-del-user="${u.id}" title="Delete ${escapeHtml(u.name)}">Delete</button>`}</td>
+        ${u.role==='super_admin' || String(u.id)===String(Server.user.id) || (!Server.isSuperAdmin() && u.role!=='user')?'':`<button class="btn btn-link-danger btn-sm" data-del-user="${u.id}" title="Delete ${escapeHtml(u.name)}">Delete</button>`}</td>
     </tr>`).join('')}</tbody></table></div><p class="hint ua-empty" hidden>No one matches.</p></div></div>`;
   const drawRoles=()=>{ const rp=host.querySelector('#uaRoles'); if(!rp) return; rp.innerHTML=rolesPanelHtml(); wireRolesPanel(rp, ()=>renderUsersAdmin()); };
   drawRoles();
@@ -13251,7 +13381,7 @@ async function renderUsersAdmin(){
   host.querySelectorAll('[data-dup-user]').forEach(b=>b.onclick=()=>{ const src=usersCache.find(x=>String(x.id)===b.dataset.dupUser); if(!src) return; userFormPreset={...rightsOf(src), from:src.name}; editingUserId='new'; drawUserForm(); document.getElementById('userForm')?.scrollIntoView({block:'start'}); });
   host.querySelectorAll('[data-edit-user]').forEach(b=>b.onclick=()=>{ editingUserId=b.dataset.editUser; drawUserForm(); });
   host.querySelectorAll('[data-del-user]').forEach(b=>b.onclick=async ()=>{
-    const u = usersCache.find(x=>x.id===b.dataset.delUser);
+    const u = usersCache.find(x=>String(x.id)===String(b.dataset.delUser));
     if(!confirm('Delete '+u.name+'? They will be signed out immediately. Remarks they wrote are kept.')) return;
     try{ await Server.rpc('dash_user_delete', {p_id:u.id}); showToast(u.name+' deleted.'); renderUsersAdmin(); }catch(e){ showToast(cleanErr(e)); }
   });
@@ -13555,7 +13685,7 @@ function drawUserForm(){
   const host = document.getElementById('userForm'); if(!host) return;
   const isNew = editingUserId==='new';
   const preset = isNew ? userFormPreset : null;
-  const u = isNew ? {name:'', modules:preset?preset.modules:['performance','recruiters','branches'], hidden_sections:preset?preset.hidden_sections:[], active:true, role:'user'} : usersCache.find(x=>x.id===editingUserId);
+  const u = isNew ? {name:'', modules:preset?preset.modules:['performance','recruiters','branches'], hidden_sections:preset?preset.hidden_sections:[], active:true, role:'user'} : usersCache.find(x=>String(x.id)===String(editingUserId));
   if(!u){ host.innerHTML=''; return; }
   const sa = u.role==='super_admin';
   const elevated = u.role!=='user';                  // super admin / admin: every module
@@ -13678,7 +13808,7 @@ function drawUserForm(){
       showToast(isNew && window.DV_MODE ? 'User added. '+p.name+' can open the app with '+p.email+'.' : isNew ? 'User created. Share the name and password with '+p.name+' privately.' : 'Saved.'+(dropped.length||grantLost.length?' Some rights were not accepted — see the message.':' '+p.name+' sees the change within a few seconds.'));
       if(isNew && pw) host.insertAdjacentHTML('afterend','');
       closeForm(); renderUsersAdmin();
-      if(!isNew && u.id===Server.user.id){ Server.user = await Server.rpc('dash_me'); applyPermissions(); }
+      if(!isNew && String(u.id)===String(Server.user.id)){ Server.user = await Server.rpc('dash_me'); applyPermissions(); }
     }catch(e){ host.querySelector('#ufMsg').textContent = cleanErr(e); }
   };
   host.querySelector('#ufName').focus();
@@ -14155,7 +14285,11 @@ const ltState={basis:'week',viewingId:null,users:null,directoryError:'',requestS
 // ---- attendance: present by default; an admin (or someone given “Mark attendance”) marks a weekday Absent ----
 function attMap(){ const a=KV.getRaw('attendance'); return a&&typeof a==='object'?a:{}; }
 function isAbsent(name,d){ const a=attMap()[name]; return !!(a&&a[d]==='A'); }
-function absentWeekdays(name,weekEnd){ const a=attMap()[name]; if(!a) return 0; const ws=tgShift(weekEnd,-6); let n=0; for(let i=1;i<=5;i++) if(a[tgShift(ws,i)]==='A') n++; return n; }
+// Settings → Recruiters: unticking stores the date. From that day the recruiter's target counts 0 everywhere targets are added up;
+// ticking back starts it again from that day. KV "recruiterOffLog" = {name:[{from,to|null}]}
+function recruiterOffLog(){ const v=(typeof KV!=='undefined')?Map.prototype.get.call(KV,'recruiterOffLog'):null; return v&&typeof v==='object'?v:{}; }
+function recruiterOffOn(name,d){ const l=recruiterOffLog()[name]; return !!(l&&l.some(p=>p&&p.from<=d&&(!p.to||p.to>=d))); }
+function absentWeekdays(name,weekEnd){ const a=attMap()[name]||{}, off=recruiterOffLog()[name]; if(!off&&!attMap()[name]) return 0; const ws=tgShift(weekEnd,-6); let n=0; for(let i=1;i<=5;i++){ const d=tgShift(ws,i); if(a[d]==='A'||(off&&recruiterOffOn(name,d))) n++; } return n; }
 function canMarkAttendance(){ return hasRight('grant.attendance'); }
 // attendance clicks: applied at once in this browser, saved together a moment later (undone if the save fails)
 const attQ={timer:null, before:null, n:0};
@@ -14174,7 +14308,7 @@ async function attFlush(){
 async function setAbsent(name,d,on){ const all=JSON.parse(JSON.stringify(attMap())), r=all[name]||(all[name]={}); if(on) r[d]='A'; else delete r[d]; if(!Object.keys(r).length) delete all[name];
   const ok=await storageSet('attendance',all); if(ok===null) return false; KV.set('attendance',all); return true; }
 function ltWeeklyGoal(name,date){const g=KV.get('goals:'+weekOfDate(date).weekEnd)||{},v=g[name];return v!==undefined&&v!==null&&v!==''&&Number.isFinite(Number(v))?Number(v):DEFAULT_WEEKLY_GOAL;}
-function ltDailyGoal(name,date){ if(isAbsent(name,date)) return 0; const g=goalsFor(weekOfDate(date).weekEnd),v=g[name]; return (v!==undefined&&v!==null&&v!==''&&Number.isFinite(Number(v))?Number(v):DEFAULT_WEEKLY_GOAL)/5; }
+function ltDailyGoal(name,date){ if(isAbsent(name,date)||recruiterOffOn(name,date)) return 0; const g=goalsFor(weekOfDate(date).weekEnd),v=g[name]; return (v!==undefined&&v!==null&&v!==''&&Number.isFinite(Number(v))?Number(v):DEFAULT_WEEKLY_GOAL)/5; }
 function ltToday(now=new Date()){return toIsoDateOnly(now);}
 function ltGroup(a){const own=a.recruiter_name;return {name:a.team_name,memberships:[...(a.memberships||[]).filter(m=>m.name!==own),...(own?[{name:own,from:'1900-01-01',to:null}]:[])]};}
 function ltBounds(mode,today=ltToday()){
@@ -14385,12 +14519,13 @@ function bindIosDateCtl(host, onChange){
  host.querySelector('[data-iosd-today]')?.addEventListener('click',()=>onChange({today:true}));
 }
 
-// ---------- My Team: hover a member's bar → the candidates behind their schedules (EID + name) ----------
-// Only for people allowed to see names: Candidates access, admins, or the "Team candidate names" right.
+// ---------- candidate card (EID + name): My Team bars on hover, Daily tracker day numbers on click ----------
+// Only for people allowed to see names: admins, Candidates / All records access, or the "Team candidate names" right.
 function tmCanHover(){ return !!Server.user && (Server.isAdmin() || canSeeCandidates() || Server.can('master') || hasRight('grant.team_names')); }
 const tmCandCache = new Map();
-async function tmCandRows(g,from,to){
-  const key=from+'|'+to+'|'+(g.name||'')+'|'+(Server.user&&Server.user.id);
+// schedule rows created between two dates, with readable names in .full
+async function candNamedRows(from,to){
+  const key=from+'|'+to+'|'+(Server.user&&Server.user.id);
   if(tmCandCache.has(key)) return tmCandCache.get(key);
   const job=(async()=>{
     let rows=[];
@@ -14398,7 +14533,7 @@ async function tmCandRows(g,from,to){
     if(!rows.length && canSeeCandidates()){ // full access: read the uploaded week files directly
       for(let d=from; d<=to; d=tgShift(d,1)){ try{ rows.push(...(await scheduledRowsOn(d)).map(c=>({...c,date:c.date||d}))); }catch(e){} }
     }
-    rows=rows.map(c=>({...c, date:String(c.date||c.day||'').slice(0,10)})).filter(c=>c.date&&tgActive(g,c.recruiter,c.date));
+    rows=rows.map(c=>({...c, date:String(c.date||c.day||'').slice(0,10)})).filter(c=>c.date);
     const keyOk=Server.isAdmin()||Server.can('candidates')||Server.can('master')||Server.can('upload');
     if(keyOk && rows.some(c=>NamePolicy.isTok(c._n!==undefined?c._n:c.name))) await NamePolicy.getKey().catch(()=>null);
     for(const c of rows){ const raw=c._n!==undefined?c._n:c.name; let n=raw;
@@ -14410,34 +14545,52 @@ async function tmCandRows(g,from,to){
   tmCandCache.set(key,job); job.catch(()=>tmCandCache.delete(key));
   return job;
 }
+const CandPop=(()=>{
+  let tip=null, forEl=null, pinned=false, hideT=null;
+  const fmtD=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'});
+  function ensure(){
+    if(tip) return tip;
+    tip=document.createElement('div'); tip.id='tmCandTip'; tip.className='tm-tip'; tip.setAttribute('role','dialog'); document.body.appendChild(tip);
+    tip.addEventListener('mouseenter',()=>clearTimeout(hideT));
+    tip.addEventListener('mouseleave',()=>{ if(!pinned) hideSoon(); });
+    tip.addEventListener('click',e=>{ if(e.target.closest('[data-cp-close]')) close(); });
+    document.addEventListener('pointerdown',e=>{ if(tip.classList.contains('on') && !e.target.closest('#tmCandTip,[data-tm-cand],td.dt-c')) close(); },true);
+    document.addEventListener('keydown',e=>{ if(e.key==='Escape') close(); });
+    // the page scrolling moves the anchor away → close; scrolling inside the card itself is fine
+    window.addEventListener('scroll',e=>{ if(tip.classList.contains('on') && !(e.target instanceof Node && tip.contains(e.target))) close(); },{passive:true,capture:true});
+    return tip;
+  }
+  function place(el){ const r=el.getBoundingClientRect(), w=Math.min(380,window.innerWidth-16); tip.style.width=w+'px';
+    tip.style.left=Math.max(8,Math.min(r.left,window.innerWidth-w-8))+'px';
+    const h=tip.offsetHeight||240, below=r.bottom+h+4<window.innerHeight; tip.style.top=(below?r.bottom+2:Math.max(8,r.top-h-2))+'px'; }
+  function close(){ clearTimeout(hideT); if(tip){ tip.classList.remove('on'); } forEl=null; pinned=false; }
+  function hideSoon(){ clearTimeout(hideT); hideT=setTimeout(close,350); }
+  async function show(el,{title,sub,load,pin}){
+    ensure(); clearTimeout(hideT);
+    if(forEl===el && tip.classList.contains('on')){ if(pin&&!pinned){ pinned=true; return; } if(pin){ close(); return; } return; }
+    forEl=el; pinned=!!pin;
+    tip.innerHTML=`<div class="tm-tip-h"><b>${escapeHtml(title)}</b><span>Loading…</span></div>`; tip.classList.add('on'); place(el);
+    let list=[]; try{ list=await load(); }catch(e){}
+    if(forEl!==el) return;
+    list=list.slice().sort((a,b)=>b.date.localeCompare(a.date)||String(a.full||'').localeCompare(String(b.full||'')));
+    tip.innerHTML=`<div class="tm-tip-h"><b>${escapeHtml(title)}</b><span>${list.length} schedule${list.length===1?'':'s'}${sub?' · '+escapeHtml(sub):''}</span>${pinned?'<button type="button" class="tm-tip-x" data-cp-close aria-label="Close">✕</button>':''}</div>`+
+      (list.length?`<div class="tm-tip-l"><div class="tm-tip-r tm-tip-hd"><span>EID</span><span>Name</span><span>Created</span></div>${list.map(c=>`<div class="tm-tip-r"><span>${escapeHtml(c.eid||'–')}</span><span>${escapeHtml(c.full||'–')}</span><span>${fmtD(c.date)}</span></div>`).join('')}</div>`
+        :`<p class="tm-tip-none">No candidate names for these dates yet — they appear once the schedules file is uploaded.</p>`);
+    place(el);
+  }
+  return {show, close, hideSoon, cancelHide:()=>clearTimeout(hideT), isFor:el=>forEl===el};
+})();
 function tmBindCandHover(host,g,p,today){
   const to=p.to<today?p.to:today; if(to<p.from) return;
-  let tip=document.getElementById('tmCandTip');
-  if(!tip){ tip=document.createElement('div'); tip.id='tmCandTip'; tip.className='tm-tip'; tip.setAttribute('role','tooltip'); document.body.appendChild(tip);
-    tip.addEventListener('mouseenter',()=>clearTimeout(tip._t)); tip.addEventListener('mouseleave',()=>{ tip._t=setTimeout(()=>tip.classList.remove('on'),150); }); }
-  const place=el=>{ const r=el.getBoundingClientRect(), w=Math.min(360,window.innerWidth-16); tip.style.width=w+'px';
-    let x=Math.max(8,Math.min(r.left,window.innerWidth-w-8)); tip.style.left=x+'px';
-    const h=tip.offsetHeight||200, below=r.bottom+8+h<window.innerHeight; tip.style.top=(below?r.bottom+6:Math.max(8,r.top-h-6))+'px'; };
-  const fmtD=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'});
-  const show=async el=>{ clearTimeout(tip._t); const who=el.dataset.tmCand; tip._for=el;
-    tip.innerHTML=`<div class="tm-tip-h"><b>${escapeHtml(who)}</b><span>Loading…</span></div>`; tip.classList.add('on'); place(el);
-    const all=await tmCandRows(g,p.from,to); if(tip._for!==el) return;
-    const list=all.filter(c=>c.recruiter===who).sort((a,b)=>b.date.localeCompare(a.date)||String(a.full||'').localeCompare(String(b.full||'')));
-    const max=60;
-    tip.innerHTML=`<div class="tm-tip-h"><b>${escapeHtml(who)}</b><span>${list.length} schedule${list.length===1?'':'s'} · ${escapeHtml(ltMinLabel(ltState.mMode||'week',p))}</span></div>`+
-      (list.length?`<div class="tm-tip-l"><div class="tm-tip-r tm-tip-hd"><span>EID</span><span>Name</span><span>Created</span></div>${list.slice(0,max).map(c=>`<div class="tm-tip-r"><span>${escapeHtml(c.eid||'–')}</span><span>${escapeHtml(c.full||'–')}</span><span>${fmtD(c.date)}</span></div>`).join('')}</div>${list.length>max?`<div class="tm-tip-more">+${list.length-max} more · open their full history for everything</div>`:''}`
-        :`<p class="tm-tip-none">No candidate names for these dates yet — they appear once the schedules file is uploaded.</p>`);
-    place(el); };
-  const hide=()=>{ tip._t=setTimeout(()=>{ tip.classList.remove('on'); tip._for=null; },150); };
+  const opts=el=>({ title:el.dataset.tmCand, sub:ltMinLabel(ltState.mMode||'week',p),
+    load:async()=>(await candNamedRows(p.from,to)).filter(c=>c.recruiter===el.dataset.tmCand && tgActive(g,c.recruiter,c.date)) });
   host.querySelectorAll('[data-tm-cand]').forEach(el=>{
-    el.addEventListener('mouseenter',()=>show(el)); el.addEventListener('mouseleave',hide);
-    el.addEventListener('focus',()=>show(el)); el.addEventListener('blur',hide);
-    el.addEventListener('click',e=>{ if(tip.classList.contains('on')&&tip._for===el){ tip.classList.remove('on'); tip._for=null; } else show(el); });
+    el.addEventListener('mouseenter',()=>CandPop.show(el,opts(el)));
+    el.addEventListener('mouseleave',()=>CandPop.hideSoon());
+    el.addEventListener('focus',()=>CandPop.show(el,opts(el)));
+    el.addEventListener('click',()=>CandPop.show(el,{...opts(el),pin:true}));   // phones: tap to open, ✕ or tap elsewhere to close
   });
-  if(!document.body._tmTipOut){ document.body._tmTipOut=1; document.addEventListener('click',e=>{ const t=document.getElementById('tmCandTip'); if(t&&!e.target.closest('#tmCandTip,[data-tm-cand]')) t.classList.remove('on'); });
-    window.addEventListener('scroll',()=>document.getElementById('tmCandTip')?.classList.remove('on'),{passive:true,capture:true}); }
-  // warm the cache so the first hover is instant
-  tmCandRows(g,p.from,to).catch(()=>{});
+  candNamedRows(p.from,to).catch(()=>{});   // warm the cache so the first hover is instant
 }
 function ltRenderMinimal(host,a,today,owner){
  const {mode,p}=ltMinPeriod(), g=ltGroup(a), isOwn=String(a.owner_id)===owner;
@@ -17849,6 +18002,7 @@ document.addEventListener('click',e=>{
     orderentry:'#view-orderentry [data-oe-page]',
     'settings:users':'#settingsPane-users [data-ua-tab]',
     'settings:recruiters':'#setTeamSeg [data-set-sub]',
+    'settings:sync':'#dataSeg [data-dsub]',
     'settings:candidates':'#settingsPane-candidates [data-candidate-hub]'
   };
   const MENU=[
@@ -17875,13 +18029,15 @@ document.addEventListener('click',e=>{
   // the buttons of a page's tab row, as menu entries (and the row is hidden from the page)
   function tabsOf(key){
     const sel=TABS[key]; if(!sel) return [];
-    const btns=[...document.querySelectorAll(sel)].filter(b=>!b.closest('#iosNav'));
+    let btns=[...document.querySelectorAll(sel)].filter(b=>!b.closest('#iosNav'));
+    const rows=[...new Set(btns.map(b=>b.parentElement).filter(Boolean))];
+    rows.forEach(row=>{ if(!row.classList.contains('ios-moved') && row.id!=='ovModeBar' && !row.closest('#ovModeBar')) row.classList.add('ios-moved'); });
+    if(rows.length>1){ const live=rows.find(r=>!r.closest('.hidden')&&!r.closest('#ovModeBar'))||rows[0]; btns=btns.filter(b=>b.parentElement===live); }
     if(btns.length<2) return [];
-    const row=btns[0].parentElement; if(row && !row.classList.contains('ios-moved') && row.id!=='ovModeBar') row.classList.add('ios-moved');
     return btns.map((b,i)=>({i, label:clean((b.querySelector('.ovx-t b')||b).textContent), on:b.classList.contains('on')||b.classList.contains('active')||b.getAttribute('aria-selected')==='true'||b.getAttribute('aria-pressed')==='true'||b.classList.contains('btn-primary')}));
   }
   function settingsTabs(){
-    return [...document.querySelectorAll('#settingsTabs .settings-tab')].filter(t=>!t.classList.contains('hidden')&&!['candidates','fetched','divisions','branches'].includes(t.dataset.tab))
+    return [...document.querySelectorAll('#settingsTabs .settings-tab')].filter(t=>!t.classList.contains('hidden')&&!['candidates','fetched','divisions','branches','account'].includes(t.dataset.tab))
       .map(t=>({tab:t.dataset.tab, label:clean((t.querySelector('span')||t).textContent), on:t.classList.contains('active')}));
   }
   const tabHtml=(key,list,parentOn)=>!parentOn||!list.length?'':`<div class="ios-subs">${list.map(t=>`<button type="button" class="ios-sub${t.on?' on':''}" data-ios-tab="${esc(key)}" data-i="${t.i}">${esc(t.label)}</button>`).join('')}</div>`;
@@ -17915,7 +18071,7 @@ document.addEventListener('click',e=>{
     const title=(document.getElementById('dashboardTitle')?.textContent||'Bay Board').trim();
     return `<button type="button" class="ios-brand" data-ios-view="performance"><i>${IC.logo}</i><span><b>${esc(title)}</b><small>Light industrial recruiting</small></span></button><nav class="ios-list" aria-label="Menu">${items.join('')}</nav>${foot}`;
   }
-  let host=null, last='';
+  let host=null, last='', pressAt=0;
   // Settings: everyday things first, rarely used tools folded under "Advanced"
   function fold(pane, key, nodes, label){
     if(!pane) return; nodes=nodes.filter(n=>n&&!n.closest('.set-adv')); if(!nodes.length) return;
@@ -17927,7 +18083,17 @@ document.addEventListener('click',e=>{
     if(cur()!=='settings') return;
     const sync=document.getElementById('settingsPane-sync');
     if(sync){ const up=document.getElementById('uploadTimesPanel'); if(up) up.classList.add('ios-moved');
-      fold(sync,'sync',[document.getElementById('numberCheck'),document.getElementById('uploadHistory'),document.getElementById('privacyCleanup'),document.getElementById('serverDownload'),sync.querySelector(':scope > .settings-only')],'Advanced <span>recent imports · backup &amp; restore</span>'); }
+      // Data: three plain pages (menu sub-items) instead of folds opening over each other
+      let seg=document.getElementById('dataSeg');
+      if(!seg){ seg=document.createElement('div'); seg.id='dataSeg'; seg.className='ios-moved';
+        seg.innerHTML=[['upload','Upload'],['weeks','Saved weeks'],['backup','Backup & restore']].map(([k,l])=>`<button type="button" data-dsub="${k}">${l}</button>`).join('');
+        seg.addEventListener('click',e=>{ const b=e.target.closest('[data-dsub]'); if(!b) return; sync.dataset.dsub=b.dataset.dsub; sync.parentElement.dataset.dsub=b.dataset.dsub; seg.querySelectorAll('[data-dsub]').forEach(x=>x.classList.toggle('on',x===b)); window.scrollTo(0,0); });
+        sync.prepend(seg); }
+      if(!sync.dataset.dsub){ sync.dataset.dsub='upload'; }
+      if(sync.parentElement.dataset.dsub!==sync.dataset.dsub) sync.parentElement.dataset.dsub=sync.dataset.dsub;
+      seg.querySelectorAll('[data-dsub]').forEach(x=>{ const on=x.dataset.dsub===sync.dataset.dsub; if(x.classList.contains('on')!==on) x.classList.toggle('on',on); });
+      [document.getElementById('numberCheck'),document.getElementById('uploadHistory'),document.getElementById('privacyCleanup'),document.getElementById('serverDownload'),sync.querySelector(':scope > .settings-only')].forEach(n=>{ if(n&&!n.classList.contains('ds-backup')) n.classList.add('ds-backup'); });
+      const wk=sync.parentElement.querySelector('details.set-weeks'); if(wk&&!wk.open) wk.open=true; }
     const goals=document.getElementById('settingsPane-goals');
     if(goals){ const multi=goals.querySelector('.ge-multi'); if(multi&&!multi.closest('.set-adv')){ const host=multi.parentElement; fold(host,'goals',[multi],'Advanced <span>set goals for several weeks at once</span>'); } }
   }
@@ -17950,9 +18116,10 @@ document.addEventListener('click',e=>{
     try{ tidySettings(); }catch(e){}
     try{ tidyReports(); }catch(e){}
     const side=document.querySelector('.sidebar'); if(!side) return;
-    if(!host){ host=document.createElement('div'); host.id='iosNav'; side.insertBefore(host, side.firstChild); host.addEventListener('click', onClick); }
+    if(!host){ host=document.createElement('div'); host.id='iosNav'; side.insertBefore(host, side.firstChild); host.addEventListener('click', e=>{ if(Date.now()-pressAt<700) return; onClick(e); });
+      host.addEventListener('pointerdown', e=>{ if(e.pointerType!=='mouse'||e.button!==0) return; const b=e.target.closest('button'); if(!b||!host.contains(b)) return; pressAt=Date.now(); e.preventDefault(); b.classList.add('ios-press'); onClick(e); }); }
     const h=html(); if(h!==last){ last=h; host.innerHTML=h; }
-    document.body.classList.remove('side-collapsed');
+    if(document.body.classList.contains('side-collapsed')) document.body.classList.remove('side-collapsed');   // only when set: a no-op remove still counts as a change and looped the menu
   }
   function closeMenu(){ document.body.classList.remove('ios-menu-open'); }
   function onClick(e){
@@ -17970,16 +18137,19 @@ document.addEventListener('click',e=>{
     }
     if(b.dataset.iosView && b.classList.contains('ios-item') && cur()===b.dataset.iosView){ const k=groupOf(b.dataset.iosView); openKey=openKey===k?'':k; last=''; render(); return; }   // tap the open page again: fold / unfold its sub-menu
     if(b.dataset.iosView){ const v=b.dataset.iosView; if(cur()==='settings'&&v!=='settings'){ try{ closeSettingsModal(); }catch(x){} } if(cur()!==v) navBtn(v)?.click(); closeMenu(); schedule(); return; }
+    if(b.dataset.iosSet==='account'){ openAccountSheet(); return; }
     if(b.dataset.iosSet){ const t=b.dataset.iosSet; if(cur()==='settings'){ try{ switchSettingsTab(t); }catch(x){ openSettingsModal(t); } } else openSettingsModal(t); closeMenu(); schedule(); return; }
-    if(b.dataset.iosTab){ const sel=TABS[b.dataset.iosTab]; const btn=[...document.querySelectorAll(sel)].filter(x=>!x.closest('#iosNav'))[+b.dataset.i]; if(btn) btn.click(); closeMenu(); schedule(300); return; }
+    if(b.dataset.iosTab){ const sel=TABS[b.dataset.iosTab]; let all=[...document.querySelectorAll(sel)].filter(x=>!x.closest('#iosNav')); const rows=[...new Set(all.map(x=>x.parentElement))]; if(rows.length>1){ const live=rows.find(r=>!r.closest('.hidden')&&!r.closest('#ovModeBar'))||rows[0]; all=all.filter(x=>x.parentElement===live); } const btn=all[+b.dataset.i]; if(btn) btn.click(); closeMenu(); schedule(300); return; }
   }
-  let t=null;
-  function schedule(ms){ clearTimeout(t); t=setTimeout(render, ms==null?60:ms); }
+  let t=null, firstAsk=0;
+  function schedule(ms){ clearTimeout(t); const now=Date.now(); if(!firstAsk) firstAsk=now;
+    const wait=Math.max(0,Math.min(ms==null?60:ms, 250-(now-firstAsk)));
+    t=setTimeout(()=>{ firstAsk=0; render(); }, wait); }
   // keep the menu in step with the page (page changes, rights, tabs drawn later)
-  const mo=new MutationObserver(list=>{ if(list.some(r=>!(host&&host.contains(r.target)))) schedule(); });
+  const mo=new MutationObserver(list=>{ if(list.some(r=>!(host&&host.contains(r.target)) && !(r.type==='attributes' && r.target.getAttribute && r.target.getAttribute(r.attributeName)===r.oldValue))) schedule(); });
   function start(){
     render();
-    mo.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class','aria-selected','hidden']});
+    mo.observe(document.body,{subtree:true,childList:true,attributes:true,attributeOldValue:true,attributeFilter:['class','aria-selected','hidden']});
     // phones: a menu button at the top of every page
     const top=document.querySelector('.topbar > div'); if(top&&!document.getElementById('iosMenuBtn')){ const mb=document.createElement('button'); mb.type='button'; mb.id='iosMenuBtn'; mb.setAttribute('aria-label','Menu'); mb.innerHTML=IC.menu; mb.onclick=()=>document.body.classList.toggle('ios-menu-open'); top.insertBefore(mb, top.firstChild); }
     if(!document.getElementById('iosScrim')){ const sc=document.createElement('div'); sc.id='iosScrim'; sc.onclick=closeMenu; document.body.appendChild(sc); }
@@ -18007,7 +18177,9 @@ document.addEventListener('click',e=>{
     let ex; try{ ex=excludedRecruitersSet; }catch(e){ return v; }
     if(!ex||!ex.size) return v;
     const we=k.slice(6); let out=null;
-    ex.forEach(n=>{ if(!onTeamInWeek(n,we)){ out=out||{...(v||{})}; out[n]=0; } });
+    const dated=(typeof recruiterOffLog==='function')?recruiterOffLog():{};
+    ex.forEach(n=>{ if(dated[n]) return;   // unticked with a date: handled day by day (target stops from that day)
+      if(!onTeamInWeek(n,we)){ out=out||{...(v||{})}; out[n]=0; } });
     return out||v;
   };
   async function loadRoster(){
