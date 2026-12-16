@@ -11173,7 +11173,7 @@ async function afterLogin(boot, lightReady){
       const lv=Server.can('onboarding')?((()=>{ try{ return JSON.parse(sessionStorage.getItem(NAV_KEY())||'{}').view; }catch(e){ return null; } })()==='orderentry'&&Server.can('orderentry')?'orderentry':'onboarding'):'orderentry';
       currentView=lv;
       applyPermissions(); currentView=lv;
-      document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 16 Dec 2026 (d)';
+      document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 16 Dec 2026 (e)';
       refreshUI();
     }catch(e){ console.error(e); showToast('Could not load: '+cleanErr(e)); }
     finally{ setLoading(null); }
@@ -11200,7 +11200,7 @@ async function afterLogin(boot, lightReady){
     deleteSourceFilesAfterImport = lsGet('ipd_delete_sources')!=='0';
     if(!(await restoreNav())) applyDefaultView();
     applyPermissions(); renderDefaultViewPref();
-    document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 16 Dec 2026 (d)';
+    document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 16 Dec 2026 (e)';
     refreshUI();
     setLoading(null);
     if(boot) Server.startPollingFrom(Server.since); else await Server.startPolling();
@@ -18321,7 +18321,9 @@ document.addEventListener('click',e=>{
     });
     box.querySelectorAll('[data-aoa-del]').forEach(b=>b.onclick=()=>{ const d=b.dataset.aoaDel; if(!confirm('Remove the number for '+nice(d)+'?')) return; save(list().filter(x=>x.date!==d),'Removed the number for '+nice(d)+'.',box); });
   }
-  function paint(box){ box.innerHTML=html(); bind(box); draw(box); }
+  let keep=null;   // the one AOA panel: kept and put back when the page redraws, never rebuilt (rebuilding made it blink)
+  const sig=()=>{ try{ return JSON.stringify(list())+'|'+(typeof today==='function'?today():''); }catch(e){ return ''; } };
+  function paint(box){ box.innerHTML=html(); bind(box); draw(box); box.dataset.sig=sig(); }
   // put the panel on the Recruiting overview (before the trends) whenever that page is drawn
   function ensure(){
     let v; try{ v=currentView; }catch(e){ return; }
@@ -18330,12 +18332,18 @@ document.addEventListener('click',e=>{
     // at the very top of the Recruiting overview, in both Summary and Detailed
     // the Recruiting view that is showing (week, month or quarter) — not the Onboarding / Order Entry reports
     const top=[...host.children].find(c=>!c.classList.contains('hidden')&&c.id!=='view-ovx'&&(c.querySelector('#perfDetailWrap')||c.querySelector('section[data-section="perf.trends"]'))); if(!top) return;
-    const ex=host.querySelector('#aoaPanel');
-    if(ex){ if(ex.parentNode===top&&top.firstElementChild===ex) return; ex.remove(); }
-    const box=ex||document.createElement('section'); box.id='aoaPanel'; box.dataset.section='perf.aoa'; box.className='aoa-wrap';
-    top.insertBefore(box, top.firstElementChild); if(!ex) paint(box);
+    const ex=host.querySelector('#aoaPanel')||keep;
+    const placed=ex&&ex.parentNode===top&&top.firstElementChild===ex;
+    if(!placed){
+      const box=ex||document.createElement('section'); box.id='aoaPanel'; box.dataset.section='perf.aoa'; box.className='aoa-wrap';
+      top.insertBefore(box, top.firstElementChild); keep=box;
+      if(!ex){ paint(box); return; }
+    }
+    // only when the numbers changed (or a new day began): redraw, without animation unless it is the first time
+    const box=keep||ex; if(box && box.dataset.sig!==sig() && !box.contains(document.activeElement)){ const q=window.__quietRedraw; window.__quietRedraw=true; try{ paint(box); }finally{ window.__quietRedraw=q; } }
   }
-  new MutationObserver(()=>{ clearTimeout(ensure.t); ensure.t=setTimeout(ensure,120); }).observe(document.body,{childList:true,subtree:true});
+  // runs in the same moment as the page change (before the screen is painted), so a redraw never shows the panel missing
+  new MutationObserver(()=>{ try{ if(currentView==='performance') ensure(); }catch(e){} }).observe(document.body,{childList:true,subtree:true});
   // one reminder per day for admins on update days
   setInterval(()=>{ try{ if(!Server.user||!isAdm()||!dueToday()) return; const k='aoa_nag_'+today(); if(sessionStorage.getItem(k)) return; sessionStorage.setItem(k,'1');
     showToast('Today is an Active on assignment update day — add the number at the top of Overview → Recruiting.'); }catch(e){} }, 15000);
