@@ -3031,6 +3031,56 @@ html body table.snap-tbl td:first-child small{margin-left:28px}
 html body section[data-section="perf.leaderboards"] .panel{height:auto!important;max-height:none!important;overflow:visible!important}
 html body section[data-section="perf.leaderboards"] [id$="MiniTable_holder"]{overflow-x:auto;max-height:none!important}
 html body table.snap-tbl th,html body table.snap-tbl td{padding-left:8px!important;padding-right:8px!important}
+
+/* ---------- Candidates — editable table ---------- */
+html body .settings-tab[data-tab="candidates"]{display:none!important}
+.ct{max-width:none}
+.ct-bar{display:flex;align-items:center;gap:12px 16px;flex-wrap:wrap;margin-bottom:12px}
+.ct-bar .ios-date{margin:0}
+.ct-search{flex:1 1 240px;max-width:380px;display:flex;align-items:center;gap:8px;background:rgba(118,118,128,.12);border-radius:10px;padding:0 12px;height:38px;color:#6e6e73}
+.ct-search svg{width:16px;height:16px;flex:0 0 16px}
+.ct-search input{border:0;background:none;font:inherit;font-size:14px;flex:1;outline:none;color:#1c1c1e;min-width:0}
+.ct-sr{position:absolute;left:-9999px}
+.ct-acts{display:flex;gap:8px;align-items:center;margin-left:auto;flex-wrap:wrap}
+.ct-tb{border:0;background:rgba(118,118,128,.12);color:#007aff;font:inherit;font-size:14px;font-weight:600;padding:9px 14px;border-radius:10px;cursor:pointer;list-style:none}
+.ct-tb::-webkit-details-marker{display:none}
+.ct-add{border:0;background:#007aff;color:#fff;font:inherit;font-size:14px;font-weight:600;padding:9px 16px;border-radius:10px;cursor:pointer}
+.ct-add:disabled{opacity:.5}
+.ct-link{border:0;background:none;color:#007aff;font:inherit;font-size:14px;font-weight:500;cursor:pointer;padding:8px}
+.ct-colpick{position:relative}.ct-colpop{position:absolute;right:0;top:calc(100% + 6px);background:#fff;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.16),0 0 0 .5px rgba(0,0,0,.08);padding:8px 12px;z-index:20;min-width:190px;display:flex;flex-direction:column}
+.ct-colpop label{display:flex;gap:8px;align-items:center;padding:6px 0;font-size:14px;color:#1c1c1e;white-space:nowrap}
+.ct-chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.ct-chip{border:0;font:inherit;font-size:13.5px;font-weight:500;padding:7px 12px;border-radius:999px;cursor:pointer;background:rgba(118,118,128,.12);color:#1c1c1e;display:inline-flex;gap:6px;align-items:center}
+.ct-chip b{font-weight:600;color:#6e6e73}.ct-chip.on{background:#007aff;color:#fff;font-weight:600}.ct-chip.on b{color:#fff;opacity:.85}
+.ct-card{background:#fff;border-radius:16px;box-shadow:0 0 0 .5px rgba(0,0,0,.06),0 1px 3px rgba(0,0,0,.04);overflow:hidden}
+.ct-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 16px;border-bottom:.5px solid #e5e5ea;font-size:13px;color:#6e6e73}.ct-head b{color:#1c1c1e}
+.ct-scroll{overflow:auto;max-height:calc(100vh - 290px)}
+.ct-t{border-collapse:separate;border-spacing:0;width:100%;min-width:1200px}
+.ct-t th{position:sticky;top:0;z-index:1;background:#f9f9fb;text-align:left;font-size:11.5px;font-weight:600;color:#6e6e73;text-transform:uppercase;letter-spacing:.02em;padding:10px 12px;border-bottom:.5px solid #e5e5ea;white-space:nowrap}
+.ct-td{padding:3px 5px;border-bottom:.5px solid #e5e5ea;vertical-align:middle}
+.ct-t tbody tr:last-child .ct-td{border-bottom:0}
+.ct-grey .ct-td{background:#fafafa}.ct-grey .ct-cell{color:#6e6e73!important}
+.ct-editing{background:#eef5ff!important}
+.ct-cell{display:flex;align-items:center;gap:6px;width:100%;min-height:36px;border:0;background:none;text-align:left;font:inherit;font-size:13.5px;padding:6px 8px;border-radius:8px;cursor:text;color:#1c1c1e}
+.ct-cell:not(:disabled):hover{background:#f2f2f7}.ct-cell:disabled{cursor:default;color:#1c1c1e;opacity:1}
+.ct-cell span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ct-name{font-weight:600}.ct-empty{color:#6e6e73;font-style:italic}.ct-empty span{opacity:0;transition:opacity .12s}.ct-empty:hover span,.ct-empty:focus-visible span{opacity:1}.ct-ok{color:#248a3d}.ct-bad{color:#d70015}.ct-mut{color:#6e6e73}
+.ct-dot{flex:0 0 7px;width:7px;height:7px;border-radius:50%;background:transparent;display:inline-block}.ct-dot.on{background:#007aff}
+.ct-dup,.ct-man{font-style:normal;font-weight:600;font-size:11px;padding:1px 7px;border-radius:99px;margin-left:6px;background:#f2f2f7;color:#636366}.ct-man{background:#e6f0ff;color:#007aff}
+.ct-in{width:100%;box-sizing:border-box;font:inherit;font-size:13.5px;padding:6px 8px;border:1.5px solid #007aff;border-radius:8px;outline:none;background:#fff;color:#1c1c1e}
+.ct-sw{width:42px;height:26px;border-radius:13px;border:0;padding:0;cursor:pointer;position:relative;background:#d1d1d6;transition:background .2s}
+.ct-sw span{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .2s}
+.ct-sw.on{background:#34c759}.ct-sw.on span{left:19px}.ct-sw:disabled{cursor:default;opacity:.8}
+.ct-del{border:0;background:none;color:#d70015;font-size:14px;cursor:pointer;width:30px;height:30px;border-radius:8px}.ct-del:hover{background:#ffe5e7}
+.ct-msg{margin:0;padding:24px;text-align:center;color:#6e6e73;font-size:14px}
+.ct-more{padding:12px;text-align:center;border-top:.5px solid #e5e5ea}
+.ct-foot{margin:12px 4px 0;font-size:12.5px;color:#6e6e73;line-height:1.5}
+.ct-addf{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:flex-end;background:#fff;border-radius:16px;padding:14px 16px;margin-bottom:12px;box-shadow:0 0 0 .5px rgba(0,0,0,.06)}
+.ct-addf>b{width:100%;font-size:15px}
+.ct-addf label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:#6e6e73;flex:1 1 140px}
+.ct-addf input{font:inherit;font-size:14px;padding:8px 10px;border:.5px solid #c7c7cc;border-radius:9px;background:#fff;color:#1c1c1e}
+.ct-addb{display:flex;gap:6px;align-items:center;margin-left:auto}
+.ct-undo{border:0;background:none;color:#007aff;font:inherit;font-weight:600;cursor:pointer;padding:2px 6px;margin-left:8px}
 </style>
 
 </head>
@@ -3057,6 +3107,7 @@ html body table.snap-tbl th,html body table.snap-tbl td{padding-left:8px!importa
       <button data-view="leads" class="hidden nav-sub" data-group-of="rec" title="Every team lead and their team"><span class="dot"></span>Team Leads</button>
       <button data-view="recruiters" class="nav-sub" data-group-of="rec" title="Results for each recruiter"><span class="dot"></span>Recruiters</button>
       <button data-view="branches" class="nav-sub" data-group-of="rec" title="Results for each branch"><span class="dot"></span>Branches</button>
+      <button data-view="candtable" class="nav-main" title="Every candidate record — edit in place"><span class="dot"></span>Candidates</button>
       <button data-view="onboarding" class="nav-main" title="Onboarding call log, linked to interviews by EID"><span class="dot"></span>Onboarding</button>
       <button data-view="orderentry" class="nav-main" title="Daily order entries in Recruitment Cloud and CRM"><span class="dot"></span>Order Entry</button>
       <div class="nav-group-label">Insights</div>
@@ -3159,6 +3210,7 @@ html body table.snap-tbl th,html body table.snap-tbl td{padding-left:8px!importa
         <div id="view-pivot" class="hidden"></div>
         <div id="view-history" class="hidden"></div>
         <div id="view-divreport" class="hidden"></div>
+        <div id="view-candtable" class="hidden"></div>
         <div id="view-onboarding" class="hidden"></div>
         <div id="view-orderentry" class="hidden"></div>
       </div>
@@ -5462,6 +5514,7 @@ const VIEW_META = {
   alerts:{title:'Action Center', sub:'Who needs attention this week — below 50% of goal first'},
   highlights:{title:'Performance Trends', sub:'Who keeps missing goal, who is steady, who swings week to week, and this week’s top performers'},
   pivot:{title:'Report Builder', sub:'Drag fields into Rows, Columns, Values and Filters — the chart builds itself'},
+  candtable:{title:'Candidates', sub:'Every candidate record — click a cell to edit it'},
   divreport:{title:'Division Report', sub:'Pipeline by client and location, per division'},
   onboarding:{title:'Onboarding', sub:'Onboarder call log — each EID linked to its schedule and interview'},
   orderentry:{title:'Order Entry', sub:'Orders entered each day in Recruitment Cloud and CRM — daily, weekly, monthly and quarterly'},
@@ -5523,7 +5576,7 @@ async function refreshUI(){
  renderUploadStamp();
  if(currentView==='candidates'&&!Server.can('candidates')&&Server.can('master'))currentView='master';
  // Candidates moved into Settings: any route to the old page opens Settings → Candidates
- if(currentView==='candidates'||currentView==='master'){ candHubView=currentView; currentView=(viewBeforeSettings&&!['candidates','master','settings'].includes(viewBeforeSettings))?viewBeforeSettings:'performance'; openSettingsModal('candidates'); return; }
+ if(currentView==='candidates'||currentView==='master'){ currentView='candtable'; }   // the old candidate pages are now the one Candidates table
   closeEntityPopover();
   const hasData = weeksData.length>0;
   const onSettings = currentView==='settings';
@@ -5547,7 +5600,7 @@ async function refreshUI(){
   // The Uploads page must stay reachable even with zero weeks saved — it's the page you use
   // to add the first one — so it's treated as always-showable, unlike Performance/Recruiter/
   // Branch which genuinely have nothing to render without data.
-  const showDashboardViews = hasData || currentView==='master' || currentView==='teams' || currentView==='leads' || currentView==='divreport' || currentView==='onboarding' || currentView==='orderentry' || (currentView==='performance' && OverviewX.active());
+  const showDashboardViews = hasData || currentView==='candtable' || currentView==='master' || currentView==='teams' || currentView==='leads' || currentView==='divreport' || currentView==='onboarding' || currentView==='orderentry' || (currentView==='performance' && OverviewX.active());
   document.getElementById('emptyState').classList.toggle('hidden', showDashboardViews);
   document.getElementById('dashboardViews').classList.toggle('hidden', !showDashboardViews);
   document.getElementById('downloadDropdownWrap').classList.toggle('hidden', !hasData);
@@ -5556,12 +5609,12 @@ async function refreshUI(){
   document.getElementById('viewTitle').textContent = meta.title;
   document.getElementById('viewSub').textContent = showDashboardViews ? meta.sub : 'No data uploaded yet';
 
-  ['teams','leads','performance','recruiters','branches','master','candidates','alerts','highlights','pivot','history','divreport','onboarding','orderentry'].forEach(v=>{
+  ['teams','leads','performance','recruiters','branches','master','candidates','alerts','highlights','pivot','history','divreport','onboarding','orderentry','candtable'].forEach(v=>{
     document.getElementById('view-'+v).classList.toggle('hidden', v!==currentView);
   });
 
   if(currentView!=='performance'){ if(!renderSubNav()){ document.getElementById('ovModeBar')?.classList.add('hidden'); document.body.classList.remove('ov-bar'); const tb=document.querySelector('.topbar'); if(tb) tb.style.removeProperty('top'); } }
-  document.getElementById('topbarCenter').classList.toggle('hidden', !showDashboardViews || (()=>{ try{ return currentView==='performance'&&(OverviewX.active()||OverviewX.barOn()); }catch(e){ return false; } })() || ['teams','leads','candidates','alerts','highlights','pivot','history','divreport','onboarding','orderentry'].includes(currentView));
+  document.getElementById('topbarCenter').classList.toggle('hidden', !showDashboardViews || (()=>{ try{ return currentView==='performance'&&(OverviewX.active()||OverviewX.barOn()); }catch(e){ return false; } })() || ['teams','leads','candidates','candtable','alerts','highlights','pivot','history','divreport','onboarding','orderentry'].includes(currentView));
 
   if(currentView!=='recruiters' && currentView!=='branches' && currentView!=='master' && currentView!=='candidates' && currentView!=='alerts' && currentView!=='highlights' && currentView!=='pivot'){
     const extra = document.getElementById('topbarExtra');
@@ -5571,8 +5624,9 @@ async function refreshUI(){
   renderPeriodPickerButton();
   closePeriodPicker();
   syncDedupeControls();
-  document.getElementById('periodPicker')?.classList.toggle('hidden', (()=>{ try{ return currentView==='performance'&&OverviewX.active(); }catch(e){ return false; } })() || currentView==='teams' || currentView==='leads' || currentView==='candidates' || currentView==='alerts' || currentView==='highlights' || currentView==='pivot' || currentView==='history' || currentView==='divreport' || currentView==='onboarding' || currentView==='orderentry');
+  document.getElementById('periodPicker')?.classList.toggle('hidden', (()=>{ try{ return currentView==='performance'&&OverviewX.active(); }catch(e){ return false; } })() || currentView==='teams' || currentView==='leads' || currentView==='candidates' || currentView==='candtable' || currentView==='alerts' || currentView==='highlights' || currentView==='pivot' || currentView==='history' || currentView==='divreport' || currentView==='onboarding' || currentView==='orderentry');
   ['weeklyDivisionSelect','weeklyDivisionSelectLbl'].forEach(id=>document.getElementById(id).classList.toggle('hidden',currentView!=='performance'));
+  if(currentView==='candtable'){ CandTable.show(); return; }
   if(currentView==='teams'){ renderTeamGroups(); return; }
   if(currentView==='leads'){ renderLeadsView(); return; }
   if(currentView==='divreport'){ currentView='performance'; }
@@ -9581,15 +9635,15 @@ const MODULES = [
   {key:'pivot',       label:'Report Builder', hint:'Build their own pivot tables and charts, and save views'},
   {key:'onboarding',  label:'Onboarding', hint:'Onboarding call log — onboarders add and edit their own calls; admins see everyone'},
   {key:'orderentry',  label:'Order Entry', hint:'Daily Recruitment Cloud and CRM order counts — the order entry team enters them and sees the reports'},
-  {key:'master',      label:'Candidate Hub — all records', hint:'Browse and filter every candidate row'},
-  {key:'master_edit', label:'Candidate Hub — exclude / include', hint:'Remove candidates from the metrics or bring them back'},
+  {key:'master',      label:'Candidates — all records', hint:'See every candidate record on the Candidates page'},
+  {key:'master_edit', label:'Candidates — edit', hint:'Edit candidate records, add candidates by hand, and leave them out of the numbers or count them again'},
   {key:'upload',      label:'Upload spreadsheets', hint:'Import Created On / Date Of / goals files, folder sync'},
   {key:'remarks',     label:'Remarks — add', hint:'Add remarks; they wait for an approver (can edit their own while pending)'},
   {key:'remarks_approve', label:'Remarks — approve & edit', hint:'Approve or reject remarks, edit or delete anyone’s remark'},
   {key:'settings',    label:'Settings', hint:'Divisions, branch divisions, show/hide recruiters, saved weeks'},
   {key:'export',      label:'Download & share', hint:'Excel, PDF, Word, master sheet download, snapshots'},
 ];
-const VIEW_MODULE = {teams:'teams',leads:'teams',performance:'performance', recruiters:'recruiters', branches:'branches', master:'master', candidates:'candidate_hub', alerts:'alerts', highlights:'alerts', pivot:'pivot', divreport:'divreport', onboarding:'onboarding', orderentry:'orderentry'};
+const VIEW_MODULE = {candtable:'candidate_hub', teams:'teams',leads:'teams',performance:'performance', recruiters:'recruiters', branches:'branches', master:'master', candidates:'candidate_hub', alerts:'alerts', highlights:'alerts', pivot:'pivot', divreport:'divreport', onboarding:'onboarding', orderentry:'orderentry'};
 
 function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
 // ---------- Reload keeps you on the same page (this tab) ----------
@@ -9963,7 +10017,7 @@ const Server = {
       try{ const me = await this.rpc('dash_me'); const changed = JSON.stringify(me.modules)!==JSON.stringify(this.user.modules) || JSON.stringify(me.hidden_sections||[])!==JSON.stringify(this.user.hidden_sections||[]) || me.name!==this.user.name; this.user=me; if(changed){ applyPermissions(); refreshUI(); showToast('Your access rights were updated.'); } }catch(e){}
       if(settingsModalOpen && !document.getElementById('settingsPane-users')?.classList.contains('hidden')) renderUsersAdmin();
     }
-    if(master){ candState.cache.clear(); if(currentView==='candidates'||candHubShown('candidates')) renderCandidatesView(); }
+    if(master){ candState.cache.clear(); try{ CandTable.reload(); }catch(e){} if(currentView==='candidates'||candHubShown('candidates')) renderCandidatesView(); }
     if(master && (currentView==='master'||candHubShown('master'))) drawMasterTable(true);
     if(kvKeys.size || remarks) LiveReload.schedule([...authors]);
     else if(master && authors.size) showToast('Master sheet updated by '+[...authors].join(', '));
@@ -9999,7 +10053,7 @@ document.addEventListener('visibilitychange', async ()=>{
 // The page needs the database functions from the matching supabase_setup.sql. If the super
 // admin hasn't run the latest one (or the run failed), new features such as new user rights
 // silently don't work — so say so plainly.
-const REQUIRED_SCHEMA = 16;
+const REQUIRED_SCHEMA = 17;
 let databaseSchemaStale = false;
 async function checkDatabaseSchema(){
   try{
@@ -14296,7 +14350,7 @@ document.addEventListener('keydown', e=>{
   const search=document.querySelector('#topbarExtra input[type="search"]'); if(search){ e.preventDefault(); search.focus(); }
 });
 // ---------- Manage access in place (super admin) ----------
-const PAGE_MODULE = {performance:'performance', recruiters:'recruiters', branches:'branches', candidates:'candidates', master:'master', alerts:'alerts', highlights:'alerts', pivot:'pivot', divreport:'divreport', onboarding:'onboarding', orderentry:'orderentry'};
+const PAGE_MODULE = {candtable:'candidates', performance:'performance', recruiters:'recruiters', branches:'branches', candidates:'candidates', master:'master', alerts:'alerts', highlights:'alerts', pivot:'pivot', divreport:'divreport', onboarding:'onboarding', orderentry:'orderentry'};
 const PAGE_EDIT = {performance:['upload','export','grant.ov_onb','grant.ov_oe'], recruiters:['remarks','export','grant.manual_edit','grant.attendance'], onboarding:['grant.onb_report','grant.onb_all','grant.onb_lists'], orderentry:['grant.oe_bulk','grant.oe_agents'], branches:['export','grant.branch_merge'], candidates:['master_edit','export'], master:['master_edit','export'], alerts:['remarks','remarks_approve'], pivot:['export'], teams:['grant.team_names','grant.break_image'], leads:[], divreport:['upload','candidates']};
 const EDIT_LABEL = {'grant.attendance':'Mark attendance', 'grant.manual_edit':'Adjust numbers by hand', 'grant.onb_report':'See everyone’s onboarding numbers', 'grant.onb_all':'Manage everyone’s calls', 'grant.onb_lists':'Manage onboarding dropdowns', 'grant.oe_bulk':'Bulk upload past days', 'grant.oe_agents':'Manage agent names', 'grant.ov_onb':'Overview → Onboarding tab', 'grant.ov_oe':'Overview → Order Entry tab', 'grant.branch_merge':'Merge branches', 'grant.break_image':'Copy third-break list as image', 'grant.team_names':'See their team’s candidate names', candidates:'See all candidate names'};
 let accessMode=false, accessObs=null;
@@ -16906,6 +16960,7 @@ document.addEventListener('click',e=>{
   const MENU=[
     {key:'performance', label:'Overview', icon:'home', view:'performance'},
     {key:'rec', label:'Recruiting', icon:'people', subs:[{view:'teams',label:'My Team'},{view:'leads',label:'Team Leads'},{view:'recruiters',label:'Recruiters'},{view:'branches',label:'Branches'}]},
+    {key:'candtable', label:'Candidates', icon:'cand', view:'candtable'},
     {key:'onboarding', label:'Onboarding', icon:'phone', view:'onboarding'},
     {key:'orderentry', label:'Order Entry', icon:'doc', view:'orderentry'},
     {key:'rep', label:'Report Builder', icon:'chart', subs:[{view:'pivot',label:'Report Builder'}]},
@@ -16932,7 +16987,7 @@ document.addEventListener('click',e=>{
     return btns.map((b,i)=>({i, label:clean((b.querySelector('.ovx-t b')||b).textContent), on:b.classList.contains('on')||b.classList.contains('active')||b.getAttribute('aria-selected')==='true'||b.getAttribute('aria-pressed')==='true'||b.classList.contains('btn-primary')}));
   }
   function settingsTabs(){
-    return [...document.querySelectorAll('#settingsTabs .settings-tab')].filter(t=>!t.classList.contains('hidden'))
+    return [...document.querySelectorAll('#settingsTabs .settings-tab')].filter(t=>!t.classList.contains('hidden')&&t.dataset.tab!=='candidates')
       .map(t=>({tab:t.dataset.tab, label:clean((t.querySelector('span')||t).textContent), on:t.classList.contains('active')}));
   }
   const tabHtml=(key,list,parentOn)=>!parentOn||!list.length?'':`<div class="ios-subs">${list.map(t=>`<button type="button" class="ios-sub${t.on?' on':''}" data-ios-tab="${esc(key)}" data-i="${t.i}">${esc(t.label)}</button>`).join('')}</div>`;
@@ -17139,6 +17194,169 @@ document.addEventListener('click',e=>{
   // one reminder per day for admins on update days
   setInterval(()=>{ try{ if(!Server.user||!isAdm()||!dueToday()) return; const k='aoa_nag_'+today(); if(sessionStorage.getItem(k)) return; sessionStorage.setItem(k,'1');
     showToast('Today is an Active on assignment update day — add the number on Overview → Recruiting.'); }catch(e){} }, 15000);
+})();
+</script>
+
+<script>
+/* ============================ Candidates — one editable table (v5.0) ============================
+   Every candidate record of the chosen Day / Week / Month. Click a cell to edit it (saved straight away, shown with
+   a blue dot); the dates are locked because they decide the week. Hand edits are a layer over the uploaded data,
+   so a later upload never overwrites them. Counts recalculate a moment after each change. */
+const CandTable=(function(){
+  const COLS=[
+    {k:'Created On',l:'Created on',lock:true,w:'9%'},{k:'Date Of',l:'Interview date',lock:true,w:'9%'},
+    {k:'Created By',l:'Recruiter',w:'10%',list:'rec'},{k:'Branch',l:'Branch',w:'12%',list:'br'},{k:'Employee Number',l:'EID',w:'6%'},
+    {k:'Candidate Name',l:'Candidate',w:'11%'},{k:'Checked In',l:'Checked in',w:'7%'},{k:'Attendance',l:'Attendance',w:'8%'},
+    {k:'Status Reason',l:'Status reason',w:'9%'},{k:'I-9 Status',l:'I-9 status',w:'8%'},{k:'Notes',l:'Notes',w:'11%'}];
+  const st={mode:'week',anchor:null,filter:'all',q:'',rows:[],key:'',loading:false,error:'',editing:null,last:null,show:300,hidden:null,adding:false,pending:new Set(),timer:null,busy:false};
+  const host=()=>document.getElementById('view-candtable');
+  const canEdit=()=>Server.can('master_edit');
+  const esc=t=>escapeHtml(String(t==null?'':t));
+  const day=v=>{ const s=String(v||''); return /^\d{4}-\d{2}-\d{2}/.test(s)?s.slice(0,10):''; };
+  const fmtWhen=v=>{ const s=String(v||''); if(!day(s)) return s; const d=new Date(day(s)+'T12:00:00Z'), t=s.slice(11,16);
+    return d.toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'})+(t&&t!=='00:00'?' · '+t.replace(/^0/,''):''); };
+  const hiddenCols=()=>{ if(!st.hidden){ try{ st.hidden=new Set(JSON.parse(localStorage.getItem('ipd_ct_hidden')||'[]')); }catch(e){ st.hidden=new Set(); } } return st.hidden; };
+  const cols=()=>COLS.filter(c=>!hiddenCols().has(c.k));
+  const yes=v=>/^(yes|y|true|1)$/i.test(String(v||'').trim());
+  const isNoShow=r=>/no[\s-]*show/i.test(String(r.data['Attendance']||''));
+  function period(){ const a=st.anchor||ltToday(); return ltRange(st.mode,a); }
+  // ---------- data ----------
+  async function load(force){
+    const p=period(), key=st.mode+'|'+p.from;
+    if(!force&&st.key===key&&st.rows.length) return render();
+    st.loading=true; st.error=''; st.key=key; render();
+    const weeks=[...new Set(tgDays(p.from,p.to).map(d=>weekOfDate(d).weekEnd))];
+    try{
+      let all=[], off=0;
+      for(;;){ const r=await Server.rpc('dash_master_query',{q:{files:'all',filters:{},search:'',weeks,sort:'Created On',dir:'desc',offset:off,limit:1000,count:false}});
+        const page=(r&&r.rows)||[]; all.push(...page); if(page.length<1000||all.length>=20000) break; off+=1000; }
+      if(st.key!==key) return;
+      st.rows=all.filter(r=>{ const c=day(r.data['Created On']), v=day(r.data['Date Of']); return (r.s&&c>=p.from&&c<=p.to)||(r.v&&v>=p.from&&v<=p.to); }).map(r=>({...r,ov:r.ov||{}}));
+      markDuplicates();
+    }catch(e){ st.error=cleanErr(e); st.rows=[]; }
+    st.loading=false; render();
+  }
+  // same EID, several schedules in one week: the newest is counted, the older ones are duplicates
+  function markDuplicates(){
+    const g=new Map();
+    st.rows.forEach(r=>{ r.dup=false; if(!r.s) return; const e=normalizeEmployeeNumber(r.data['Employee Number']||''); if(!e) return;
+      const k=r.sw+'|'+e; const cur=g.get(k); if(!cur||String(r.data['Created On']||'')>=String(cur.data['Created On']||'')) g.set(k,r); });
+    st.rows.forEach(r=>{ if(!r.s) return; const e=normalizeEmployeeNumber(r.data['Employee Number']||''); if(e&&g.get(r.sw+'|'+e)!==r) r.dup=true; });
+  }
+  // a short while after changes, recount the weeks they touched
+  function recount(weeks){ (weeks||[]).forEach(w=>w&&st.pending.add(w)); clearTimeout(st.timer);
+    st.timer=setTimeout(async()=>{ const list=[...st.pending]; st.pending.clear(); if(!list.length) return;
+      try{ Server.ownMasterUntil=Date.now()+60000; await rebuildWeeks(list,null,null); await loadAllWeeks(); }catch(e){ showToast('Counts not updated: '+cleanErr(e)); } }, 1500); }
+  // ---------- filters ----------
+  const FILTERS=[['all','All',()=>true],['int','Interviews',r=>r.v],['show','Shows',r=>yes(r.data['Checked In'])],['ns','No-shows',isNoShow],
+    ['hire','Hires',r=>/i-?9 complete/i.test(String(r.data['I-9 Status']||''))],['dup','Duplicates',r=>r.dup],['edited','Edited',r=>Object.keys(r.ov).some(k=>k[0]!=='_')],['off','Not counted',r=>r.excluded]];
+  function shown(){ const f=(FILTERS.find(x=>x[0]===st.filter)||FILTERS[0])[2], q=st.q.trim().toLowerCase();
+    return st.rows.filter(f).filter(r=>!q||[r.data['Candidate Name'],NamePolicy.label(r.data['Candidate Name'],r.data['Employee Number']),r.data['Employee Number'],r.data['Created By'],r.data['Branch'],r.data['Notes']].join(' ').toLowerCase().includes(q)); }
+  function lists(){ const rec=new Set(), br=new Set(); weeksData.forEach(w=>{ Object.keys(w.byRecruiter||{}).forEach(n=>n!=='Unassigned'&&rec.add(n)); Object.keys(w.byBranch||{}).forEach(n=>n!=='Unassigned'&&br.add(n)); });
+    st.rows.forEach(r=>{ if(r.data['Created By']) rec.add(r.data['Created By']); if(r.data['Branch']) br.add(r.data['Branch']); });
+    return {rec:[...rec].sort((a,b)=>a.localeCompare(b)), br:[...br].sort((a,b)=>a.localeCompare(b))}; }
+  // ---------- drawing ----------
+  function cellText(r,c){ const v=r.data[c.k];
+    if(c.k==='Created On'||c.k==='Date Of') return v?fmtWhen(v):'—';
+    if(c.k==='Candidate Name') return v?NamePolicy.label(v,r.data['Employee Number']):'';
+    return v==null?'':String(v); }
+  function render(){
+    const h=host(); if(!h) return;
+    const p=period(), today=ltToday(), edit=canEdit(), rows=shown(), C=cols(), L=lists();
+    const counts=Object.fromEntries(FILTERS.map(([k,,f])=>[k,st.rows.filter(f).length]));
+    const ed=st.editing;
+    const td=(r,c)=>{ const v=r.data[c.k], meta=r.ov[c.k], isEd=ed&&ed.id===r.id&&ed.k===c.k, txt=cellText(r,c), empty=!txt&&!c.lock;
+      if(isEd) return `<td class="ct-td ct-editing"><input class="ct-in" data-ct-input value="${esc(c.k==='Candidate Name'&&NamePolicy.isTok(String(v||''))?'':v||'')}" ${c.list?`list="ct-dl-${c.list}"`:''} aria-label="${esc(c.l)}" placeholder="${c.k==='Candidate Name'&&v?'Type the new name':''}"></td>`;
+      let cls='';
+      if(c.k==='Checked In'&&txt) cls=yes(v)?' ct-ok':' ct-mut';
+      if(c.k==='Attendance'&&isNoShow(r)) cls=' ct-bad';
+      const tip=c.lock?'Dates come from the upload and decide the week':meta?`Edited by ${meta.by||'someone'} · ${new Date(meta.at).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}`:(edit?'Click to edit':'');
+      return `<td class="ct-td"><button type="button" class="ct-cell${cls}${empty?' ct-empty':''}${c.k==='Candidate Name'?' ct-name':''}" ${c.lock||!edit?'disabled':''} data-ct-edit="${esc(r.id)}" data-k="${esc(c.k)}" title="${esc(tip)}"><i class="ct-dot${meta?' on':''}"></i><span>${esc(txt||(empty&&edit?'Add':''))}${c.k==='Candidate Name'&&r.dup?' <em class="ct-dup">Duplicate</em>':''}${c.k==='Candidate Name'&&r.manual?' <em class="ct-man">Added by hand</em>':''}</span></button></td>`; };
+    const list=rows.slice(0,st.show);
+    h.innerHTML=`<div class="ct">
+      <div class="ct-bar">
+        ${iosDateCtl(st.mode,p,today)}
+        <label class="ct-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="ct-sr">Search</span><input id="ctQ" value="${esc(st.q)}" placeholder="Search name, EID, recruiter, branch, notes…" autocomplete="off"></label>
+        <span class="ct-acts"><details class="ct-colpick"><summary class="ct-tb">Columns</summary><div class="ct-colpop">${COLS.map(c=>`<label><input type="checkbox" data-ct-col="${esc(c.k)}" ${hiddenCols().has(c.k)?'':'checked'}> ${esc(c.l)}</label>`).join('')}</div></details>
+        ${Server.can('export')?'<button type="button" class="ct-tb" id="ctXlsx">Download Excel</button>':''}
+        <button type="button" class="ct-tb" id="ctRefresh" title="Get the latest records">↻</button>
+        ${edit?'<button type="button" class="ct-add" id="ctAddBtn">+ Add candidate</button>':''}</span>
+      </div>
+      <div class="ct-chips">${FILTERS.map(([k,l])=>`<button type="button" class="ct-chip${st.filter===k?' on':''}" data-ct-filter="${k}" aria-pressed="${st.filter===k}">${l} <b>${counts[k]}</b></button>`).join('')}</div>
+      ${st.adding?addForm(L):''}
+      <div class="ct-card">
+        <div class="ct-head"><span><b>${rows.length.toLocaleString()}</b> candidate${rows.length===1?'':'s'}${edit?' · <i class="ct-dot on"></i> edited by hand · dates can’t be edited (they decide the week)':' · view only'}</span><span>${st.loading?'Loading…':edit?'Counts update automatically after every change':''}</span></div>
+        ${st.error?`<p class="ct-msg" role="alert">${esc(st.error)}</p>`:''}
+        <div class="ct-scroll"><table class="ct-t"><thead><tr><th scope="col" style="width:6%">Counted</th>${C.map(c=>`<th scope="col" style="width:${c.w}">${esc(c.l)}</th>`).join('')}${edit?'<th scope="col" style="width:3%"><span class="ct-sr">Actions</span></th>':''}</tr></thead>
+        <tbody>${list.map(r=>`<tr class="${r.excluded||r.dup?'ct-grey':''}" data-row="${esc(r.id)}"><td class="ct-td"><button type="button" role="switch" class="ct-sw${r.excluded?'':' on'}" aria-checked="${!r.excluded}" aria-label="Count this candidate" data-ct-count="${esc(r.id)}" ${edit?'':'disabled'}><span></span></button></td>${C.map(c=>td(r,c)).join('')}${edit?`<td class="ct-td">${r.manual?`<button type="button" class="ct-del" data-ct-del="${esc(r.id)}" title="Delete this hand-added candidate" aria-label="Delete">✕</button>`:''}</td>`:''}</tr>`).join('')}</tbody></table></div>
+        ${!st.loading&&!rows.length?`<p class="ct-msg">${st.rows.length?'No candidates match.':'No candidate records for these dates.'}</p>`:''}
+        ${rows.length>list.length?`<div class="ct-more"><button type="button" class="ct-tb" id="ctMore">Show ${Math.min(300,rows.length-list.length)} more of ${(rows.length-list.length).toLocaleString()}</button></div>`:''}
+      </div>
+      <p class="ct-foot">When one EID has several schedules in a week, the newest is counted and the older ones show greyed as “Duplicate”. A later upload never overwrites a cell edited by hand. Switch “Counted” off to leave a candidate out of every number.</p>
+      <datalist id="ct-dl-rec">${L.rec.map(n=>`<option value="${esc(n)}">`).join('')}</datalist><datalist id="ct-dl-br">${L.br.map(n=>`<option value="${esc(n)}">`).join('')}</datalist>
+    </div>`;
+    bind(h);
+    const inp=h.querySelector('[data-ct-input]'); if(inp){ inp.focus(); inp.select(); }
+  }
+  function addForm(L){ const t=ltToday();
+    return `<form class="ct-addf" id="ctAddF"><b>Add a candidate</b>
+      <label>Scheduled on<input type="date" name="cd" required value="${t}" max="${t}"></label><label>Time<input type="time" name="ct" value="09:00"></label>
+      <label>Recruiter<input name="rec" required list="ct-dl-rec" placeholder="Choose…"></label><label>Branch<input name="br" list="ct-dl-br" placeholder="Choose…"></label>
+      <label>EID<input name="eid" inputmode="numeric"></label><label>Candidate name<input name="nm"></label><label>Interview date<input type="date" name="vd"></label>
+      <span class="ct-addb"><button type="button" class="ct-link" id="ctAddCancel">Cancel</button><button class="ct-add">Add</button></span></form>`; }
+  // ---------- actions ----------
+  async function saveCell(input){
+    const ed=st.editing; if(!ed||st.busy) return; const r=st.rows.find(x=>x.id===ed.id); if(!r){ st.editing=null; return render(); }
+    let val=input.value.trim(); const before=r.data[ed.k]==null?'':String(r.data[ed.k]);
+    if(ed.k==='Candidate Name'&&!val&&NamePolicy.isTok(before)){ st.editing=null; return render(); }   // left blank: keep the name
+    if(val===before){ st.editing=null; return render(); }
+    st.busy=true;
+    try{
+      if(ed.k==='Candidate Name'&&val&&KV.get('namesPhase')!=='plain'){ val=(await NamePolicy.enc(val))||(await NamePolicy.hash(val)); }
+      const prev={id:r.id,k:ed.k,had:!!r.ov[ed.k],val:before};
+      const res=await Server.rpc('dash_master_edit',{p_id:r.id,p_key:ed.k,p_value:val,p_revert:false});
+      Object.assign(r,res.row,{ov:res.row.ov||{}}); markDuplicates(); st.editing=null; st.last={kind:'edit',...prev};
+      toast(`Saved · ${COLS.find(c=>c.k===ed.k).l}`); recount(res.weeks);
+    }catch(e){ showToast('Not saved: '+cleanErr(e)); st.editing=null; }
+    st.busy=false; render();
+  }
+  async function undo(){ const u=st.last; st.last=null; if(!u) return;
+    try{
+      if(u.kind==='edit'){ const res=await Server.rpc('dash_master_edit',{p_id:u.id,p_key:u.k,p_value:u.had?u.val:null,p_revert:!u.had}); const r=st.rows.find(x=>x.id===u.id); if(r) Object.assign(r,res.row,{ov:res.row.ov||{}}); recount(res.weeks); }
+      if(u.kind==='count'){ const res=await Server.rpc('dash_master_set_excluded',{p_ids:[u.id],q:{},p_excluded:u.was}); const r=st.rows.find(x=>x.id===u.id); if(r) r.excluded=u.was; recount(res.weeks); }
+      if(u.kind==='add'){ const res=await Server.rpc('dash_master_delete',{p_id:u.id}); st.rows=st.rows.filter(x=>x.id!==u.id); recount(res.weeks); }
+      markDuplicates(); showToast('Undone.'); render();
+    }catch(e){ showToast('Couldn’t undo: '+cleanErr(e)); }
+  }
+  function toast(msg){ showToast(msg); const t=document.getElementById('toast'); if(t&&st.last){ const b=document.createElement('button'); b.type='button'; b.className='ct-undo'; b.textContent='Undo'; b.onclick=e=>{ e.stopPropagation(); undo(); t.classList.remove('show'); }; t.appendChild(document.createTextNode(' ')); t.appendChild(b); } }
+  function bind(h){
+    bindIosDateCtl(h,c=>{ if(c.mode){ st.mode=c.mode; } else if(c.today){ st.anchor=ltToday(); } else if(c.step){ const p=period(); st.anchor=ltMoveRange(st.mode,p.from,c.step); if(st.anchor>ltToday()) st.anchor=ltToday(); } st.show=300; load(); });
+    const q=h.querySelector('#ctQ'); if(q) q.oninput=()=>{ st.q=q.value; clearTimeout(q._t); q._t=setTimeout(()=>{ const pos=q.selectionStart; render(); const n=host().querySelector('#ctQ'); n.focus(); n.setSelectionRange(pos,pos); },250); };
+    h.querySelectorAll('[data-ct-filter]').forEach(b=>b.onclick=()=>{ st.filter=b.dataset.ctFilter; st.show=300; render(); });
+    h.querySelectorAll('[data-ct-col]').forEach(cb=>cb.onchange=()=>{ const s=hiddenCols(); cb.checked?s.delete(cb.dataset.ctCol):s.add(cb.dataset.ctCol); try{ localStorage.setItem('ipd_ct_hidden',JSON.stringify([...s])); }catch(e){} render(); host().querySelector('.ct-colpick').open=true; });
+    h.querySelector('#ctMore')?.addEventListener('click',()=>{ st.show+=300; render(); });
+    h.querySelector('#ctRefresh')?.addEventListener('click',()=>load(true));
+    h.querySelector('#ctXlsx')?.addEventListener('click',()=>{ const C=cols(), rows=shown(); const aoa=[['Counted',...C.map(c=>c.l)],...rows.map(r=>[r.excluded?'No':'Yes',...C.map(c=>c.k==='Candidate Name'?NamePolicy.label(r.data[c.k],r.data['Employee Number']):(r.data[c.k]??''))])];
+      const wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(aoa),'Candidates'); XLSX.writeFile(wb,'candidates-'+period().from+'.xlsx'); });
+    h.querySelectorAll('[data-ct-edit]').forEach(b=>b.onclick=()=>{ if(b.disabled) return; st.editing={id:b.dataset.ctEdit,k:b.dataset.k}; render(); });
+    const inp=h.querySelector('[data-ct-input]');
+    if(inp){ inp.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); saveCell(inp); } if(e.key==='Escape'){ st.editing=null; render(); } }; inp.onblur=()=>setTimeout(()=>{ if(st.editing&&document.activeElement!==inp) saveCell(inp); },120); }
+    h.querySelectorAll('[data-ct-count]').forEach(b=>b.onclick=async()=>{ const r=st.rows.find(x=>x.id===b.dataset.ctCount); if(!r) return; const was=!!r.excluded;
+      try{ const res=await Server.rpc('dash_master_set_excluded',{p_ids:[r.id],q:{},p_excluded:!was}); r.excluded=!was; st.last={kind:'count',id:r.id,was}; render(); toast(was?'Counted again':'Not counted any more'); recount(res.weeks); }catch(e){ showToast('Not saved: '+cleanErr(e)); } });
+    h.querySelectorAll('[data-ct-del]').forEach(b=>b.onclick=async()=>{ const r=st.rows.find(x=>x.id===b.dataset.ctDel); if(!r||!confirm('Delete this candidate you added by hand?')) return;
+      try{ const res=await Server.rpc('dash_master_delete',{p_id:r.id}); st.rows=st.rows.filter(x=>x.id!==r.id); markDuplicates(); render(); showToast('Deleted.'); recount(res.weeks); }catch(e){ showToast(cleanErr(e)); } });
+    h.querySelector('#ctAddBtn')?.addEventListener('click',()=>{ st.adding=!st.adding; render(); host().querySelector('#ctAddF input[name=rec]')?.focus(); });
+    h.querySelector('#ctAddCancel')?.addEventListener('click',()=>{ st.adding=false; render(); });
+    h.querySelector('#ctAddF')?.addEventListener('submit',async e=>{ e.preventDefault(); const f=e.currentTarget.elements; const btn=e.currentTarget.querySelector('.ct-add'); btn.disabled=true;
+      try{ let nm=f.nm.value.trim(); if(nm&&KV.get('namesPhase')!=='plain') nm=(await NamePolicy.enc(nm))||(await NamePolicy.hash(nm));
+        const row={'Created On':f.cd.value+' '+(f.ct.value||'00:00')+':00','Created By':f.rec.value.trim(),'Branch':f.br.value.trim(),'Employee Number':f.eid.value.trim(),'Candidate Name':nm,'Date Of':f.vd.value?f.vd.value+' 00:00:00':''};
+        const res=await Server.rpc('dash_master_add',{p_row:row}); st.adding=false;
+        const p=period(), c=day(res.row.data['Created On']); if(c>=p.from&&c<=p.to) st.rows.unshift({...res.row,ov:res.row.ov||{}});
+        markDuplicates(); st.last={kind:'add',id:res.row.id}; render(); toast('Candidate added'+(c<p.from||c>p.to?' — it is in another '+st.mode:'')); recount(res.weeks);
+      }catch(x){ showToast('Not added: '+cleanErr(x)); btn.disabled=false; } });
+  }
+  return {show(){ if(!Server.can('candidates')&&!Server.can('master')){ host().innerHTML='<div class="panel"><p class="hint">Ask an admin for the Candidates right.</p></div>'; return; } load(); },
+          reload(){ st.key=''; if(currentView==='candtable') load(true); }};
 })();
 </script>
 
