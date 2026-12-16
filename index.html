@@ -4797,6 +4797,7 @@ function totalsFooter(values,columns,label='Total'){
   return '<tfoot><tr class="summary-total">'+columns.map(k=>'<td>'+(k==='label'?label:k==='blank'?'':k==='rate'?(t.scheduledDateOf?fmtPct(t.shows,t.scheduledDateOf):'—'):fmtNum(t[k]))+'</td>').join('')+'</tr></tfoot>';
 }
 function safeChart(ctx, config){
+  if(window.__quietRedraw && config){ config.options=config.options||{}; config.options.animation=false; }
   if(typeof Chart === 'undefined'){
     if(ctx && ctx.parentElement) ctx.parentElement.innerHTML = '<div class="muted-note">Charts library failed to load (check your internet connection, then reload the page).</div>';
     return null;
@@ -10853,7 +10854,7 @@ const Server = {
     if(kvKeys.size){
       // a changed week also needs its candidate lists; a changed lists key updates its week
       [...kvKeys].forEach(k=>{ if(k.startsWith('weekly:') && !k.endsWith(LISTS_SUFFIX)) kvKeys.add(k+LISTS_SUFFIX); });
-      const keys=[...kvKeys].sort((a,b)=> (a.endsWith(LISTS_SUFFIX)?1:0)-(b.endsWith(LISTS_SUFFIX)?1:0));
+      const keys=[...kvKeys].sort((a,b)=> (a.endsWith(LISTS_SUFFIX)?1:0)-(b.endsWith(LISTS_SUFFIX)?1:0)); var unchanged=new Set();
       for(let i=0;i<keys.length;i+=40){
         const chunk = keys.slice(i,i+40);
         const got = await this.rpc('dash_kv_get', {p_keys:chunk});
@@ -10861,37 +10862,64 @@ const Server = {
         for(const r of got){
           seen.add(r.key);
           if(r.key.endsWith(LISTS_SUFFIX)){ const k=r.key.slice(0,-LISTS_SUFFIX.length); if(KV.has(k)) mergeWeeklyLists(KV.get(k), await decodeKvValue(r.key, r.value)); }
-          else KV.set(r.key, await decodeKvValue(r.key, r.value));
+          else { const nv=await decodeKvValue(r.key, r.value); let same=false; try{ same=KV.has(r.key) && JSON.stringify(Map.prototype.get.call(KV,r.key))===JSON.stringify(nv); }catch(e){} if(same) unchanged.add(r.key); else KV.set(r.key, nv); }
         }
-        chunk.forEach(k=>{ if(!seen.has(k) && !k.endsWith(LISTS_SUFFIX)) KV.delete(k); });
+        chunk.forEach(k=>{ if(!seen.has(k) && !k.endsWith(LISTS_SUFFIX)){ if(KV.has(k)) KV.delete(k); else unchanged.add(k); } });
       }
+      unchanged.forEach(k=>kvKeys.delete(k));
+      [...kvKeys].forEach(k=>{ if(k.endsWith(LISTS_SUFFIX) && !kvKeys.has(k.slice(0,-LISTS_SUFFIX.length))) kvKeys.delete(k); });
     }
-    if(remarks){ await Remarks.load().catch(()=>{}); if(currentView==='alerts') renderAlertsView(); if(currentView==='highlights') renderHighlightsView(); if(currentView==='history') renderHistoryView(); }
+    if(remarks){ const before=JSON.stringify(Remarks.list||Remarks.items||null); await Remarks.load().catch(()=>{});
+      if(JSON.stringify(Remarks.list||Remarks.items||null)!==before || (!Remarks.list&&!Remarks.items)){ const y=window.scrollY; window.__quietRedraw=true;
+        try{ if(currentView==='alerts') renderAlertsView(); if(currentView==='highlights') renderHighlightsView(); if(currentView==='history') renderHistoryView(); }finally{ window.scrollTo(0,y); setTimeout(()=>{ window.__quietRedraw=false; },2500); } }
+      remarks=false; }
     if(users){
-      try{ const me = await this.rpc('dash_me'); const changed = JSON.stringify(me.modules)!==JSON.stringify(this.user.modules) || JSON.stringify(me.hidden_sections||[])!==JSON.stringify(this.user.hidden_sections||[]) || me.name!==this.user.name; this.user=me; if(changed){ applyPermissions(); refreshUI(); showToast('Your access rights were updated.'); } }catch(e){}
+      try{ const me = await this.rpc('dash_me'); const srt=a=>JSON.stringify([...(a||[])].sort()); const changed = srt(me.modules)!==srt(this.user.modules) || srt(me.hidden_sections)!==srt(this.user.hidden_sections) || me.name!==this.user.name; this.user=me; if(changed){ applyPermissions(); refreshUI(); showToast('Your access rights were updated.'); } }catch(e){}
       if(settingsModalOpen && !document.getElementById('settingsPane-users')?.classList.contains('hidden')) renderUsersAdmin();
     }
     if(master){ candState.cache.clear(); try{ CandTable.reload(); }catch(e){} if(currentView==='candidates'||candHubShown('candidates')) renderCandidatesView(); }
     if(master && (currentView==='master'||candHubShown('master'))) drawMasterTable(true);
-    if(kvKeys.size || remarks) LiveReload.schedule([...authors]);
+    if(kvKeys.size || remarks) LiveReload.schedule([...authors], [...kvKeys], remarks);
     else if(master && authors.size) showToast('Master sheet updated by '+[...authors].join(', '));
   },
 };
 
 // Re-render once after a burst of remote changes; waits while someone is typing or in a dialog.
 const LiveReload = {
-  timer:null, waits:0, authors:new Set(),
-  schedule(authors){ (authors||[]).forEach(a=>{ if(!Server.user || a!==Server.user.name) this.authors.add(a); }); clearTimeout(this.timer); this.timer=setTimeout(()=>this.run(), 700); },
+  timer:null, waits:0, authors:new Set(), stale:false, lastRun:0, MIN_GAP:30000,
+  // does a changed setting matter to the page that is open right now?
+  relevant(keys, remarks){
+    const v=currentView, onb=k=>/^onb/.test(k), oe=k=>/^oe/.test(k);
+    if(remarks && ['recruiters','history','alerts','highlights','teams'].includes(v)) return true;
+    return (keys||[]).some(k=> v==='onboarding'?onb(k) : v==='orderentry'?oe(k) : !(onb(k)||oe(k)));
+  },
+  schedule(authors, keys, remarks){
+    (authors||[]).forEach(a=>{ if(!Server.user || a!==Server.user.name) this.authors.add(a); });
+    if(keys && !this.relevant(keys, remarks)){ this.stale=true; return; }   // redrawn when that page is opened next
+    clearTimeout(this.timer);
+    const wait=Math.max(700, this.MIN_GAP-(Date.now()-this.lastRun));     // at most one live redraw every 30 s
+    this.timer=setTimeout(()=>this.run(), wait);
+  },
   async run(){
     const ae=document.activeElement;
-    const typing = ae && (ae.tagName==='TEXTAREA' || (ae.tagName==='INPUT' && ae.type!=='checkbox'));
-    if((typing || document.getElementById('remarksModal') || document.querySelector('.col-filter-pop, .modal-overlay, #userForm.uf-open')) && this.waits<15){ this.waits++; this.timer=setTimeout(()=>this.run(), 2000); return; }
-    this.waits=0;
-    await reloadAllFromStorage();
+    const typing = ae && (ae.tagName==='TEXTAREA' || (ae.tagName==='INPUT' && ae.type!=='checkbox') || ae.tagName==='SELECT');
+    const busy = [...document.querySelectorAll('#tmCandTip.on, #acctSheet.on, .dp-pop, .col-filter-pop, .modal-overlay, #userForm.uf-open, #remarksModal')].some(x=>x.offsetWidth||x.offsetHeight);
+    if((typing || busy) && this.waits<15){ this.waits++; this.timer=setTimeout(()=>this.run(), 4000); return; }
+    this.waits=0; this.stale=false; this.lastRun=Date.now();
+    // a quiet redraw: same scroll position, no chart animations, page height held while sections refill
+    const y=window.scrollY, main=document.querySelector('#app main')||document.getElementById('app');
+    if(main) main.style.minHeight=main.offsetHeight+'px';
+    window.__quietRedraw=true;
+    try{ await reloadAllFromStorage(); }finally{
+      requestAnimationFrame(()=>{ window.scrollTo(0,y); });
+      setTimeout(()=>{ window.__quietRedraw=false; if(main) main.style.minHeight=''; }, 2500);
+    }
     if(this.authors.size) showToast('Live update from '+[...this.authors].join(', '));
     this.authors.clear();
   },
 };
+// opening a page after a change elsewhere: bring it up to date once
+document.addEventListener('click',e=>{ if(LiveReload.stale && e.target.closest && e.target.closest('#navList button,#iosNav [data-ios-view],#iosNav [data-ios-group]')) setTimeout(()=>{ if(LiveReload.stale) LiveReload.run(); },120); },true);
 async function reloadAllFromStorage(){
   await loadDivisionNames(); await loadDedupeSetting(); await loadAllWeeks(); await loadExcludedRecruiters(); await loadExcludedBranches();
   await loadRecruiterDivisions(); await loadBranchDivisions(); await loadDedupeSetting(); await loadPerformerHighlightSetting();
@@ -10902,7 +10930,7 @@ async function reloadAllFromStorage(){
 /* ------------------------------------------ PERMISSIONS ------------------------------------------ */
 document.addEventListener('visibilitychange', async ()=>{
   if(document.visibilityState!=='visible' || !Server.token || !Server.user) return;
-  try{ const me = await Server.rpc('dash_me'); const changed = JSON.stringify(me.modules)!==JSON.stringify(Server.user.modules) || JSON.stringify(me.hidden_sections||[])!==JSON.stringify(Server.user.hidden_sections||[]); Server.user = me; if(changed){ applyPermissions(); refreshUI(); showToast('Your access rights were updated.'); } }catch(e){}
+  try{ const me = await Server.rpc('dash_me'); const srt=a=>JSON.stringify([...(a||[])].sort()); const changed = srt(me.modules)!==srt(Server.user.modules) || srt(me.hidden_sections)!==srt(Server.user.hidden_sections); Server.user = me; if(changed){ applyPermissions(); refreshUI(); showToast('Your access rights were updated.'); } }catch(e){}
 });
 // The page needs the database functions from the matching supabase_setup.sql. If the super
 // admin hasn't run the latest one (or the run failed), new features such as new user rights
@@ -11142,7 +11170,7 @@ async function afterLogin(boot, lightReady){
       const lv=Server.can('onboarding')?((()=>{ try{ return JSON.parse(sessionStorage.getItem(NAV_KEY())||'{}').view; }catch(e){ return null; } })()==='orderentry'&&Server.can('orderentry')?'orderentry':'onboarding'):'orderentry';
       currentView=lv;
       applyPermissions(); currentView=lv;
-      document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 16 Dec 2026 (b)';
+      document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 16 Dec 2026 (c)';
       refreshUI();
     }catch(e){ console.error(e); showToast('Could not load: '+cleanErr(e)); }
     finally{ setLoading(null); }
@@ -11169,7 +11197,7 @@ async function afterLogin(boot, lightReady){
     deleteSourceFilesAfterImport = lsGet('ipd_delete_sources')!=='0';
     if(!(await restoreNav())) applyDefaultView();
     applyPermissions(); renderDefaultViewPref();
-    document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 16 Dec 2026 (b)';
+    document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 16 Dec 2026 (c)';
     refreshUI();
     setLoading(null);
     if(boot) Server.startPollingFrom(Server.since); else await Server.startPolling();
