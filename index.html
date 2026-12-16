@@ -4815,7 +4815,9 @@ function totalsFooter(values,columns,label='Total'){
   return '<tfoot><tr class="summary-total">'+columns.map(k=>'<td>'+(k==='label'?label:k==='blank'?'':k==='rate'?(t.scheduledDateOf?fmtPct(t.shows,t.scheduledDateOf):'—'):fmtNum(t[k]))+'</td>').join('')+'</tr></tfoot>';
 }
 function safeChart(ctx, config){
-  if(window.__quietRedraw && config){ config.options=config.options||{}; config.options.animation=false; }
+  // charts appear at their final size straight away: every redraw used to replay the grow-from-zero animation (bars "jumping")
+  if(config){ config.options=config.options||{}; config.options.animation=false; config.options.animations=false; config.options.transitions={active:{animation:{duration:0}},resize:{animation:{duration:0}},show:{animations:{}},hide:{animations:{}}}; }
+  try{ if(typeof Chart!=='undefined'&&Chart.defaults&&Chart.defaults.animation!==false){ Chart.defaults.animation=false; } }catch(e){}
   if(typeof Chart === 'undefined'){
     if(ctx && ctx.parentElement) ctx.parentElement.innerHTML = '<div class="muted-note">Charts library failed to load (check your internet connection, then reload the page).</div>';
     return null;
@@ -11219,7 +11221,7 @@ async function afterLogin(boot, lightReady){
       const lv=Server.can('onboarding')?((()=>{ try{ return JSON.parse(sessionStorage.getItem(NAV_KEY())||'{}').view; }catch(e){ return null; } })()==='orderentry'&&Server.can('orderentry')?'orderentry':'onboarding'):'orderentry';
       currentView=lv;
       applyPermissions(); currentView=lv;
-      document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 16 Dec 2026 (g)';
+      document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 16 Dec 2026 (h)';
       refreshUI();
     }catch(e){ console.error(e); showToast('Could not load: '+cleanErr(e)); }
     finally{ setLoading(null); }
@@ -11246,7 +11248,7 @@ async function afterLogin(boot, lightReady){
     deleteSourceFilesAfterImport = lsGet('ipd_delete_sources')!=='0';
     if(!(await restoreNav())) applyDefaultView();
     applyPermissions(); renderDefaultViewPref();
-    document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 16 Dec 2026 (g)';
+    document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 16 Dec 2026 (h)';
     refreshUI();
     setLoading(null);
     if(boot) Server.startPollingFrom(Server.since); else await Server.startPolling();
