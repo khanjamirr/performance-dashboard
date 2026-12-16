@@ -3727,6 +3727,14 @@ html body #aoaPanel[hidden]{display:none!important}
 #redrawLogBox .rl-h{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid #e5e5ea}#redrawLogBox .rl-h span{color:#8e8e93;margin-left:auto}
 #redrawLogBox .rl-h button{border:0;background:#eee;border-radius:50%;width:24px;height:24px;cursor:pointer}
 #redrawLogBox .rl-b{overflow:auto;padding:4px 12px 10px}#redrawLogBox td{padding:4px 8px 4px 0;border-bottom:1px solid #f2f2f7;vertical-align:top}
+
+/* page tab rows that live in the side menu: hidden by a rule (not by a class added after each redraw, which made them blink) */
+html body #view-orderentry :has(> [data-oe-page]),
+html body #view-onboarding :has(> [data-onb-page]),
+html body #view-recruiters #rtlToggle,
+html body #settingsPane-users :has(> [data-ua-tab]),
+html body #settingsPane-candidates :has(> [data-candidate-hub]),
+html body #setTeamSeg,html body #dataSeg{display:none!important}
 </style>
 
 </head>
@@ -10903,11 +10911,17 @@ function redrawLog(why){ __redraws.push({t:new Date(), why, view:(typeof current
     window.refreshUI=refreshUI=function(){ const st=(new Error().stack||'').split('\n').slice(2,5).map(x=>(x.match(/at (?:async )?([\w.$<>]+)/)||[])[1]).filter(Boolean).join(' ← ');
       redrawLog((window.__quietRedraw?'live update · ':'')+(st||'page')); return o.apply(this,arguments); }; refreshUI.__logged=true; return true; };
   if(!wrap()) document.addEventListener('DOMContentLoaded',wrap);
+  window.__errCount=0;
+  const errLog=(m,src)=>{ const msg=String(m||'').slice(0,240); if(/ResizeObserver loop|Script error\.?$|ERR_FAILED|Failed to fetch/i.test(msg)) return; window.__errCount++; redrawLog('⚠ ERROR · '+msg+(src?' · '+src:'')); };
+  window.addEventListener('error',e=>errLog(e.message||(e.error&&e.error.message), e.lineno?'line '+e.lineno:''));
+  window.addEventListener('unhandledrejection',e=>errLog(e.reason&&(e.reason.message||e.reason), (e.reason&&e.reason.stack||'').split('\n')[1]?.trim().replace(/https?:[^ )]*\//,'').slice(0,80)));
+  const ce=console.error.bind(console); console.error=function(...a){ try{ errLog(a.map(x=>x&&x.message||String(x)).join(' ')); }catch(e){} return ce(...a); };
+  const cw=console.warn.bind(console); console.warn=function(...a){ try{ if(a.some(x=>x instanceof Error)) errLog(a.map(x=>x&&x.message||String(x)).join(' ')); }catch(e){} return cw(...a); };
   document.addEventListener('keydown',e=>{ if(!(e.ctrlKey&&e.altKey&&(e.key==='d'||e.key==='D'||e.code==='KeyD'))) return; e.preventDefault();
     let box=document.getElementById('redrawLogBox'); if(box){ box.remove(); return; }
     box=document.createElement('div'); box.id='redrawLogBox';
     const rows=__redraws.slice().reverse().map(r=>`<tr><td>${r.t.toLocaleTimeString()}</td><td>${escapeHtml(r.view)}</td><td>${escapeHtml(r.why)}</td></tr>`).join('')||'<tr><td colspan="3">No redraws recorded yet.</td></tr>';
-    box.innerHTML=`<div class="rl-h"><b>Page redraws (newest first)</b><span>${__redraws.length} recorded · ${Server&&Server.since?'live feed #'+Server.since:''}</span><button type="button" aria-label="Close">✕</button></div><div class="rl-b"><table>${rows}</table></div>`;
+    box.innerHTML=`<div class="rl-h"><b>Page redraws (newest first)</b><span>${__redraws.length} recorded${window.__errCount?` · <b style="color:#d70015">${window.__errCount} error${window.__errCount===1?'':'s'}</b>`:''} · ${Server&&Server.since?'live feed #'+Server.since:''}</span><button type="button" aria-label="Close">✕</button></div><div class="rl-b"><table>${rows}</table></div>`;
     box.querySelector('button').onclick=()=>box.remove(); document.body.appendChild(box); });
 })();
 const LiveReload = {
@@ -11205,7 +11219,7 @@ async function afterLogin(boot, lightReady){
       const lv=Server.can('onboarding')?((()=>{ try{ return JSON.parse(sessionStorage.getItem(NAV_KEY())||'{}').view; }catch(e){ return null; } })()==='orderentry'&&Server.can('orderentry')?'orderentry':'onboarding'):'orderentry';
       currentView=lv;
       applyPermissions(); currentView=lv;
-      document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 16 Dec 2026 (f)';
+      document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 16 Dec 2026 (g)';
       refreshUI();
     }catch(e){ console.error(e); showToast('Could not load: '+cleanErr(e)); }
     finally{ setLoading(null); }
@@ -11232,7 +11246,7 @@ async function afterLogin(boot, lightReady){
     deleteSourceFilesAfterImport = lsGet('ipd_delete_sources')!=='0';
     if(!(await restoreNav())) applyDefaultView();
     applyPermissions(); renderDefaultViewPref();
-    document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 16 Dec 2026 (f)';
+    document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 16 Dec 2026 (g)';
     refreshUI();
     setLoading(null);
     if(boot) Server.startPollingFrom(Server.since); else await Server.startPolling();
