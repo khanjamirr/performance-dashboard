@@ -3450,9 +3450,9 @@ html body table.pt-v2 tbody tr:last-child td:first-child{z-index:4}
 .tm-name:focus-visible{outline:2px solid #007aff;outline-offset:2px;border-radius:4px}
 
 /* Settings: five sections */
-html body .settings-tab[data-tab="fetched"],html body .settings-tab[data-tab="divisions"],html body .settings-tab[data-tab="branches"],html body .settings-tab[data-tab="activity"]{display:none!important}
+html body .settings-tab[data-tab="fetched"],html body .settings-tab[data-tab="divisions"],html body .settings-tab[data-tab="branches"]{display:none!important}
 .set-seg{margin:0 0 14px;display:inline-flex}
-#settingsPane-fetched,#settingsPane-activity{margin-top:18px}
+#settingsPane-fetched{margin-top:18px}
 
 /* Data page */
 .set-sumline{margin:12px 0 0;font-size:12.5px;color:#8e8e93}
@@ -3499,6 +3499,13 @@ details.set-weeks #manageWeeksTable td{padding:9px 10px}
 .act-list li.bad .act-what{color:#d70015;font-weight:600}
 .act-more{margin-top:8px}
 @media(max-width:760px){.act-list li{grid-template-columns:1fr 1fr}.act-det{grid-column:1/-1}}
+
+/* Roles view: the roles list has its own heading and "+ New role" */
+.ua-on-roles #addUserBtn,.ua-on-roles .ua-head>div:first-child{display:none!important}
+.ua-on-roles .ua-head{min-height:0;padding-bottom:0;margin-bottom:0}
+
+.ge-divsel{height:32px;border:1px solid transparent;background:#f2f2f7;border-radius:8px;padding:0 8px;font:inherit;font-size:13px;color:#6e6e73;max-width:200px;cursor:pointer}
+.ge-divsel:hover{border-color:#d1d1d6}.ge-divsel.set{background:#eef4ff;color:#0a58ca;font-weight:600}
 </style>
 
 </head>
@@ -3577,7 +3584,7 @@ details.set-weeks #manageWeeksTable td{padding:9px 10px}
 
     <div class="content">
       <div id="view-settings" class="hidden settings-page">
-      <nav class="settings-tabs" id="settingsTabs" aria-label="Settings sections"><div class="settings-group">Data</div><button class="settings-tab active" data-tab="sync"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><span>Data</span></button><button class="settings-tab" data-tab="fetched"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Saved weeks</span></button><button class="settings-tab" data-tab="candidates"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="11" r="2.5"/><path d="M5.5 17c.6-1.9 1.9-3 3.5-3s2.9 1.1 3.5 3"/><path d="M15 9h3M15 13h3"/></svg><span>Candidates</span></button><div class="settings-group">Team</div><button class="settings-tab" data-tab="goals"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg><span>Goals</span></button><button class="settings-tab" data-tab="recruiters"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M17 11l2 2 4-4"/></svg><span>Recruiters & branches</span></button><button class="settings-tab" data-tab="divisions"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Divisions</span></button><button class="settings-tab" data-tab="branches"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V9l9-5 9 5v12"/><path d="M9 21v-6h6v6"/></svg><span>Branches</span></button><div class="settings-group">Access</div><button class="settings-tab" data-tab="users"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16.8 14.6c2.4.3 4 2 4.7 4.9"/></svg><span>Users & activity</span></button><button class="settings-tab" data-tab="activity"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span>Activity</span></button><button class="settings-tab" data-tab="account"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.2-6 8-6s6.8 2 8 6"/></svg><span>My account</span></button></nav>
+      <nav class="settings-tabs" id="settingsTabs" aria-label="Settings sections"><div class="settings-group">Data</div><button class="settings-tab active" data-tab="sync"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><span>Data</span></button><button class="settings-tab" data-tab="fetched"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Saved weeks</span></button><button class="settings-tab" data-tab="candidates"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="11" r="2.5"/><path d="M5.5 17c.6-1.9 1.9-3 3.5-3s2.9 1.1 3.5 3"/><path d="M15 9h3M15 13h3"/></svg><span>Candidates</span></button><div class="settings-group">Team</div><button class="settings-tab" data-tab="goals"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg><span>Goals</span></button><button class="settings-tab" data-tab="recruiters"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M17 11l2 2 4-4"/></svg><span>Recruiters & branches</span></button><button class="settings-tab" data-tab="divisions"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Divisions</span></button><button class="settings-tab" data-tab="branches"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V9l9-5 9 5v12"/><path d="M9 21v-6h6v6"/></svg><span>Branches</span></button><div class="settings-group">Access</div><button class="settings-tab" data-tab="users"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16.8 14.6c2.4.3 4 2 4.7 4.9"/></svg><span>Users & roles</span></button><button class="settings-tab" data-tab="activity"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span>Activity</span></button><button class="settings-tab" data-tab="account"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.2-6 8-6s6.8 2 8 6"/></svg><span>My account</span></button></nav>
       <div class="settings-tab-content">
         <div id="settingsPane-sync">
           <section class="panel upload-times hidden" id="uploadTimesPanel"><h3>Last uploads</h3><div class="upload-times-grid" id="uploadTimes"></div></section>
@@ -3827,7 +3834,12 @@ async function saveRecruiterDivisionsForWeek(weekEndDate, assignments){
 }
 // Effective division for a recruiter as of a given week: explicit assignment for that week,
 // else the nearest earlier week's explicit assignment ("carries forward" until changed).
+function recruiterDivisionOverrides(){ const v=KV.get('recruiterDivisions'); return v&&typeof v==='object'&&!Array.isArray(v)?v:{}; }
 function getEffectiveRecruiterDivision(name, weekEndDate){
+  const ov=recruiterDivisionOverrides()[name]; if(ov) return ov;   // set by hand (Settings → Goals)
+  return autoRecruiterDivision(name, weekEndDate);
+}
+function autoRecruiterDivision(name, weekEndDate){
   // A recruiter's division is derived from the branch they worked at, not assigned directly —
   // look backward from this week for the most recent week where this recruiter has a recorded
   // branch, then map that branch to its division (branch divisions are still set manually in
@@ -6152,7 +6164,8 @@ function renderGoalsEditor(){
       <span class="hint">Week ${w.number}: Sun ${fmtDate(w.weekStart)} – Sat ${fmtDate(w.weekEnd)} · showing ${list.length} of ${allList.length}</span></div>
     <div class="goals-wrap"><table class="users-table goals-table"><thead><tr><th>Recruiter</th><th>Division</th><th style="width:130px;">Goal</th><th>Schedules that week</th></tr></thead><tbody>
     ${allList.map(n=>{ const has = saved[n]!==undefined && saved[n]!==null && saved[n]!==''; const wk = weeksData.find(x=>x.weekEndDate===st.week); const sch = wk && wk.byRecruiter && wk.byRecruiter[n] ? fmtNum(wk.byRecruiter[n].schedules||0) : '–';
-      return `<tr ${list.includes(n)?'':'hidden'}><td>${escapeHtml(n)}${isRecent(n)?'':`<span class="ge-idle" title="No schedules or interviews in the 5 weeks up to this week">${lastSeen[n]?'last active Wk '+weekOfDate(lastSeen[n]).number:'no activity yet'}</span>`}</td><td class="hint">${escapeHtml(getEffectiveRecruiterDivision(n, st.week)||'Unassigned')}</td><td><input type="number" min="0" step="1" class="goal-input" data-name="${escapeHtml(n)}" value="${has?Number(saved[n]):''}" placeholder="${(()=>{ const c=goalsFor(tgShift(st.week,-7))[n]; return c!=null?c:DEFAULT_WEEKLY_GOAL; })()}" title="${has?'Set for this week':'Blank — uses '+((()=>{ const c=goalsFor(tgShift(st.week,-7))[n]; return c!=null?'their last goal ('+c+')':'the default ('+DEFAULT_WEEKLY_GOAL+')'; })())}" ${canEdit?'':'disabled'} aria-label="Goal for ${escapeHtml(n)}"></td><td>${sch}</td></tr>`; }).join('') || '<tr><td colspan="4" class="hint" style="padding:14px;">No recruiters yet — upload data first.</td></tr>'}
+      return `<tr ${list.includes(n)?'':'hidden'}><td>${escapeHtml(n)}${isRecent(n)?'':`<span class="ge-idle" title="No schedules or interviews in the 5 weeks up to this week">${lastSeen[n]?'last active Wk '+weekOfDate(lastSeen[n]).number:'no activity yet'}</span>`}</td><td class="hint ge-div" data-div="${escapeHtml(getEffectiveRecruiterDivision(n, st.week)||'Unassigned')}">${canEdit?(()=>{ const ov=recruiterDivisionOverrides()[n]||'', auto=autoRecruiterDivision(n, st.week)||'Unassigned';
+        return `<select class="ge-divsel${ov?' set':''}" data-ge-div="${escapeHtml(n)}" aria-label="Division for ${escapeHtml(n)}" title="${ov?'Set by hand':'From their branch'}"><option value="" ${ov?'':'selected'}>${escapeHtml(auto)} · auto</option>${DIVISIONS.map(d=>`<option value="${escapeHtml(d)}" ${ov===d?'selected':''}>${escapeHtml(d)}</option>`).join('')}${ov&&!DIVISIONS.includes(ov)?`<option value="${escapeHtml(ov)}" selected>${escapeHtml(ov)}</option>`:''}</select>`; })():escapeHtml(getEffectiveRecruiterDivision(n, st.week)||'Unassigned')}</td><td><input type="number" min="0" step="1" class="goal-input" data-name="${escapeHtml(n)}" value="${has?Number(saved[n]):''}" placeholder="${(()=>{ const c=goalsFor(tgShift(st.week,-7))[n]; return c!=null?c:DEFAULT_WEEKLY_GOAL; })()}" title="${has?'Set for this week':'Blank — uses '+((()=>{ const c=goalsFor(tgShift(st.week,-7))[n]; return c!=null?'their last goal ('+c+')':'the default ('+DEFAULT_WEEKLY_GOAL+')'; })())}" ${canEdit?'':'disabled'} aria-label="Goal for ${escapeHtml(n)}"></td><td>${sch}</td></tr>`; }).join('') || '<tr><td colspan="4" class="hint" style="padding:14px;">No recruiters yet — upload data first.</td></tr>'}
     </tbody></table></div>
     ${canEdit && allList.length?`<div class="goals-actions"><span class="hint" id="geMsg"></span><button class="btn btn-primary btn-sm" id="geSave">Save goals for week ${w.number}</button></div>`:''}
   </div>
@@ -6176,7 +6189,7 @@ function renderGoalsEditor(){
   host.querySelector('#geWeek').onchange = e=>{ st.week = e.target.value; renderGoalsEditor(); };
   // search / filter keep typed (unsaved) goals: they only hide rows, they don't redraw the table
   const applyFilter = ()=>{ const qq=(st.q||'').trim().toLowerCase(), sh=st.show||'all'; let n=0;
-    host.querySelectorAll('.goals-table tbody tr').forEach(tr=>{ const inp=tr.querySelector('.goal-input'); if(!inp) return; const name=inp.dataset.name, div=tr.children[1].textContent.toLowerCase();
+    host.querySelectorAll('.goals-table tbody tr').forEach(tr=>{ const inp=tr.querySelector('.goal-input'); if(!inp) return; const name=inp.dataset.name, div=String(tr.children[1].dataset.div||tr.children[1].textContent).toLowerCase();
       const ok=(!qq||name.toLowerCase().includes(qq)||div.includes(qq))&&(sh==='all'||(sh==='recent'?isRecent(name):!isRecent(name))); tr.hidden=!ok; if(ok) n++; });
     const h=host.querySelector('.goals-filter > .hint'); if(h) h.textContent=`Week ${w.number}: Sun ${fmtDate(w.weekStart)} – Sat ${fmtDate(w.weekEnd)} · showing ${n} of ${allList.length}`; };
   const gs=host.querySelector('#geSearch'); if(gs) gs.addEventListener('input',()=>{ st.q=gs.value; applyFilter(); });
@@ -6185,6 +6198,13 @@ function renderGoalsEditor(){
   const inputs = ()=>[...host.querySelectorAll('.goal-input')];
   const dirty = ()=>{ const m=host.querySelector('#geMsg'); if(m) m.textContent='Unsaved changes'; };
   inputs().forEach(i=>i.addEventListener('input', dirty));
+  // a hand-picked division saves straight away; "(from branch)" goes back to the automatic one
+  host.querySelectorAll('[data-ge-div]').forEach(sel=>sel.onchange=async()=>{ const n=sel.dataset.geDiv, v=sel.value; const m={...recruiterDivisionOverrides()}; if(v) m[n]=v; else delete m[n];
+    sel.disabled=true; const ok=await storageSet('recruiterDivisions',m); sel.disabled=false;
+    if(ok===null){ showToast('Division not saved.'); return; } KV.set('recruiterDivisions',m);
+    sel.classList.toggle('set',!!v); sel.closest('td').dataset.div=v||autoRecruiterDivision(n,st.week)||'Unassigned';
+    showToast(v?`${n} is now in ${v}.`:`${n} follows their branch again.`);
+    clearTimeout(renderGoalsEditor.t); renderGoalsEditor.t=setTimeout(()=>{ try{ refreshUI(); }catch(e){} },400); });
   host.querySelector('#geApplyAll').onclick = ()=>{ const v = host.querySelector('#geAll').value; if(v==='' || Number(v)<0) return; inputs().forEach(i=>i.value = String(Math.round(Number(v)))); dirty(); };
   host.querySelector('#geCopyPrev').onclick = ()=>{
     const prev = weeks.filter(d=>d<st.week && KV.has('goals:'+d))[0];
@@ -6228,8 +6248,8 @@ function renderGoalsEditor(){
 }
 // Settings is grouped into five sections: Data (uploads + saved weeks) · Goals · Recruiters & branches
 // (recruiters / divisions / branches, one at a time) · Users & activity · My account.
-const SET_GROUP={sync:'sync',fetched:'sync',recruiters:'recruiters',divisions:'recruiters',branches:'recruiters',users:'users',activity:'users',goals:'goals',account:'account',candidates:'candidates'};
-const SET_PANES={sync:['sync','fetched'],recruiters:['recruiters','divisions','branches'],users:['users','activity'],goals:['goals'],account:['account'],candidates:['candidates']};
+const SET_GROUP={sync:'sync',fetched:'sync',recruiters:'recruiters',divisions:'recruiters',branches:'recruiters',users:'users',activity:'activity',goals:'goals',account:'account',candidates:'candidates'};
+const SET_PANES={sync:['sync','fetched'],recruiters:['recruiters','divisions','branches'],users:['users'],activity:['activity'],goals:['goals'],account:['account'],candidates:['candidates']};
 let setTeamSub='recruiters';
 function switchSettingsTab(tabName){
   if(settingsActiveTab==='candidates' && tabName!=='candidates'){ const x=document.getElementById('topbarExtra'); if(x) x.innerHTML=''; }
@@ -6244,7 +6264,8 @@ function switchSettingsTab(tabName){
   if(show.includes('recruiters')) renderRecruiterVisibility('settingsRecruiterVisibilityList');
   if(show.includes('branches')) try{ renderBranchDivisionsView(); }catch(e){}
   if(show.includes('fetched')) try{ renderManageView(); }catch(e){}
-  if(group==='users'){ editingUserId=null; renderUsersAdmin(); renderActivityLog(); }
+  if(group==='users'){ editingUserId=null; renderUsersAdmin(); }
+  if(group==='activity') renderActivityLog();
   if(group==='account') renderMyAccount();
   if(group==='goals') renderGoalsEditor();
   if(group==='candidates') renderSettingsCandidates();
@@ -11002,13 +11023,13 @@ function renderServerDownload(){
   if(!(Server.user&&Server.isSuperAdmin())){ host.innerHTML=''; return; }
   const plain=KV.get('namesPhase')==='plain', b=bkState;
   host.innerHTML=`<div class="panel set-card bk-card"><h3 class="set-title">Backup &amp; restore</h3>
-    <div class="set-row"><div><strong>Download everything as one Excel file</strong><span>Candidate rows, every setting (goals, divisions, branches, roles, attendance, adjustments, dropdowns…), users and their rights, teams, onboarding, order entry, absences, remark reviews and branch merges. Passwords are never included.</span></div>
-     <div class="bk-dl"><label class="cand-field"><span>Candidate names in the file</span><select id="bkNames"><option value="enc" ${plain?'':'selected'}>Encrypted (codes)</option><option value="plain" ${plain?'selected':''}>Readable (decrypted)</option></select></label><button type="button" class="btn btn-primary btn-sm" id="bkDl" ${b&&b.busy?'disabled':''}>Download backup</button></div></div>
-    <div class="set-row"><div><strong>Restore from a backup file</strong><span>Upload a backup made here. What’s in the file <b>replaces</b> the same weeks, settings and records in the database; anything not in the file stays as it is. Names are saved the way the database is set (${plain?'readable':'encrypted'}).</span></div>
+    <div class="set-row"><div><strong>Download everything as one Excel file</strong><span>Everything needed to rebuild the dashboard: users with their sign-in, roles, rights and default pages, teams, candidate rows, every setting (goals, divisions, branches, attendance, adjustments, dropdowns, AOA…), onboarding, order entry, remarks and branch merges. Keep the file somewhere safe — it can be used to sign in as your users.</span></div>
+     <button type="button" class="btn btn-primary btn-sm" id="bkDl" ${b&&b.busy?'disabled':''}>Download backup</button></div>
+    <div class="set-row"><div><strong>Restore from a backup file</strong><span>Upload a backup made here. People missing from this database are created with their sign-in from the file; people already here keep their current password. Then teams, roles and rights are linked back to them, and everything else in the file <b>replaces</b> the same records. Anything not in the file stays as it is.</span></div>
      <label class="btn btn-secondary btn-sm" style="cursor:pointer">Choose backup file<input type="file" id="bkFile" accept=".xlsx" hidden></label></div>
     ${b&&b.preview?bkPreviewHtml(b.preview):''}
     ${b&&b.log?`<div class="pc-log ${b.error?'bad':''}" role="status" aria-live="polite">${b.result?`<strong>${escapeHtml(b.result)}</strong>`:''}<ul>${b.log.slice(-10).map(l=>`<li class="${l.bad?'bad':''}">${escapeHtml(l.t)}</li>`).join('')}</ul></div>`:''}</div>`;
-  host.querySelector('#bkDl').onclick=()=>downloadBackupXlsx(host.querySelector('#bkNames').value==='plain');
+  host.querySelector('#bkDl').onclick=()=>downloadBackupXlsx(false);
   host.querySelector('#bkFile').onchange=e=>{ const f=e.target.files[0]; e.target.value=''; if(f) readBackupXlsx(f); };
   host.querySelector('#bkGo')?.addEventListener('click',()=>{ const parts=[...host.querySelectorAll('[data-bkp]:checked')].map(i=>i.dataset.bkp); restoreBackup(parts); });
   host.querySelector('#bkCancel')?.addEventListener('click',()=>{ bkState=null; renderServerDownload(); });
@@ -11041,8 +11062,9 @@ async function buildBackupXlsx(readable, say){
     return [r.id,...BK_ROWCOLS.map(([k])=>typeof x[k]==='boolean'?(x[k]?'Yes':'No'):x[k]),...dataKeys.map(k=>C.cell((r.data||{})[k]))]; })],[42,8,12,8,8,12,8,8,...dataKeys.map(()=>16)]);
   counts.rows=rows.length;
   add('Settings',[['Key','Value (JSON)'],...kv.map(([k,v])=>[k,C.cell(JSON.stringify(v===undefined?null:v))])],[40,100]);   // exact: always JSON
-  const users=(await Server.rpc('dash_users_list'))||[]; counts.users=users.length;
-  add('Users',[['ID','Name','Role','Active','Email','Pages (modules)','Rights & sections'],...users.map(u=>[String(u.id),u.name,u.role,u.active?'Yes':'No',u.email||'',C.cell(u.modules||[]),C.cell(u.hidden_sections||[])])],[38,24,12,8,28,60,80]);
+  say('Users…'); let users=null; try{ users=await Server.rpc('dash_backup_users'); }catch(e){ users=null; }
+  const full=Array.isArray(users); if(!full) users=(await Server.rpc('dash_users_list'))||[]; counts.users=users.length;
+  add('Users',[['ID','Name','Role','Active','Email','Pages (modules)','Rights & sections','Sign-in (hash)','Starting password'],...users.map(u=>[String(u.id),u.name,u.role,u.active?'Yes':'No',u.email||'',C.cell(u.modules||[]),C.cell(u.hidden_sections||[]),full?(u.password_hash||''):'',full?(u.default_password?'Yes':'No'):''])],[38,24,12,8,28,60,80,30,10]);
   for(const [t,label] of BK_TABLES){ const all=[]; let off=0, missing=false;
     for(;;){ const page=await Server.rpc('dash_backup_table',{p_table:t,p_offset:off,p_limit:5000}); if(page==null){ missing=true; break; } all.push(...page); if(page.length<5000) break; off+=5000; say(label+'… '+fmtNum(all.length)); }
     if(missing) continue; say(label+'… '+fmtNum(all.length));
@@ -11051,7 +11073,7 @@ async function buildBackupXlsx(readable, say){
     counts[t]=all.length; }
   if(C.long.length) add('Long values',[['Ref','Part','Value'],...C.long],[14,6,120]);
   const about=[['Dashboard backup'],['Format','ipd-backup-xlsx'],['Version',1],['Exported',new Date().toISOString()],['Exported by',Server.user.name],['Candidate names',readable?'Readable':'Encrypted'],
-    ['Candidate rows',counts.rows],['Settings',counts.settings],['Users',counts.users],...BK_TABLES.filter(([t])=>counts[t]!=null).map(([t,l])=>[l,counts[t]]),[],['Restore it in Settings → Uploads → Backup & restore (super admin only).']];
+    ['Candidate rows',counts.rows],['Settings',counts.settings],['Users',counts.users],['Sign-ins included',full?'Yes':'No (run the latest supabase_setup.sql)'],...BK_TABLES.filter(([t])=>counts[t]!=null).map(([t,l])=>[l,counts[t]]),[],['Restore it in Settings → Data → Advanced → Backup & restore (super admin only).']];
   const sh=XLSX.utils.aoa_to_sheet(about); sh['!cols']=[{wch:22},{wch:40}]; XLSX.utils.book_append_sheet(wb,sh,'About'); wb.SheetNames.unshift(wb.SheetNames.pop());
   return {wb, counts};
 }
@@ -11079,7 +11101,7 @@ function bkRead(wb){
     P.parts.rows=rs.slice(1).filter(r=>r[0]).map(r=>({id:String(r[0]), s:r[ix.s]==='Yes', v:r[ix.v]==='Yes', excluded:r[ix.excluded]==='Yes', sw:String(r[ix.sw]||''), so:Number(r[ix.so])||0, vw:String(r[ix.vw]||''), vo:Number(r[ix.vo])||0,
       data:Object.fromEntries(dk.map((k,i)=>[k,val(r[1+BK_ROWCOLS.length+i])]).filter(([,v])=>v!==''&&v!=null))})); }
   const st=sheet('Settings'); if(st&&st.length>1) P.parts.settings=st.slice(1).filter(r=>r[0]).map(r=>{ const raw=val(r[1]); let value=null; try{ value=JSON.parse(raw); }catch(e){ value=raw; } return {key:String(r[0]), value}; });
-  const us=sheet('Users'); if(us&&us.length>1) P.parts.users=us.slice(1).filter(r=>r[0]).map(r=>({id:String(r[0]), name:String(r[1]), role:String(r[2]), active:r[3]==='Yes', modules:json(r[5])||[], hidden_sections:json(r[6])||[]}));
+  const us=sheet('Users'); if(us&&us.length>1) P.parts.users=us.slice(1).filter(r=>r[0]).map(r=>({id:String(r[0]), name:String(r[1]), role:String(r[2]), active:r[3]==='Yes', email:String(r[4]||''), modules:json(r[5])||[], hidden_sections:json(r[6])||[], password_hash:String(val(r[7])||''), default_password:r[8]==='Yes'}));
   BK_TABLES.forEach(([t,l])=>{ const x=sheet(l.slice(0,31)); if(!x||x.length<2) return; const h=x[0].map(String);
     P.parts[t]=x.slice(1).map(r=>Object.fromEntries(h.map((c,i)=>c.endsWith(' {json}')?[c.slice(0,-7),json(r[i])]:[c,r[i]===''?null:val(r[i])]))); });
   return P;
@@ -11092,7 +11114,7 @@ async function readBackupXlsx(file){
 }
 function bkPreviewHtml(P){
   const n=k=>Array.isArray(P.parts[k])?P.parts[k].length:0, weeks=new Set((P.parts.rows||[]).flatMap(r=>[r.s&&r.sw,r.v&&r.vw]).filter(Boolean));
-  const items=[['settings','Settings & weekly results',n('settings')+' items'],['rows','Candidate rows',fmtNum(n('rows'))+' rows · '+weeks.size+' weeks'],['users','Users’ roles & rights',n('users')+' people (matched by name; passwords unchanged)'],
+  const items=[['settings','Settings & weekly results',n('settings')+' items'],['rows','Candidate rows',fmtNum(n('rows'))+' rows · '+weeks.size+' weeks'],['users','Users, roles & rights',n('users')+' people (matched by name; missing people are created)'],
     ...BK_TABLES.filter(([t])=>P.parts[t]).map(([t,l])=>[t,l,fmtNum(n(t))+' records'])];
   return `<div class="bk-preview"><p><b>${escapeHtml(P.file)}</b> · made ${escapeHtml(new Date(P.info.Exported).toLocaleString())} by ${escapeHtml(P.info['Exported by']||'?')} · names ${escapeHtml(String(P.info['Candidate names']||'').toLowerCase())}</p>
    <div class="bk-items">${items.map(([k,l,c])=>`<label><input type="checkbox" data-bkp="${k}" checked> <b>${escapeHtml(l)}</b> <span class="hint">${escapeHtml(c)}</span></label>`).join('')}</div>
@@ -11106,16 +11128,30 @@ async function restoreBackup(parts){
   const say=t=>{ setLoading(t); }, failed=[];
   Server.ownMasterUntil=Date.now()+60*60*1000;
   try{
-    // 1. settings (weekly results are rebuilt from the restored rows; weeks without rows keep the file's results)
-    const sett=parts.includes('settings')?(P.parts.settings||[]):[], weekly=sett.filter(x=>x.key.startsWith('weekly:'));
+    // 1. people first: missing accounts are created, and every old id is mapped to the id in this database
+    let idMap={};
+    if(parts.includes('users')&&(P.parts.users||[]).length){ say('Users…');
+      try{ const res=await Server.rpc('dash_restore_users',{p_users:P.parts.users.map(u=>({id:u.id,name:u.name,role:u.role,active:u.active,email:u.email||null,modules:u.modules,hidden_sections:u.hidden_sections,password_hash:u.password_hash||null,default_password:!!u.default_password}))});
+        idMap=(res&&res.map)||{}; bkLog(`Users: ${res.created||0} created, ${res.updated||0} updated.`+((res.created||0)&&P.parts.users.some(u=>!u.password_hash&&u.role!=='super_admin')?' People without a sign-in in the file start with the password passcode1 and must change it.':'')); }
+      catch(e){ // older database without dash_restore_users: update the people who already exist
+        const cur=(await Server.rpc('dash_users_list'))||[]; let ok=0; const missing=[];
+        for(const u of P.parts.users||[]){ const t=cur.find(x=>x.name.toLowerCase()===u.name.toLowerCase()); if(!t){ missing.push(u.name); continue; } idMap[u.id]=String(t.id); if(u.role==='super_admin'||t.role==='super_admin') continue;
+          try{ await Server.rpc('dash_user_save',{p:{id:t.id,name:t.name,role:u.role==='admin'?'admin':'user',modules:u.modules,hidden_sections:u.hidden_sections,active:u.active}}); ok++; }catch(x){ failed.push(u.name); } }
+        bkLog(`Users: ${ok} updated.`+(missing.length?` Not created (run the latest supabase_setup.sql to restore missing people): ${missing.join(', ')}.`:''), missing.length>0); } }
+    const mapId=v=>v==null?v:(idMap[String(v)]||String(v));
+    const remapKeys=o=>o&&typeof o==='object'&&!Array.isArray(o)?Object.fromEntries(Object.entries(o).map(([k,v])=>[mapId(k),v])):o;
+    // 2. settings — role choices and default pages are keyed by person, so they follow the new ids
+    const sett=(parts.includes('settings')?(P.parts.settings||[]):[]).map(x=>{
+      if(x.key==='userRoles'&&x.value&&typeof x.value==='object') return {...x, value:{...x.value, assign:remapKeys(x.value.assign||{})}};
+      if(x.key==='userDefaultViews') return {...x, value:remapKeys(x.value)};
+      return x; });
+    const weekly=sett.filter(x=>x.key.startsWith('weekly:'));
     let n=0; for(const x of sett.filter(x=>!x.key.startsWith('weekly:'))){ try{ await Server.rpc('dash_kv_set',{p_key:x.key,p_value:x.value}); n++; }catch(e){ failed.push('setting '+x.key); } if(n%20===0) say('Settings… '+n); }
     if(sett.length) bkLog(`Settings: ${n} restored.`);
     if(sett.some(x=>x.key==='namesPhase')){ const np=sett.find(x=>x.key==='namesPhase'); try{ KV.set('namesPhase', await decodeKvValue('namesPhase', np.value)); }catch(e){} }
-    // 2. users' roles and rights (existing accounts only — a backup never holds passwords)
-    if(parts.includes('users')){ const cur=(await Server.rpc('dash_users_list'))||[]; let ok=0; const missing=[];
-      for(const u of P.parts.users||[]){ if(u.role==='super_admin') continue; const t=cur.find(x=>String(x.id)===u.id)||cur.find(x=>x.name.toLowerCase()===u.name.toLowerCase()); if(!t){ missing.push(u.name); continue; }
-        try{ await Server.rpc('dash_user_save',{p:{id:t.id,name:t.name,role:u.role==='admin'?'admin':'user',modules:u.modules,hidden_sections:u.hidden_sections,active:u.active}}); ok++; }catch(e){ failed.push(u.name); } }
-      bkLog(`Users: ${ok} updated.`+(missing.length?` Not in this database (add them in Users, then restore again): ${missing.join(', ')}.`:''), missing.length>0); }
+    // tables that point at people: re-link them to this database's ids
+    const BK_USERCOLS={dash_user_grants:['user_id'],dash_team_assignments:['owner_id'],dash_onb_links:['user_id'],dash_onb_requests:['owner_id']};
+    Object.entries(BK_USERCOLS).forEach(([t,cols])=>{ if(P.parts[t]) P.parts[t]=P.parts[t].map(r=>{ const o={...r}; cols.forEach(c=>{ if(c in o) o[c]=mapId(o[c]); }); return o; }); });
     // 3. the dashboard's own tables
     for(const [t,l] of BK_TABLES){ if(!parts.includes(t)||!P.parts[t]) continue; const rows=P.parts[t]; let done=0;
       try{ for(let i=0;i<rows.length;i+=500){ done+=Number(await Server.rpc('dash_restore_rows',{p_table:t,p_rows:rows.slice(i,i+500)}))||0; say(l+'… '+fmtNum(Math.min(i+500,rows.length))+' / '+fmtNum(rows.length)); } bkLog(`${l}: ${fmtNum(done)} restored.`); }
@@ -12969,7 +13005,8 @@ async function renderUsersAdmin(){
     </tr>`).join('')}</tbody></table></div><p class="hint ua-empty" hidden>No one matches.</p></div></div>`;
   const drawRoles=()=>{ const rp=host.querySelector('#uaRoles'); if(!rp) return; rp.innerHTML=rolesPanelHtml(); wireRolesPanel(rp, ()=>renderUsersAdmin()); };
   drawRoles();
-  host.querySelectorAll('[data-ua-tab]').forEach(b=>b.onclick=()=>{ window.__uaTab=b.dataset.uaTab; host.querySelectorAll('[data-ua-tab]').forEach(x=>x.classList.toggle('on',x===b)); host.querySelector('#uaRoles').hidden=window.__uaTab!=='roles'; host.querySelector('#uaPeople').hidden=window.__uaTab==='roles'; });
+  host.querySelectorAll('[data-ua-tab]').forEach(b=>b.onclick=()=>{ window.__uaTab=b.dataset.uaTab; host.querySelectorAll('[data-ua-tab]').forEach(x=>x.classList.toggle('on',x===b)); host.querySelector('#uaRoles').hidden=window.__uaTab!=='roles'; host.querySelector('#uaPeople').hidden=window.__uaTab==='roles'; host.classList.toggle('ua-on-roles',window.__uaTab==='roles'); });
+  host.classList.toggle('ua-on-roles',window.__uaTab==='roles');
   const applyUa=()=>{ const q=(host.querySelector('#uaSearch').value||'').trim().toLowerCase(), f=window.__uaF||'all'; let shown=0;
     host.querySelectorAll('tr[data-ua-name]').forEach(tr=>{ const ok=(!q||tr.dataset.uaName.includes(q))&&(f==='all'||(f==='off'?tr.dataset.uaOff==='1':tr.dataset.uaRole===f)); tr.hidden=!ok; if(ok) shown++; });
     host.querySelector('.ua-empty').hidden=!!shown; };
@@ -12993,7 +13030,7 @@ async function renderUsersAdmin(){
     showToast(adm?`${u.name} is now an Admin.`:r?`${u.name} now has the “${r.name}” role.`:`${u.name} has no role now — rights are set by hand.`);
     renderUsersAdmin(); }; });
   host.querySelectorAll('[data-team-user]').forEach(b=>b.onclick=()=>ltAdminOpen(usersCache.find(u=>String(u.id)===b.dataset.teamUser)));
-  const toPeople=()=>{ window.__uaTab='people'; host.querySelectorAll('[data-ua-tab]').forEach(x=>x.classList.toggle('on',x.dataset.uaTab==='people')); host.querySelector('#uaRoles').hidden=true; host.querySelector('#uaPeople').hidden=false; };
+  const toPeople=()=>{ window.__uaTab='people'; host.classList.remove('ua-on-roles'); host.querySelectorAll('[data-ua-tab]').forEach(x=>x.classList.toggle('on',x.dataset.uaTab==='people')); host.querySelector('#uaRoles').hidden=true; host.querySelector('#uaPeople').hidden=false; };
   host.querySelector('#addUserBtn').onclick=()=>{ toPeople(); userFormPreset=null; editingUserId='new'; drawUserForm(); };
   host.querySelectorAll('[data-dup-user]').forEach(b=>b.onclick=()=>{ const src=usersCache.find(x=>String(x.id)===b.dataset.dupUser); if(!src) return; userFormPreset={...rightsOf(src), from:src.name}; editingUserId='new'; drawUserForm(); document.getElementById('userForm')?.scrollIntoView({block:'start'}); });
   host.querySelectorAll('[data-edit-user]').forEach(b=>b.onclick=()=>{ editingUserId=b.dataset.editUser; drawUserForm(); });
@@ -17539,6 +17576,7 @@ document.addEventListener('click',e=>{
     onboarding:'#view-onboarding [data-onb-page]',
     orderentry:'#view-orderentry [data-oe-page]',
     'settings:users':'#settingsPane-users [data-ua-tab]',
+    'settings:recruiters':'#setTeamSeg [data-set-sub]',
     'settings:candidates':'#settingsPane-candidates [data-candidate-hub]'
   };
   const MENU=[
@@ -17571,7 +17609,7 @@ document.addEventListener('click',e=>{
     return btns.map((b,i)=>({i, label:clean((b.querySelector('.ovx-t b')||b).textContent), on:b.classList.contains('on')||b.classList.contains('active')||b.getAttribute('aria-selected')==='true'||b.getAttribute('aria-pressed')==='true'||b.classList.contains('btn-primary')}));
   }
   function settingsTabs(){
-    return [...document.querySelectorAll('#settingsTabs .settings-tab')].filter(t=>!t.classList.contains('hidden')&&!['candidates','fetched','divisions','branches','activity'].includes(t.dataset.tab))
+    return [...document.querySelectorAll('#settingsTabs .settings-tab')].filter(t=>!t.classList.contains('hidden')&&!['candidates','fetched','divisions','branches'].includes(t.dataset.tab))
       .map(t=>({tab:t.dataset.tab, label:clean((t.querySelector('span')||t).textContent), on:t.classList.contains('active')}));
   }
   const tabHtml=(key,list,parentOn)=>!parentOn||!list.length?'':`<div class="ios-subs">${list.map(t=>`<button type="button" class="ios-sub${t.on?' on':''}" data-ios-tab="${esc(key)}" data-i="${t.i}">${esc(t.label)}</button>`).join('')}</div>`;
