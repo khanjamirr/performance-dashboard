@@ -3000,7 +3000,7 @@ html body .aoa{padding:18px 20px!important}
 .aoa-form label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:#8e8e93;flex:1 1 170px}
 .aoa-form input{font:inherit;font-size:16px;padding:9px 11px;border:.5px solid #c7c7cc;border-radius:10px;background:#fff;color:#1c1c1e}
 .aoa-btns{display:flex;gap:8px;align-items:center}.aoa-note{width:100%;margin:0;font-size:12px;color:#8e8e93}
-.aoa-chart{height:240px;margin-top:14px;position:relative}
+.aoa-chart{height:300px;margin-top:14px;position:relative}
 .aoa-empty{margin:14px 0 0;color:#8e8e93;font-size:14px}
 .aoa-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px;font-size:13px;color:#8e8e93}
 
@@ -3081,6 +3081,111 @@ html body .settings-tab[data-tab="candidates"]{display:none!important}
 .ct-addf input{font:inherit;font-size:14px;padding:8px 10px;border:.5px solid #c7c7cc;border-radius:9px;background:#fff;color:#1c1c1e}
 .ct-addb{display:flex;gap:6px;align-items:center;margin-left:auto}
 .ct-undo{border:0;background:none;color:#007aff;font:inherit;font-weight:600;cursor:pointer;padding:2px 6px;margin-left:8px}
+
+/* ---------- Daily tracker grid ---------- */
+.dt{background:#fff;border-radius:16px}
+.dt-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px 16px;flex-wrap:wrap;padding:4px 2px 12px}
+.dt-top h3{margin:0;font-size:18px;font-weight:650;color:#1c1c1e}.dt-top p{margin:3px 0 0;font-size:12.5px;color:#6e6e73;display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.dt-key{display:inline-block;width:12px;height:12px;border-radius:3px;margin:0 2px 0 8px;vertical-align:middle}
+.dt-ctl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.dt-on{background:#007aff!important;color:#fff!important}
+.dt-markhint{margin:0 0 10px;padding:8px 12px;border-radius:10px;background:#fff4e5;color:#7a4100;font-size:13px}
+.dt-scroll{overflow:auto;max-height:calc(100vh - 260px);border:.5px solid #d1d1d6;border-radius:12px}
+.dt-t{border-collapse:separate;border-spacing:0;width:100%;min-width:900px;font-size:13px}
+.dt-t thead th{position:sticky;top:0;z-index:2;background:#eef4ff;color:#1c1c1e;font-weight:600;font-size:12.5px;padding:9px 8px;border-bottom:.5px solid #c7d6ef;border-right:.5px solid #dde6f5;text-align:center;white-space:nowrap}
+.dt-t thead th small{display:block;font-weight:400;color:#6e6e73;font-size:11px}
+.dt-t thead th.dt-today{background:#dbe9ff}
+.dt-t .dt-name{position:sticky;left:0;z-index:1;background:#fff;text-align:left;font-weight:500;padding:8px 12px;border-right:.5px solid #e5e5ea;white-space:nowrap;min-width:170px}
+.dt-t thead .dt-name{z-index:3;background:#eef4ff}
+.dt-t td,.dt-t tbody th{border-bottom:.5px solid #ececf0}
+.dt-c{text-align:center;padding:5px 6px;border-right:.5px solid #ececf0;min-width:74px}
+.dt-c b{display:block;font-size:14px;font-weight:650;line-height:1.2}.dt-c small{display:block;font-size:10.5px;color:#6e6e73}
+.dt-g{background:#dff5e5!important;color:#1d6b32}.dt-y{background:#fff3cd!important;color:#7a5600}.dt-r{background:#fde2e1!important;color:#b0161d}
+.dt-c.dt-g b,.dt-c.dt-y b,.dt-c.dt-r b{color:inherit}
+.dt-fut{color:#aeaeb2}.dt-fut b{color:#aeaeb2}.dt-ab{background:#f2f2f7;color:#6e6e73}
+.dt-mark{cursor:pointer;outline:1px dashed transparent}.dt-mark:hover{outline-color:#007aff}
+.dt-wk{background:#fafafa}
+html body .dt-t td.dt-tot{text-align:center;font-weight:650;font-size:14px;padding:5px 12px;border-right:.5px solid #ececf0;background:#f7f9ff;min-width:84px}
+.dt-now{background:#e8f1ff!important;color:#0a58ca}
+html body .dt-t th{text-transform:none;letter-spacing:0}
+html body .dt-t thead th{font-size:12.5px}
+html body .dt-t tbody th.dt-name,html body .dt-t tfoot th.dt-name{font-size:13.5px;font-weight:500}
+html body .dt-t .dt-name .entity-link{font-size:13.5px}
+.dt-goal{color:#6e6e73;font-weight:500!important}
+.dt-pc{display:inline-block;min-width:48px;padding:3px 8px;border-radius:99px;font-weight:700;font-size:12.5px}
+.dt-grp th,.dt-grp td{background:#f2f2f7!important;font-weight:650}.dt-grp .dt-name small{color:#6e6e73;font-weight:500;margin-left:4px}
+.dt-sum th,.dt-sum td{position:sticky;bottom:0;background:#eef4ff!important;font-weight:700;border-top:.5px solid #c7d6ef}
+.dt-empty{padding:20px;text-align:center;color:#6e6e73}
+
+/* ---------- Recruiter / Branch Detail table: roomy rows, coloured numbers, pill badges ---------- */
+html body table.pt-v2{border-collapse:separate;border-spacing:0;width:100%;font-size:14px}
+html body table.pt-v2 thead th{background:#f8f9fb;color:#6e6e73;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;padding:11px 10px;border-bottom:.5px solid #e5e5ea;white-space:normal;line-height:1.3;text-align:left;vertical-align:bottom}
+html body table.pt-v2 .recruiter-name{white-space:nowrap;display:inline-flex;align-items:baseline}
+html body table.pt-v2 thead th.sorted{color:#007aff}
+html body table.pt-v2 tbody td{padding:14px 10px;border-bottom:.5px solid #efeff4;vertical-align:middle;font-variant-numeric:tabular-nums}
+html body table.pt-v2 tbody tr:hover td{background:#f6f9ff!important}
+html body table.pt-v2 .entity-link{color:#1c1c1e;font-weight:600;text-decoration:underline;text-decoration-color:#c7c7cc;text-underline-offset:3px;font-size:14px}
+html body table.pt-v2 .entity-link:hover{color:#007aff;text-decoration-color:#007aff}
+html body table.pt-v2 .rank{color:#8e8e93;font-weight:600;font-size:12px;margin-right:6px}
+html body table.pt-v2 td.rc-good,html body table.pt-v2 td.rc-near,html body table.pt-v2 td.rc-bad{font-weight:700}
+html body table.pt-v2 .pill{display:inline-block;min-width:58px;text-align:center;padding:4px 10px;border-radius:99px;font-size:12.5px;font-weight:700;border:0}
+html body table.pt-v2 .pill.good{background:#e6f0ff;color:#0a58ca}
+html body table.pt-v2 .pill.warn{background:#fff3df;color:#9a5b00}
+html body table.pt-v2 .pill.bad{background:#fde7e7;color:#c0262d}
+html body table.pt-v2 .remark-cell{background:none;border:0;color:#007aff;font-weight:600;font-size:13px;padding:0;cursor:pointer}
+html body table.pt-v2 .remark-cell:not(.empty){color:#3c3c43;font-weight:400;text-align:left}
+html body table.pt-v2 tbody tr:last-child td{background:#f8f9fb!important;border-top:.5px solid #e5e5ea;font-weight:700}
+
+/* manual number adjustments, under the Candidates table */
+.ct-adj:empty{display:none}
+.ct-adj{margin-top:14px;background:#fff;border-radius:14px;border:.5px solid #e5e5ea;padding:12px 16px}
+.ct-adj .me-box{margin:0;border:0;background:none;padding:0}
+.ct-adj summary{cursor:pointer;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px}
+
+/* ---------- role editor matrix ---------- */
+.modal.rmx-modal{width:min(1040px,96vw);max-width:none;max-height:92vh;display:flex;flex-direction:column;padding:0;border-radius:18px;overflow:hidden;background:#fff}
+.rmx-head{display:flex;justify-content:space-between;align-items:flex-start;padding:20px 24px 8px}.rmx-head h3{margin:0;font-size:21px;font-weight:700;letter-spacing:-.01em}.rmx-head p{margin:3px 0 0;color:#6e6e73;font-size:13px}
+.rmx-body{padding:6px 24px 10px;overflow:auto;flex:1}
+.rmx-top{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:12px;margin-bottom:12px}
+.rmx-top label span{display:block;font-size:12px;color:#6e6e73;margin-bottom:4px;font-weight:500}
+.rmx-top input,.rmx-top select{width:100%;box-sizing:border-box;height:38px;border-radius:10px;border:.5px solid #c7c7cc;background:#fff;padding:0 12px;font-size:14px}
+.rmx-tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.rmx-tb{height:32px;border-radius:99px;border:0;background:#f2f2f7;color:#007aff;font-weight:600;font-size:13px;padding:0 14px;cursor:pointer}
+select.rmx-tb{color:#1c1c1e;font-weight:500;padding-right:28px}
+.rmx-scroll{border:.5px solid #e5e5ea;border-radius:14px;overflow:auto;max-height:56vh}
+.rmx-t{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px}
+.rmx-t thead th{position:sticky;top:0;z-index:2;background:#f8f9fb;color:#6e6e73;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;padding:11px 10px;border-bottom:.5px solid #e5e5ea;text-align:center;white-space:nowrap}
+.rmx-t thead th:first-child{text-align:left;padding-left:16px;width:42%}
+.rmx-t td{text-align:center;padding:8px 6px;border-bottom:.5px solid #f0f0f4}
+.rmx-t tbody th{text-align:left;font-weight:400;padding:9px 10px 9px 30px;border-bottom:.5px solid #f0f0f4}
+.rmx-t tbody th b{display:block;font-weight:500;color:#1c1c1e}.rmx-t tbody th small{display:block;color:#8e8e93;font-size:12px;margin-top:1px}
+.rmx-mod th,.rmx-mod td{background:#f7f7fa;border-top:.5px solid #e5e5ea}
+.rmx-mod th{padding-left:16px!important}.rmx-secbtn{margin-left:10px}
+.rmx-mname{font-weight:700;font-size:14.5px;color:#1c1c1e}
+.rmx-secbtn{border:0;background:none;color:#007aff;font-size:12.5px;font-weight:600;cursor:pointer;padding:0}
+.rmx-sec th{padding-left:46px!important;color:#3c3c43;font-size:13px}.rmx-sec th span::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:#c7c7cc;margin-right:8px;vertical-align:middle}
+.rmx-dim{opacity:.45}
+.rmx-na{color:#d1d1d6}
+.rmx-sw{position:relative;display:inline-block;width:42px;height:25px;vertical-align:middle;cursor:pointer}
+.rmx-sw input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.rmx-sw i{position:absolute;inset:0;border-radius:99px;background:#e5e5ea;transition:background .18s}
+.rmx-sw i::after{content:'';position:absolute;top:2px;left:2px;width:21px;height:21px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .18s}
+.rmx-sw input:checked+i{background:#34c759}.rmx-sw input:checked+i::after{transform:translateX(17px)}
+.rmx-sw input:indeterminate+i{background:#a6e3b5}.rmx-sw input:indeterminate+i::after{transform:translateX(8.5px)}
+.rmx-sw input:focus-visible+i{outline:2px solid #007aff;outline-offset:2px}
+.rmx-sw input:disabled+i{opacity:.5}
+.rmx-note{margin:10px 0 0;color:#8e8e93;font-size:12.5px}
+.rmx-foot{display:flex;align-items:center;gap:10px;padding:14px 24px;border-top:.5px solid #e5e5ea;background:#fbfbfd}
+.rmx-msg{flex:1;color:#6e6e73;font-size:13px}.rmx-msg.err{color:#d70015}
+.rmx-del{border:0;background:none;color:#ff3b30;font-weight:600;font-size:14px;cursor:pointer;padding:8px 4px}
+.rmx-cancel,.rmx-save{height:38px;border-radius:10px;border:0;font-weight:600;font-size:14px;padding:0 18px;cursor:pointer}
+.rmx-cancel{background:#f2f2f7;color:#1c1c1e}.rmx-save{background:#007aff;color:#fff}.rmx-save:disabled{opacity:.6}
+@media(max-width:760px){.rmx-top{grid-template-columns:1fr}}
+html body .modal-overlay:has(.rmx-modal){z-index:10050}
+html body .rmx-t tbody th,html body .rmx-t tbody th *{text-transform:none;letter-spacing:normal}
+html body .rmx-t .rmx-row th,html body .rmx-t .rmx-sec th{background:#fff}
+html body .rmx-t tbody th b{font-size:14px}html body .rmx-t tbody th small{font-size:12px}
+html body .rmx-t .rmx-mname{font-size:14.5px}html body .rmx-t thead th{font-size:11px}
 </style>
 
 </head>
@@ -3111,8 +3216,8 @@ html body .settings-tab[data-tab="candidates"]{display:none!important}
       <button data-view="onboarding" class="nav-main" title="Onboarding call log, linked to interviews by EID"><span class="dot"></span>Onboarding</button>
       <button data-view="orderentry" class="nav-main" title="Daily order entries in Recruitment Cloud and CRM"><span class="dot"></span>Order Entry</button>
       <div class="nav-group-label">Insights</div>
-      <button type="button" class="nav-parent" data-group="rep" aria-expanded="true" title="Reports — division report and report builder"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span class="nav-full">Reports</span><svg class="nav-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-      <button data-view="pivot" class="nav-sub" data-group-of="rep" title="Build your own tables and charts"><span class="dot"></span>Report Builder</button>
+      <button type="button" class="nav-parent" data-group="rep" aria-expanded="true" title="Reports — division report and custom reports"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span class="nav-full">Reports</span><svg class="nav-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      <button data-view="pivot" class="nav-sub" data-group-of="rep" title="Build your own tables and charts"><span class="dot"></span>Custom Reports</button>
       <button type="button" class="nav-parent" data-group="act" aria-expanded="true" title="Action Center — who needs attention, and highlights"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9.5 16.5h-19z"/><path d="M12 10v4M12 17.5v.5"/></svg><span class="nav-full">Action Center</span><svg class="nav-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
       <button data-view="alerts" class="nav-sub" data-group-of="act" title="Who needs attention this week, and remarks"><span class="dot"></span>Needs attention</button>
       <button data-view="highlights" class="nav-sub" data-group-of="act" title="Runs below goal, consistent performers, swings and top this week"><span class="dot"></span>Performance Trends</button>
@@ -4039,7 +4144,7 @@ document.addEventListener('mouseout', (e)=>{
 const TEAM_SCOPE='scope.team_names_only';
 const GRANT_MODULES=['divreport','onboarding','orderentry'];   // page rights stored as grant.<key> (see Server.rpc)
 function canSeeCandidates(){ return Server.can('candidates'); }
-// v4.21: the hover lists moved to Report Builder — tables show plain numbers everywhere.
+// v4.21: the hover lists moved to Custom Reports — tables show plain numbers everywhere.
 function candidateCellHtml(value, list, metricKey, entityName){
   return fmtNum(value);
   const listJson = escapeHtml(JSON.stringify((list||[]).slice(0,500)));
@@ -4174,7 +4279,8 @@ function safeChart(ctx, config){
     Chart.defaults.plugins.legend.labels.usePointStyle = true;
     Chart.defaults.plugins.legend.labels.boxWidth = 7;
     Chart.defaults.plugins.legend.labels.padding = 18;
-    Chart.defaults.plugins.tooltip.backgroundColor = '#102c3b';
+    Object.assign(Chart.defaults.plugins.tooltip,{backgroundColor:'rgba(255,255,255,.98)',titleColor:'#1c1c1e',bodyColor:'#3c3c43',footerColor:'#6e6e73',borderColor:'#d1d1d6',borderWidth:1});   // light, readable tooltips
+    if(document.documentElement.classList.contains('ios-dark')){}
     Chart.defaults.plugins.tooltip.padding = 12;
     Chart.defaults.plugins.tooltip.cornerRadius = 9;
     Chart.defaults.elements.bar.borderRadius = 5;
@@ -5513,7 +5619,7 @@ const VIEW_META = {
   candidates:{title:'Candidates', sub:'Who is counted in each category, by week'},
   alerts:{title:'Action Center', sub:'Who needs attention this week — below 50% of goal first'},
   highlights:{title:'Performance Trends', sub:'Who keeps missing goal, who is steady, who swings week to week, and this week’s top performers'},
-  pivot:{title:'Report Builder', sub:'Drag fields into Rows, Columns, Values and Filters — the chart builds itself'},
+  pivot:{title:'Custom Reports', sub:'Drag fields into Rows, Columns, Values and Filters — the chart builds itself'},
   candtable:{title:'Candidates', sub:'Every candidate record — click a cell to edit it'},
   divreport:{title:'Division Report', sub:'Pipeline by client and location, per division'},
   onboarding:{title:'Onboarding', sub:'Onboarder call log — each EID linked to its schedule and interview'},
@@ -7947,8 +8053,8 @@ async function renderPeopleView(mode){
     <div class="people-layout-grid">
       <div>
         <div class="panel" data-section="${mode==='recruiters'?'rec.table':'br.table'}">
-          <div class="panel-head"><h3>${mode==='recruiters'?'Recruiter':'Branch'} Detail</h3><div style="display:flex;align-items:center;gap:10px;">${mode==='recruiters'?`<div class="oe-group rtl-seg" role="tablist" aria-label="View" data-section="rec.timeline" id="rtlToggle" title="Table, or the goal tracker — schedules by day or week, recruiter against recruiter"><button type="button" role="tab" data-rtlv="0" class="${recTl.open?'':'on'}" aria-selected="${!recTl.open}">Table</button><button type="button" role="tab" data-rtlv="1" class="${recTl.open?'on':''}" aria-selected="${!!recTl.open}">Goal tracker</button></div>`:''}${mode==='recruiters'&&canManualEdit()?`<button type="button" class="btn btn-secondary btn-sm" data-open-manual title="Add or take away schedules, interviews, shows or hires by hand">＋ Adjust numbers</button>`:''}${mode==='branches'&&canMergeBranches()?`<button type="button" class="btn btn-secondary btn-sm" data-merge-open data-merge-table>${(selectedPieTargets.branches||[]).length>=2?`⇄ Merge ${(selectedPieTargets.branches||[]).length} selected`:`⇄ Merge branches${branchMergeList().length?' · '+branchMergeList().length:''}`}</button>`:''}<span class="rtl-hide" style="display:contents">${copyBtnHtml('peopleTable_'+mode)}${downloadBtnHtml('peopleTable_'+mode, (mode==='recruiters'?'recruiter':'branch')+'-performance.xlsx')}</span></div></div>
-          <table id="peopleTable_${mode}" class="rtl-hide"></table>
+          <div class="panel-head"><h3>${mode==='recruiters'?'Recruiter':'Branch'} Detail</h3><div style="display:flex;align-items:center;gap:10px;">${mode==='recruiters'?`<div class="oe-group rtl-seg" role="tablist" aria-label="View" data-section="rec.timeline" id="rtlToggle" title="Table, or the daily tracker — schedules by day or week, recruiter against recruiter"><button type="button" role="tab" data-rtlv="0" class="${recTl.open?'':'on'}" aria-selected="${!recTl.open}">Table</button><button type="button" role="tab" data-rtlv="1" class="${recTl.open?'on':''}" aria-selected="${!!recTl.open}">Daily tracker</button></div>`:''}${mode==='recruiters'&&canManualEdit()?`<button type="button" class="btn btn-secondary btn-sm" data-open-manual title="Add or take away schedules, interviews, shows or hires by hand">＋ Adjust numbers</button>`:''}${mode==='branches'&&canMergeBranches()?`<button type="button" class="btn btn-secondary btn-sm" data-merge-open data-merge-table>${(selectedPieTargets.branches||[]).length>=2?`⇄ Merge ${(selectedPieTargets.branches||[]).length} selected`:`⇄ Merge branches${branchMergeList().length?' · '+branchMergeList().length:''}`}</button>`:''}<span class="rtl-hide" style="display:contents">${copyBtnHtml('peopleTable_'+mode)}${downloadBtnHtml('peopleTable_'+mode, (mode==='recruiters'?'recruiter':'branch')+'-performance.xlsx')}</span></div></div>
+          <table id="peopleTable_${mode}" class="rtl-hide pt-v2"></table>
           ${mode==='recruiters'?'<div id="recTimeline"></div>':''}
         </div>
       </div>
@@ -8011,7 +8117,7 @@ async function renderPeopleView(mode){
 /* ============== Recruiters page: schedules by day / by week, recruiter against recruiter ============== */
 // Uses the name-free daily counts saved with each week (branchDays), or the candidate lists when those
 // aren't there yet. Rows follow the Recruiter Detail table's search, division and column filters.
-// what the goal tracker counts: schedules (with goals and absences) or the other numbers, day by day
+// what the daily tracker counts: schedules (with goals and absences) or the other numbers, day by day
 const RTL_METRICS=[['schedules','Schedules'],['interviews','Interviews'],['shows','Shows'],['noShows','No shows'],['hires','Hires']];
 function metricRowsBetween(metric, from, to){
   const key={interviews:'scheduledDateOf', shows:'shows', noShows:'noShows', hires:'i9', placed:'placed'}[metric];
@@ -8042,98 +8148,62 @@ function placeRtlToggle(){
   if(sw.closest('.rtl-top')) return;
   const w=document.createElement('div'); w.className='rtl-top'; w.innerHTML='<span>View</span>'; w.appendChild(sw); row.appendChild(w);
 }
+// ---------- Daily tracker: each recruiter's schedules per working day against that day's goal ----------
+// Daily goal = weekly goal ÷ 5 (an absent day's goal is 0). Green: goal met · yellow: 70–99% · red: under 70%.
 async function renderRecruiterTimeline(names){
   const host=document.getElementById('recTimeline'); if(!host) return;
   if(!recTl.open||!canSeeSection('rec.timeline')){ recTl.busy++; host.innerHTML=''; return; }
-  const weeks=selectedPeriodWeeks(), today=ltToday();
-  if(!weeks.length){ host.innerHTML=''; return; }
-  const pFrom=tgShift(weeks[0].weekEndDate,-6), pTo=weeks[weeks.length-1].weekEndDate, key=pFrom+'|'+pTo;
-  if(recTl.key!==key){ recTl.key=key; recTl.from=pFrom; recTl.to=pTo>today?today:pTo; }
-  let from=recTl.from, to=recTl.to>today?today:recTl.to; if(to<from) to=from;
-  const span=tgDays(from,to).length, grain=recTl.grain==='day'&&span>62?'week':recTl.grain;
-  const token=++recTl.busy;
-  if(!host.querySelector('.rtl')) host.innerHTML='<div class="rtl"><p class="hint" style="margin:0">Loading…</p></div>';
-  const wFrom=weekOfDate(from).weekStart, wTo=weekOfDate(to).weekEnd;
+  const today=ltToday();
+  if(!recTl.week){ const sw=selectedPeriodWeeks(); recTl.week=sw.length?sw[sw.length-1].weekEndDate:weekOfDate(today).weekEnd; }
+  const w=weekOfDate(recTl.week), ws=w.weekStart, we=w.weekEnd, token=++recTl.busy;
+  if(!host.querySelector('.dt')) host.innerHTML='<div class="dt"><p class="hint" style="margin:0;padding:14px">Loading…</p></div>';
   let src=null;
-  const metric=RTL_METRICS.some(m=>m[0]===recTl.metric)?recTl.metric:'schedules', isSch=metric==='schedules';
-  try{ if(!isSch) src=metricRowsBetween(metric,wFrom,wTo);
-   else { const c=scheduleCountsBetween(wFrom,wTo); src=c.have?c.rows:(canSeeCandidates()?await scheduleRowsBetween(wFrom,wTo):scheduleRowsFromSummary(wFrom,wTo)); } }catch(e){ src=null; }
+  try{ const c=scheduleCountsBetween(ws,we); src=c.have?c.rows:(canSeeCandidates()?await scheduleRowsBetween(ws,we):scheduleRowsFromSummary(ws,we)); }catch(e){ src=null; }
   if(token!==recTl.busy||!host.isConnected) return;
-  const inDates=(src||[]).filter(c=>c.date>=from&&c.date<=to), want=new Set(names), rows=inDates.filter(c=>want.has(c.recruiter));
-  const isWd=d=>{ const w=new Date(d+'T12:00:00Z').getUTCDay(); return w>0&&w<6; };
-  const cols=grain==='day'?tgDays(from,to).filter(d=>isWd(d)||rows.some(c=>c.date===d)):[...new Set(tgDays(from,to).map(d=>weekOfDate(d).weekEnd))];
-  const colOf=d=>grain==='day'?d:weekOfDate(d).weekEnd;
-  const daysOf=c=>{ if(grain==='day') return [c]; const ws=weekOfDate(c).weekStart; return tgDays(ws>from?ws:from, c<to?c:to); };
-  const by={}; rows.forEach(c=>{ const r=by[c.recruiter]||(by[c.recruiter]={}), k=colOf(c.date); r[k]=(r[k]||0)+(c.n||1); });
-  // target: a fifth of the weekly goal for each working day — an absent day's target is taken off.
-  // "Goal so far (today)" on (default): only the working days up to today · off: the whole week's goal
-  const soFar=recTl.soFar!==false, gEnd=soFar?(to<today?to:today):null;
-  const goalDays=c=>{ if(grain==='day') return [c]; const w=weekOfDate(c); return soFar?tgDays(w.weekStart>from?w.weekStart:from, c<gEnd?c:gEnd):tgDays(w.weekStart,w.weekEnd); };
-  const target=(n,c)=>!isSch?0:Math.round(goalDays(c).filter(isWd).reduce((a,d)=>a+ltDailyGoal(n,d),0));
-  const totalGoal=n=>{ if(!isSch) return 0; const days=soFar?(gEnd>=from?tgDays(from,gEnd):[]):[...new Set(tgDays(from,to).map(d=>weekOfDate(d).weekEnd))].flatMap(we=>tgDays(weekOfDate(we).weekStart,we)); return Math.round(days.filter(isWd).reduce((a,d)=>a+ltDailyGoal(n,d),0)); };
-  const people=names.map(n=>{ const r=by[n]||{}, vals=cols.map(c=>r[c]||0); return {n, vals, total:vals.reduce((a,b)=>a+b,0), tgt:totalGoal(n)}; })
-   .filter(p=>p.total||names.length<=40).sort((a,b)=>b.total-a.total||a.n.localeCompare(b.n));
-  const colTot=cols.map((c,i)=>people.reduce((a,p)=>a+p.vals[i],0)), grand=colTot.reduce((a,b)=>a+b,0), tgtAll=people.reduce((a,p)=>a+p.tgt,0);
-  const canAtt=canMarkAttendance()&&grain==='day'&&isSch;
-  const one=v=>(Math.round(v*10)/10).toLocaleString();
-  const band=(v,t)=>!t?'':v/t>=1?'g':v/t>=.5?'a':'r';
-  const d1=s=>new Date(s+'T12:00:00Z');
-  const head=c=>grain==='day'?`${d1(c).toLocaleDateString(undefined,{weekday:'short',timeZone:'UTC'})}<small>${d1(c).toLocaleDateString(undefined,{month:'short',day:'numeric',timeZone:'UTC'})}</small>`
-   :`Wk ${(weeksData.find(w=>w.weekEndDate===c)||{}).weekNumber||weekOfDate(c).number}<small>${d1(weekOfDate(c).weekStart).toLocaleDateString(undefined,{month:'short',day:'numeric',timeZone:'UTC'})}</small>`;
-  const cell=(p,i)=>{ const v=p.vals[i], c=cols[i], abs=grain==='day'&&isAbsent(p.n,c), t=target(p.n,c);
-   const tip=`${p.n} · ${fmtDate(c)}: ${fmtNum(v)}${abs?' · absent':t?' of '+one(t):''}`;
-   const body=abs?'A':(v?fmtNum(v):'·');
-   // people who may mark attendance: hover a weekday → a small button marks it absent (or present again) in one click
-   if(canAtt&&isWd(c)) return `<td class="rtl-c ${abs?'abs':band(v,t)} rtl-attc" data-v="${v}" title="${escapeHtml(tip)}"><span class="rtl-v">${body}</span><button type="button" class="rtl-ab" data-att="${escapeHtml(p.n)}|${c}" aria-label="${abs?'Mark '+escapeHtml(p.n)+' present':'Mark '+escapeHtml(p.n)+' absent'} on ${fmtDate(c)}">${abs?'↺':'A'}</button></td>`;
-   return `<td class="rtl-c ${abs?'abs':band(v,t)}" title="${escapeHtml(tip)}">${body}</td>`; };
-  // same-branch list for the picked recruiter
-  const focus=recTl.focus&&names.includes(recTl.focus)?recTl.focus:(recTl.focus=null);
-  let peers='';
-  if(focus){
-   const brs=new Map(); inDates.filter(c=>c.recruiter===focus).forEach(c=>{ const b=c.branch||'Unassigned'; brs.set(b,(brs.get(b)||0)+(c.n||1)); });
-   const list=[...brs.keys()].sort((a,b)=>brs.get(b)-brs.get(a)).map(br=>{
-    const m=new Map(); inDates.filter(c=>(c.branch||'Unassigned')===br).forEach(c=>m.set(c.recruiter,(m.get(c.recruiter)||0)+(c.n||1)));
-    const ppl=[...m.entries()].sort((a,b)=>(b[0]===focus)-(a[0]===focus)||b[1]-a[1]);
-    return `<li><b>${escapeHtml(br)}</b><span>${ppl.map(([n,v])=>`<em class="${n===focus?'me':''}">${escapeHtml(n)} <i>${fmtNum(v)}</i></em>`).join('')}</span></li>`; });
-   peers=`<div class="rtl-peers"><div class="rtl-peers-top"><b>Same branches as ${escapeHtml(focus)}</b><button type="button" class="link-btn" id="rtlPeerClose">Close</button></div>${list.length?`<ul>${list.join('')}</ul>`:'<p class="hint">No schedules in these dates.</p>'}<p class="hint">Schedules at that branch in these dates.</p></div>`;
-  }
-  host.innerHTML=`<div class="rtl" data-section="rec.timeline">
-   <div class="rtl-tools">
-    <div class="oe-group rtl-seg2 rtl-metric" role="tablist" aria-label="Number">${RTL_METRICS.map(([k,l])=>`<button type="button" data-rtlm="${k}" class="${metric===k?'on':''}">${l}</button>`).join('')}</div>
-    <div class="oe-group rtl-seg2" role="tablist" aria-label="Show by" title="${span>62?'By day shows up to 62 days — it switches to the last 4 weeks':''}"><button type="button" data-rtlg="day" class="${grain==='day'?'on':''}">By day</button><button type="button" data-rtlg="week" class="${grain==='week'?'on':''}">By week</button></div>
-    ${dateRangeBtn('rtlFrom','rtlTo',from,to,today)}
-    ${isSch?'':'<!--'}<label class="rtl-chk basis-sw" title="On: the goal for the working days up to today · Off: the whole week’s goal. Absent days are taken off either way."><button type="button" class="switch" role="switch" id="rtlSoFar" aria-checked="${soFar}"><i></i></button>Goal so far (today)</label>${isSch?'':'-->'}
-
-    <span class="rtl-legend" ${isSch?'':'style="display:none"'}><b class="g"></b>At goal <b class="a"></b>Half way <b class="r"></b>Under half${grain==='day'?' <b class="abs">A</b>Absent':''}${canAtt?'<em class="rtl-att-tip">Point at a day and click <b>A</b> to mark someone absent — click again to undo</em>':''}</span>
-    <span class="rtl-sp"></span>${copyBtnHtml('recTlTable')}
-   </div>
-   ${peers}
-   ${!src?'<p class="hint">Daily counts for these weeks aren’t ready yet — they appear after the next upload.</p>':people.length?`<div class="rtl-scroll"><table class="users-table rtl-table" id="recTlTable"><thead><tr><th class="rtl-name">Recruiter</th>${cols.map(c=>`<th class="rtl-h">${head(c)}</th>`).join('')}<th class="rtl-sum">Total</th>${isSch?`<th class="rtl-sum">Goal<small>${soFar?'so far':'whole week'}</small></th><th class="rtl-sum">%</th>`:''}</tr></thead><tbody>
-    ${people.map(p=>`<tr class="${p.n===focus?'rtl-focus':''}" data-rtl-row="${escapeHtml(p.n)}"><td class="rtl-name"><button type="button" class="rtl-pick" data-rtl-peer="${escapeHtml(p.n)}" title="Who works at the same branches">${escapeHtml(p.n)}</button></td>${cols.map((c,i)=>cell(p,i)).join('')}<td class="rtl-sum"><strong>${fmtNum(p.total)}</strong></td>${isSch?`<td class="rtl-sum rtl-goalc">${one(p.tgt)}</td><td class="rtl-sum rtl-pct rtl-pctc ${band(p.total,p.tgt)}">${p.tgt?Math.round(p.total/p.tgt*100)+'%':'–'}</td>`:''}</tr>`).join('')}
-    <tr class="rtl-tot"><td class="rtl-name">Total</td>${colTot.map(v=>`<td class="rtl-c">${fmtNum(v)}</td>`).join('')}<td class="rtl-sum"><strong>${fmtNum(grand)}</strong></td>${isSch?`<td class="rtl-sum" id="rtlGoalAll">${one(tgtAll)}</td><td class="rtl-sum" id="rtlPctAll">${tgtAll?Math.round(grand/tgtAll*100)+'%':'–'}</td>`:''}</tr>
-   </tbody></table></div><p class="hint rtl-foot">Click a name to see who else works at their branches.</p>`:'<p class="hint">No schedules in these dates.</p>'}
-  </div>`;
-  const $=s=>host.querySelector(s);
-  host.querySelectorAll('[data-rtlg]').forEach(b=>b.onclick=()=>{ const g=b.dataset.rtlg; if(g===grain) return; recTl.grain=g;
-    // By day covers up to 62 days: from a long range it shows that range's last 4 weeks
-    if(g==='day'&&span>62){ const f=tgShift(weekOfDate(to).weekStart,-21); recTl.from=f>from?f:from; showToast('By day shows the last 4 weeks of your dates — pick other dates any time.'); }
-    renderRecruiterTimeline(names); });
-  host.querySelectorAll('[data-rtlm]').forEach(b=>b.onclick=()=>{ if(b.dataset.rtlm===metric) return; recTl.metric=b.dataset.rtlm; lsSet('ipd_rtl_metric',recTl.metric); renderRecruiterTimeline(names); });
-  $('#rtlTo')?.addEventListener('change',()=>{ const a=$('#rtlFrom').value, b=$('#rtlTo').value; if(!a||!b) return; recTl.from=a<b?a:b; recTl.to=a<b?b:a; renderRecruiterTimeline(names); });
-  $('#rtlSoFar')?.addEventListener('click',()=>{ recTl.soFar=!soFar; lsSet('ipd_rtl_sofar',recTl.soFar?'1':'0'); renderRecruiterTimeline(names); });
-  $('#rtlPeerClose')?.addEventListener('click',()=>{ recTl.focus=null; renderRecruiterTimeline(names); });
-  host.querySelectorAll('[data-rtl-peer]').forEach(b=>b.onclick=()=>{ const n=b.dataset.rtlPeer; recTl.focus=recTl.focus===n?null:n; renderRecruiterTimeline(names); });
-  // one click: the change shows at once (cell, goal, %, totals); saving happens in the background, several clicks in one go
-  const tbl=host.querySelector('#recTlTable');
-  const refreshRow=n=>{ const tr=tbl&&[...tbl.querySelectorAll('tr[data-rtl-row]')].find(x=>x.dataset.rtlRow===n); const p=people.find(x=>x.n===n); if(!tr||!p) return;
-   p.tgt=totalGoal(n); tr.querySelector('.rtl-goalc').textContent=one(p.tgt); const pc=tr.querySelector('.rtl-pctc'); pc.className='rtl-sum rtl-pct rtl-pctc '+band(p.total,p.tgt); pc.textContent=p.tgt?Math.round(p.total/p.tgt*100)+'%':'–';
-   const all=people.reduce((a,x)=>a+x.tgt,0); const g=host.querySelector('#rtlGoalAll'), q=host.querySelector('#rtlPctAll'); if(g) g.textContent=one(all); if(q) q.textContent=all?Math.round(grand/all*100)+'%':'–'; };
-  tbl?.addEventListener('click',e=>{ const b=e.target.closest('[data-att]'); if(!b) return; e.stopPropagation();
-   const [n,d]=b.dataset.att.split('|'), on=!isAbsent(n,d), td=b.closest('td');
-   attQueueToggle(n,d,on);
-   const v=+td.dataset.v||0; td.className='rtl-c rtl-attc '+(on?'abs':band(v,target(n,d)));
-   td.querySelector('.rtl-v').textContent=on?'A':(v?fmtNum(v):'·'); b.textContent=on?'↺':'A'; b.setAttribute('aria-label',(on?'Mark '+n+' present':'Mark '+n+' absent')+' on '+fmtDate(d));
-   refreshRow(n); });
+  const days=tgDays(ws,we), wd=days.filter(d=>{ const n=new Date(d+'T12:00:00Z').getUTCDay(); return n>=1&&n<=5; }), wkend=days.filter(d=>!wd.includes(d));
+  const want=new Set(names), by={};
+  (src||[]).forEach(c=>{ if(!want.has(c.recruiter)||c.date<ws||c.date>we) return; const r=by[c.recruiter]||(by[c.recruiter]={}); r[c.date]=(r[c.date]||0)+(c.n||1); });
+  const hasWkend=wkend.some(d=>Object.values(by).some(r=>r[d]));
+  const markOn=!!recTl.markAbsent&&canMarkAttendance();
+  // grouping
+  if(recTl.group==='lead'&&!recTl.teams){ try{ recTl.teams=await ltFetchAllTeams(); }catch(e){ recTl.teams=[]; } if(token!==recTl.busy||!host.isConnected) return; }
+  const leadOf=(()=>{ const m={}; (recTl.teams||ltLeads.teams||[]).forEach(t=>{ const g=ltGroup(t.a); g.memberships.forEach(x=>{ if(x.from<=we&&(!x.to||x.to>=ws)) m[x.name]=t.lead; }); }); return n=>m[n]||'Not on a team'; })();
+  const branchOf=n=>{ const r=((weeksData.find(x=>x.weekEndDate===we)||{}).byRecruiter||{})[n]; return branchAlias((r&&r.branch)||'Unassigned'); };
+  const groups={none:null, lead:leadOf, division:n=>getEffectiveRecruiterDivision(n,we)||'Unassigned', branch:branchOf};
+  const gKey=recTl.group&&groups[recTl.group]!==undefined?recTl.group:'none';
+  const cls=(v,g,d)=>!g?'':v>=g?'dt-g':(d&&d===today)?'dt-now':v>=g*0.7?'dt-y':'dt-r';
+  const rowOf=n=>{ const r=by[n]||{}; let tot=0, goal=0;
+    const cells=wd.map(d=>{ const v=r[d]||0, ab=isAbsent(n,d), g=ab?0:ltDailyGoal(n,d), fut=d>today; tot+=v; if(d<=today||!recTl.soFarOff) goal+=g;
+      if(fut&&!v) return `<td class="dt-c dt-fut${markOn?' dt-mark':''}" data-dt-day="${d}" data-dt-n="${escapeHtml(n)}"><b>·</b><small>${ab?'absent':Math.round(g*10)/10}</small></td>`;
+      if(ab) return `<td class="dt-c dt-ab${markOn?' dt-mark':''}" data-dt-day="${d}" data-dt-n="${escapeHtml(n)}" title="Absent"><b>${v||'A'}</b><small>absent</small></td>`;
+      return `<td class="dt-c ${cls(v,g,d)}${markOn?' dt-mark':''}" data-dt-day="${d}" data-dt-n="${escapeHtml(n)}" title="${escapeHtml(n)} · ${fmtDate(d)}: ${v} of ${Math.round(g*10)/10}"><b>${v}</b><small>/ ${Math.round(g*10)/10}</small></td>`; });
+    const we2=hasWkend?wkend.reduce((a,d)=>a+(r[d]||0),0):0; tot+=we2;
+    goal=Math.round(goal); const pc=goal?Math.round(tot/goal*100):null;
+    return {n,tot,goal,pc,html:`<th scope="row" class="dt-name">${Server.can('recruiters')?`<button type="button" class="entity-link" data-history-open="recruiters" data-history-name="${escapeHtml(n)}">${escapeHtml(n)}</button>`:escapeHtml(n)}</th>${cells.join('')}${hasWkend?`<td class="dt-c dt-wk"><b>${we2||'·'}</b></td>`:''}<td class="dt-tot">${tot}</td><td class="dt-tot dt-goal">${goal}</td><td class="dt-tot"><span class="dt-pc ${cls(tot,goal)}">${pc==null?'–':pc+'%'}</span></td>`}; };
+  const all=names.filter(n=>n&&n!=='Unassigned').map(rowOf).sort((a,b)=>(b.pc??-1)-(a.pc??-1)||a.n.localeCompare(b.n));
+  const sumRow=(label,rs,cl)=>{ const t=rs.reduce((a,r)=>a+r.tot,0), g=rs.reduce((a,r)=>a+r.goal,0), dayT=d=>rs.reduce((a,r)=>a+((by[r.n]||{})[d]||0),0), dayG=d=>rs.reduce((a,r)=>a+(isAbsent(r.n,d)?0:ltDailyGoal(r.n,d)),0);
+    return `<tr class="${cl}"><th scope="row" class="dt-name">${escapeHtml(label)} <small>${rs.length}</small></th>${wd.map(d=>{ const v=dayT(d), gg=dayG(d); return d>today&&!v?`<td class="dt-c dt-fut"><b>·</b><small>${Math.round(gg)}</small></td>`:`<td class="dt-c ${cls(v,gg,d)}"><b>${v}</b><small>/ ${Math.round(gg)}</small></td>`; }).join('')}${hasWkend?`<td class="dt-c dt-wk"><b>${wkend.reduce((a,d)=>a+dayT(d),0)}</b></td>`:''}<td class="dt-tot">${t}</td><td class="dt-tot dt-goal">${g}</td><td class="dt-tot"><span class="dt-pc ${cls(t,g)}">${g?Math.round(t/g*100)+'%':'–'}</span></td></tr>`; };
+  let body='';
+  if(gKey==='none') body=all.map(r=>`<tr>${r.html}</tr>`).join('');
+  else { const f=groups[gKey], gm=new Map(); all.forEach(r=>{ const k=f(r.n); (gm.get(k)||gm.set(k,[]).get(k)).push(r); });
+    [...gm.keys()].sort((a,b)=>a.localeCompare(b)).forEach(k=>{ body+=sumRow(k,gm.get(k),'dt-grp')+gm.get(k).map(r=>`<tr>${r.html}</tr>`).join(''); }); }
+  const dn=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{weekday:'long',timeZone:'UTC'}), dd=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'});
+  const isNow=we===weekOfDate(today).weekEnd;
+  const gOpts=[['none','No grouping'],['lead','Team lead'],['division','Division'],['branch','Branch']];
+  host.innerHTML=`<div class="dt">
+   <div class="dt-top"><div><h3>Week of ${dd(ws)} – ${dd(we)}</h3><p>${all.length} recruiters · schedules each working day against the daily goal (weekly goal ÷ 5) · <i class="dt-key dt-g"></i>met <i class="dt-key dt-y"></i>70–99% <i class="dt-key dt-r"></i>under 70% <i class="dt-key dt-now"></i>today, still going</p></div>
+    <div class="dt-ctl"><div class="ios-seg" role="tablist" aria-label="Group by">${gOpts.map(([k,l])=>`<button type="button" role="tab" data-dt-group="${k}" class="${gKey===k?'on':''}" aria-selected="${gKey===k}">${l}</button>`).join('')}</div>
+     ${canMarkAttendance()?`<button type="button" class="ct-tb${markOn?' dt-on':''}" id="dtMark" title="Then click a day to mark that recruiter absent (or present again)">${markOn?'Done marking':'Mark absent'}</button>`:''}
+     <span class="ios-step"><button type="button" data-dt-step="-1" aria-label="Previous week">‹</button><button type="button" class="ios-today" data-dt-now ${isNow?'disabled':''}>This week</button><button type="button" data-dt-step="1" aria-label="Next week" ${isNow?'disabled':''}>›</button></span></div></div>
+   ${markOn?'<p class="dt-markhint">Click a day to mark that recruiter absent, or present again. An absent day’s goal is 0.</p>':''}
+   <div class="dt-scroll"><table class="dt-t"><thead><tr><th scope="col" class="dt-name">Recruiter</th>${wd.map(d=>`<th scope="col" class="${d===today?'dt-today':''}">${dn(d)}<small>${dd(d)}</small></th>`).join('')}${hasWkend?'<th scope="col">Weekend</th>':''}<th scope="col">Schedules</th><th scope="col">Goal</th><th scope="col">% of goal</th></tr></thead>
+   <tbody>${body||`<tr><td colspan="${wd.length+5}" class="dt-empty">No recruiters to show.</td></tr>`}</tbody>
+   ${all.length>1?`<tfoot>${sumRow('Everyone',all,'dt-sum')}</tfoot>`:''}</table></div></div>`;
+  host.querySelectorAll('[data-dt-group]').forEach(b=>b.onclick=()=>{ recTl.group=b.dataset.dtGroup; renderRecruiterTimeline(names); });
+  host.querySelectorAll('[data-dt-step]').forEach(b=>b.onclick=()=>{ recTl.week=tgShift(we,7*Number(b.dataset.dtStep)); if(recTl.week>weekOfDate(today).weekEnd) recTl.week=weekOfDate(today).weekEnd; renderRecruiterTimeline(names); });
+  host.querySelector('[data-dt-now]')?.addEventListener('click',()=>{ recTl.week=weekOfDate(today).weekEnd; renderRecruiterTimeline(names); });
+  host.querySelector('#dtMark')?.addEventListener('click',()=>{ recTl.markAbsent=!markOn; renderRecruiterTimeline(names); });
+  if(markOn) host.querySelectorAll('td.dt-mark').forEach(td=>td.onclick=()=>{ const n=td.dataset.dtN, d=td.dataset.dtDay; attQueueToggle(n,d,!isAbsent(n,d)); renderRecruiterTimeline(names); });
 }
 let entityPopoverRevision=0;
 let entityPopoverAnchor=null;
@@ -9632,7 +9702,7 @@ const MODULES = [
   {key:'branches',    label:'Branch Results', hint:'Branch table and trends'},
   {key:'candidates',  label:'Candidate Hub — pipeline and names', hint:'Candidate names & Employee Numbers anywhere: the Candidates page, hover lists in tables and the recruiter detail page'},
   {key:'alerts',      label:'Alerts', hint:'Recruiters below 50% of their goal, other signals and remarks'},
-  {key:'pivot',       label:'Report Builder', hint:'Build their own pivot tables and charts, and save views'},
+  {key:'pivot',       label:'Custom Reports', hint:'Build their own pivot tables and charts, and save views'},
   {key:'onboarding',  label:'Onboarding', hint:'Onboarding call log — onboarders add and edit their own calls; admins see everyone'},
   {key:'orderentry',  label:'Order Entry', hint:'Daily Recruitment Cloud and CRM order counts — the order entry team enters them and sees the reports'},
   {key:'master',      label:'Candidates — all records', hint:'See every candidate record on the Candidates page'},
@@ -9682,7 +9752,7 @@ async function restoreNav(){
 }
 window.addEventListener('beforeunload',()=>saveNav());
 // Default page: the person's own choice (this browser) → the one an admin set for them → first page they can open.
-const DEFAULT_VIEW_LABELS = {performance:'Performance Overview', teams:'My Team', leads:'Team Leads (admins)', recruiters:'Recruiter Scorecards', branches:'Branch Results', alerts:'Action Center', highlights:'Performance Trends', candidates:'Candidates', master:'Candidates — master sheet', pivot:'Report Builder', divreport:'Division Report', onboarding:'Onboarding', orderentry:'Order Entry'};
+const DEFAULT_VIEW_LABELS = {performance:'Performance Overview', teams:'My Team', leads:'Team Leads (admins)', recruiters:'Recruiter Scorecards', branches:'Branch Results', alerts:'Action Center', highlights:'Performance Trends', candidates:'Candidates', master:'Candidates — master sheet', pivot:'Custom Reports', divreport:'Division Report', onboarding:'Onboarding', orderentry:'Order Entry'};
 function adminDefaultViews(){ return KV.get('userDefaultViews')||{}; }
 function defaultViewOptions(u){ const can=v=>v==='teams'&&(u?u.role!=='user':Server.isAdmin())?false:v==='leads'?(u?(u.role!=='user'||(u.hidden_sections||[]).includes('grant.leads')):canViewLeads()):(!u||u.role!=='user'||v==='teams'||(u.modules||[]).includes(VIEW_MODULE[v])); return Object.keys(DEFAULT_VIEW_LABELS).filter(v=>VIEW_MODULE[v]&&can(v)).map(v=>[v,DEFAULT_VIEW_LABELS[v]]); }
 function myDefaultViewKey(){ return 'ipd_default_view:'+(Server.user?.id||''); }
@@ -10096,7 +10166,7 @@ const PAGE_SECTIONS = {
                 ['perf.detail.part.trend','Card details — 12-week trend'],['perf.detail.part.divisions','Card details — division split'],['perf.detail.part.recruiters','Card details — recruiter ranking'],['perf.detail.part.branches','Card details — branch ranking'],['perf.detail.all_people','Card details — all recruiters & branches (untick = only their assigned team)'],
                 ['perf.trends','Trends charts'],['perf.aoa','Active on assignment chart'],['perf.leaderboards','Leaderboards (recruiter & branch snapshots)'],['perf.divisions','Division breakdown'],['perf.history','Previous 6 weeks table'],['perf.insights','Insights'],['perf.composition','Composition pies (monthly / quarterly)']],
   teams:[['team.summary','Team — summary cards'],['team.analytics','Team highlights'],['team.analytics.wins','· Winning list'],['team.analytics.attention','· Needs attention list'],['team.analytics.branches','Team — Branches: team vs other recruiters'],['team.leads','Team Leads page — comparison table (admins)'],['team.recruiters','Team — recruiter table'],['team.goals','· Today & third-break columns (they can also hide these themselves)'],['team.daily','Team — Daily tab'],['team.charts','· Daily chart'],['team.candidates','Team — Candidates tab'],['team.multibranch','Team — Branches: recruiters at several branches'],['team.kpi.schedules','· Schedules vs goal card'],['team.kpi.goal_reach','·· Goal reach % line'],['team.kpi.interviews','· Interviews card'],['team.kpi.shows','·· Shows + show rate line'],['team.kpi.no_shows','·· No shows + no-show rate line'],['team.kpi.hires','· Hires per recruiter card'],['team.kpi.hire_rate','·· Hire rate line']],
-  recruiters:[['rec.table','Recruiter table'],['rec.timeline','Goal tracker (schedules by day or week vs goal)'],['hist.kpis','History page — summary tiles (recruiter & branch)'],['hist.trend','History page — week-by-week chart'],['hist.goal','History page — schedules vs goal chart'],['hist.weeks','History page — every-week table'],['hist.remarks','History page — remarks'],['hist.candidates','History page — candidates']],
+  recruiters:[['rec.table','Recruiter table'],['rec.timeline','Daily tracker (schedules by day or week vs goal)'],['hist.kpis','History page — summary tiles (recruiter & branch)'],['hist.trend','History page — week-by-week chart'],['hist.goal','History page — schedules vs goal chart'],['hist.weeks','History page — every-week table'],['hist.remarks','History page — remarks'],['hist.candidates','History page — candidates']],
   branches:[['br.table','Branch table'],['hist.team','History page — recruiters in the branch']],
   candidates:[['cand.list','Category boxes and candidate list'],['cand.explain','“How are these counted?” breakdown']],
   pivot:[['pivot.chart','Chart'],['pivot.table','Pivot table']],
@@ -10932,7 +11002,7 @@ async function rebuildWeeks(weeks, localRows, progress){
     if(r.s && per.has(r.sw)) per.get(r.sw).s.push([Number(r.so)||0, d]);
     if(r.v && per.has(r.vw)) per.get(r.vw).v.push([Number(r.vo)||0, d]);
   });
-  // schedules / interviews added or corrected by hand (Candidates → All candidate records → Manual entries)
+  // schedules / interviews added or corrected by hand (Candidates page → Manual number adjustments)
   const manualData = new Set();
   manualRowsList().forEach((m,i)=>{ const d=m.data||{}; manualData.add(d);
     if(m.s && d['Created On']){ const w=weekOfDate(String(d['Created On']).slice(0,10)).weekEnd; if(per.has(w)) per.get(w).s.push([1e9+i, d]); }
@@ -11342,7 +11412,6 @@ async function renderMasterView(){
         <button class="btn btn-primary btn-sm upload-only" data-upload-raw>Upload Excel files</button>
       </div>
     </div>
-    <div id="manualEntries"></div>
     <div class="master-selbar" id="masterSelBar"></div>
     <div class="master-scroll"><table id="masterTable" class="master-table"></table></div>
     <div class="master-pager" id="masterPager"></div>
@@ -11517,9 +11586,9 @@ function renderManualEntries(){
   const host=document.getElementById('manualEntries'); if(!host) return;
   const list=manualAdjList().slice().sort((x,y)=>String(y.date).localeCompare(String(x.date))), can=canManualEdit();
   if(!can && !list.length){ host.innerHTML=''; return; }
-  host.innerHTML=`<details class="me-box" ${list.length&&!host.dataset.closed?'open':''}><summary><strong>Manual number adjustments</strong> <span class="al-count">${list.length}</span><span class="hint">Counts added or taken away by hand, on top of the uploaded numbers.</span>${can?'<button type="button" class="btn btn-primary btn-sm" id="meAdd">＋ Adjust numbers</button>':''}</summary>
+  host.innerHTML=`<details class="me-box" ${list.length&&!renderManualEntries.closed?'open':''}><summary><strong>Manual number adjustments</strong> <span class="al-count">${list.length}</span><span class="hint">Counts added or taken away by hand, on top of the uploaded numbers.</span>${can?'<button type="button" class="btn btn-primary btn-sm" id="meAdd">＋ Adjust numbers</button>':''}</summary>
    ${list.length?adjTableHtml(list, can):'<p class="hint" style="margin:8px 0 0">None yet.</p>'}</details>`;
-  const det=host.querySelector('details'); det.addEventListener('toggle',()=>{ if(det.open) delete host.dataset.closed; else host.dataset.closed='1'; });
+  const det=host.querySelector('details'); det.addEventListener('toggle',()=>{ renderManualEntries.closed=!det.open; });
   host.querySelector('#meAdd')?.addEventListener('click',e=>{ e.preventDefault(); openManualEntryDialog({}); });
   wireAdjTable(host);
 }
@@ -12533,7 +12602,7 @@ const UF_PAGES = [
   {mod:'alerts', label:'Action Center', desc:'Who is below goal and other signals', sec:'alerts', extras:['remarks_approve']},
   {mod:'onboarding', label:'Onboarding', desc:'Log calls — they see and edit their own entries. Tick below for more.', sec:'onboarding', extras:['grant.onb_report','grant.onb_all','grant.onb_lists']},
   {mod:'orderentry', label:'Order Entry', desc:'Enter the daily Recruitment Cloud and CRM order counts and see the team’s reports', sec:'orderentry', extras:['grant.oe_bulk','grant.oe_agents']},
-  {mod:'pivot', label:'Report Builder', desc:'Build their own tables and charts', sec:'pivot'},
+  {mod:'pivot', label:'Custom Reports', desc:'Build their own tables and charts', sec:'pivot'},
   {mod:'candidates', label:'Candidates', desc:'Settings → Candidates, plus candidate names and Employee Numbers everywhere', sec:'candidates', extras:['master','master_edit']},
 ];
 const UF_TOOLS = ['upload','export','settings'];
@@ -12606,7 +12675,7 @@ const ROLE_ROWS=[
  {k:'onboarding', sec:'onboarding', label:'Onboarding', desc:'The Onboarding page — call log', req:true, v:{m:['onboarding']}, d:{g:['grant.onb_all','grant.onb_lists']}, hv:'Open the page — log and edit their own calls', hd:'Edit / delete anyone’s calls, manage dropdowns'},
  {k:'onbteam', label:'Onboarding — team report', desc:'Everyone’s onboarding numbers and daily assignments', v:{g:['grant.onb_report']}, e:{g:['grant.onb_assign']}, hv:'See everyone’s numbers', he:'Fill in daily assignments'},
  {k:'orderentry', sec:'orderentry', label:'Order Entry', desc:'The Order Entry page — daily Recruitment Cloud and CRM counts', req:true, v:{m:['orderentry']}, d:{g:['grant.oe_bulk','grant.oe_agents']}, hv:'Open the page — enter the daily counts', hd:'Bulk upload past days, manage agent names'},
- {k:'pivot', sec:'pivot', label:'Report Builder', desc:'Their own tables and charts', v:{m:['pivot']}, hv:'Build reports'},
+ {k:'pivot', sec:'pivot', label:'Custom Reports', desc:'Their own tables and charts', v:{m:['pivot']}, hv:'Build reports'},
  {k:'candidates', sec:'candidates', label:'Candidates', desc:'Candidate names and Employee Numbers everywhere', req:true, v:{m:['candidates','master']}, e:{m:['master_edit']}, hv:'See names and browse all records', he:'Exclude or include candidates'},
  {k:'export', label:'Download & share', desc:'Excel, PDF, Word, snapshots', v:{m:['export']}, hv:'Download and share'},
  {k:'copy', label:'Copy tables', desc:'Copy tables and lists to the clipboard', v:{special:true}, hv:'Copy tables'},
@@ -12675,65 +12744,100 @@ function wireRolesPanel(host, rerender){
   if(!confirm(`Delete the role “${r.name}”?${n?`\n\n${n} ${n===1?'person keeps':'people keep'} their current rights, set by hand from now on.`:''}`)) return;
   x.roles=x.roles.filter(y=>y.id!==r.id); Object.keys(x.assign).forEach(k=>{ if(x.assign[k]===r.id) delete x.assign[k]; }); if(await rolesSave(x)){ showToast('Role deleted.'); rerender(); } });
 }
+/* ---------- Role editor: one matrix — modules and their sections down the side; View / Add and edit / Delete / Import / Export across ----------
+   Every switch maps onto the same stored rights as before (role.perms[k][v|e|d] and the hidden sections), so assigned people keep working. */
+const RM_COLS=[['v','View'],['e','Add and edit'],['d','Delete'],['i','Import'],['x','Export']];
+const RM_MODS=[
+ {label:'Overview', sec:'performance', rows:[
+   {label:'Recruiting results', desc:'Schedules, shows and hires', v:['overview','v'], i:['overview','e']},
+   {label:'Past weeks in bulk', desc:'Upload many weeks at once', i:['overview','d']},
+   {label:'Onboarding tab', desc:'Everyone’s calls, read-only', v:['ovonb','v']},
+   {label:'Order Entry tab', desc:'Read-only', v:['ovoe','v']} ]},
+ {label:'Recruiting', sec:'recruiters', rows:[
+   {label:'Recruiters', desc:'Table and daily tracker · edit: remarks, attendance, number adjustments', v:['recruiters','v'], e:['recruiters','e']},
+   {label:'Branches', desc:'Branch table and trends · edit: merge branches', v:['branches','v'], e:['branches','e'], sec:'branches'},
+   {label:'My Team', desc:'Their own team, for team leads', v:['myteam','v'], sec:'teams'},
+   {label:'Team Leads', desc:'Every lead’s team side by side, read-only', v:['leads','v']},
+   {label:'Team candidate names', desc:'EIDs and names of their team’s candidates', v:['teamnames','v']},
+   {label:'Full history', desc:'Every recruiter’s history (without it: their own team’s)', v:['history','v']} ]},
+ {label:'Candidates', sec:'candidates', rows:[
+   {label:'Candidate records', desc:'Names, EIDs and the editable candidates table', v:['candidates','v'], e:['candidates','e']} ]},
+ {label:'Onboarding', sec:'onboarding', rows:[
+   {label:'Call log', desc:'Open the page and log their own calls · delete: anyone’s calls and the dropdowns', v:['onboarding','v'], d:['onboarding','d']},
+   {label:'Team report', desc:'Everyone’s numbers · edit: daily assignments', v:['onbteam','v'], e:['onbteam','e']} ]},
+ {label:'Order Entry', sec:'orderentry', rows:[
+   {label:'Daily counts', desc:'Enter the daily counts · import: past days in bulk and agent names', v:['orderentry','v'], i:['orderentry','d']} ]},
+ {label:'Action Center', sec:'alerts', rows:[
+   {label:'Signals and remarks', desc:'Who is below goal · delete: approve or remove anyone’s remarks', v:['alerts','v'], e:['alerts','e'], d:['alerts','d']} ]},
+ {label:'Custom Reports', sec:'pivot', rows:[{label:'Reports', desc:'Build their own tables and charts', v:['pivot','v']}]},
+ {label:'Settings', sec:'settings', rows:[{label:'Settings', desc:'Divisions, branches and goals', v:['settings','v']}]},
+];
+const RM_DL={label:'Downloads and printing', rows:[
+ {label:'Download and print', desc:'Excel, PDF, Word and snapshots', x:['export','v']},
+ {label:'Copy tables', desc:'Copy tables and lists to the clipboard', x:['copy','v']} ]};
 function openRoleEditor(role, done){
  const sa=Server.isSuperAdmin(), isNew=!role, d=rolesData();
  let P=JSON.parse(JSON.stringify(rolePermsV2((role&&role.perms)||permsFromRights({modules:['performance','recruiters','branches'],hidden_sections:[]}))));
- let S=new Set(roleSecs(role));
- const assigned=role?(usersCache||[]).filter(u=>u.role==='user'&&d.assign[String(u.id)]===role.id):[];
- const views=Object.keys(DEFAULT_VIEW_LABELS).filter(v=>VIEW_MODULE[v]);
- const wrap=document.createElement('div'); wrap.className='modal-overlay';
- const cell=(r,c)=>{ const x=r[c]; if(!x) return '<td class="rm-na">—</td>'; const on=!!(P[r.k]||{})[c], hint=r['h'+c]||'';
-  return `<td><label class="rm-cell ${c}" title="${escapeHtml(hint)}"><span class="uf-switch"><input type="checkbox" data-rk="${r.k}" data-rc="${c}" ${on?'checked':''} ${sa?'':'disabled'}><i aria-hidden="true"></i></span><small>${escapeHtml(hint)}</small></label></td>`; };
- // sections inside the page: indented by the dots in their labels; a hidden parent hides its children
- const secRow=r=>{ const L=r.sec&&PAGE_SECTIONS[r.sec]; if(!L) return ''; const items=L.filter(([k])=>k!=='copy.tables'); if(!items.length) return '';
-  return `<tr class="rm-secrow" data-sec-of="${r.k}"><td colspan="4"><details><summary>Sections on the ${escapeHtml(r.label)} page <span class="rm-seccount" data-secn="${r.k}"></span>${sa?`<button type="button" class="link-btn" data-secall="${r.k}">Show all</button><button type="button" class="link-btn" data-secnone="${r.k}">Hide all</button>`:''}</summary>
-   <div class="rm-secs">${items.filter(([,l])=>!/^·/.test(l)).map(([k,l])=>`<label class="rm-sec"><input type="checkbox" data-rsec="${escapeHtml(k)}" data-lv="0" ${sa?'':'disabled'}> ${escapeHtml(secName(l))}</label>`).join('')}</div></details></td></tr>`; };
- // a section's own items (card lines, click-through details) follow it — only the section names are listed
  const secName=l=>l.replace(/^·+ /,'').replace(/\s*\(all\)$/,'');
  const kidsOf=k=>{ for(const L of Object.values(PAGE_SECTIONS)){ const i=L.findIndex(x=>x[0]===k); if(i<0) continue; const out=[]; for(let j=i+1;j<L.length&&/^·/.test(L[j][1]);j++) out.push(L[j][0]); return out; } return []; };
  const topOnly=set=>{ const K=new Set(Object.values(PAGE_SECTIONS).flat().filter(x=>!/^·/.test(x[1])).map(x=>x[0])); return new Set([...set].filter(k=>K.has(k))); };
- S=topOnly(S);
- const startOpts=`<option value="">Start from…</option><optgroup label="Suggested">${UF_PRESETS.map((p,i)=>`<option value="p${i}">${escapeHtml(p.name)}</option>`).join('')}</optgroup>${d.roles.filter(r=>!role||r.id!==role.id).length?`<optgroup label="Other roles">${d.roles.filter(r=>!role||r.id!==role.id).map(r=>`<option value="r${r.id}">${escapeHtml(r.name)}</option>`).join('')}</optgroup>`:''}${(usersCache||[]).filter(u=>u.role==='user').length?`<optgroup label="Copy a person’s current rights">${(usersCache||[]).filter(u=>u.role==='user').map(u=>`<option value="u${u.id}">${escapeHtml(u.name)}</option>`).join('')}</optgroup>`:''}`;
- wrap.innerHTML=`<div class="modal role-modal" role="dialog" aria-modal="true" aria-labelledby="rmTitle"><div class="modal-header"><h3 id="rmTitle">${isNew?'New role':sa?'Edit role':'Role rights'}</h3><button class="modal-close" data-close aria-label="Close">&times;</button></div>
-  <div class="modal-body">
-   <div class="rm-top"><label class="field"><span>Role name</span><input id="rmName" maxlength="60" value="${escapeHtml(role?role.name:'')}" placeholder="e.g. Team lead" ${sa?'':'disabled'}></label>
-    <label class="field"><span>Description</span><input id="rmDesc" maxlength="140" value="${escapeHtml(role&&role.desc||'')}" placeholder="Who it is for" ${sa?'':'disabled'}></label>
-    ${sa?`<label class="field"><span>Fill in from</span><select id="rmStart">${startOpts}</select></label>`:''}</div>
-   <div class="onb-scroll"><table class="users-table rm-table"><thead><tr><th>Page</th>${ROLE_COLS.map(([c,l])=>`<th class="rm-col ${c}">${sa?`<button type="button" class="link-btn" data-rm-col="${c}" title="Turn the whole column on or off">${l}</button>`:l}</th>`).join('')}</tr></thead>
-    <tbody>${ROLE_ROWS.map(r=>`<tr><td><strong>${escapeHtml(r.label)}</strong><small>${escapeHtml(r.desc)}</small></td>${ROLE_COLS.map(([c])=>cell(r,c)).join('')}</tr>${secRow(r)}`).join('')}</tbody></table></div>
-   <label class="field rm-home"><span>Home page when they sign in</span><select id="rmHome" ${sa?'':'disabled'}><option value="">First page they can open</option>${views.map(v=>`<option value="${v}" ${role&&role.defaultView===v?'selected':''}>${escapeHtml(DEFAULT_VIEW_LABELS[v])}</option>`).join('')}</select></label>
-   <p class="hint" style="margin:6px 0 0">Edit and Delete & manage switch on View for the same page. Open “Sections on the … page” under a page to choose which cards, charts and tables people with this role see inside it.</p>
+ let S=topOnly(new Set(roleSecs(role)));
+ const assigned=role?(usersCache||[]).filter(u=>u.role==='user'&&d.assign[String(u.id)]===role.id):[];
+ const views=Object.keys(DEFAULT_VIEW_LABELS).filter(v=>VIEW_MODULE[v]);
+ const secsOf=sec=>((sec&&PAGE_SECTIONS[sec])||[]).filter(([k,l])=>k!=='copy.tables'&&!/^·/.test(l));
+ const ALL=[...RM_MODS,RM_DL], allCells=[]; ALL.forEach(m=>m.rows.forEach(r=>RM_COLS.forEach(([c])=>{ if(r[c]) allCells.push(r[c]); })));
+ const get=([k,c])=>!!(P[k]||{})[c];
+ const setP=([k,c],on)=>{ const row=ROLE_ROWS.find(r=>r.k===k); if(!row) return; const o=P[k]||(P[k]={}); o[c]=on;
+  if(row.req&&c!=='v'&&on) o.v=true;
+  if(row.req&&c==='v'&&!on){ o.e=false; o.d=false; }
+  if(row.needs&&on) (P[row.needs]=P[row.needs]||{}).v=true;
+  if(c==='v'&&!on) ROLE_ROWS.filter(r=>r.needs===k).forEach(r=>{ (P[r.k]=P[r.k]||{}).v=false; }); };
+ const sw=(attrs,on,label)=>`<label class="rmx-sw"><input type="checkbox" ${attrs} ${on?'checked':''} ${sa?'':'disabled'} aria-label="${escapeHtml(label)}"><i aria-hidden="true"></i></label>`;
+ const modOn=(m,c)=>{ const cs=m.rows.filter(r=>r[c]).map(r=>r[c]); return cs.length?(cs.every(get)?2:cs.some(get)?1:0):-1; };
+ let open=new Set();
+ const body=()=>ALL.map((m,mi)=>{
+  const secRows=[...(m.sec?[[m.label,secsOf(m.sec)]]:[]),...m.rows.filter(r=>r.sec).map(r=>[r.label,secsOf(r.sec)])].filter(x=>x[1].length);
+  const nSec=secRows.reduce((a,x)=>a+x[1].length,0), isOpen=open.has(mi);
+  const pageOn=m.rows.some(r=>r.v&&get(r.v));
+  return `<tr class="rmx-mod"><th scope="row"><span class="rmx-mname">${escapeHtml(m.label)}</span>${nSec?`<button type="button" class="rmx-secbtn" data-rmx-open="${mi}" aria-expanded="${isOpen}">${isOpen?'Hide':'Show'} ${nSec} section${nSec===1?'':'s'}</button>`:''}</th>${RM_COLS.map(([c])=>{ const st=modOn(m,c); return `<td>${st<0?'':sw(`data-rmx-mod="${mi}" data-c="${c}" ${st===1?'data-mixed="1"':''}`,st===2,m.label+' '+c)}</td>`; }).join('')}</tr>`
+   +m.rows.map(r=>`<tr class="rmx-row"><th scope="row"><b>${escapeHtml(r.label)}</b>${r.desc?`<small>${escapeHtml(r.desc)}</small>`:''}</th>${RM_COLS.map(([c])=>`<td>${r[c]?sw(`data-rk="${r[c][0]}" data-rc="${r[c][1]}"`,get(r[c]),r.label+' '+c):'<span class="rmx-na" aria-hidden="true">–</span>'}</td>`).join('')}</tr>`).join('')
+   +(isOpen?secRows.map(([lbl,items])=>items.map(([k,l])=>`<tr class="rmx-sec${pageOn?'':' rmx-dim'}"><th scope="row"><span>${secRows.length>1?escapeHtml(lbl)+' · ':''}${escapeHtml(secName(l))}</span></th><td>${sw(`data-rsec="${escapeHtml(k)}"`,!S.has(k),secName(l))}</td><td colspan="4"></td></tr>`).join('')).join(''):'');
+ }).join('');
+ const startOpts=`<option value="">Fill in from…</option><optgroup label="Suggested">${UF_PRESETS.map((p,i)=>`<option value="p${i}">${escapeHtml(p.name)}</option>`).join('')}</optgroup>${d.roles.filter(r=>!role||r.id!==role.id).length?`<optgroup label="Other roles">${d.roles.filter(r=>!role||r.id!==role.id).map(r=>`<option value="r${r.id}">${escapeHtml(r.name)}</option>`).join('')}</optgroup>`:''}`;
+ const wrap=document.createElement('div'); wrap.className='modal-overlay';
+ wrap.innerHTML=`<div class="modal rmx-modal" role="dialog" aria-modal="true" aria-labelledby="rmTitle">
+  <div class="rmx-head"><div><h3 id="rmTitle">${isNew?'New role':sa?'Edit role':'Role rights'}</h3><p>${assigned.length?`${assigned.length} ${assigned.length===1?'person has':'people have'} this role`:'Nobody has this role yet'}</p></div><button class="modal-close" data-close aria-label="Close">&times;</button></div>
+  <div class="rmx-body">
+   <div class="rmx-top"><label><span>Role name</span><input id="rmName" maxlength="60" value="${escapeHtml(role?role.name:'')}" placeholder="e.g. Team lead" ${sa?'':'disabled'}></label>
+    <label><span>Description</span><input id="rmDesc" maxlength="140" value="${escapeHtml(role&&role.desc||'')}" placeholder="Who it is for" ${sa?'':'disabled'}></label>
+    <label><span>Home page</span><select id="rmHome" ${sa?'':'disabled'}><option value="">First page they can open</option>${views.map(v=>`<option value="${v}" ${role&&role.defaultView===v?'selected':''}>${escapeHtml(DEFAULT_VIEW_LABELS[v])}</option>`).join('')}</select></label></div>
+   ${sa?`<div class="rmx-tools"><button type="button" class="rmx-tb" id="rmAllView">Turn on all viewing</button><button type="button" class="rmx-tb" id="rmNone">Turn everything off</button><select id="rmStart" class="rmx-tb">${startOpts}</select></div>`:''}
+   <div class="rmx-scroll"><table class="rmx-t"><thead><tr><th scope="col">Module and section</th>${RM_COLS.map(([,l])=>`<th scope="col">${l}</th>`).join('')}</tr></thead><tbody id="rmxBody">${body()}</tbody></table></div>
+   <p class="rmx-note">Switching on Add and edit, Delete or Import also switches on View. Show a module’s sections to choose which cards, charts and tables people with this role see inside it.</p>
   </div>
-  <div class="modal-footer"><span class="auth-msg" id="rmMsg" role="alert"></span><button class="btn btn-secondary" data-close>${sa?'Cancel':'Close'}</button>${sa?`<button class="btn btn-primary" id="rmSave">${isNew?'Create role':assigned.length?`Save & update ${assigned.length} ${assigned.length===1?'person':'people'}`:'Save role'}</button>`:''}</div></div>`;
+  <div class="rmx-foot">${sa&&!isNew?'<button type="button" class="rmx-del" id="rmDel">Delete role</button>':''}<span class="rmx-msg" id="rmMsg" role="alert">${sa?'Changes reach people with this role as soon as you save.':''}</span><button type="button" class="rmx-cancel" data-close>${sa?'Cancel':'Close'}</button>${sa?`<button type="button" class="rmx-save" id="rmSave">${isNew?'Create role':'Save role'}</button>`:''}</div></div>`;
  document.body.appendChild(wrap);
- const close=()=>wrap.remove();
- wrap.addEventListener('click',e=>{ if(e.target===wrap||e.target.closest('[data-close]')) close(); });
- const sync=()=>{ wrap.querySelectorAll('[data-rk]').forEach(i=>{ i.checked=!!(P[i.dataset.rk]||{})[i.dataset.rc]; i.closest('td').classList.toggle('on',i.checked); });
-  wrap.querySelectorAll('.rm-secrow').forEach(tr=>{ const k=tr.dataset.secOf, o=P[k]||{}; tr.hidden=!(o.v||o.e);
-   const boxes=[...tr.querySelectorAll('[data-rsec]')], stack=[];
-   boxes.forEach(b=>{ const lv=+b.dataset.lv; while(stack.length&&stack[stack.length-1].lv>=lv) stack.pop(); const parentOff=stack.some(x=>!x.on);
-    b.checked=!S.has(b.dataset.rsec); b.disabled=!sa||parentOff; b.closest('label').classList.toggle('off',parentOff||!b.checked); stack.push({lv,on:b.checked&&!parentOff}); });
-   const n=tr.querySelector('[data-secn]'); if(n){ const on=boxes.filter(b=>b.checked&&!b.disabled).length; n.textContent=on===boxes.length?'· all shown':`· ${on} of ${boxes.length} shown`; } }); };
- wrap.addEventListener('change',e=>{ const b=e.target.closest('[data-rsec]'); if(!b) return; if(b.checked) S.delete(b.dataset.rsec); else S.add(b.dataset.rsec); kidsOf(b.dataset.rsec).forEach(k=>S.delete(k)); sync(); });
- wrap.querySelectorAll('[data-secall],[data-secnone]').forEach(btn=>btn.onclick=e=>{ e.preventDefault(); const k=btn.dataset.secall||btn.dataset.secnone, tr=wrap.querySelector(`.rm-secrow[data-sec-of="${k}"]`); tr.querySelector('details').open=true;
-  tr.querySelectorAll('[data-rsec]').forEach(b=>{ if(btn.dataset.secall) S.delete(b.dataset.rsec); else S.add(b.dataset.rsec); }); sync(); });
- wrap.querySelectorAll('[data-rk]').forEach(i=>i.addEventListener('change',()=>{ const k=i.dataset.rk, c=i.dataset.rc, row=ROLE_ROWS.find(r=>r.k===k), o=P[k]||(P[k]={});
-  o[c]=i.checked;
-  if(row.req&&c!=='v'&&i.checked) o.v=true;                       // edit / delete need the page itself
-  if(row.req&&c==='v'&&!i.checked){ o.e=false; o.d=false; }
-  if(row.needs&&i.checked) (P[row.needs]=P[row.needs]||{}).v=true;
-  if(c==='v'&&!i.checked) ROLE_ROWS.filter(r=>r.needs===k).forEach(r=>{ (P[r.k]=P[r.k]||{}).v=false; });
-  sync(); }));
- wrap.querySelectorAll('[data-rm-col]').forEach(b=>b.onclick=()=>{ const c=b.dataset.rmCol, rows=ROLE_ROWS.filter(r=>r[c]), all=rows.every(r=>(P[r.k]||{})[c]);
-  rows.forEach(r=>{ const o=P[r.k]||(P[r.k]={}); o[c]=!all; if(r.req&&c!=='v'&&!all) o.v=true; if(r.req&&c==='v'&&all){ o.e=false; o.d=false; } }); sync(); });
+ const close=()=>wrap.remove(), tb=wrap.querySelector('#rmxBody');
+ const redraw=()=>{ tb.innerHTML=body(); tb.querySelectorAll('[data-mixed]').forEach(i=>i.indeterminate=true); };
+ redraw();
+ wrap.addEventListener('click',e=>{ if(e.target===wrap||e.target.closest('[data-close]')) close(); const ob=e.target.closest('[data-rmx-open]'); if(ob){ const i=+ob.dataset.rmxOpen; open.has(i)?open.delete(i):open.add(i); redraw(); } });
+ tb.addEventListener('change',e=>{ const t=e.target;
+  if(t.dataset.rk) setP([t.dataset.rk,t.dataset.rc],t.checked);
+  else if(t.dataset.rmxMod){ const m=ALL[+t.dataset.rmxMod], c=t.dataset.c, on=modOn(m,c)!==2; m.rows.forEach(r=>{ if(r[c]) setP(r[c],on); }); }
+  else if(t.dataset.rsec){ if(t.checked) S.delete(t.dataset.rsec); else S.add(t.dataset.rsec); kidsOf(t.dataset.rsec).forEach(k=>S.delete(k)); }
+  redraw(); });
+ wrap.querySelector('#rmAllView')?.addEventListener('click',()=>{ allCells.filter(([,c])=>c==='v').forEach(x=>setP(x,true)); ALL.forEach(m=>m.rows.forEach(r=>{ if(!r.v&&r.x) setP(r.x,true); })); S=new Set(); redraw(); });
+ wrap.querySelector('#rmNone')?.addEventListener('click',()=>{ allCells.forEach(x=>setP(x,false)); redraw(); });
  wrap.querySelector('#rmStart')?.addEventListener('change',e=>{ const v=e.target.value; if(!v) return; let src=null;
   if(v[0]==='p'){ const pr=UF_PRESETS[+v.slice(1)]; src=permsFromRights({modules:pr.modules,hidden_sections:pr.grants||[]}); const n=wrap.querySelector('#rmName'); if(n&&!n.value) n.value=pr.name; }
   else if(v[0]==='r'){ const r=d.roles.find(x=>x.id===v.slice(1)); src=r&&r.perms; if(r) S=topOnly(new Set(roleSecs(r))); }
-  else if(v[0]==='u'){ const u=(usersCache||[]).find(x=>String(x.id)===v.slice(1)); src=u&&permsFromRights(u); if(u) S=topOnly(new Set(secsFromRights(u))); }
-  if(src){ P=JSON.parse(JSON.stringify(src)); sync(); } e.target.value=''; });
- sync();
+  if(src){ P=JSON.parse(JSON.stringify(src)); redraw(); } e.target.value=''; });
+ wrap.querySelector('#rmDel')?.addEventListener('click',async()=>{ const x=rolesData(), n=Object.values(x.assign).filter(v=>v===role.id).length;
+  if(!confirm(`Delete the role “${role.name}”?${n?`\n\n${n} ${n===1?'person keeps':'people keep'} their current rights, set by hand from now on.`:''}`)) return;
+  x.roles=x.roles.filter(y=>y.id!==role.id); Object.keys(x.assign).forEach(k=>{ if(x.assign[k]===role.id) delete x.assign[k]; });
+  if(await rolesSave(x)){ close(); showToast('Role deleted.'); done&&done(); } });
  wrap.querySelector('#rmSave')?.addEventListener('click',async()=>{
-  const name=wrap.querySelector('#rmName').value.trim(), msg=t=>{ wrap.querySelector('#rmMsg').textContent=t; };
+  const name=wrap.querySelector('#rmName').value.trim(), msg=t=>{ const m=wrap.querySelector('#rmMsg'); m.textContent=t; m.classList.add('err'); };
   if(!name) return msg('Give the role a name.');
   const x=rolesData(); if(x.roles.some(r=>r.name.toLowerCase()===name.toLowerCase()&&(!role||r.id!==role.id))) return msg('There is already a role with that name.');
   const rec={id:role?role.id:roleId(), name, desc:wrap.querySelector('#rmDesc').value.trim(), perms:P, secs:[...new Set([...S].flatMap(k=>[k,...kidsOf(k)]))], defaultView:wrap.querySelector('#rmHome').value||''};
@@ -16927,7 +17031,7 @@ document.addEventListener('click',e=>{
 </script>
 <script>
 /* ============================ iOS menu (v4.99) ============================
-   One light sidebar menu. Every page tab row (Overview modes, Recruiters table / goal tracker, Order Entry pages,
+   One light sidebar menu. Every page tab row (Overview modes, Recruiters table / daily tracker, Order Entry pages,
    Division Report modules, Settings sections …) is shown here as a sub-menu; the original rows are hidden and
    the menu simply clicks them, so every page keeps working exactly as before. */
 (function(){
@@ -16963,7 +17067,7 @@ document.addEventListener('click',e=>{
     {key:'candtable', label:'Candidates', icon:'cand', view:'candtable'},
     {key:'onboarding', label:'Onboarding', icon:'phone', view:'onboarding'},
     {key:'orderentry', label:'Order Entry', icon:'doc', view:'orderentry'},
-    {key:'rep', label:'Report Builder', icon:'chart', subs:[{view:'pivot',label:'Report Builder'}]},
+    {key:'rep', label:'Custom Reports', icon:'chart', subs:[{view:'pivot',label:'Custom Reports'}]},
     {key:'act', label:'Action Center', icon:'bell', subs:[{view:'alerts',label:'Needs attention'},{view:'highlights',label:'Performance Trends'}]},
     {key:'settings', label:'Settings', icon:'gear', settings:true}
   ];
@@ -17150,7 +17254,7 @@ document.addEventListener('click',e=>{
     const ch=last&&prev?last.count-prev.count:null;
     const next=(()=>{ let d=today(); for(let i=0;i<8;i++){ if(DUE.includes(dow(d)) && !l.some(x=>x.date===d)) return d; d=tgShift(d,1); } return null; })();
     return `<div class="section-divider">Active on assignment</div><div class="panel aoa">
-      <div class="aoa-head"><div><h3>Candidates active on assignment</h3><p>${last?`Last updated ${esc(nice(last.date))}${last.by?' by '+esc(last.by):''}`:'No numbers yet'} · updated every Monday, Wednesday and Friday</p></div>
+      <div class="aoa-head"><div><h3>Candidates active on assignment</h3><p>${last?`Last updated ${esc(nice(last.date))}${last.by?' by '+esc(last.by):''}`:'No numbers yet'} · updated every Monday, Wednesday and Friday · monthly averages, then the last 3 weeks</p></div>
         <div class="aoa-now">${last?`<b>${Number(last.count).toLocaleString()}</b>${ch==null?'':`<span class="${ch>=0?'up':'down'}">${ch>=0?'▲':'▼'} ${Math.abs(ch).toLocaleString()} since ${esc(nice(prev.date))}</span>`}`:'<b>–</b>'}</div></div>
       ${due&&!formOpen?`<div class="aoa-due"><span><b>Today’s update is due.</b> Enter the number of candidates active on assignment today.</span><button type="button" class="la-pill" data-aoa-open>Update now</button></div>`:''}
       ${adm&&formOpen?`<form class="aoa-form" data-aoa-form><label>Date<input type="date" name="d" required value="${today()}" max="${today()}"></label><label>Active on assignment<input type="number" name="n" required min="0" step="1" inputmode="numeric" placeholder="e.g. 245" autofocus></label><div class="aoa-btns"><button type="button" class="la-link" data-aoa-cancel>Cancel</button><button class="la-pill">Save</button></div><p class="aoa-note">Saving a date that already has a number replaces it.</p></form>`:''}
@@ -17158,13 +17262,28 @@ document.addEventListener('click',e=>{
       ${adm&&!formOpen&&!due?`<div class="aoa-foot"><button type="button" class="la-link" data-aoa-open>＋ Add or correct a number</button>${next?`<span>Next update due ${esc(nice(next))}</span>`:''}</div>`:''}
     </div>`;
   }
+  // monthly average for earlier months, then the last 3 weeks one by one (like the Offshore support chart)
+  function series(){
+    const l=list(); if(!l.length) return {labels:[],data:[],kinds:[]};
+    const wkStart=tgShift(weekOfDate(today()).weekStart,-14);   // the last 3 weeks (this week and the 2 before)
+    const months=new Map(), weeks=new Map();
+    l.forEach(x=>{ const n=Number(x.count);
+      if(x.date>=wkStart){ const we=weekOfDate(x.date).weekEnd; (weeks.get(we)||weeks.set(we,[]).get(we)).push(n); }
+      else { const m=x.date.slice(0,7); (months.get(m)||months.set(m,[]).get(m)).push(n); } });
+    const avg=a=>Math.round(a.reduce((s,v)=>s+v,0)/a.length);
+    const labels=[], data=[], kinds=[];
+    [...months.keys()].sort().slice(-12).forEach(m=>{ const d=new Date(m+'-01T12:00:00Z'); labels.push(d.toLocaleDateString('en-US',{month:'short',timeZone:'UTC'})+'-'+m.slice(2,4)); data.push(avg(months.get(m))); kinds.push('Monthly average'); });
+    [...weeks.keys()].sort().forEach(we=>{ labels.push('Wk '+weekOfDate(we).number); data.push(weeks.get(we).slice(-1)[0]); kinds.push('Latest number that week'); });
+    return {labels,data,kinds};
+  }
   function draw(box){
-    const l=list().slice(-40), c=box.querySelector('#aoaChart'); if(!c||!window.Chart) return;
+    const c=box.querySelector('#aoaChart'); if(!c||typeof safeChart!=='function') return;
     if(chart){ try{ chart.destroy(); }catch(e){} chart=null; }
-    chart=new Chart(c,{type:'line',data:{labels:l.map(x=>new Date(x.date+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'})),
-      datasets:[{label:'Active on assignment',data:l.map(x=>Number(x.count)),borderColor:'#007aff',backgroundColor:'rgba(0,122,255,.10)',fill:true,tension:.35,pointRadius:3.5,pointBackgroundColor:'#007aff',borderWidth:2.5}]},
-      options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},noValueLabels:true,datalabels:false},
-        scales:{x:{grid:{display:false},ticks:{color:'#8e8e93',maxRotation:0,autoSkip:true}},y:{beginAtZero:false,grid:{color:'rgba(60,60,67,.08)'},ticks:{color:'#8e8e93',precision:0}}}}});
+    const s=series();
+    chart=safeChart(c,{type:'line',data:{labels:s.labels,datasets:[{label:'Active on assignment',data:s.data,borderColor:'#f07b3f',backgroundColor:'#f07b3f',fill:false,tension:.4,pointRadius:3.5,pointHoverRadius:6,pointBackgroundColor:'#f07b3f',borderWidth:3}]},
+      options:{responsive:true,maintainAspectRatio:false,layout:{padding:{top:22,right:10}},interaction:{mode:'index',intersect:false},
+        plugins:{legend:{display:false},tooltip:{callbacks:{title:it=>it[0].label+' · '+s.kinds[it[0].dataIndex],label:it=>' '+Number(it.raw).toLocaleString()+' active on assignment'}}},
+        scales:{x:{grid:{display:false},ticks:{color:'#6e6e73',maxRotation:0,autoSkip:false}},y:{beginAtZero:false,grace:'12%',grid:{color:'rgba(60,60,67,.08)'},ticks:{color:'#6e6e73',precision:0}}}}});
   }
   function bind(box){
     box.querySelectorAll('[data-aoa-open]').forEach(b=>b.onclick=()=>{ formOpen=true; paint(box); box.querySelector('input[name=n]')?.focus(); });
@@ -17292,10 +17411,12 @@ const CandTable=(function(){
         ${!st.loading&&!rows.length?`<p class="ct-msg">${st.rows.length?'No candidates match.':'No candidate records for these dates.'}</p>`:''}
         ${rows.length>list.length?`<div class="ct-more"><button type="button" class="ct-tb" id="ctMore">Show ${Math.min(300,rows.length-list.length)} more of ${(rows.length-list.length).toLocaleString()}</button></div>`:''}
       </div>
+      <div id="manualEntries" class="ct-adj"></div>
       <p class="ct-foot">When one EID has several schedules in a week, the newest is counted and the older ones show greyed as “Duplicate”. A later upload never overwrites a cell edited by hand. Switch “Counted” off to leave a candidate out of every number.</p>
       <datalist id="ct-dl-rec">${L.rec.map(n=>`<option value="${esc(n)}">`).join('')}</datalist><datalist id="ct-dl-br">${L.br.map(n=>`<option value="${esc(n)}">`).join('')}</datalist>
     </div>`;
     bind(h);
+    try{ renderManualEntries(); }catch(e){}
     const inp=h.querySelector('[data-ct-input]'); if(inp){ inp.focus(); inp.select(); }
   }
   function addForm(L){ const t=ltToday();
