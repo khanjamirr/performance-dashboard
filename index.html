@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f2f2f7">
@@ -3604,6 +3605,58 @@ body{-webkit-tap-highlight-color:rgba(0,0,0,0)}
   html body .pp-tiles{grid-template-columns:repeat(4,1fr)!important}
   html body .pp-wrap{width:100%}
 }
+
+/* recruiter history — simple */
+.rh-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin:4px 0 14px}
+.rh-head h2{margin:0;font-size:28px;font-weight:750;letter-spacing:-.02em;color:#1c1c1e}.rh-head p{margin:2px 0 0;color:#8e8e93;font-size:13.5px}
+.rh-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.rh-card{background:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 1px 2px rgba(0,0,0,.04);border:1px solid #ececf0}
+.rh-card-h{display:flex;justify-content:space-between;gap:8px;margin-bottom:8px}.rh-card-h b{font-size:13px;color:#3c3c43}.rh-card-h span{font-size:12px;color:#8e8e93}
+.rh-goal{display:flex;align-items:baseline;gap:6px}.rh-goal strong{font-size:28px;font-weight:750;letter-spacing:-.02em;color:#1c1c1e;line-height:1}.rh-goal span{font-size:13px;color:#8e8e93}
+.rh-goal em{margin-left:auto;font-style:normal;font-weight:700;font-size:15px}
+.rh-bar{height:7px;border-radius:99px;background:#efeff4;margin:8px 0 10px;overflow:hidden}.rh-bar i{display:block;height:100%;border-radius:99px;background:currentColor}
+.rh-rates{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:#6e6e73}.rh-rates b{font-size:14px;margin-left:4px}
+.rh-g{color:#1d7a3a}.rh-a{color:#b06a00}.rh-r{color:#c0262d}.rh-n{color:#8e8e93}
+.rh-panel{margin-bottom:14px}
+.rh-ph{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}.rh-ph h3{margin:0;font-size:16px;font-weight:700}.rh-ph>span{font-size:12.5px;color:#8e8e93}
+.rh-chart{height:200px;position:relative}
+.rh-tw{overflow-x:auto}
+.rh-t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;min-width:560px}
+.rh-t th{text-align:left;font-size:11.5px;font-weight:600;color:#8e8e93;text-transform:uppercase;letter-spacing:.04em;padding:8px 10px;border-bottom:1px solid #e5e5ea}
+.rh-t td{padding:10px;border-bottom:1px solid #f0f0f4;vertical-align:middle}
+.rh-t tr:last-child td{border-bottom:0}
+.rh-t td small{display:block;font-size:11.5px;color:#8e8e93}
+.rh-sg{display:flex;align-items:center;gap:10px}.rh-sg span{color:#6e6e73}.rh-sg b{color:#1c1c1e}
+.rh-pill{font-style:normal;font-weight:700;font-size:12.5px;padding:3px 9px;border-radius:99px;background:#f2f2f7}
+.rh-pill.rh-g{background:#e8f8ec}.rh-pill.rh-a{background:#fff4e0}.rh-pill.rh-r{background:#fde7e7}
+.rh-rem{list-style:none;margin:0;padding:0}.rh-rem li{padding:8px 0;border-top:1px solid #f0f0f4;font-size:13.5px;color:#3c3c43}.rh-rem li:first-child{border-top:0}
+@media(max-width:760px){.rh-cards{grid-template-columns:1fr}.rh-head h2{font-size:24px}}
+
+/* side panel — one recruiter, simple */
+.ep-tiles2{grid-template-columns:1fr 1fr!important}
+.ep-tile.ok strong{color:#1d7a3a}.ep-tile.mid strong{color:#b06a00}.ep-tile.low strong{color:#c0262d}
+.ep-chart-s{height:170px!important}
+.ep-rem-h{margin-top:14px}
+.ep-rem-l{list-style:none;margin:0;padding:0}.ep-rem-l li{padding:7px 0;border-top:1px solid #f0f0f4;font-size:13px;color:#3c3c43}.ep-rem-l li:first-child{border-top:0}
+
+/* one Overview: the detail's own number cards repeat the summary, so they're hidden */
+html body #perfDetailWrap>.kpi-grid.mk-grid[data-section="perf.kpis"]{display:none!important}
+html body .ex-viewpick{display:none!important}
+
+/* Insights (Recruiting Intelligence) removed from the Overview */
+html body section[data-section="perf.insights"]{display:none!important}
+
+/* My Team: candidate hover card */
+html body [data-tm-cand]{cursor:help;border-radius:8px;outline:none}
+html body [data-tm-cand]:hover .lt-c-bar,html body [data-tm-cand]:focus-visible .lt-c-bar{box-shadow:0 0 0 3px rgba(0,122,255,.18)}
+.tm-tip{position:fixed;z-index:9000;display:none;background:#fff;border:1px solid rgba(60,60,67,.14);border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.16);padding:12px 14px;font-size:13px;color:#1c1c1e;max-height:min(60vh,420px);overflow:auto;-webkit-overflow-scrolling:touch}
+.tm-tip.on{display:block}
+.tm-tip-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
+.tm-tip-h b{font-size:14px}.tm-tip-h span{color:#8e8e93;font-size:12px}
+.tm-tip-r{display:grid;grid-template-columns:88px 1fr auto;gap:10px;padding:6px 0;border-top:1px solid rgba(60,60,67,.08)}
+.tm-tip-r span:first-child{font-variant-numeric:tabular-nums;color:#3a3a3c}.tm-tip-r span:last-child{color:#8e8e93;white-space:nowrap}
+.tm-tip-hd{border-top:0;color:#8e8e93;font-size:11px;text-transform:uppercase;letter-spacing:.04em;padding-top:0}
+.tm-tip-more,.tm-tip-none{color:#8e8e93;font-size:12px;margin:8px 0 0}
 </style>
 
 </head>
@@ -6772,7 +6825,7 @@ function ovxStickySetup(){
   requestAnimationFrame(ovxStickyUpdate);
 }
 /* ---- Overview → Recruiting: executive summary (default). The full detail is one switch away. ---- */
-let perfDetailOpen = false;
+let perfDetailOpen = true;   // one Overview: the summary at the top, every section below (no Summary / Detailed switch)
 // Summary / Detailed: a small sliding picker (not a switch)
 function perfViewPickHtml(){
   const ico={sum:'<rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="8" height="6" rx="2"/><rect x="13" y="14" width="8" height="6" rx="2"/>',
@@ -6782,7 +6835,6 @@ function perfViewPickHtml(){
 function execSummaryHtml(o){
   const {t, goal, prevT, multi, label, hpr, prevHpr, pend, byRec, goals, scopeDiv} = o;
   // detailed view on: only the detail shows (plus this bar to switch back)
-  if(perfDetailOpen) return `<section class="ex-wrap ex-slim"><div class="ex-slimbar"><span class="mr-eyebrow">${escapeHtml(label)}${scopeDiv?' · '+escapeHtml(Array.isArray(scopeDiv)?scopeDiv.join(', '):scopeDiv):' · All divisions'} · Detailed view</span>${perfViewPickHtml()}</div></section>`;
   const sr = t.scheduledDateOf ? t.shows/t.scheduledDateOf*100 : null, psr = prevT&&prevT.scheduledDateOf ? prevT.shows/prevT.scheduledDateOf*100 : null;
   const gp = goal>0 ? t.schedules/goal*100 : null;
   const chip=(c,p,{pts=false,good=1}={})=>{ if(multi||p==null||c==null) return ''; const d=pts?c-p:(p?(c-p)/p*100:null); if(d==null) return '';
@@ -6802,8 +6854,7 @@ function execSummaryHtml(o){
    <div class="mr-hero ex-hero">
     <div class="mr-top"><div class="mr-title"><span class="mr-eyebrow">${escapeHtml(label)}${scopeDiv?' · '+escapeHtml(Array.isArray(scopeDiv)?scopeDiv.join(', '):scopeDiv):' · All divisions'}</span>
       <h3 class="mr-headline">${fmtNum(t.schedules)} schedules${gp!=null?` · ${Math.round(gp)}% of goal`:''}</h3>
-      <p class="mr-sub">${fmtNum(t.scheduledDateOf)} interviews · ${fmtNum(t.shows)} shows · ${fmtNum(t.i9)} hires</p></div>
-      ${perfViewPickHtml()}</div>
+      <p class="mr-sub">${fmtNum(t.scheduledDateOf)} interviews · ${fmtNum(t.shows)} shows · ${fmtNum(t.i9)} hires</p></div></div>
     ${gp!=null?`<div class="ex-goal"><div class="ex-goal-bar"><i class="${band(gp)}" style="width:${Math.min(100,gp)}%"></i><u style="left:100%"></u></div><span>${fmtNum(t.schedules)} of ${fmtNum(goal)} schedule goal${goal>t.schedules?` · ${fmtNum(goal-t.schedules)} to go`:' · goal reached ✓'}</span></div>`:''}
     <div class="mr-kpis">
      ${kpi('Schedules',fmtNum(t.schedules),gp!=null?`${Math.round(gp)}% of the ${fmtNum(goal)} goal`:'no goal set',chip(t.schedules,prevT&&prevT.schedules),'rc','schedules')}
@@ -6813,12 +6864,6 @@ function execSummaryHtml(o){
     </div>
     ${notes.length?`<ul class="mr-notes">${notes.map(n=>`<li><span>${n}</span></li>`).join('')}</ul>`:''}
    </div>
-   <div class="ex-grid">
-    <section class="panel ex-trend"><div class="panel-head"><div><h3>Schedules vs goal</h3><span class="hint" id="execTrendNote">Each bar is one week · the dashed line is the goal</span></div><div class="mr-legend"><span><i class="rc"></i>Schedules</span><span><i class="goal"></i>Goal</span></div></div><div class="ex-chart"><canvas id="chartExecTrend" role="img" aria-label="Schedules vs goal by week"></canvas></div></section>
-    <section class="panel ex-people"><div class="panel-head"><div><h3>Recruiters</h3><span class="hint">% of their schedule goal${multi?' in these weeks':''} · click a name for details</span></div></div>
-     <div class="ex-two ${few?'one':''}"><div><h4 class="ex-h good">${few?'Everyone, best first':'Top 5'}</h4>${list(top,'top')}</div>${few?(under50?`<div><button type="button" class="link-btn ex-more" data-exec-go="alerts">See ${under50===1?'the 1 recruiter':'the '+under50} under 50% in Action Center →</button></div>`:''):`<div><h4 class="ex-h bad">Furthest from goal</h4>${list(low,'low')}${under50?`<button type="button" class="link-btn ex-more" data-exec-go="alerts">${under50===1?'See the 1 recruiter':'See all '+under50} under 50% in Action Center →</button>`:''}</div>`}</div></section>
-   </div>
-   <section class="panel ex-div" id="execDivisions"><div class="panel-head"><div><h3>By division</h3><span class="hint">Click a division to show only that division</span></div>${scopeDiv?'<button type="button" class="link-btn" data-exec-div="">Show all divisions</button>':''}</div><div id="execDivBody"><p class="hint">Loading…</p></div></section>
   </section>`;
 }
 async function fillExecDivisions(weeksList, ref){
@@ -8918,6 +8963,7 @@ function renderEntityDrawer(){
   const goalPct = e && e.goal ? e.schedules/e.goal*100 : null;
   const pend = weekIsFullyPending(epState.week);
   const remarks = single && mode==='recruiters' ? Remarks.forRecruiter(name) : [];
+  const simple = single && mode==='recruiters';   // one recruiter: just schedules vs goal and show rates
   const tabs = [['trend','Trend'],['weeks','Weeks'], ...(single && mode==='recruiters' ? [['remarks','Remarks'+(remarks.length?' ('+remarks.length+')':'')]] : [])];
   if(!tabs.some(t=>t[0]===epState.tab)) epState.tab='trend';
   pop.innerHTML = `<header class="ep-head">
@@ -8926,14 +8972,13 @@ function renderEntityDrawer(){
       <button type="button" class="ep-close" aria-label="Close">&times;</button></header>
     <div class="ep-weekbar"><label>Week ending <select id="epWeek">${[...weeksData].map(w=>w.weekEndDate).sort().reverse().map(d=>`<option value="${d}" ${d===epState.week?'selected':''}>Wk ${weekOfDate(d).number} · ending ${fmtDate(d)}</option>`).join('')}</select></label>${single&&mode==='recruiters'&&Remarks.canAdd()?'<button class="btn btn-primary btn-sm" id="epAddRemark">Add remark</button>':''}</div>
     ${single ? (e ? `<div class="ep-goal"><div class="ep-goal-top"><span>Schedules vs goal</span><strong>${fmtNum(e.schedules)} <small>/ ${fmtNum(e.goal)}</small></strong><em class="${goalPct<50?'bad':goalPct<80?'warn':'good'}">${goalPct==null?'–':Math.round(goalPct)+'%'}</em></div><div class="ep-bar"><i class="${goalPct<50?'bad':goalPct<80?'warn':'good'}" style="width:${Math.min(100,goalPct||0)}%"></i><b style="left:50%"></b></div></div>
-      <div class="ep-tiles">
+      ${simple?`<div class="ep-tiles ep-tiles2">${tile('Show rate', pend||!e.scheduledDateOf?'–':fmtPct(e.shows,e.scheduledDateOf), pend?'pending':fmtNum(e.shows)+' of '+fmtNum(e.scheduledDateOf)+' interviews', !pend&&e.scheduledDateOf?(e.shows/e.scheduledDateOf>=.7?'ok':e.shows/e.scheduledDateOf>=.6?'mid':'low'):'')}${tile('No-show rate', pend||!e.scheduledDateOf?'–':fmtPct(e.noShows,e.scheduledDateOf), pend?'pending':fmtNum(e.noShows)+' no-shows', !pend&&e.scheduledDateOf?(e.noShows/e.scheduledDateOf<.2?'ok':e.noShows/e.scheduledDateOf<.3?'mid':'low'):'')}</div>`:`<div class="ep-tiles">
         ${tile('Interviews', fmtNum(e.scheduledDateOf), dlt('scheduledDateOf'))}
         ${tile('Shows', fmtNum(e.shows), pend?'pending':(e.scheduledDateOf?fmtPct(e.shows,e.scheduledDateOf)+' rate':''))}
         ${tile('No shows', fmtNum(e.noShows), !pend && e.scheduledDateOf ? fmtPct(e.noShows,e.scheduledDateOf) : '')}
         ${tile('Hires', fmtNum(e.i9), dlt('i9'))}
-      </div>` : `<p class="hint ep-empty">No activity in this week.</p>`) : ''}
-    ${single&&mode==='recruiters'?sameBranchPeersHtml(week, name):''}
-    <nav class="ep-tabs" role="tablist">${tabs.map(([k,l])=>`<button type="button" role="tab" data-ep-tab="${k}" aria-selected="${epState.tab===k}">${l}</button>`).join('')}</nav>
+      </div>`}` : `<p class="hint ep-empty">No activity in this week.</p>`) : ''}
+    ${simple?'':`<nav class="ep-tabs" role="tablist">${tabs.map(([k,l])=>`<button type="button" role="tab" data-ep-tab="${k}" aria-selected="${epState.tab===k}">${l}</button>`).join('')}</nav>`}
     <div class="ep-body" id="epBody"></div>`;
   pop.querySelector('.ep-close').onclick=()=>closeEntityPopover(true);
   ['#epHistory','#epHistory2'].forEach(id=>pop.querySelector(id)?.addEventListener('click',()=>openHistoryPage(mode,name)));
@@ -8942,7 +8987,15 @@ function renderEntityDrawer(){
   pop.querySelectorAll('[data-ep-peer]').forEach(b=>b.onclick=ev=>{ ev.stopPropagation(); const wk=epState.week; epState.names=[b.dataset.epPeer]; epState.week=wk; renderEntityDrawer(); });
   pop.querySelectorAll('[data-ep-tab]').forEach(b=>b.onclick=()=>{ epState.tab=b.dataset.epTab; renderEntityDrawer(); });
   const body=pop.querySelector('#epBody'); destroyChart('entityTrend'); destroyChart('entityTrendBar');
-  if(epState.tab==='trend'){
+  if(simple){
+    const pts=weeks.map(w=>{ const x=epEntity(w,mode,name); return {w, p:x&&x.goal?Math.round(x.schedules/x.goal*100):0, s:x?x.schedules:0, g:x?x.goal:0}; });
+    body.innerHTML=`<h4>% of schedule goal · last ${weeks.length} weeks</h4><div class="ep-chart ep-chart-s"><canvas id="entityTrend"></canvas></div>
+      <div class="ep-rem-h"><h4>Remarks${remarks.length?' · '+remarks.length:''}</h4></div>
+      ${remarks.length?`<ul class="ep-rem-l">${remarks.slice().sort((a,b)=>b.week_end_date.localeCompare(a.week_end_date)).slice(0,3).map(r=>`<li><b>Wk ${weekOfDate(r.week_end_date).number}</b> · ${escapeHtml(r.author||'')} — ${escapeHtml(r.remark)}</li>`).join('')}</ul>`:'<p class="hint" style="margin:0">No remarks yet.</p>'}`;
+    charts.entityTrend=safeChart(document.getElementById('entityTrend'),{type:'bar',data:{labels:pts.map(x=>'Wk '+x.w.weekNumber),datasets:[{label:'% of goal',data:pts.map(x=>x.p),backgroundColor:pts.map(x=>x.w.weekEndDate===epState.week?(x.p>=90?'#34c759':x.p>=70?'#ffb340':'#ff5a52'):(x.p>=90?'#34c75999':x.p>=70?'#ffb34099':'#ff5a5299')),borderRadius:5,maxBarThickness:22}]},
+      options:{responsive:true,maintainAspectRatio:false,onClick:(ev,els)=>{ if(els&&els[0]){ epState.week=pts[els[0].index].w.weekEndDate; renderEntityDrawer(); } },plugins:{legend:{display:false},tooltip:{callbacks:{label:it=>` ${pts[it.dataIndex].s} of ${pts[it.dataIndex].g} schedules (${it.raw}%)`}}},
+        scales:{x:{grid:{display:false},ticks:{font:{size:10},color:'#8e8e93',maxRotation:0,autoSkip:true}},y:{beginAtZero:true,suggestedMax:110,grid:{color:'rgba(60,60,67,.07)'},border:{display:false},ticks:{font:{size:10},color:'#8e8e93',callback:v=>v+'%',maxTicksLimit:4}}}}});
+  } else if(epState.tab==='trend'){
     body.innerHTML='<h4>Weekly line trend</h4><div class="ep-chart"><canvas id="entityTrend"></canvas></div><h4>Weekly bar trend</h4><div class="ep-chart"><canvas id="entityTrendBar"></canvas></div><p class="hint" style="margin:6px 0 0;">Last '+weeks.length+' weeks.</p>';
     const labels=weeks.map(w=>'Wk '+weekOfDate(w.weekEndDate).number+' · '+fmtDate(w.weekEndDate));
     const series = single
@@ -9078,10 +9131,13 @@ async function syncTeamCandidates(){
     const weeks=weeksData.map(w=>w.weekEndDate).sort().reverse().slice(0,16);
     for(const week of weeks){
       const v=KV.get('weekly:'+week); if(!v) continue;
-      const sig=String(v.savedAt||'')+'|'+(dedupeByEmployeeNumber?'d':'r');
+      const sig=String(v.savedAt||'')+'|'+(dedupeByEmployeeNumber?'d':'r')+'|n2';
       if(have[week]===sig) continue;
       const got=await candFromWeekLists(week).catch(()=>null); if(!got) continue;
-      const rows=(got.lists.schedules||[]).filter(c=>c.date&&c.recruiter).map(c=>({d:c.date, r:c.recruiter, b:c.branch||'', e:c.eid&&c.eid!=='\u2013'?String(c.eid):'', n:(c._n!==undefined?c._n:c.name)||''}));
+      await NamePolicy.getKey().catch(()=>null);   // once, before the parallel unlocks below
+      const rows=await Promise.all((got.lists.schedules||[]).filter(c=>c.date&&c.recruiter).map(async c=>{ let n=(c._n!==undefined?c._n:c.name)||'';
+        if(NamePolicy.isTok(n)){ const v=NamePolicy.cache.get(n)||await NamePolicy.dec(n).catch(()=>null); if(v&&v!=='(can’t unlock)') n=v; }
+        return {d:c.date, r:c.recruiter, b:c.branch||'', e:c.eid&&c.eid!=='\u2013'?String(c.eid):'', n}; }));
       await Server.rpc('dash_team_cand_put',{p_week:week, p_saved_at:sig, p_rows:rows});
     }
   }finally{ teamCandBusy=false; }
@@ -9308,6 +9364,50 @@ async function renderHistoryToday(name){
       :teamOnly&&/Could not find|does not exist|schema cache/i.test(m)?`<div class="lt-empty"><strong>Team candidate names need a one-time database update.</strong><span>${Server.isAdmin()?'Run team_candidates.sql in the Supabase SQL Editor, then reload once as an admin.':'Your admin needs to finish setting this up.'}</span></div>`
       :'<p class="hint">Scheduled candidates could not be loaded ('+escapeHtml(cleanErr(e))+').</p>'); bind(); }
 }
+// ---------- Recruiter history, kept simple (same look as My Team): schedules vs goal and show rates ----------
+function renderRecruiterHistorySimple(el, name, all, rows, ranges){
+  const last=all[all.length-1], today=ltToday();
+  const div=getEffectiveRecruiterDivision(name, last?last.w.weekEndDate:null)||'Unassigned';
+  const branch=last&&last.x.branch||'–';
+  const agg=list=>{ const t={s:0,g:0,i:0,sh:0,ns:0}; list.forEach(({x})=>{ t.s+=x.schedules||0; t.g+=x.goal||0; t.i+=x.scheduledDateOf||0; t.sh+=x.shows||0; t.ns+=x.noShows||0; }); return t; };
+  const rate=(a,b)=>b>=3?Math.round(a/b*100):null;
+  const band=(p,good,ok,low)=>p==null?'n':low?(p<good?'g':p<ok?'a':'r'):(p>=good?'g':p>=ok?'a':'r');
+  const goalTile=(title,sub,list)=>{ const t=agg(list), p=t.g?Math.round(t.s/t.g*100):null, sr=rate(t.sh,t.i), nr=rate(t.ns,t.i);
+    return `<div class="rh-card"><div class="rh-card-h"><b>${title}</b><span>${sub}</span></div>
+      <div class="rh-goal"><strong>${fmtNum(t.s)}</strong><span>/ ${fmtNum(t.g)} schedules</span><em class="rh-${band(p,90,70)}">${p==null?'–':p+'%'}</em></div>
+      <div class="rh-bar"><i class="rh-${band(p,90,70)}" style="width:${Math.min(100,p||0)}%"></i></div>
+      <div class="rh-rates"><span>Show rate <b class="rh-${band(sr,70,60)}">${sr==null?'–':sr+'%'}</b></span><span>No-show rate <b class="rh-${band(nr,20,30,true)}">${nr==null?'–':nr+'%'}</b></span></div></div>`; };
+  const thisWk=all.filter(r=>r.w.weekEndDate===weekOfDate(today).weekEnd), lastWk=all.length?[all[all.length-1]]:[];
+  const cur=thisWk.length?thisWk:lastWk, curLbl=thisWk.length?'This week':'Latest week', curSub=cur.length?'Wk '+cur[0].w.weekNumber+(thisWk.length?' · so far':''):'';
+  const hit=rows.filter(r=>r.x.goal&&r.x.schedules>=r.x.goal).length;
+  const remarks=Remarks.forRecruiter(name);
+  const rowsDesc=rows.slice().reverse();
+  el.classList.remove('hp-mode-charts','hp-mode-table');
+  el.innerHTML=`<div class="rh">
+    <header class="rh-head"><div><h2>${escapeHtml(name)}</h2><p>${escapeHtml(branch)} · ${escapeHtml(div)} · active ${all.length} week${all.length===1?'':'s'}</p></div>
+      <label class="ios-pick"><span>Show</span><select id="historyRange">${Object.entries(ranges).map(([k,l])=>`<option value="${k}" ${String(historyState.range)===k?'selected':''}>${l}</option>`).join('')}</select></label></header>
+    ${rows.length?`<div class="rh-cards">${goalTile(curLbl,curSub,cur)}${goalTile('Last 4 weeks','',all.slice(-4))}${goalTile(ranges[historyState.range],`goal hit ${hit} of ${rows.length} weeks`,rows)}</div>
+    <section class="panel rh-panel"><div class="rh-ph"><h3>% of schedule goal, week by week</h3><span>green 90%+ · amber 70–89% · red under 70%</span></div><div class="rh-chart"><canvas id="historyGoal"></canvas></div></section>
+    <section class="panel rh-panel" data-section="hist.weeks"><div class="rh-ph"><h3>Week by week</h3><span>${rows.length} week${rows.length===1?'':'s'}</span></div>
+      <div class="rh-tw"><table class="rh-t" id="historyTable"><thead><tr><th>Week</th><th>Branch</th><th>Schedules / goal</th><th>Show rate</th><th>No-show rate</th></tr></thead><tbody>
+      ${rowsDesc.map(({w,x})=>{ const p=x.goal?Math.round(x.schedules/x.goal*100):null, sr=rate(x.shows||0,x.scheduledDateOf||0), nr=rate(x.noShows||0,x.scheduledDateOf||0), now=w.weekEndDate===weekOfDate(today).weekEnd;
+        return `<tr><td><b>Wk ${w.weekNumber}</b><small>${fmtDate(weekOfDate(w.weekEndDate).weekStart).replace(/, \d{4}$/,'')} – ${fmtDate(w.weekEndDate).replace(/, \d{4}$/,'')}${now?' · so far':''}</small></td><td>${escapeHtml(x.branch||'–')}</td>
+          <td><div class="rh-sg"><span><b>${fmtNum(x.schedules||0)}</b> / ${fmtNum(x.goal||0)}</span><em class="rh-pill rh-${band(p,90,70)}">${p==null?'–':p+'%'}</em></div></td>
+          <td><b class="rh-${band(sr,70,60)}">${sr==null?'–':sr+'%'}</b></td><td><b class="rh-${band(nr,20,30,true)}">${nr==null?'–':nr+'%'}</b></td></tr>`; }).join('')}</tbody></table></div></section>
+    ${remarks.length||Remarks.canAdd()?`<section class="panel rh-panel"><div class="rh-ph"><h3>Remarks</h3><span>${remarks.length}</span>${Remarks.canAdd()?'<button type="button" class="la-link" id="historyRemarks" style="margin-left:auto">+ Add a remark</button>':''}</div>
+      ${remarks.length?`<ul class="rh-rem">${remarks.slice(0,8).map(r=>`<li><b>Wk ${weekOfDate(r.week_end_date).number}</b> · ${escapeHtml(r.author||'')} — ${escapeHtml(r.remark)}</li>`).join('')}</ul>`:'<p class="hint" style="margin:0">No remarks yet.</p>'}</section>`:''}`
+    :`<div class="panel"><p class="hint">No activity for ${escapeHtml(name)} in ${escapeHtml(ranges[historyState.range].toLowerCase())}.</p></div>`}
+  </div>`;
+  el.insertAdjacentHTML('beforeend','<section class="panel hp-panel rh-panel" data-section="hist.today" id="historyToday"></section>'); renderHistoryToday(name);
+  { const tb=document.getElementById('topBack'); tb.querySelector('span').textContent='Back to '+(VIEW_META[historyState.from]||VIEW_META.performance).title; tb.classList.remove('hidden'); tb.onclick=()=>leaveHistoryPage(false); document.body.classList.add('on-history'); }
+  el.querySelector('#historyRange').onchange=e=>{ historyState.range=e.target.value; renderHistoryView(); };
+  el.querySelector('#historyRemarks')?.addEventListener('click',()=>openRemarksModal(name, last?last.w.weekEndDate:defaultWeekEnd()));
+  if(!rows.length) return;
+  const pct=rows.map(r=>r.x.goal?Math.round(r.x.schedules/r.x.goal*100):0);
+  charts.historyGoal=safeChart(document.getElementById('historyGoal'),{type:'bar',data:{labels:rows.map(r=>'Wk '+r.w.weekNumber),datasets:[{label:'% of goal',data:pct,backgroundColor:pct.map(p=>p>=90?'#34c759':p>=70?'#ffb340':'#ff5a52'),borderRadius:5,maxBarThickness:26}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{noValueLabels:rows.length>14,legend:{display:false},tooltip:{callbacks:{title:it=>rows[it[0].dataIndex]?'Wk '+rows[it[0].dataIndex].w.weekNumber+' · '+fmtDate(rows[it[0].dataIndex].w.weekEndDate):'',label:it=>{ const x=rows[it.dataIndex].x; return ` ${x.schedules||0} of ${x.goal||0} schedules (${it.raw}%)`; }}}},
+      scales:{x:{grid:{display:false},ticks:{color:'#8e8e93',maxRotation:0,autoSkip:true}},y:{beginAtZero:true,suggestedMax:120,grid:{color:'rgba(60,60,67,.07)'},border:{display:false},ticks:{color:'#8e8e93',callback:v=>v+'%',maxTicksLimit:5}}}}});
+}
 function renderHistoryView(){
   const el=document.getElementById('view-history'); if(!el) return;
   const {mode, name}=historyState;
@@ -9316,6 +9416,7 @@ function renderHistoryView(){
   const all=historyRows(mode, name);
   const ranges={all:'All weeks', 52:'Last 52 weeks', 26:'Last 26 weeks', 13:'Last 13 weeks', 6:'Last 6 weeks'};
   const rows = historyState.range==='all' ? all : all.slice(-Number(historyState.range));
+  if(mode==='recruiters') return renderRecruiterHistorySimple(el, name, all, rows, ranges);
   const sum=k=>rows.reduce((s,r)=>s+(r.x[k]||0),0);
   const T={schedules:sum('schedules'), scheduledDateOf:sum('scheduledDateOf'), shows:sum('shows'), noShows:sum('noShows'), i9:sum('i9'), placed:sum('placed'), goal:sum('goal')};
   const hit=rows.filter(r=>r.x.goal && r.x.schedules>=r.x.goal).length, low=rows.filter(r=>r.x.goal && r.x.schedules<r.x.goal*0.5).length;
@@ -10911,7 +11012,7 @@ async function afterLogin(boot, lightReady){
       const lv=Server.can('onboarding')?((()=>{ try{ return JSON.parse(sessionStorage.getItem(NAV_KEY())||'{}').view; }catch(e){ return null; } })()==='orderentry'&&Server.can('orderentry')?'orderentry':'onboarding'):'orderentry';
       currentView=lv;
       applyPermissions(); currentView=lv;
-      document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server.';
+      document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 16 Dec 2026';
       refreshUI();
     }catch(e){ console.error(e); showToast('Could not load: '+cleanErr(e)); }
     finally{ setLoading(null); }
@@ -10938,7 +11039,7 @@ async function afterLogin(boot, lightReady){
     deleteSourceFilesAfterImport = lsGet('ipd_delete_sources')!=='0';
     if(!(await restoreNav())) applyDefaultView();
     applyPermissions(); renderDefaultViewPref();
-    document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server.';
+    document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 16 Dec 2026';
     refreshUI();
     setLoading(null);
     if(boot) Server.startPollingFrom(Server.since); else await Server.startPolling();
@@ -14283,6 +14384,61 @@ function bindIosDateCtl(host, onChange){
  host.querySelectorAll('[data-iosd-step]').forEach(b=>b.onclick=()=>onChange({step:+b.dataset.iosdStep}));
  host.querySelector('[data-iosd-today]')?.addEventListener('click',()=>onChange({today:true}));
 }
+
+// ---------- My Team: hover a member's bar → the candidates behind their schedules (EID + name) ----------
+// Only for people allowed to see names: Candidates access, admins, or the "Team candidate names" right.
+function tmCanHover(){ return !!Server.user && (Server.isAdmin() || canSeeCandidates() || Server.can('master') || hasRight('grant.team_names')); }
+const tmCandCache = new Map();
+async function tmCandRows(g,from,to){
+  const key=from+'|'+to+'|'+(g.name||'')+'|'+(Server.user&&Server.user.id);
+  if(tmCandCache.has(key)) return tmCandCache.get(key);
+  const job=(async()=>{
+    let rows=[];
+    try{ rows=(await Server.rpc('dash_team_candidates',{p_from:from,p_to:to}))||[]; }catch(e){ rows=[]; }
+    if(!rows.length && canSeeCandidates()){ // full access: read the uploaded week files directly
+      for(let d=from; d<=to; d=tgShift(d,1)){ try{ rows.push(...(await scheduledRowsOn(d)).map(c=>({...c,date:c.date||d}))); }catch(e){} }
+    }
+    rows=rows.map(c=>({...c, date:String(c.date||c.day||'').slice(0,10)})).filter(c=>c.date&&tgActive(g,c.recruiter,c.date));
+    const keyOk=Server.isAdmin()||Server.can('candidates')||Server.can('master')||Server.can('upload');
+    if(keyOk && rows.some(c=>NamePolicy.isTok(c._n!==undefined?c._n:c.name))) await NamePolicy.getKey().catch(()=>null);
+    for(const c of rows){ const raw=c._n!==undefined?c._n:c.name; let n=raw;
+      if(NamePolicy.isTok(raw)) n=NamePolicy.cache.get(raw)||(keyOk?await NamePolicy.dec(raw).catch(()=>null):null)||'Name locked';
+      else if(NamePolicy.isHash(raw)) n='Name not saved';
+      c.full=n||''; }
+    return rows;
+  })();
+  tmCandCache.set(key,job); job.catch(()=>tmCandCache.delete(key));
+  return job;
+}
+function tmBindCandHover(host,g,p,today){
+  const to=p.to<today?p.to:today; if(to<p.from) return;
+  let tip=document.getElementById('tmCandTip');
+  if(!tip){ tip=document.createElement('div'); tip.id='tmCandTip'; tip.className='tm-tip'; tip.setAttribute('role','tooltip'); document.body.appendChild(tip);
+    tip.addEventListener('mouseenter',()=>clearTimeout(tip._t)); tip.addEventListener('mouseleave',()=>{ tip._t=setTimeout(()=>tip.classList.remove('on'),150); }); }
+  const place=el=>{ const r=el.getBoundingClientRect(), w=Math.min(360,window.innerWidth-16); tip.style.width=w+'px';
+    let x=Math.max(8,Math.min(r.left,window.innerWidth-w-8)); tip.style.left=x+'px';
+    const h=tip.offsetHeight||200, below=r.bottom+8+h<window.innerHeight; tip.style.top=(below?r.bottom+6:Math.max(8,r.top-h-6))+'px'; };
+  const fmtD=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'});
+  const show=async el=>{ clearTimeout(tip._t); const who=el.dataset.tmCand; tip._for=el;
+    tip.innerHTML=`<div class="tm-tip-h"><b>${escapeHtml(who)}</b><span>Loading…</span></div>`; tip.classList.add('on'); place(el);
+    const all=await tmCandRows(g,p.from,to); if(tip._for!==el) return;
+    const list=all.filter(c=>c.recruiter===who).sort((a,b)=>b.date.localeCompare(a.date)||String(a.full||'').localeCompare(String(b.full||'')));
+    const max=60;
+    tip.innerHTML=`<div class="tm-tip-h"><b>${escapeHtml(who)}</b><span>${list.length} schedule${list.length===1?'':'s'} · ${escapeHtml(ltMinLabel(ltState.mMode||'week',p))}</span></div>`+
+      (list.length?`<div class="tm-tip-l"><div class="tm-tip-r tm-tip-hd"><span>EID</span><span>Name</span><span>Created</span></div>${list.slice(0,max).map(c=>`<div class="tm-tip-r"><span>${escapeHtml(c.eid||'–')}</span><span>${escapeHtml(c.full||'–')}</span><span>${fmtD(c.date)}</span></div>`).join('')}</div>${list.length>max?`<div class="tm-tip-more">+${list.length-max} more · open their full history for everything</div>`:''}`
+        :`<p class="tm-tip-none">No candidate names for these dates yet — they appear once the schedules file is uploaded.</p>`);
+    place(el); };
+  const hide=()=>{ tip._t=setTimeout(()=>{ tip.classList.remove('on'); tip._for=null; },150); };
+  host.querySelectorAll('[data-tm-cand]').forEach(el=>{
+    el.addEventListener('mouseenter',()=>show(el)); el.addEventListener('mouseleave',hide);
+    el.addEventListener('focus',()=>show(el)); el.addEventListener('blur',hide);
+    el.addEventListener('click',e=>{ if(tip.classList.contains('on')&&tip._for===el){ tip.classList.remove('on'); tip._for=null; } else show(el); });
+  });
+  if(!document.body._tmTipOut){ document.body._tmTipOut=1; document.addEventListener('click',e=>{ const t=document.getElementById('tmCandTip'); if(t&&!e.target.closest('#tmCandTip,[data-tm-cand]')) t.classList.remove('on'); });
+    window.addEventListener('scroll',()=>document.getElementById('tmCandTip')?.classList.remove('on'),{passive:true,capture:true}); }
+  // warm the cache so the first hover is instant
+  tmCandRows(g,p.from,to).catch(()=>{});
+}
 function ltRenderMinimal(host,a,today,owner){
  const {mode,p}=ltMinPeriod(), g=ltGroup(a), isOwn=String(a.owner_id)===owner;
  const leader=ltState.users?.find(u=>String(u.id)===String(a.owner_id))?.name||(isOwn?Server.user.name:((ltLeads.teams||[]).find(t=>t.id===String(a.owner_id))||{}).lead||a.recruiter_name);
@@ -14316,12 +14472,13 @@ function ltRenderMinimal(host,a,today,owner){
   <section class="tm-list">
    <div class="tm-lh"><span>Recruiter</span><span>Schedules / target</span><span>Show</span><span>No-show</span></div>
    ${rows.map(r=>`<div class="tm-row st-${r.st}"><div class="tm-who"><b><button type="button" class="tm-name" data-tm-hist="${escapeHtml(r.name)}" title="Open ${escapeHtml(r.name)}’s full history">${escapeHtml(r.name)}</button>${r.you?' <small>(lead)</small>':''}</b><span class="lt-c-pill">${lbl[r.st]}</span></div>
-     <div class="tm-prog"><div class="lt-c-bar"><i style="width:${Math.min(100,r.reach||0)}%"></i></div><span><b>${r.s}</b> / ${r.target}${r.reach!=null?' · '+f(r.reach):''}${r.note?' · '+escapeHtml(r.note):''}</span></div>
+     <div class="tm-prog"${tmCanHover()?` data-tm-cand="${escapeHtml(r.name)}" tabindex="0"`:''}><div class="lt-c-bar"><i style="width:${Math.min(100,r.reach||0)}%"></i></div><span><b>${r.s}</b> / ${r.target}${r.reach!=null?' · '+f(r.reach):''}${r.note?' · '+escapeHtml(r.note):''}</span></div>
      <div class="tm-rate ${rateCls(r.show,v=>v>=70)}">${f(r.show)}</div><div class="tm-rate ${rateCls(r.ns,v=>v<20)}">${f(r.ns)}</div></div>`).join('')||'<p class="tm-empty">No one is on this team for these dates.</p>'}
   </section>
   <p class="tm-foot">Targets are interview schedules: each recruiter’s weekly goal ÷ 5 for every working day on the team${going?', counted up to today':''}. Show rate = shows ÷ interviews · No-show rate = no-shows ÷ interviews.</p>
  </div>`;
  ltBindTeamPicker(host);
+ if(tmCanHover()) tmBindCandHover(host,g,p,today);
  host.querySelector('#ltBackLeads')?.addEventListener('click',()=>document.querySelector('#navList button[data-view="leads"]')?.click());
  bindIosDateCtl(host,c=>{ const m=ltState.mMode||'week';
   if(c.mode){ ltState.mMode=c.mode; ltState.mAnchor=ltState.mAnchor||today; }
