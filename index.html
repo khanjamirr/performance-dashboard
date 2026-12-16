@@ -3318,6 +3318,95 @@ html body #laSelf,html body #laSelf option{text-align:left!important;text-align-
 
 .dv-card{padding:12px 14px 10px;gap:6px}.dv-goal strong{font-size:24px}.dv-card dl div{padding:5px 0}.dv-card dd{font-size:14px}.dv-card footer{padding:6px 9px}
 .dv-panel .panel-head .hint{display:block}
+
+/* candidates page: switches + row editing */
+.ct-prefs{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:10px;margin:0 0 10px}
+.ct-prefs .ct-dedupe{margin:0}
+.ct-acts-td{white-space:nowrap;text-align:right}
+.ct-rowedit{border:0;background:#eef4ff;color:#007aff;font-weight:600;font-size:12.5px;height:28px;padding:0 10px;border-radius:8px;cursor:pointer}
+.ct-rowedit:hover{background:#007aff;color:#fff}
+.ct-t tbody tr:hover .ct-cell:not([disabled]){box-shadow:inset 0 -1px 0 #c7d7f5}
+.ct-cell:not([disabled]):hover{background:#f2f7ff;cursor:text}
+.modal-overlay.ct-rf-ov{z-index:10050;display:flex;align-items:center;justify-content:center}
+.ct-rf{background:#fff;border-radius:18px;width:min(720px,94vw);max-height:90vh;overflow:auto;box-shadow:0 24px 60px rgba(0,0,0,.25)}
+.ct-rf header{display:flex;justify-content:space-between;align-items:flex-start;padding:18px 22px 6px}
+.ct-rf h3{margin:0;font-size:20px;font-weight:700}.ct-rf header p{margin:3px 0 0;font-size:12.5px;color:#8e8e93}
+.ct-rf-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;padding:10px 22px}
+.ct-rf-grid label{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:600;color:#6e6e73}
+.ct-rf-grid input,.ct-rf-grid select,.ct-rf-grid textarea{height:38px;border:1px solid #d1d1d6;border-radius:10px;padding:0 12px;font:inherit;font-size:14px;font-weight:400;color:#1c1c1e;background:#fff}
+.ct-rf-grid textarea{height:auto;padding:8px 12px;resize:vertical}
+.ct-rf-grid input:focus,.ct-rf-grid select:focus,.ct-rf-grid textarea:focus{outline:0;border-color:#007aff;box-shadow:0 0 0 3px rgba(0,122,255,.15)}
+.ct-rf-wide{grid-column:1/-1}
+.ct-rf-note{margin:0;padding:0 22px;font-size:12.5px;color:#8e8e93}
+.ct-rf footer{display:flex;align-items:center;gap:10px;padding:14px 22px 18px}
+.ct-rf-msg{flex:1;color:#d70015;font-size:13px}
+@media(max-width:640px){.ct-rf-grid{grid-template-columns:1fr}}
+
+/* recap: two cards */
+html body #weeklyInsights.narrative-brief,html body .narrative-brief{max-width:none!important}
+.rc-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:4px}
+@media(max-width:900px){.rc-grid{grid-template-columns:1fr}}
+.rc-card{border:1px solid #e5e5ea;border-radius:14px;padding:14px 18px;background:#fff;margin:0!important}
+.rc-card h3{display:flex;align-items:center;gap:8px;margin:0 0 8px!important;font-size:15px!important;font-weight:700;color:#1c1c1e}
+.rc-card h3 i{width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;font-weight:800;color:#fff}
+.rc-card h3 b{margin-left:auto;font-size:12px;font-weight:700;border-radius:99px;padding:2px 9px}
+.rcp-good{border-top:3px solid #34c759}.rcp-good h3 i{background:#34c759}.rcp-good h3 b{background:#e8f8ec;color:#1d7a3a}
+.rcp-att{border-top:3px solid #ff9f0a}.rcp-att h3 i{background:#ff9f0a}.rcp-att h3 b{background:#fff4e0;color:#9a5b00}
+.rc-card ul{margin:0;padding:0;list-style:none}
+.rc-card li{position:relative;padding:8px 0 8px 16px;border-top:1px solid #f0f0f4;font-size:13.5px;line-height:1.5;color:#3c3c43}
+.rc-card li:first-child{border-top:0}
+.rc-card li::before{content:'';position:absolute;left:2px;top:15px;width:6px;height:6px;border-radius:50%;background:#c7c7cc}
+.rcp-good li::before{background:#34c759}.rcp-att li::before{background:#ff9f0a}
+.rc-none{margin:4px 0;color:#8e8e93;font-size:13.5px}
+.narrative-heading{margin-bottom:14px!important;padding-bottom:10px!important}
+html body .narrative-note{margin-top:12px!important;font-size:11.5px!important;color:#aeaeb2!important;max-width:none!important}
+/* snapshot tables: fixed, even columns */
+html body table.snap-tbl{table-layout:fixed;border:1px solid #dcdce1;border-radius:12px;border-collapse:separate!important;border-spacing:0}
+html body table.snap-tbl th{background:#f8f9fb;text-align:center!important;padding:10px 8px!important;border-bottom:1px solid #e8e8ed!important}
+html body table.snap-tbl th:first-child{text-align:left!important;width:36%;padding-left:14px!important;border-top-left-radius:11px}
+html body table.snap-tbl th:last-child{border-top-right-radius:11px}
+html body table.snap-tbl td{text-align:center;border-bottom:1px solid #efeff4!important;border-left:1px solid #f0f0f4}
+html body table.snap-tbl td:first-child{text-align:left;border-left:0;padding-left:14px!important;white-space:normal!important}
+html body table.snap-tbl tbody tr:last-child td{border-bottom:0!important}
+html body table.snap-tbl td:first-child{display:grid;grid-template-columns:26px 1fr;align-items:center;column-gap:4px}
+html body table.snap-tbl td:first-child .snap-rank{grid-row:1/3;margin:0!important}
+html body table.snap-tbl td:first-child b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body table.snap-tbl td:first-child small{grid-column:2}
+/* Division Detail and Previous 6 Weeks: same grid style as the Recruiter Detail table */
+html body table[id$="Division_table"],html body table[id^="chartDivision_"][id$="_table"],html body #prevSixWeeksTable{width:100%!important;table-layout:fixed;border:1px solid #dcdce1!important;border-radius:12px;border-collapse:separate!important;border-spacing:0!important;font-size:14px}
+html body table[id$="Division_table"] th,html body table[id^="chartDivision_"][id$="_table"] th,html body #prevSixWeeksTable th{background:#f8f9fb!important;color:#6e6e73!important;font-size:11px!important;font-weight:600!important;text-transform:uppercase;letter-spacing:.04em;text-align:center!important;padding:11px 8px!important;border-bottom:1px solid #e8e8ed!important;border-right:1px solid #e8e8ed!important}
+html body table[id$="Division_table"] td,html body table[id^="chartDivision_"][id$="_table"] td,html body #prevSixWeeksTable td{text-align:center!important;padding:12px 8px!important;border-bottom:1px solid #efeff4!important;border-right:1px solid #efeff4!important;font-variant-numeric:tabular-nums;background:none}
+html body table[id$="Division_table"] tr>:first-child,html body table[id^="chartDivision_"][id$="_table"] tr>:first-child,html body #prevSixWeeksTable tr>:first-child{text-align:left!important;padding-left:14px!important;font-weight:600;color:#1c1c1e}
+html body table[id$="Division_table"] tr>:last-child,html body table[id^="chartDivision_"][id$="_table"] tr>:last-child,html body #prevSixWeeksTable tr>:last-child{border-right:0!important}
+html body table[id$="Division_table"] thead tr>:first-child,html body table[id^="chartDivision_"][id$="_table"] thead tr>:first-child,html body #prevSixWeeksTable thead tr>:first-child{border-top-left-radius:11px}
+html body table[id$="Division_table"] thead tr>:last-child,html body table[id^="chartDivision_"][id$="_table"] thead tr>:last-child,html body #prevSixWeeksTable thead tr>:last-child{border-top-right-radius:11px}
+html body table[id$="Division_table"] tfoot td,html body table[id^="chartDivision_"][id$="_table"] tfoot td,html body table[id$="Division_table"] tr.total-row td{background:#f4f6fa!important;font-weight:700;border-bottom:0!important}
+html body table[id$="Division_table"] .pill,html body table[id^="chartDivision_"][id$="_table"] .pill,html body #prevSixWeeksTable .pill{display:inline-block;min-width:56px;padding:4px 10px;border-radius:99px;font-size:12.5px;font-weight:700;border:0}
+html body table[id$="Division_table"] .pill.good,html body table[id^="chartDivision_"][id$="_table"] .pill.good,html body #prevSixWeeksTable .pill.good{background:#e6f0ff;color:#0a58ca}
+html body table[id$="Division_table"] .pill.warn,html body table[id^="chartDivision_"][id$="_table"] .pill.warn,html body #prevSixWeeksTable .pill.warn{background:#fff3df;color:#9a5b00}
+html body table[id$="Division_table"] .pill.bad,html body table[id^="chartDivision_"][id$="_table"] .pill.bad,html body #prevSixWeeksTable .pill.bad{background:#fde7e7;color:#c0262d}
+html body #prevSixWeeksTable tbody tr{cursor:pointer}html body #prevSixWeeksTable tbody tr:hover td{background:#f6f9ff}
+
+/* trend charts scroll inside their card */
+.tx-grid>*,.tx .tx-card{min-width:0}
+.tx .explorer-scroll{overflow-x:auto;overflow-y:hidden;max-width:100%;scrollbar-width:thin;padding-bottom:4px}
+.tx .explorer-canvas{position:relative;min-width:100%}
+
+/* fixes: snapshot first column as a normal cell, recap items plain */
+html body table.snap-tbl td:first-child{display:table-cell!important;position:relative;padding-left:44px!important}
+html body table.snap-tbl td:first-child .snap-rank{position:absolute;left:12px;top:50%;transform:translateY(-50%)}
+html body table.snap-tbl td:first-child b{display:block!important}
+html body table.snap-tbl th{white-space:normal!important;line-height:1.25}
+html body table.snap-tbl th:first-child{width:34%}
+html body table.snap-tbl td small{white-space:nowrap;font-size:11.5px}
+html body table.snap-tbl td{vertical-align:middle!important;height:56px}
+html body .rc-card li{background:none!important;border:0!important;border-top:1px solid #f0f0f4!important;border-radius:0!important;margin:0!important;color:#3c3c43!important;box-shadow:none!important;padding:8px 0 8px 16px!important}
+html body .rc-card li:first-child{border-top:0!important}
+html body .rc-card h3{color:#1c1c1e!important}
+
+/* Team Total stays at the bottom of the screen while scrolling the detail tables */
+html body table.pt-v2 tbody tr:last-child td{position:sticky!important;bottom:0;z-index:3;background:#f4f6fa!important;box-shadow:0 -1px 0 #dcdce1,0 -6px 12px -8px rgba(0,0,0,.18)}
+html body table.pt-v2 tbody tr:last-child td:first-child{z-index:4}
 </style>
 
 </head>
@@ -3959,7 +4048,7 @@ function resolveWeekRecord(stored){
 // ---------- Candidate-name privacy ----------
 // Uploads keep only the columns the dashboard calculates with, and candidate names are stored as
 // encrypted tokens ("enc1:…"). Everyone sees the Employee Number (EID) wherever a name used to be.
-// Admins can turn on "Show candidate names" (Settings → My account) to see decrypted names.
+// Admins can turn on "Show candidate names" (on the Candidates page) to see decrypted names.
 const NamePolicy={
   key:null, keyTried:false, cache:new Map(), pending:false,
   isTok(s){ return typeof s==='string' && s.startsWith('enc1:'); },
@@ -6634,8 +6723,17 @@ async function renderWeeklyView(){
           hpr:dh==null?'<span class="delta flat">'+(isMultiWeekMode?'Per recruiter per week':'No prior week')+'</span>':'<span class="delta '+(dh>=0?'up':'down')+'">'+(dh>=0?'+':'−')+Math.abs(dh).toFixed(1)+' per recruiter vs prior week</span>'}});
     })()}</div>
 
-    <section data-section="perf.trends"><div class="section-divider">Trends</div>
-    ${trendExplorerHtml()}</section>
+    <section data-section="perf.insights"><div class="section-divider">Insights</div>
+
+    <div class="panel">
+      <div class="panel-head"><h3>Recruiting Intelligence</h3><div style="display:flex;align-items:center;gap:10px;"><span class="hint">${isMultiWeekMode?'Auto-generated insights across '+(isAllWeeks?'all weeks':'the selected weeks'):'Auto-generated insights for this week'}</span><button class="btn btn-secondary btn-sm" data-copy-list="weeklyInsights" title="Copy this performance recap to clipboard">&#128203; Copy recap</button></div></div>
+      <div class="insight-list" id="weeklyInsights"></div>
+    </div></section>
+
+    <section data-section="perf.divisions"><div class="section-divider">Divisions</div>
+    ${divisionChartsHtml('chartWeeklyDivision', (universalDivision ? 'Viewing '+universalDivision+' \u2014 ' : '')+(isMultiWeekMode ? weekLabel+'. Click a division to filter this page.' : weekLabel+'. Click a division to filter this page.'))}
+    ${divisionDetailTableHtml('chartWeeklyDivision')}</section>
+
     <section data-section="perf.leaderboards"><div class="section-divider">Leaderboards</div>
     <div class="row-2col">
       <div class="panel">
@@ -6648,21 +6746,13 @@ async function renderWeeklyView(){
       </div>
     </div></section>
 
-    <section data-section="perf.divisions"><div class="section-divider">Divisions</div>
-    ${divisionChartsHtml('chartWeeklyDivision', (universalDivision ? 'Viewing '+universalDivision+' \u2014 ' : '')+(isMultiWeekMode ? weekLabel+'. Click a division to filter this page.' : weekLabel+'. Click a division to filter this page.'))}
-    ${divisionDetailTableHtml('chartWeeklyDivision')}</section>
+    <section data-section="perf.trends"><div class="section-divider">Trends</div>
+    ${trendExplorerHtml()}</section>
 
     <section data-section="perf.history"><div class="section-divider">Historical Reference</div>
     <div class="panel">
-      <div class="panel-head"><h3>Previous 6 Weeks</h3><div style="display:flex;align-items:center;gap:10px;"><span class="hint">Click a row (or several) to combine them into the charts above</span><button class="btn btn-secondary btn-sm" id="copyPrevWeeksBtn">&#128203; Copy</button></div></div>
+      <div class="panel-head"><h3>Previous 6 Weeks</h3><div style="display:flex;align-items:center;gap:10px;"><span class="hint">Click a row (or several) to show those weeks on this page</span><button class="btn btn-secondary btn-sm" id="copyPrevWeeksBtn">&#128203; Copy</button></div></div>
       <table id="prevSixWeeksTable"></table>
-    </div></section>
-
-    <section data-section="perf.insights"><div class="section-divider">Insights</div>
-
-    <div class="panel">
-      <div class="panel-head"><h3>Recruiting Intelligence</h3><div style="display:flex;align-items:center;gap:10px;"><span class="hint">${isMultiWeekMode?'Auto-generated insights across '+(isAllWeeks?'all weeks':'the selected weeks'):'Auto-generated insights for this week'}</span><button class="btn btn-secondary btn-sm" data-copy-list="weeklyInsights" title="Copy this performance recap to clipboard">&#128203; Copy recap</button></div></div>
-      <div class="insight-list" id="weeklyInsights"></div>
     </div></section>
     </div>
   `;
@@ -6699,8 +6789,8 @@ async function renderWeeklyView(){
   // otherwise the 6 weeks up to the selected week
   { const sorted=[...weeksData].sort((a,b)=>a.weekEndDate.localeCompare(b.weekEndDate));
     const tw=isMultiWeekMode ? [...weeksForAggregate].sort((a,b)=>a.weekEndDate.localeCompare(b.weekEndDate))
-      : sorted.filter(w=>w.weekEndDate<=week.weekEndDate).slice(-6);
-    trendScope = isAllWeeks ? `All ${tw.length} weeks` : isMultiWeekMode ? `${tw.length} selected week${tw.length===1?'':'s'}` : `${tw.length} weeks up to Week ${week.weekNumber}`;
+      : sorted.filter(w=>w.weekEndDate<=week.weekEndDate);
+    trendScope = isAllWeeks ? `All ${tw.length} weeks` : isMultiWeekMode ? `${tw.length} selected week${tw.length===1?'':'s'}` : `Every week up to Week ${week.weekNumber} · scroll left for earlier`;
     const n=document.getElementById('trendScopeNote'); if(n) n.textContent=trendScope;
     renderTrendExplorer(tw.map(w=>scopeWeekToDivision(w,universalDivision))); }
 
@@ -6793,8 +6883,8 @@ function drawPrevSixWeeksTable(){
         <td>${fmtDate(w.weekEndDate)}</td>
         <td>${fmtNum(t.schedules)}</td>
         <td>${fmtNum(t.scheduledDateOf)}</td>
-        <td><span class="pill good">${fmtNum(t.shows)}</span></td>
-        <td><span class="pill bad">${fmtNum(t.noShows)}</span></td>
+        <td>${fmtNum(t.shows)}</td>
+        <td>${fmtNum(t.noShows)}</td>
         <td>${fmtNum(t.i9)}</td>
         <td>${showRateCellHtml(t.shows, t.scheduledDateOf, w.weekEndDate)}</td>
       </tr>`;
@@ -7360,7 +7450,7 @@ function trendExplorerHtml(){
  const seg=['days','weeks','months','quarters'].map(u=>`<button type="button" role="tab" data-trend-unit="${u}" class="${u===trendGranularity?'on':''}" aria-selected="${u===trendGranularity}">${u[0].toUpperCase()+u.slice(1)}</button>`).join('');
  return '<div class="trend-explorer tx" data-export-exclude><div class="tx-bar"><div class="ios-seg" role="tablist" aria-label="Show by">'+seg+'</div><span class="tx-note"><b id="trendScopeNote">'+escapeHtml(trendScope)+'</b> · division filter applied</span></div>'
   +'<div class="tx-grid">'+explorerPanel('Show rate','explorerShowRate','Interviews that showed up · target 70%+')+explorerPanel('Hires per recruiter','explorerHires','Hires ÷ recruiters · target 15 a week')+'</div>'
-  +explorerPanel('Schedules and shows','explorerActivity','How many were scheduled, and how many of those showed up',true)+'</div>';
+  +explorerPanel('Schedules and shows','explorerActivity','Light bar: schedules · dark bar inside: how many showed up',true)+'</div>';
 }
 function explorerPanel(title,id,sub,wide){return `<div class="panel tx-card${wide?' wide':''}"><div class="tx-head"><div><h3>${title}</h3><span>${sub||''}</span></div><div class="tx-stat" id="${id}_stat"></div></div><div class="explorer-scroll"><div class="explorer-canvas"><canvas id="${id}"></canvas></div></div><div class="tx-legend" id="${id}_legend"></div></div>`;}
 function trendBuckets(weeks,unit){
@@ -7384,16 +7474,21 @@ function renderTrendExplorer(weeks){
  const today=ltToday();
  // number on the newest point only, in the line's colour
  const lastLabel={id:'txLast',afterDatasetsDraw(ch){ const o={fmt:ch.canvas._txFmt}; if(!o.fmt) return; const {ctx}=ch;
+   ctx.save(); ctx.font='600 10.5px -apple-system,BlinkMacSystemFont,Inter,sans-serif'; ctx.textAlign='center'; ctx.textBaseline='bottom';
+   ch.data.datasets.forEach((ds,di)=>{ if(ds.txTarget||!ch.isDatasetVisible(di)) return; const meta=ch.getDatasetMeta(di); let last=ds.data.length-1; while(last>=0&&ds.data[last]==null) last--;
+     ds.data.forEach((v,k)=>{ if(v==null||k===last||ds.txSkipSmall) return; const e=meta.data[k]; if(!e) return; ctx.fillStyle=ds.txColor?ds.txColor:'#8e8e93'; ctx.fillText(o.fmt(v), e.x, e.y-6); }); });
+   ctx.restore();
    ch.data.datasets.forEach((ds,di)=>{ if(ds.txTarget||!ch.isDatasetVisible(di)) return; const meta=ch.getDatasetMeta(di); let i=ds.data.length-1; while(i>=0&&ds.data[i]==null) i--; if(i<0) return; const el=meta.data[i]; if(!el) return;
      const v=ds.data[i], txt=o.fmt(v); ctx.save(); ctx.font='700 12px -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,sans-serif'; const w=ctx.measureText(txt).width+12, x=Math.min(el.x, ch.chartArea.right-w/2), y=(meta.type==='bar'?el.y:el.y)-16;
      ctx.fillStyle=ds.txColor||ds.borderColor; ctx.beginPath(); if(ctx.roundRect) ctx.roundRect(x-w/2,y-10,w,20,10); else ctx.rect(x-w/2,y-10,w,20); ctx.fill(); ctx.fillStyle='#fff'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(txt,x,y); ctx.restore(); }); }};
  // the target line's name, at its right end
  const targetTag={id:'txTarget',afterDatasetsDraw(ch){ const {ctx}=ch; ch.data.datasets.forEach((ds,di)=>{ if(!ds.txTarget) return; const meta=ch.getDatasetMeta(di), el=meta.data[0]; if(!el) return;
-   ctx.save(); ctx.font='600 11px -apple-system,BlinkMacSystemFont,Inter,sans-serif'; ctx.fillStyle='#8e6a2c'; ctx.textAlign='left'; ctx.textBaseline='bottom'; ctx.fillText(ds.label, ch.chartArea.left+6, el.y-4); ctx.restore(); }); }};
+   ctx.save(); ctx.font='600 11px -apple-system,BlinkMacSystemFont,Inter,sans-serif'; ctx.fillStyle='#8e6a2c'; ctx.textAlign='right'; ctx.textBaseline='bottom'; const lastEl=meta.data[meta.data.length-1]||el; ctx.fillText(ds.label, ch.chartArea.right-58, lastEl.y-5); ctx.restore(); }); }};
  const grad=(hex)=>c=>{ const ch=c.chart, a=ch.chartArea; if(!a) return hex+'22'; const g=ch.ctx.createLinearGradient(0,a.top,0,a.bottom); g.addColorStop(0,hex+'40'); g.addColorStop(1,hex+'03'); return g; };
  const draw=()=>{
    host.querySelectorAll('[data-trend-unit]').forEach(b=>{ const on=b.dataset.trendUnit===trendGranularity; b.classList.toggle('on',on); b.setAttribute('aria-selected',String(on)); });
-   const buckets=trendBuckets(weeks,trendGranularity), labels=buckets.map(b=>b.short), full=buckets.map(b=>b.label);
+   let buckets=trendBuckets(weeks,trendGranularity); if(trendGranularity==='days') buckets=buckets.slice(-120);   // days: the last ~4 months
+   const labels=buckets.map(b=>b.short), full=buckets.map(b=>b.label);
    const live=buckets.map(b=>trendGranularity==='days'?b.end===today:b.end>=today);   // still going
    const sr=buckets.map(b=>b.totals.shows===null||!b.totals.scheduledDateOf?null:100*b.totals.shows/b.totals.scheduledDateOf);
    const hp=buckets.map(b=>b.totals.i9===null||!b.recruiters.size?null:b.totals.i9/b.recruiters.size);
@@ -7405,14 +7500,15 @@ function renderTrendExplorer(weeks){
    const configs=[
     ['explorerShowRate','line',[lineDs('Show rate',sr,'#2f6fde'),targetDs('Target 70%',buckets.map(()=>70))],v=>v.toFixed(0)+'%',{max:100,ticks:{callback:v=>v+'%'}}],
     ['explorerHires','line',[lineDs('Hires per recruiter',hp,'#8b5cf6'),targetDs(trendGranularity==='weeks'?'Target 15':'Target (15 a week)',hTarget)],v=>v.toFixed(1),{grace:'20%'}],
-    ['explorerActivity','bar',[['Schedules','schedules','#8db4f5'],['Shows','shows','#2f5fbf']].map(([label,key,hex])=>({label,data:buckets.map(b=>b.totals[key]),txColor:hex==='#8db4f5'?'#4a86e8':hex,
-      backgroundColor:buckets.map((b,i)=>live[i]?hex+'73':hex),borderRadius:6,borderSkipped:false,maxBarThickness:34,categoryPercentage:.62,barPercentage:.9})),v=>fmtNum(v),{grace:'18%'}]];
+    ['explorerActivity','bar',[['Schedules','schedules','#cfe0fb',.78,44],['Shows','shows','#2f6fde',.46,24]].map(([label,key,hex,bp,mx],di)=>({label,data:buckets.map(b=>b.totals[key]),txColor:di?'#2f6fde':'#6e9be6', txSkipSmall:!!di,
+      grouped:false,order:di?0:1,backgroundColor:buckets.map((b,i)=>live[i]?hex+(di?'80':'99'):hex),borderRadius:di?5:7,borderSkipped:false,maxBarThickness:mx,categoryPercentage:.9,barPercentage:bp})),v=>fmtNum(v),{grace:'22%'}]];
    for(const [id,type,datasets,fmt,y] of configs){
      destroyChart(id); const canvas=document.getElementById(id); if(!canvas) continue; canvas._txFmt=fmt;
-     canvas.parentElement.style.width=Math.max(canvas.parentElement.parentElement.clientWidth,labels.length*(type==='bar'?92:64))+'px';
+     const sc=canvas.parentElement.parentElement, per={days:40,weeks:type==='bar'?64:74,months:type==='bar'?72:80,quarters:96}[trendGranularity]||74;
+     canvas.parentElement.style.width=Math.max(sc.clientWidth,labels.length*per)+'px';
      charts[id]=safeChart(canvas,{type,data:{labels,datasets},plugins:[lastLabel,targetTag],options:{responsive:true,maintainAspectRatio:false,layout:{padding:{top:26,right:18,left:4}},interaction:{mode:'index',intersect:false},
        plugins:{noValueLabels:true,legend:{display:false},tooltip:{filter:it=>!it.dataset.txTarget||id!=='explorerActivity',callbacks:{title:it=>full[it[0].dataIndex]+(live[it[0].dataIndex]?' · so far':''),label:it=>' '+it.dataset.label+': '+(it.raw==null?'–':fmt(it.raw))}}},
-       scales:{y:{beginAtZero:true,border:{display:false},grid:{color:'rgba(60,60,67,.07)'},ticks:{color:'#8e8e93',maxTicksLimit:5,padding:6,...(y.ticks||{})},...(y.max?{max:y.max}:{}),...(y.grace?{grace:y.grace}:{})},
+       scales:{y:{beginAtZero:true,border:{display:false},grid:{color:'rgba(60,60,67,.07)'},ticks:{display:false,maxTicksLimit:5,...(y.ticks||{})},...(y.max?{max:y.max}:{}),...(y.grace?{grace:y.grace}:{})},
          x:{grid:{display:false},border:{color:'#e5e5ea'},ticks:{color:'#6e6e73',maxRotation:0,autoSkip:true,autoSkipPadding:14}}}}});
      // headline: newest value, change since the one before, and the legend
      const ds=datasets.filter(d=>!d.txTarget), st=document.getElementById(id+'_stat'), lg=document.getElementById(id+'_legend');
@@ -7420,7 +7516,8 @@ function renderTrendExplorer(weeks){
      if(st){ if(lastI<0) st.innerHTML=''; else { const v=ds[0].data[lastI], pv=lastI>0?ds[0].data[lastI-1]:null, isRate=id!=='explorerActivity';
        const d=pv==null||(live[lastI]&&!isRate)?null:(id==='explorerShowRate'?v-pv:id==='explorerHires'?v-pv:(pv?(v-pv)/pv*100:null));
        const good=id==='explorerShowRate'?v>=70:id==='explorerHires'?v>=hTarget[lastI]*(live[lastI]?.5:1):null;
-       st.innerHTML=`<b class="${good==null?'':good?'tx-g':'tx-r'}">${id==='explorerActivity'?fmtNum(v)+'<small> schedules</small>':fmt(v)}</b><span>${escapeHtml(labels[lastI])}${live[lastI]?' · so far':''}${d==null?'':` · <em class="${d>=0?'tx-up':'tx-down'}">${d>=0?'▲':'▼'} ${id==='explorerShowRate'?Math.abs(d).toFixed(1)+' pts':id==='explorerHires'?Math.abs(d).toFixed(1):Math.abs(Math.round(d))+'%'}</em> vs ${escapeHtml(labels[lastI-1])}`}</span>`; } }
+       st.innerHTML=`<b class="${good==null?'':good?'tx-g':'tx-r'}">${id==='explorerActivity'?fmtNum(v)+'<small> schedules</small>':fmt(v)}</b><span>${id==='explorerActivity'&&ds[1]&&ds[1].data[lastI]!=null?fmtNum(ds[1].data[lastI])+' showed · ':''}${escapeHtml(labels[lastI])}${live[lastI]?' · so far':''}${d==null?'':` · <em class="${d>=0?'tx-up':'tx-down'}">${d>=0?'▲':'▼'} ${id==='explorerShowRate'?Math.abs(d).toFixed(1)+' pts':id==='explorerHires'?Math.abs(d).toFixed(1):Math.abs(Math.round(d))+'%'}</em> vs ${escapeHtml(labels[lastI-1])}`}</span>`; } }
+     { const sc2=canvas.parentElement.parentElement; requestAnimationFrame(()=>{ sc2.scrollLeft=sc2.scrollWidth; }); }
      if(lg) lg.innerHTML=datasets.map(d=>`<span><i class="${d.txTarget?'dash':''}" style="${d.txTarget?'border-color:#c9a25a':'background:'+(d.txColor||d.borderColor||d.backgroundColor)}"></i>${escapeHtml(d.label)}</span>`).join('')+(live.some(Boolean)?'<span><i class="live"></i>Still going</span>':'');
    }
  };
@@ -7428,13 +7525,13 @@ function renderTrendExplorer(weeks){
  draw();
 }
 function allWeeksQualityHtml(){
-  return '<div class="row-2col"><div class="panel"><div class="panel-head"><h3>Show Rate</h3><span class="hint">Weekly result · dotted line = 60% minimum</span></div><div class="chart-wrap tall"><canvas id="allWeeksShowRate"></canvas></div></div><div class="panel"><div class="panel-head"><h3>Hires per Recruiter</h3><span class="hint">Weekly hires ÷ recruiters recorded in that week, for the selected division</span></div><div class="chart-wrap tall"><canvas id="allWeeksHires"></canvas></div></div></div>';
+  return '<div class="row-2col"><div class="panel"><div class="panel-head"><h3>Show Rate</h3><span class="hint">Weekly result · dotted line = 70% minimum</span></div><div class="chart-wrap tall"><canvas id="allWeeksShowRate"></canvas></div></div><div class="panel"><div class="panel-head"><h3>Hires per Recruiter</h3><span class="hint">Weekly hires ÷ recruiters recorded in that week, for the selected division</span></div><div class="chart-wrap tall"><canvas id="allWeeksHires"></canvas></div></div></div>';
 }
 function drawAllWeeksQuality(weeks){
   const labels=weeks.map(w=>'Wk '+weekOfDate(w.weekEndDate).number+' · '+fmtDate(w.weekEndDate));
   for(const id of ['allWeeksShowRate','allWeeksHires'])destroyChart(id);
   const options=(title,max)=>({responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'}},scales:{y:{beginAtZero:true,...(max?{max}:{}),title:{display:true,text:title}},x:{grid:{display:false}}}});
-  charts.allWeeksShowRate=safeChart(document.getElementById('allWeeksShowRate'),{type:'line',data:{labels,datasets:[{label:'Show rate %',data:weeks.map(w=>weekIsFullyPending(w.weekEndDate)||!w.totals.scheduledDateOf?null:100*w.totals.shows/w.totals.scheduledDateOf),borderColor:'#1e408a',tension:.2},{label:'Minimum target 60%',data:weeks.map(()=>60),borderColor:'#a67b38',borderDash:[2,5],pointRadius:0}]},options:options('Show rate %',100)});
+  charts.allWeeksShowRate=safeChart(document.getElementById('allWeeksShowRate'),{type:'line',data:{labels,datasets:[{label:'Show rate %',data:weeks.map(w=>weekIsFullyPending(w.weekEndDate)||!w.totals.scheduledDateOf?null:100*w.totals.shows/w.totals.scheduledDateOf),borderColor:'#1e408a',tension:.2},{label:'Minimum target 70%',data:weeks.map(()=>70),borderColor:'#a67b38',borderDash:[2,5],pointRadius:0}]},options:options('Show rate %',100)});
   charts.allWeeksHires=safeChart(document.getElementById('allWeeksHires'),{type:'line',data:{labels,datasets:[{label:'Hires per recruiter',data:weeks.map(w=>{const count=Object.keys(w.byRecruiter||{}).length;return count&&!weekIsFullyPending(w.weekEndDate)?w.totals.i9/count:null;}),borderColor:'#8a68b2',tension:.2}]},options:options('Hires per recruiter')});
 }
 function drawAllCategoriesTrend(weeksList, chartId, divisionFilter, goalTotals=[]){
@@ -7522,9 +7619,9 @@ function drawSnapshotTable(tableId, isRecruiterMode){
     ${top8.map((r,i)=>{ const g=goalOf(r), sr=showOf(r), nr=nsOf(r); return `<tr>
       <td><span class="snap-rank">${i+1}</span><b>${escapeHtml(r.name)}</b><small>${escapeHtml(r.division||'')}</small></td>
       ${isRecruiterMode ? `<td data-copy-value="${g==null?'':Math.round(g)+'%'}"><span class="snap-pct ${goalCls(g)}">${f(g)}</span><small>${fmtNum(r.schedules||0)} of ${r.goal>0?fmtNum(r.goal):'–'} goal</small></td>` : ''}
-      <td><b>${candidateCellHtml(r.schedules,r.schedulesList,'schedules',r.name)}</b><small>${f(P(r.schedules||0,totalSched))} of all</small></td>
-      <td><b>${candidateCellHtml(r.shows,r.showsList,'shows',r.name)}</b><small class="${cls(sr,v=>v>=70)}">${f(sr)} show rate</small></td>
-      <td><b>${candidateCellHtml(r.noShows,r.noShowsList,'noShows',r.name)}</b><small class="${cls(nr,v=>v<20)}">${f(nr)} no-show</small></td>
+      <td><b>${candidateCellHtml(r.schedules,r.schedulesList,'schedules',r.name)}</b><small>${f(P(r.schedules||0,totalSched))} share</small></td>
+      <td><b>${candidateCellHtml(r.shows,r.showsList,'shows',r.name)}</b><small class="${cls(sr,v=>v>=70)}">${f(sr)} rate</small></td>
+      <td><b>${candidateCellHtml(r.noShows,r.noShowsList,'noShows',r.name)}</b><small class="${cls(nr,v=>v<20)}">${f(nr)} rate</small></td>
     </tr>`; }).join('')}
   </tbody></table>`;
 }
@@ -7621,9 +7718,9 @@ function intelligenceFindings(weeks,priorWeeks,mode){
   for(const r of rows){
     const old=prior[r.name],rate=r.scheduledDateOf?100*r.shows/r.scheduledDateOf:null;
     if(r.i9>0)wins.push({score:r.i9,text:r.name+' delivered '+fmtNum(r.i9)+' hires from '+fmtNum(r.shows)+' shows.'});
-    if(r.scheduledDateOf>=10&&rate>=60)wins.push({score:rate,text:r.name+' achieved a '+rate.toFixed(1)+'% show rate across '+fmtNum(r.scheduledDateOf)+' interviews, meeting the 60% minimum.'});
+    if(r.scheduledDateOf>=10&&rate>=70)wins.push({score:rate,text:r.name+' achieved a '+rate.toFixed(1)+'% show rate across '+fmtNum(r.scheduledDateOf)+' interviews, meeting the 70% minimum.'});
     if(old&&old.schedules>0&&weeks.length===priorWeeks.length){const change=100*(r.schedules-old.schedules)/old.schedules;if(change>0)wins.push({score:change,text:r.name+' increased schedules '+change.toFixed(1)+'% ('+fmtNum(old.schedules)+' → '+fmtNum(r.schedules)+') versus the preceding '+priorWeeks.length+' available weeks.'});if(change<=-20)risks.push(r.name+': schedules fell '+(-change).toFixed(1)+'% versus the preceding period. Review pipeline and scheduling capacity.');}
-    if(r.scheduledDateOf>=10&&rate<60)risks.push(r.name+': '+rate.toFixed(1)+'% show rate, '+(60-rate).toFixed(1)+' points below the 60% minimum. Review confirmations and attendance follow-up.');
+    if(r.scheduledDateOf>=10&&rate<70)risks.push(r.name+': '+rate.toFixed(1)+'% show rate, '+(70-rate).toFixed(1)+' points below the 70% minimum. Review confirmations and attendance follow-up.');
     if(r.scheduledDateOf>=10&&r.noShows/r.scheduledDateOf>.3)risks.push(r.name+': '+(100*r.noShows/r.scheduledDateOf).toFixed(1)+'% no-show rate. Review the '+fmtNum(r.noShows)+' missed interviews.');
     if(r.shows>=10&&r.i9/r.shows<.6)risks.push(r.name+': '+fmtNum(r.i9)+' hires / '+fmtNum(r.shows)+' shows ('+(100*r.i9/r.shows).toFixed(1)+'%). Review outstanding onboarding; this is a period ratio, not a cohort conversion rate.');
   }
@@ -7668,11 +7765,11 @@ function renderClientIntelligence(weeks){
   else if(value<-.05)declines.push(label+' decreased '+Math.abs(value).toFixed(1)+'%');
  }
  if(gains.length)wins.push('On a weekly-average basis, '+gains.join(', ')+ ' compared with '+baseline+'.');
- if(rate!==null&&rate>=60)wins.push('The overall show rate of '+rate.toFixed(1)+'% met the 60% minimum, supporting consistent attendance across the selected scope.');
+ if(rate!==null&&rate>=70)wins.push('The overall show rate of '+rate.toFixed(1)+'% met the 70% minimum, supporting consistent attendance across the selected scope.');
  if(rate!==null&&oldRate!==null&&rate>oldRate+.05)wins.push('Show rate improved by '+(rate-oldRate).toFixed(1)+' percentage points against '+baseline+' ('+oldRate.toFixed(1)+'% to '+rate.toFixed(1)+'%).');
  if(noRate!==null&&oldNoRate!==null&&noRate<oldNoRate-.05)wins.push('The no-show rate eased from '+oldNoRate.toFixed(1)+'% to '+noRate.toFixed(1)+'%, indicating a positive attendance trend.');
  if(declines.length)concerns.push('On a weekly-average basis, '+declines.join(', ')+' compared with '+baseline+'. Review pipeline coverage and follow-up capacity across the team.');
- if(rate!==null&&rate<60)concerns.push('Attendance remains an opportunity: the '+rate.toFixed(1)+'% show rate is '+(60-rate).toFixed(1)+' percentage points below the 60% minimum. A consistent confirmation and reminder process should be a shared priority.');
+ if(rate!==null&&rate<70)concerns.push('Attendance remains an opportunity: the '+rate.toFixed(1)+'% show rate is '+(70-rate).toFixed(1)+' percentage points below the 70% minimum. A consistent confirmation and reminder process should be a shared priority.');
  if(rate!==null&&oldRate!==null&&rate<oldRate-.05)concerns.push('Show rate declined '+(oldRate-rate).toFixed(1)+' percentage points from '+baseline+' ('+oldRate.toFixed(1)+'% to '+rate.toFixed(1)+'%).');
  if(noRate!==null&&(noRate>30||(oldNoRate!==null&&noRate>oldNoRate+.05)))concerns.push('No-shows represented '+noRate.toFixed(1)+'% of interviews ('+fmtNum(t.noShows)+')'+(oldNoRate!==null?', compared with '+oldNoRate.toFixed(1)+'% in '+baseline:'')+'. Review recurring attendance barriers and timely rescheduling.');
  if(t.shows>=10&&t.i9/t.shows<.6)concerns.push('Hires totaled '+fmtNum(t.i9)+' against '+fmtNum(t.shows)+' shows. Review outstanding onboarding across the operation; these period totals do not establish candidate-level conversion.');
@@ -7693,7 +7790,7 @@ function renderClientIntelligence(weeks){
  const paragraph=text=>'<p>'+escapeHtml(text)+'</p>';
  const dates=fmtDate(valid[0].weekEndDate)+(valid.length>1?' – '+fmtDate(valid.at(-1).weekEndDate):'');
  const note=prior.length?'Baseline: '+prior.length+' available weeks ending '+fmtDate(prior[0].weekEndDate)+' – '+fmtDate(prior.at(-1).weekEndDate)+'. '+(prior.length<6?'Fewer than six earlier weeks are available. ':''):'No earlier weeks are available before this selection; historical comparisons are omitted. ';
- host.innerHTML='<div class="narrative-heading"><span>PERFORMANCE RECAP</span><p>'+escapeHtml(periodName)+' · '+escapeHtml(scope)+'</p></div><section><h3>What went well</h3>'+wins.map(paragraph).join('')+'</section><section><h3>What needs attention</h3>'+concerns.map(paragraph).join('')+'</section><p class="narrative-note">'+escapeHtml(note)+'Volume comparisons use averages per selected week; rates use combined counts. Only selected weeks and divisions contribute to the recap. Incomplete future weeks are excluded. Findings describe patterns, not proven causes.</p>';
+ host.innerHTML='<div class="narrative-heading"><span>PERFORMANCE RECAP</span><p>'+escapeHtml(periodName)+' · '+escapeHtml(scope)+'</p></div><div class="rc-grid"><section class="rc-card rcp-good"><h3><i>✓</i>What went well <b>'+wins.length+'</b></h3>'+(wins.length?'<ul>'+wins.map(t=>'<li>'+escapeHtml(t)+'</li>').join('')+'</ul>':'<p class="rc-none">Nothing stood out this period.</p>')+'</section><section class="rc-card rcp-att"><h3><i>!</i>What needs attention <b>'+concerns.length+'</b></h3>'+(concerns.length?'<ul>'+concerns.map(t=>'<li>'+escapeHtml(t)+'</li>').join('')+'</ul>':'<p class="rc-none">Nothing needs attention. 🎉</p>')+'</section></div><p class="narrative-note">'+escapeHtml(note)+'Volume comparisons use averages per selected week; rates use combined counts. Only selected weeks and divisions contribute to the recap. Incomplete future weeks are excluded. Findings describe patterns, not proven causes.</p>';
 }
 function clearAllDashboardFilters(){
  if(currentView==='settings') closeSettingsModal();
@@ -7796,6 +7893,28 @@ async function renderPeriodView(containerId, groups, unitLabel){
       <div class="kpi-card"><div class="label">Show Rate</div><div class="value">${fmtPct(grand.shows,grand.scheduledDateOf)}</div><div class="delta flat">All-time</div></div>
     </div>
 
+    <section data-section="perf.insights"><div class="section-divider">Insights</div>
+    <div class="panel">
+      <div class="panel-head"><h3>${unitLabel}ly Intelligence</h3><span class="hint">Auto-generated insights for ${selectedGroupLabel ? escapeHtml(selectedGroupLabel) : 'all '+unitLabel.toLowerCase()+'s shown above'}</span></div>
+      <ul class="insight-list" id="${containerId}_insights"></ul>
+    </div></section>
+
+    <section data-section="perf.divisions"><div class="section-divider">Divisions</div>
+    ${divisionChartsHtml('chartDivision_'+containerId, selectedGroupLabel ? escapeHtml(selectedGroupLabel)+', by division. Click a division to filter further.' : 'Across all '+unitLabel.toLowerCase()+'s shown above, by division. Click a division to filter.')}
+    ${divisionDetailTableHtml('chartDivision_'+containerId)}</section>
+
+    <section data-section="perf.leaderboards"><div class="section-divider">Leaderboards</div>
+    <div class="row-2col">
+      <div class="panel">
+        <div class="panel-head"><h3>Recruiter Snapshot</h3><div style="display:flex;align-items:center;gap:10px;"><span class="hint">${selectedGroupLabel ? escapeHtml(selectedGroupLabel) : 'Across all '+unitLabel.toLowerCase()+'s shown above'}</span>${copyBtnHtml(containerId+'_recruiterSnapshot')}${downloadBtnHtml(containerId+'_recruiterSnapshot', unitLabel.toLowerCase()+'-recruiter-snapshot.xlsx')}</div></div>
+        ${renderSnapshotHtml(containerId+'_recruiterSnapshot', true)}
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h3>Branch Snapshot</h3><div style="display:flex;align-items:center;gap:10px;"><span class="hint">${selectedGroupLabel ? escapeHtml(selectedGroupLabel) : 'Across all '+unitLabel.toLowerCase()+'s shown above'}</span>${copyBtnHtml(containerId+'_branchSnapshot')}${downloadBtnHtml(containerId+'_branchSnapshot', unitLabel.toLowerCase()+'-branch-snapshot.xlsx')}</div></div>
+        ${renderSnapshotHtml(containerId+'_branchSnapshot', false)}
+      </div>
+    </div></section>
+
     <section data-section="perf.composition"><div class="section-divider">Composition</div>
     ${combinedPiesHtml(containerId+'_pies')}</section>
 
@@ -7821,28 +7940,6 @@ async function renderPeriodView(containerId, groups, unitLabel){
         </tbody>
       </table>
       ${selectedGroupLabel ? `<div class="hint" style="margin-top:10px;">Filtering below to <strong>${escapeHtml(selectedGroupLabel)}</strong>${selectedDivision?' &mdash; <strong>'+escapeHtml(selectedDivision)+'</strong>':''}. <a href="#" id="${containerId}_clearFilter" style="color:var(--indigo);">Clear filter</a></div>` : ''}
-    </div></section>
-
-    <section data-section="perf.leaderboards"><div class="section-divider">Leaderboards</div>
-    <div class="row-2col">
-      <div class="panel">
-        <div class="panel-head"><h3>Recruiter Snapshot</h3><div style="display:flex;align-items:center;gap:10px;"><span class="hint">${selectedGroupLabel ? escapeHtml(selectedGroupLabel) : 'Across all '+unitLabel.toLowerCase()+'s shown above'}</span>${copyBtnHtml(containerId+'_recruiterSnapshot')}${downloadBtnHtml(containerId+'_recruiterSnapshot', unitLabel.toLowerCase()+'-recruiter-snapshot.xlsx')}</div></div>
-        ${renderSnapshotHtml(containerId+'_recruiterSnapshot', true)}
-      </div>
-      <div class="panel">
-        <div class="panel-head"><h3>Branch Snapshot</h3><div style="display:flex;align-items:center;gap:10px;"><span class="hint">${selectedGroupLabel ? escapeHtml(selectedGroupLabel) : 'Across all '+unitLabel.toLowerCase()+'s shown above'}</span>${copyBtnHtml(containerId+'_branchSnapshot')}${downloadBtnHtml(containerId+'_branchSnapshot', unitLabel.toLowerCase()+'-branch-snapshot.xlsx')}</div></div>
-        ${renderSnapshotHtml(containerId+'_branchSnapshot', false)}
-      </div>
-    </div></section>
-
-    <section data-section="perf.divisions"><div class="section-divider">Divisions</div>
-    ${divisionChartsHtml('chartDivision_'+containerId, selectedGroupLabel ? escapeHtml(selectedGroupLabel)+', by division. Click a division to filter further.' : 'Across all '+unitLabel.toLowerCase()+'s shown above, by division. Click a division to filter.')}
-    ${divisionDetailTableHtml('chartDivision_'+containerId)}</section>
-
-    <section data-section="perf.insights"><div class="section-divider">Insights</div>
-    <div class="panel">
-      <div class="panel-head"><h3>${unitLabel}ly Intelligence</h3><span class="hint">Auto-generated insights for ${selectedGroupLabel ? escapeHtml(selectedGroupLabel) : 'all '+unitLabel.toLowerCase()+'s shown above'}</span></div>
-      <ul class="insight-list" id="${containerId}_insights"></ul>
     </div></section>
   `;
 
@@ -13244,10 +13341,7 @@ function renderMyAccount(){
     <h3 style="margin:0 0 4px;">${escapeHtml(u.name)}</h3><p class="hint" style="margin:0 0 12px;">${u.role==='super_admin'?'Super admin':u.role==='admin'?'Admin':'User'} · access: ${escapeHtml(mods.join(', ')||'none')}</p>
     ${window.DV_MODE?`<p class="hint" style="margin:0">Signed in with Microsoft 365${u.email?' as <strong>'+escapeHtml(u.email)+'</strong>':''}.</p>`:'<button class="btn btn-secondary btn-sm" id="acctSignOut">Sign out</button>'}
   </div>
-  ${u.role!=='user' ? `<div class="panel"><h3 style="margin:0 0 4px;">Candidate names</h3>
-    <p class="hint" style="margin:0 0 10px;">Candidate names are stored encrypted, and everyone sees a short code such as #7C1E09A4 instead. As an admin you can show the real names on this device only — they’re unlocked here and never shared.</p>
-    <label class="uf-tool uf-active" style="margin:0"><span class="uf-switch"><input type="checkbox" id="acctShowNames" ${NamePolicy.show()?'checked':''}><i aria-hidden="true"></i></span><span class="uf-page-txt"><strong>Show candidate names</strong><span>Admins only · this browser only</span></span></label>
-    <p class="auth-msg" id="acctNamesMsg" role="status"></p></div>` : ''}
+
   ${window.DV_MODE ? '' : `<div class="panel">
     <h3 style="margin:0 0 4px;">Change my password</h3>
     ${u.default_password?'<p class="warn-note">You are still using the starting password. Change it now — anyone who knows it could sign in as you.</p>':u.role==='super_admin'?'<p class="hint">Only you can change the super-admin password. Other people can change their own here, and you can set a new one for anyone in Users &amp; access.</p>':'<p class="hint">Choose a new password for yourself. If you forget it, the super admin can set a new one for you.</p>'}
@@ -17580,7 +17674,7 @@ const CandTable=(function(){
       st.rows=all.filter(r=>{ const c=day(r.data['Created On']), v=day(r.data['Date Of']); return (r.s&&c>=p.from&&c<=p.to)||(r.v&&v>=p.from&&v<=p.to); }).map(r=>({...r,ov:r.ov||{}}));
       markDuplicates();
     }catch(e){ st.error=cleanErr(e); st.rows=[]; }
-    st.loading=false; render();
+    st.loading=false; render(); unlockNames();
   }
   // same EID, several schedules in one week: the newest is counted, the older ones are duplicates
   function markDuplicates(){
@@ -17631,14 +17725,14 @@ const CandTable=(function(){
         <button type="button" class="ct-tb" id="ctRefresh" title="Get the latest records">↻</button>
         ${edit?'<button type="button" class="ct-add" id="ctAddBtn">+ Add candidate</button>':''}</span>
       </div>
-      <div class="ct-dedupe"><div><b>Remove repeat Employee Numbers</b><span>${dedupeByEmployeeNumber?'On — each candidate counts once per week; the newest schedule counts and older repeats are switched off':'Off — every record counts, repeats included'} · your view only</span></div><button type="button" role="switch" class="ct-sw${dedupeByEmployeeNumber?' on':''}" id="ctDedupe" aria-checked="${dedupeByEmployeeNumber}" aria-label="Remove repeat Employee Numbers"><span></span></button></div>
+      <div class="ct-prefs">${Server.isAdmin()?`<div class="ct-dedupe"><div><b>Show candidate names</b><span>${NamePolicy.show()?'On — real names are unlocked on this device only':'Off — everyone sees a short code such as #7C1E09A4'} · admins only, this browser only</span></div><button type="button" role="switch" class="ct-sw${NamePolicy.show()?' on':''}" id="ctNames" aria-checked="${NamePolicy.show()}" aria-label="Show candidate names"><span></span></button></div>`:''}<div class="ct-dedupe"><div><b>Remove repeat Employee Numbers</b><span>${dedupeByEmployeeNumber?'On — each candidate counts once per week; the newest schedule counts and older repeats are switched off':'Off — every record counts, repeats included'} · your view only</span></div><button type="button" role="switch" class="ct-sw${dedupeByEmployeeNumber?' on':''}" id="ctDedupe" aria-checked="${dedupeByEmployeeNumber}" aria-label="Remove repeat Employee Numbers"><span></span></button></div></div>
       <div class="ct-chips">${FILTERS.map(([k,l])=>`<button type="button" class="ct-chip${st.filter===k?' on':''}" data-ct-filter="${k}" aria-pressed="${st.filter===k}">${l} <b>${counts[k]}</b></button>`).join('')}</div>
       ${st.adding?addForm(L):''}
       <div class="ct-card">
         <div class="ct-head"><span><b>${rows.length.toLocaleString()}</b> candidate${rows.length===1?'':'s'}${edit?' · <i class="ct-dot on"></i> edited by hand · dates can’t be edited (they decide the week)':' · view only'}</span><span>${st.loading?'Loading…':edit?'Counts update automatically after every change':''}</span></div>
         ${st.error?`<p class="ct-msg" role="alert">${esc(st.error)}</p>`:''}
-        <div class="ct-scroll"><table class="ct-t"><thead><tr><th scope="col" style="width:6%">Counted</th>${C.map(c=>`<th scope="col" style="width:${c.w}">${esc(c.l)}</th>`).join('')}${edit?'<th scope="col" style="width:3%"><span class="ct-sr">Actions</span></th>':''}</tr></thead>
-        <tbody>${list.map(r=>`<tr class="${r.excluded||r.dup?'ct-grey':''}" data-row="${esc(r.id)}"><td class="ct-td"><button type="button" role="switch" class="ct-sw${r.excluded||r.dup?'':' on'}${r.dup?' ct-sw-dup':''}" aria-checked="${!r.excluded&&!r.dup}" aria-label="Count this candidate" title="${r.dup?'Duplicate — an older schedule of the same candidate this week. The newest one is counted.':''}" data-ct-count="${esc(r.id)}" ${edit||r.dup?'':'disabled'}><span></span></button></td>${C.map(c=>td(r,c)).join('')}${edit?`<td class="ct-td">${r.manual?`<button type="button" class="ct-del" data-ct-del="${esc(r.id)}" title="Delete this hand-added candidate" aria-label="Delete">✕</button>`:''}</td>`:''}</tr>`).join('')}</tbody></table></div>
+        <div class="ct-scroll"><table class="ct-t"><thead><tr><th scope="col" style="width:6%">Counted</th>${C.map(c=>`<th scope="col" style="width:${c.w}">${esc(c.l)}</th>`).join('')}${edit?'<th scope="col" style="width:7%"><span class="ct-sr">Actions</span></th>':''}</tr></thead>
+        <tbody>${list.map(r=>`<tr class="${r.excluded||r.dup?'ct-grey':''}" data-row="${esc(r.id)}"><td class="ct-td"><button type="button" role="switch" class="ct-sw${r.excluded||r.dup?'':' on'}${r.dup?' ct-sw-dup':''}" aria-checked="${!r.excluded&&!r.dup}" aria-label="Count this candidate" title="${r.dup?'Duplicate — an older schedule of the same candidate this week. The newest one is counted.':''}" data-ct-count="${esc(r.id)}" ${edit||r.dup?'':'disabled'}><span></span></button></td>${C.map(c=>td(r,c)).join('')}${edit?`<td class="ct-td ct-acts-td"><button type="button" class="ct-rowedit" data-ct-row="${esc(r.id)}" title="Edit this candidate" aria-label="Edit this candidate">✎ Edit</button>${r.manual?`<button type="button" class="ct-del" data-ct-del="${esc(r.id)}" title="Delete this hand-added candidate" aria-label="Delete">✕</button>`:''}</td>`:''}</tr>`).join('')}</tbody></table></div>
         ${!st.loading&&!rows.length?`<p class="ct-msg">${st.rows.length?'No candidates match.':'No candidate records for these dates.'}</p>`:''}
         ${rows.length>list.length?`<div class="ct-more"><button type="button" class="ct-tb" id="ctMore">Show ${Math.min(300,rows.length-list.length)} more of ${(rows.length-list.length).toLocaleString()}</button></div>`:''}
       </div>
@@ -17656,7 +17750,48 @@ const CandTable=(function(){
       <label>Recruiter<input name="rec" required list="ct-dl-rec" placeholder="Choose…"></label><label>Branch<input name="br" list="ct-dl-br" placeholder="Choose…"></label>
       <label>EID<input name="eid" inputmode="numeric"></label><label>Candidate name<input name="nm"></label><label>Interview date<input type="date" name="vd"></label>
       <span class="ct-addb"><button type="button" class="ct-link" id="ctAddCancel">Cancel</button><button class="ct-add">Add</button></span></form>`; }
+  async function unlockNames(){ if(!NamePolicy.show()) return; const todo=[...new Set(st.rows.map(r=>String(r.data['Candidate Name']||'')).filter(t=>NamePolicy.isTok(t)&&!NamePolicy.cache.has(t)))]; if(!todo.length) return;
+    if(!(await NamePolicy.getKey(true))){ showToast('Names can’t be unlocked: '+(NamePolicy.keyErr||'no key')); return; }
+    for(let i=0;i<todo.length;i+=200) await Promise.all(todo.slice(i,i+200).map(async t=>{ NamePolicy.cache.set(t,(await NamePolicy.dec(t))||'(can’t unlock)'); }));
+    if(host()&&!host().querySelector('[data-ct-input]')) render(); }
   // ---------- actions ----------
+  function editErr(e){ const m=String(e&&e.message||e||''); return /Could not find the function|PGRST202|schema cache|does not exist/i.test(m)?'Not saved: editing needs the latest database update — run supabase_setup.sql in Supabase (SQL Editor), then reload this page.':/FORBIDDEN|permission/i.test(m)?'Not saved: your account needs the “Candidates — edit” right.':'Not saved: '+cleanErr(e); }
+  // edit a whole candidate in one form (opened from the ✎ button at the end of the row)
+  async function openRow(id){
+    const r=st.rows.find(x=>x.id===id); if(!r) return; const L=lists();
+    const nameRaw=String(r.data['Candidate Name']||''), nameShown=NamePolicy.show()&&NamePolicy.isTok(nameRaw)?(NamePolicy.cache.get(nameRaw)||(await NamePolicy.dec(nameRaw))||''):(NamePolicy.isTok(nameRaw)||NamePolicy.isHash(nameRaw)?'':nameRaw);
+    const F=COLS.filter(c=>!c.lock);
+    const val=c=>c.k==='Candidate Name'?nameShown:(r.data[c.k]==null?'':String(r.data[c.k]));
+    const field=c=>{ const v=val(c);
+      if(c.k==='Checked In') return `<label>${esc(c.l)}<select name="${esc(c.k)}"><option value="" ${!v?'selected':''}>—</option>${['Yes','No'].map(o=>`<option ${String(v).toLowerCase()===o.toLowerCase()?'selected':''}>${o}</option>`).join('')}${v&&!/^(yes|no)$/i.test(v)?`<option selected>${esc(v)}</option>`:''}</select></label>`;
+      if(c.k==='Notes') return `<label class="ct-rf-wide">${esc(c.l)}<textarea name="${esc(c.k)}" rows="3">${esc(v)}</textarea></label>`;
+      const ph=c.k==='Candidate Name'&&nameRaw&&!nameShown?(NamePolicy.show()?'Type to replace the name':'Hidden — turn on “Show candidate names”, or type to replace'):'';
+      return `<label>${esc(c.l)}<input name="${esc(c.k)}" value="${esc(v)}" ${c.list?`list="ct-dl-${c.list}"`:''} ${c.k==='Employee Number'?'inputmode="numeric"':''} placeholder="${esc(ph)}" autocomplete="off"></label>`; };
+    const wrap=document.createElement('div'); wrap.className='modal-overlay ct-rf-ov';
+    wrap.innerHTML=`<form class="ct-rf" role="dialog" aria-modal="true" aria-labelledby="ctRfT">
+      <header><div><h3 id="ctRfT">Edit candidate</h3><p>Created ${esc(fmtWhen(r.data['Created On'])||'—')}${r.data['Date Of']?' · interview '+esc(fmtWhen(r.data['Date Of'])):''} · dates come from the upload and can’t be changed</p></div><button type="button" class="modal-close" data-x aria-label="Close">&times;</button></header>
+      <div class="ct-rf-grid">${F.map(field).join('')}</div>
+      <p class="ct-rf-note">Changes are kept even when a new file is uploaded. Clear a box and save to put back the uploaded value.</p>
+      <footer><span class="ct-rf-msg" role="alert"></span><button type="button" class="ct-tb" data-x>Cancel</button><button class="ct-add" type="submit">Save changes</button></footer>
+      <datalist id="ct-dl-rec">${L.rec.map(n=>`<option value="${esc(n)}">`).join('')}</datalist><datalist id="ct-dl-br">${L.br.map(n=>`<option value="${esc(n)}">`).join('')}</datalist></form>`;
+    document.body.appendChild(wrap);
+    const close=()=>wrap.remove(); wrap.addEventListener('click',e=>{ if(e.target===wrap||e.target.closest('[data-x]')) close(); });
+    wrap.addEventListener('keydown',e=>{ if(e.key==='Escape') close(); });
+    wrap.querySelector('input,select')?.focus();
+    wrap.querySelector('form').addEventListener('submit',async e=>{ e.preventDefault(); const form=e.currentTarget, btn=form.querySelector('[type=submit]'), msg=form.querySelector('.ct-rf-msg');
+      const changes=[]; for(const c of F){ const el=form.elements[c.k]; if(!el) continue; const nv=el.value.trim(), ov=val(c).trim(); if(nv===ov) continue;
+        if(c.k==='Candidate Name'&&!nv&&nameRaw&&!nameShown) continue;   // a hidden name left blank stays as it is
+        changes.push([c,nv]); }
+      if(!changes.length){ close(); return; }
+      btn.disabled=true; btn.textContent='Saving…'; const weeks=new Set(); let done=0;
+      try{ for(const [c,nv] of changes){ let v=nv;
+          if(c.k==='Candidate Name'&&v&&KV.get('namesPhase')!=='plain') v=(await NamePolicy.enc(v))||(await NamePolicy.hash(v));
+          const revert=!v&&!!r.ov[c.k];
+          const res=await Server.rpc('dash_master_edit',{p_id:r.id,p_key:c.k,p_value:revert?null:v,p_revert:revert});
+          Object.assign(r,res.row,{ov:res.row.ov||{}}); (res.weeks||[]).forEach(w=>weeks.add(w)); done++; }
+        close(); markDuplicates(); render(); showToast(`Saved ${done} change${done===1?'':'s'}.`); recount([...weeks]);
+      }catch(x){ msg.textContent=editErr(x); btn.disabled=false; btn.textContent='Save changes'; if(done){ markDuplicates(); render(); recount([...weeks]); } } });
+  }
   async function saveCell(input){
     const ed=st.editing; if(!ed||st.busy) return; const r=st.rows.find(x=>x.id===ed.id); if(!r){ st.editing=null; return render(); }
     let val=input.value.trim(); const before=r.data[ed.k]==null?'':String(r.data[ed.k]);
@@ -17669,7 +17804,7 @@ const CandTable=(function(){
       const res=await Server.rpc('dash_master_edit',{p_id:r.id,p_key:ed.k,p_value:val,p_revert:false});
       Object.assign(r,res.row,{ov:res.row.ov||{}}); markDuplicates(); st.editing=null; st.last={kind:'edit',...prev};
       toast(`Saved · ${COLS.find(c=>c.k===ed.k).l}`); recount(res.weeks);
-    }catch(e){ showToast('Not saved: '+cleanErr(e)); st.editing=null; }
+    }catch(e){ showToast(editErr(e)); st.editing=null; }
     st.busy=false; render();
   }
   async function undo(){ const u=st.last; st.last=null; if(!u) return;
@@ -17697,6 +17832,8 @@ const CandTable=(function(){
       try{ const res=await Server.rpc('dash_master_set_excluded',{p_ids:[r.id],q:{},p_excluded:!was}); r.excluded=!was; st.last={kind:'count',id:r.id,was}; markDuplicates(); render(); toast(was?'Counted again':'Not counted any more'); recount(res.weeks); }catch(e){ showToast('Not saved: '+cleanErr(e)); } });
     h.querySelectorAll('[data-ct-del]').forEach(b=>b.onclick=async()=>{ const r=st.rows.find(x=>x.id===b.dataset.ctDel); if(!r||!confirm('Delete this candidate you added by hand?')) return;
       try{ const res=await Server.rpc('dash_master_delete',{p_id:r.id}); st.rows=st.rows.filter(x=>x.id!==r.id); markDuplicates(); render(); showToast('Deleted.'); recount(res.weeks); }catch(e){ showToast(cleanErr(e)); } });
+    h.querySelectorAll('[data-ct-row]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); openRow(b.dataset.ctRow); });
+    h.querySelector('#ctNames')?.addEventListener('click',()=>{ const on=!NamePolicy.show(); NamePolicy.setShow(on); if(on) unlockNames(); render(); showToast(on?'Candidate names shown on this device.':'Candidate names hidden.'); });
     h.querySelector('#ctDedupe')?.addEventListener('click',async()=>{ const b=h.querySelector('#ctDedupe'); b.disabled=true; try{ if(!weeksData.length){ dedupeByEmployeeNumber=!dedupeByEmployeeNumber; await saveDedupeSetting(); } else await setDedupeMode(!dedupeByEmployeeNumber); }catch(e){ showToast(cleanErr(e)); } markDuplicates(); render(); });
     h.querySelector('#ctAddBtn')?.addEventListener('click',()=>{ st.adding=!st.adding; render(); host().querySelector('#ctAddF input[name=rec]')?.focus(); });
     h.querySelector('#ctAddCancel')?.addEventListener('click',()=>{ st.adding=false; render(); });
