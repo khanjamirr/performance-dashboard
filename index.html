@@ -2862,7 +2862,7 @@ body.side-collapsed .sidebar{width:var(--side-w)!important}
 .la-error:empty{display:none}
 @media (max-width:560px){ .la-overlay{padding:0;align-items:flex-end} .la-card{border-radius:20px 20px 0 0} .la-inline{padding-left:14px} }
 /* ---------- light theme: nothing dark ---------- */
-html body .toast{background:rgba(255,255,255,.97)!important;color:#1c1c1e!important;border:0!important;box-shadow:0 10px 30px rgba(0,0,0,.14),0 0 0 .5px rgba(0,0,0,.08)!important;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-radius:14px!important}
+html body #toast,html body .toast{background:rgba(255,255,255,.97)!important;color:#1c1c1e!important;border:0!important;box-shadow:0 10px 30px rgba(0,0,0,.14),0 0 0 .5px rgba(0,0,0,.08)!important;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-radius:14px!important}
 html body .kpi-card:first-child{background:#fff!important;color:#1c1c1e!important}
 html body .kpi-card:first-child *{color:inherit}
 html body .brief-team,html body .brief-risk .brief-team{background:#fff!important;color:#1c1c1e!important;box-shadow:0 0 0 .5px #e5e5ea}
@@ -2972,6 +2972,65 @@ html body .ld-break,html body details.ld-brk,html body #ltGoalChecks,html body [
 .tm-empty{padding:18px;margin:0;color:#8e8e93}
 .tm-foot{font-size:12.5px;color:#8e8e93;margin:12px 4px 0;line-height:1.5}
 @media (max-width:700px){ .tm-lh{display:none} .tm-row{grid-template-columns:1fr 64px 64px} .tm-prog{grid-column:1/-1;grid-row:2} .tm-rate::before{display:block;font-size:11px;font-weight:400;color:#8e8e93} .tm-row .tm-rate:nth-of-type(3)::before{content:'Show'} .tm-row .tm-rate:nth-of-type(4)::before{content:'No-show'} }
+
+/* ---------- recruiter / branch snapshot ---------- */
+html body .snap-seg{display:inline-flex;flex-wrap:wrap;background:rgba(118,118,128,.12);border-radius:10px;padding:2px;margin:0 0 12px;gap:0}
+html body .snap-seg .btn{background:none!important;color:#1c1c1e!important;border:0!important;border-radius:8px!important;padding:6px 12px!important;font-size:13px!important;font-weight:500!important;box-shadow:none!important;min-height:0!important}
+html body .snap-seg .btn.btn-primary{background:#fff!important;font-weight:600!important;box-shadow:0 1px 3px rgba(0,0,0,.12)!important}
+html body table.snap-tbl{width:100%;border-collapse:collapse}
+html body table.snap-tbl th{font-size:11.5px!important;color:#8e8e93!important;text-transform:uppercase;letter-spacing:.02em;font-weight:600!important;text-align:left;padding:8px 10px!important;border-bottom:.5px solid #e5e5ea!important;background:none!important}
+html body table.snap-tbl td{padding:10px!important;border-bottom:.5px solid #e5e5ea!important;vertical-align:middle;background:none!important}
+html body table.snap-tbl td b{font-weight:600;color:#1c1c1e;font-size:14.5px}
+html body table.snap-tbl td small{display:block;font-size:12px;color:#8e8e93;margin-top:1px}
+html body table.snap-tbl td:first-child b{display:inline}
+html body .snap-rank{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#f2f2f7;color:#636366;font-size:11px;font-weight:600;margin-right:8px}
+html body .snap-pct{font-weight:700;font-size:15px}
+html body .snap-ok{color:#248a3d!important}.snap-mid{color:#c56a00!important}.snap-bad{color:#d70015!important}
+
+/* ---------- Active on assignment ---------- */
+html body .aoa{padding:18px 20px!important}
+.aoa-wrap{margin:18px 0}
+.aoa-wrap>.section-divider{display:none}
+.aoa-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.aoa-head h3{margin:0;font-size:17px;font-weight:650;color:#1c1c1e}.aoa-head p{margin:3px 0 0;font-size:13px;color:#8e8e93}
+.aoa-now{text-align:right}.aoa-now b{display:block;font-size:32px;font-weight:700;letter-spacing:-.02em;color:#1c1c1e;line-height:1.1}
+.aoa-now span{font-size:13px;font-weight:600}.aoa-now .up{color:#248a3d}.aoa-now .down{color:#d70015}
+.aoa-due{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:14px 0 4px;padding:12px 14px;border-radius:12px;background:#fff4e5;color:#7a4100;font-size:14px}
+.aoa-form{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;margin:14px 0 4px;padding:14px;border-radius:12px;background:#f2f2f7}
+.aoa-form label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:#8e8e93;flex:1 1 170px}
+.aoa-form input{font:inherit;font-size:16px;padding:9px 11px;border:.5px solid #c7c7cc;border-radius:10px;background:#fff;color:#1c1c1e}
+.aoa-btns{display:flex;gap:8px;align-items:center}.aoa-note{width:100%;margin:0;font-size:12px;color:#8e8e93}
+.aoa-chart{height:240px;margin-top:14px;position:relative}
+.aoa-empty{margin:14px 0 0;color:#8e8e93;font-size:14px}
+.aoa-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px;font-size:13px;color:#8e8e93}
+
+/* ---------- Overview → Onboarding / Order Entry reports (clean) ---------- */
+html body #view-ovx.rep-clean section.mr-hero{background:#fff!important;border:0!important;border-radius:18px!important;box-shadow:0 0 0 .5px rgba(0,0,0,.05),0 1px 3px rgba(0,0,0,.04)!important;padding:20px 22px!important;color:#1c1c1e!important}
+html body #view-ovx.rep-clean .mr-eyebrow{color:#8e8e93!important;letter-spacing:.03em!important}
+html body #view-ovx.rep-clean .mr-headline{font-size:22px!important;font-weight:700!important;letter-spacing:-.01em!important;color:#1c1c1e!important}
+html body #view-ovx.rep-clean .mr-sub{color:#8e8e93!important}
+html body #view-ovx.rep-clean .mr-fs,html body #view-ovx.rep-clean .mr-kpi{background:#f2f2f7!important;border:0!important;border-top:0!important;box-shadow:none!important;border-radius:14px!important}
+html body #view-ovx.rep-clean .mr-fs.done{background:#e9f8ee!important}
+html body #view-ovx.rep-clean .mr-fs b,html body #view-ovx.rep-clean .mr-kpi b{color:#1c1c1e}
+html body #view-ovx.rep-clean .mr-fa{opacity:.8}
+html body #view-ovx.rep-clean .mr-fs-bar,html body #view-ovx.rep-clean .mr-mix{border-radius:99px!important;overflow:hidden}
+html body #view-ovx.rep-clean > section.panel{border-radius:18px!important}
+html body #view-ovx.rep-clean .onb-tools{background:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 0 0 .5px rgba(0,0,0,.05);margin-bottom:14px}
+html body #view-ovx.rep-clean .onb-tools select,html body #view-ovx.rep-clean .onb-tools input{background:rgba(118,118,128,.12)!important;border:0!important;border-radius:10px!important}
+html body #view-ovx details.rep-more{margin:6px 0 18px}
+html body #view-ovx details.rep-more>summary{cursor:pointer;list-style:none;padding:14px 18px;background:#fff;border-radius:14px;font-size:15px;font-weight:600;color:#007aff;box-shadow:0 0 0 .5px rgba(0,0,0,.05)}
+html body #view-ovx details.rep-more>summary::-webkit-details-marker{display:none}
+html body #view-ovx details.rep-more>summary span{font-weight:400;color:#8e8e93;font-size:13px;margin-left:8px}
+html body #view-ovx details.rep-more>summary::after{content:'›';float:right;font-size:20px;line-height:1;color:#c7c7cc;transition:transform .2s}
+html body #view-ovx details.rep-more[open]>summary::after{transform:rotate(90deg)}
+html body #view-ovx details.rep-more .rep-more-body{margin-top:14px;display:flex;flex-direction:column;gap:14px}
+html body #view-ovx details.rep-more .rep-more-body > .mr-kpis,html body #view-ovx details.rep-more .rep-more-body > ul.mr-notes{background:#fff;border-radius:16px;padding:16px;box-shadow:0 0 0 .5px rgba(0,0,0,.05);margin:0!important}
+
+html body table.snap-tbl td:first-child{white-space:nowrap}
+html body table.snap-tbl td:first-child small{margin-left:28px}
+html body section[data-section="perf.leaderboards"] .panel{height:auto!important;max-height:none!important;overflow:visible!important}
+html body section[data-section="perf.leaderboards"] [id$="MiniTable_holder"]{overflow-x:auto;max-height:none!important}
+html body table.snap-tbl th,html body table.snap-tbl td{padding-left:8px!important;padding-right:8px!important}
 </style>
 
 </head>
@@ -3002,7 +3061,6 @@ html body .ld-break,html body details.ld-brk,html body #ltGoalChecks,html body [
       <button data-view="orderentry" class="nav-main" title="Daily order entries in Recruitment Cloud and CRM"><span class="dot"></span>Order Entry</button>
       <div class="nav-group-label">Insights</div>
       <button type="button" class="nav-parent" data-group="rep" aria-expanded="true" title="Reports — division report and report builder"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span class="nav-full">Reports</span><svg class="nav-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-      <button data-view="divreport" class="nav-sub" data-group-of="rep" title="Pipeline by client and location, per division"><span class="dot"></span>Division Report</button>
       <button data-view="pivot" class="nav-sub" data-group-of="rep" title="Build your own tables and charts"><span class="dot"></span>Report Builder</button>
       <button type="button" class="nav-parent" data-group="act" aria-expanded="true" title="Action Center — who needs attention, and highlights"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9.5 16.5h-19z"/><path d="M12 10v4M12 17.5v.5"/></svg><span class="nav-full">Action Center</span><svg class="nav-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
       <button data-view="alerts" class="nav-sub" data-group-of="act" title="Who needs attention this week, and remarks"><span class="dot"></span>Needs attention</button>
@@ -5517,6 +5575,7 @@ async function refreshUI(){
   ['weeklyDivisionSelect','weeklyDivisionSelectLbl'].forEach(id=>document.getElementById(id).classList.toggle('hidden',currentView!=='performance'));
   if(currentView==='teams'){ renderTeamGroups(); return; }
   if(currentView==='leads'){ renderLeadsView(); return; }
+  if(currentView==='divreport'){ currentView='performance'; }
   if(currentView==='divreport'){ renderDivReportView(); return; }
   if(currentView==='onboarding'){ Onboarding.show(); return; }
   if(currentView==='orderentry'){ OrderEntry.show(); return; }
@@ -7058,58 +7117,41 @@ function computeSnapshotRows(byKeyObj, isRecruiterMode, goalsForWeek, divisionsM
 }
 
 function renderSnapshotHtml(tableId, isRecruiterMode){
-  const sortOptions = isRecruiterMode ? [
-    {key:'top', label:'Overall Top'},
-    {key:'goalPct', label:'Goal Reach'},
-    {key:'schedules', label:'Schedules'},
-    {key:'scheduledDateOf', label:'Interviews'},
-    {key:'shows', label:'Shows'},
-    {key:'noShows', label:'Fewest No Shows'},
-    {key:'rate', label:'Show Rate'},
-  ] : [
-    {key:'scheduledDateOf', label:'Interviews'},
-    {key:'schedules', label:'Schedules'},
-    {key:'shows', label:'Shows'},
-    {key:'noShows_fewest', label:'Fewest No Shows'},
-    {key:'noShows_most', label:'Highest No Shows'},
-  ];
-  if(!snapshotSortState[tableId]) snapshotSortState[tableId] = isRecruiterMode ? 'top' : 'scheduledDateOf';
-  const btnRow = `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
-    ${sortOptions.map(o=>`<button class="btn ${o.key===snapshotSortState[tableId]?'btn-primary':'btn-secondary'} btn-sm snapshot-sort-btn" data-table="${tableId}" data-recruiter-mode="${isRecruiterMode}" data-sort="${o.key}">${o.label}</button>`).join('')}
-  </div>`;
+  // simple segmented sort: what "top" means for this snapshot
+  const sortOptions = isRecruiterMode
+    ? [{key:'goalPct', label:'Goal achieved'},{key:'schedules', label:'Schedules'},{key:'rate', label:'Show rate'},{key:'noShowRate', label:'No-show rate'}]
+    : [{key:'schedules', label:'Schedules'},{key:'rate', label:'Show rate'},{key:'noShowRate', label:'No-show rate'}];
+  if(!snapshotSortState[tableId] || !sortOptions.some(o=>o.key===snapshotSortState[tableId])) snapshotSortState[tableId] = isRecruiterMode ? 'goalPct' : 'schedules';
+  const btnRow = `<div class="snap-seg" role="tablist" aria-label="Sort by">${sortOptions.map(o=>`<button type="button" class="snapshot-sort-btn btn ${o.key===snapshotSortState[tableId]?'btn-primary':'btn-secondary'}" data-table="${tableId}" data-recruiter-mode="${isRecruiterMode}" data-sort="${o.key}">${o.label}</button>`).join('')}</div>`;
   return btnRow + `<div id="${tableId}_holder"></div>`;
 }
 
 function drawSnapshotTable(tableId, isRecruiterMode){
   const rows = snapshotRowsCache[tableId] || [];
-  const sortKey = snapshotSortState[tableId] || (isRecruiterMode ? 'top' : 'scheduledDateOf');
-  let sorted;
-  if(sortKey==='top') sorted = [...rows].sort((a,b)=> recruiterTopScore(b)-recruiterTopScore(a));
-  else if(sortKey==='noShows' || sortKey==='noShows_fewest') sorted = [...rows].sort((a,b)=> a.noShows-b.noShows);
-  else if(sortKey==='noShows_most') sorted = [...rows].sort((a,b)=> b.noShows-a.noShows);
-  else if(sortKey==='goalPct') sorted = [...rows].sort((a,b)=>{
-    const ap = (a.goal>0) ? pct(a.schedules,a.goal) : -1, bp = (b.goal>0) ? pct(b.schedules,b.goal) : -1;
-    return bp-ap;
-  });
-  else sorted = [...rows].sort((a,b)=> (b[sortKey]||0)-(a[sortKey]||0));
+  const sortKey = snapshotSortState[tableId] || (isRecruiterMode ? 'goalPct' : 'schedules');
+  const P = (n,d)=> d>0 ? n/d*100 : null;
+  const goalOf = r=> r.goal>0 ? P(r.schedules,r.goal) : null;
+  const showOf = r=> P(r.shows||0, r.scheduledDateOf||0), nsOf = r=> P(r.noShows||0, r.scheduledDateOf||0);
+  const totalSched = rows.reduce((a,r)=>a+(r.schedules||0),0);
+  const key = {goalPct:goalOf, schedules:r=>r.schedules||0, rate:showOf, noShowRate:nsOf}[sortKey] || (r=>r.schedules||0);
+  const asc = sortKey==='noShowRate';   // fewest no-shows first
+  const sorted = [...rows].filter(r=>(r.schedules||0)+(r.scheduledDateOf||0)>0).sort((a,b)=>{ const x=key(a), y=key(b); if(x==null&&y==null) return 0; if(x==null) return 1; if(y==null) return -1; return asc ? x-y : y-x; });
   const top8 = sorted.slice(0,8);
-  const headers = isRecruiterMode
-    ? ['Name','Division','Goal','Schedules','Interviews','Shows','No Shows','Show Rate']
-    : ['Name','Division','Schedules','Interviews','Shows','No Shows'];
   const holder = document.getElementById(tableId+'_holder');
   if(!holder) return;
   if(top8.length===0){ holder.innerHTML = '<div class="muted-note">No data for this period.</div>'; return; }
-  holder.innerHTML = `<table id="${tableId}"><thead><tr>${headers.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>
-    ${top8.map(r=>`<tr>
-      <td>${escapeHtml(r.name)}</td>
-      <td>${escapeHtml(r.division||'\u2013')}</td>
-      ${isRecruiterMode ? `<td>${fmtNum(r.goal)}</td>` : ''}
-      <td>${candidateCellHtml(r.schedules,r.schedulesList,'schedules',r.name)}</td>
-      <td>${candidateCellHtml(r.scheduledDateOf,r.interviewsList,'scheduledDateOf',r.name)}</td>
-      <td><span class="pill good">${candidateCellHtml(r.shows,r.showsList,'shows',r.name)}</span></td>
-      <td><span class="pill bad">${candidateCellHtml(r.noShows,r.noShowsList,'noShows',r.name)}</span></td>
-      ${isRecruiterMode ? `<td>${ratePill(r.rate)}</td>` : ''}
-    </tr>`).join('')}
+  const f = v=> v==null ? '–' : (Math.round(v*10)/10).toFixed(1).replace(/\.0$/,'')+'%';
+  const cls = (v,good)=> v==null ? '' : good(v) ? 'snap-ok' : 'snap-bad';
+  const goalCls = v=> v==null ? '' : v>=100 ? 'snap-ok' : v>=80 ? 'snap-mid' : 'snap-bad';
+  const headers = [isRecruiterMode?'Recruiter':'Branch', ...(isRecruiterMode?['Goal achieved']:[]), 'Schedules', 'Shows', 'No-shows'];
+  holder.innerHTML = `<table id="${tableId}" class="snap-tbl"><thead><tr>${headers.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>
+    ${top8.map((r,i)=>{ const g=goalOf(r), sr=showOf(r), nr=nsOf(r); return `<tr>
+      <td><span class="snap-rank">${i+1}</span><b>${escapeHtml(r.name)}</b><small>${escapeHtml(r.division||'')}</small></td>
+      ${isRecruiterMode ? `<td data-copy-value="${g==null?'':Math.round(g)+'%'}"><span class="snap-pct ${goalCls(g)}">${f(g)}</span><small>${fmtNum(r.schedules||0)} of ${r.goal>0?fmtNum(r.goal):'–'} goal</small></td>` : ''}
+      <td><b>${candidateCellHtml(r.schedules,r.schedulesList,'schedules',r.name)}</b><small>${f(P(r.schedules||0,totalSched))} of all</small></td>
+      <td><b>${candidateCellHtml(r.shows,r.showsList,'shows',r.name)}</b><small class="${cls(sr,v=>v>=70)}">${f(sr)} show rate</small></td>
+      <td><b>${candidateCellHtml(r.noShows,r.noShowsList,'noShows',r.name)}</b><small class="${cls(nr,v=>v<20)}">${f(nr)} no-show</small></td>
+    </tr>`; }).join('')}
   </tbody></table>`;
 }
 document.addEventListener('click', (e)=>{
@@ -9539,7 +9581,6 @@ const MODULES = [
   {key:'pivot',       label:'Report Builder', hint:'Build their own pivot tables and charts, and save views'},
   {key:'onboarding',  label:'Onboarding', hint:'Onboarding call log — onboarders add and edit their own calls; admins see everyone'},
   {key:'orderentry',  label:'Order Entry', hint:'Daily Recruitment Cloud and CRM order counts — the order entry team enters them and sees the reports'},
-  {key:'divreport',   label:'Division Report', hint:'Client / location pipeline (North / SE / SC and West weekly); red flags need the candidate-names right'},
   {key:'master',      label:'Candidate Hub — all records', hint:'Browse and filter every candidate row'},
   {key:'master_edit', label:'Candidate Hub — exclude / include', hint:'Remove candidates from the metrics or bring them back'},
   {key:'upload',      label:'Upload spreadsheets', hint:'Import Created On / Date Of / goals files, folder sync'},
@@ -9999,7 +10040,7 @@ const PAGE_SECTIONS = {
                 ['perf.kpi.interviews','· Interviews card'],['perf.detail.interviews','·· Interviews — click-through details'],['perf.kpi.shows','·· Shows + show rate line'],['perf.detail.show_rate','·· Show rate — click-through details'],['perf.kpi.no_shows','·· No shows + no-show rate line'],['perf.detail.no_show_rate','·· No-show rate — click-through details'],
                 ['perf.kpi.hires','· Hires per recruiter card (with total hires)'],['perf.detail.hires_per_recruiter','·· Hires per recruiter — click-through details'],['perf.kpi.hire_rate','·· Hire rate line'],['perf.detail.hires','·· Hires — click-through details'],
                 ['perf.detail.part.trend','Card details — 12-week trend'],['perf.detail.part.divisions','Card details — division split'],['perf.detail.part.recruiters','Card details — recruiter ranking'],['perf.detail.part.branches','Card details — branch ranking'],['perf.detail.all_people','Card details — all recruiters & branches (untick = only their assigned team)'],
-                ['perf.trends','Trends charts'],['perf.leaderboards','Leaderboards (recruiter & branch snapshots)'],['perf.divisions','Division breakdown'],['perf.history','Previous 6 weeks table'],['perf.insights','Insights'],['perf.composition','Composition pies (monthly / quarterly)']],
+                ['perf.trends','Trends charts'],['perf.aoa','Active on assignment chart'],['perf.leaderboards','Leaderboards (recruiter & branch snapshots)'],['perf.divisions','Division breakdown'],['perf.history','Previous 6 weeks table'],['perf.insights','Insights'],['perf.composition','Composition pies (monthly / quarterly)']],
   teams:[['team.summary','Team — summary cards'],['team.analytics','Team highlights'],['team.analytics.wins','· Winning list'],['team.analytics.attention','· Needs attention list'],['team.analytics.branches','Team — Branches: team vs other recruiters'],['team.leads','Team Leads page — comparison table (admins)'],['team.recruiters','Team — recruiter table'],['team.goals','· Today & third-break columns (they can also hide these themselves)'],['team.daily','Team — Daily tab'],['team.charts','· Daily chart'],['team.candidates','Team — Candidates tab'],['team.multibranch','Team — Branches: recruiters at several branches'],['team.kpi.schedules','· Schedules vs goal card'],['team.kpi.goal_reach','·· Goal reach % line'],['team.kpi.interviews','· Interviews card'],['team.kpi.shows','·· Shows + show rate line'],['team.kpi.no_shows','·· No shows + no-show rate line'],['team.kpi.hires','· Hires per recruiter card'],['team.kpi.hire_rate','·· Hire rate line']],
   recruiters:[['rec.table','Recruiter table'],['rec.timeline','Goal tracker (schedules by day or week vs goal)'],['hist.kpis','History page — summary tiles (recruiter & branch)'],['hist.trend','History page — week-by-week chart'],['hist.goal','History page — schedules vs goal chart'],['hist.weeks','History page — every-week table'],['hist.remarks','History page — remarks'],['hist.candidates','History page — candidates']],
   branches:[['br.table','Branch table'],['hist.team','History page — recruiters in the branch']],
@@ -10269,7 +10310,14 @@ const ALL_SPECS = [...FILE2_COLUMN_SPECS, ...FILE1_COLUMN_SPECS.filter(s=>s.key=
 const MAP1 = {createdOn:'Created On', recruiter:'Created By', branch:'Branch', employeeNumber:'Employee Number', candidateName:'Candidate Name'};
 const MAP2 = {dateOf:'Date Of', recruiter:'Created By', branch:'Branch', attendance:'Attendance', employeeNumber:'Employee Number', candidateName:'Candidate Name', finalizedOn:'Finalized On', backgroundScreening:'Background Screening Status', statusReason:'Status Reason', i9Status:'I-9 Status', i9Completed:'I-9 Completed', checkedIn:'Checked In'};
 const SOURCE_LABEL = {schedules:'Created On (schedules)', shows:'Date Of (shows)'};
-const IMPORT_BATCH = 1000;
+const IMPORT_BATCH = 500;
+// one batch of rows; a timeout or dropped connection is retried (twice) — saving the same rows again is safe
+async function importRowsRetry(importId, source, rows){
+  for(let n=0;;n++){
+    try{ return await Server.rpc('dash_import_rows', {p_import_id:importId, p_source:source, p_rows:rows}); }
+    catch(e){ const m=String(e&&e.message||e); if(n>=2 || !/timeout|canceling statement|Failed to fetch|NetworkError|network|50[234]|ECONN|aborted/i.test(m)) throw e; await new Promise(r=>setTimeout(r,1500*(n+1))); }
+  }
+}
 const NET_PARALLEL = 4;   // requests in flight at once during uploads/rebuilds
 // Run async jobs with a small concurrency limit; results keep their order.
 async function runPool(jobs, limit=NET_PARALLEL, onDone){
@@ -10379,7 +10427,7 @@ async function encryptSavedNames(mode){
         }
         const importId=await Server.rpc('dash_import_begin',{p_source:source,p_file_name:'Privacy clean-up · '+label});
         const parts=[]; for(let i=0;i<batch.length;i+=IMPORT_BATCH) parts.push(batch.slice(i,i+IMPORT_BATCH));
-        const counts=await runPool(parts.map(rowsPart=>()=>Server.rpc('dash_import_rows',{p_import_id:importId,p_source:source,p_rows:rowsPart})), NET_PARALLEL);
+        const counts=await runPool(parts.map(rowsPart=>()=>importRowsRetry(importId,source,rowsPart)), NET_PARALLEL);
         await Server.rpc('dash_import_finish',{p_import_id:importId,p_source:source,p_from:weekStart,p_to:week,p_rows_read:batch.length,p_removed_columns:[...dropped]});
         const saved=counts.reduce((a,c)=>a+(Number(c)||0),0); rowsWeek+=batch.length; rowsDone+=batch.length;
         if(saved&&saved<batch.length) pcLog(label+' '+(source==='schedules'?'Created On':'Date Of')+': the server kept '+saved+' of '+batch.length+' rows.',true);
@@ -10547,7 +10595,7 @@ async function restoreBackup(parts){
             employee_number:normalizeEmployeeNumber(r.data['Employee Number']||'')||null, candidate_name:String(r.data['Candidate Name']||'').trim()||null, ord:i, data:r.data}));
           const importId=await Server.rpc('dash_import_begin',{p_source:source,p_file_name:'Restore · '+P.file});
           const chunks=[]; for(let i=0;i<batch.length;i+=IMPORT_BATCH) chunks.push(batch.slice(i,i+IMPORT_BATCH));
-          await runPool(chunks.map(c=>()=>Server.rpc('dash_import_rows',{p_import_id:importId,p_source:source,p_rows:c})), NET_PARALLEL);
+          await runPool(chunks.map(c=>()=>importRowsRetry(importId,source,c)), NET_PARALLEL);
           await Server.rpc('dash_import_finish',{p_import_id:importId,p_source:source,p_from:tgShift(week,-6),p_to:week,p_rows_read:batch.length,p_removed_columns:[]});
           touched.add(week); }
         catch(e){ failed.push('Wk '+weekOfDate(week).number); bkLog('Candidate rows, '+source+' Wk '+weekOfDate(week).number+': '+cleanErr(e),true); } }
@@ -10730,7 +10778,7 @@ async function ingestFiles(entries, {interactive=true, week=null}={}){
       const importId = await Server.rpc('dash_import_begin', {p_source:source, p_file_name:p.sheetLabel+' · '+label});
       const chunks=[]; for(let i=0;i<batch.length;i+=IMPORT_BATCH) chunks.push(batch.slice(i,i+IMPORT_BATCH));
       importProgress('Saving '+entry.name+tag+': 0 / '+fmtNum(batch.length)+' rows…');
-      const counts = await runPool(chunks.map(rows=>()=>Server.rpc('dash_import_rows', {p_import_id:importId, p_source:source, p_rows:rows})), NET_PARALLEL,
+      const counts = await runPool(chunks.map(rows=>()=>importRowsRetry(importId, source, rows)), NET_PARALLEL,
         (d,n)=>importProgress('Saving '+entry.name+tag+': '+fmtNum(Math.min(d*IMPORT_BATCH,batch.length))+' / '+fmtNum(batch.length)+' rows…'));
       const savedRows = counts.reduce((a,c)=>a+(Number(c)||0),0);
       const blocked = Math.max(0, batch.length - savedRows); totalBlocked += blocked;
@@ -12429,7 +12477,6 @@ const UF_PAGES = [
   {mod:'recruiters', label:'Recruiters', desc:'Recruiter table, day / week comparison, trends and history', sec:'recruiters', extras:['remarks','grant.manual_edit','grant.attendance','grant.history_all']},
   {mod:'branches', label:'Branches', desc:'Branch table, trends and history', sec:'branches', extras:['grant.branch_merge']},
   {mod:'alerts', label:'Action Center', desc:'Who is below goal and other signals', sec:'alerts', extras:['remarks_approve']},
-  {mod:'divreport', label:'Division Report', desc:'Pipeline by client and location, per division'},
   {mod:'onboarding', label:'Onboarding', desc:'Log calls — they see and edit their own entries. Tick below for more.', sec:'onboarding', extras:['grant.onb_report','grant.onb_all','grant.onb_lists']},
   {mod:'orderentry', label:'Order Entry', desc:'Enter the daily Recruitment Cloud and CRM order counts and see the team’s reports', sec:'orderentry', extras:['grant.oe_bulk','grant.oe_agents']},
   {mod:'pivot', label:'Report Builder', desc:'Build their own tables and charts', sec:'pivot'},
@@ -12502,7 +12549,6 @@ const ROLE_ROWS=[
  {k:'recruiters', sec:'recruiters', label:'Recruiters', desc:'Recruiter table, day / week and history', req:true, v:{m:['recruiters']}, e:{m:['remarks'],g:['grant.attendance','grant.manual_edit']}, hv:'See recruiters', he:'Add remarks, mark attendance, adjust numbers by hand'},
  {k:'branches', sec:'branches', label:'Branches', desc:'Branch table, trends and history', req:true, v:{m:['branches']}, e:{g:['grant.branch_merge']}, hv:'See branches', he:'Merge branches (for everyone)'},
  {k:'alerts', sec:'alerts', label:'Action Center', desc:'Who is below goal, remarks', req:true, v:{m:['alerts']}, e:{m:['remarks']}, d:{m:['remarks_approve']}, hv:'See who needs attention', he:'Add remarks', hd:'Approve, edit or delete anyone’s remarks'},
- {k:'divreport', label:'Division Report', desc:'Pipeline by client and location', v:{m:['divreport']}, hv:'See the report'},
  {k:'onboarding', sec:'onboarding', label:'Onboarding', desc:'The Onboarding page — call log', req:true, v:{m:['onboarding']}, d:{g:['grant.onb_all','grant.onb_lists']}, hv:'Open the page — log and edit their own calls', hd:'Edit / delete anyone’s calls, manage dropdowns'},
  {k:'onbteam', label:'Onboarding — team report', desc:'Everyone’s onboarding numbers and daily assignments', v:{g:['grant.onb_report']}, e:{g:['grant.onb_assign']}, hv:'See everyone’s numbers', he:'Fill in daily assignments'},
  {k:'orderentry', sec:'orderentry', label:'Order Entry', desc:'The Order Entry page — daily Recruitment Cloud and CRM counts', req:true, v:{m:['orderentry']}, d:{g:['grant.oe_bulk','grant.oe_agents']}, hv:'Open the page — enter the daily counts', hd:'Bulk upload past days, manage agent names'},
@@ -14941,7 +14987,8 @@ const DivReport=(()=>{
  let pubBusy=false;
  // one-way key so a row published in two weeks (created in one, appointment in the next) counts once — no names leave
  function fnv(str){ let h=0x811c9dc5; for(let i=0;i<str.length;i++){ h^=str.charCodeAt(i); h=Math.imul(h,0x01000193)>>>0; } return h.toString(36)+':'+str.length.toString(36); }
- async function publish(){
+ async function publish(){ return;   // Division Report removed
+
   if(pubBusy||!Server.user) return; if(!(Server.isAdmin()||(Server.can('upload')&&canDirect()))) return;
   pubBusy=true;
   try{
@@ -16853,7 +16900,6 @@ document.addEventListener('click',e=>{
     recruiters:'#rtlToggle [data-rtlv]',
     onboarding:'#view-onboarding [data-onb-page]',
     orderentry:'#view-orderentry [data-oe-page]',
-    divreport:'#view-divreport [data-dr-mod]',
     'settings:users':'#settingsPane-users [data-ua-tab]',
     'settings:candidates':'#settingsPane-candidates [data-candidate-hub]'
   };
@@ -16862,7 +16908,7 @@ document.addEventListener('click',e=>{
     {key:'rec', label:'Recruiting', icon:'people', subs:[{view:'teams',label:'My Team'},{view:'leads',label:'Team Leads'},{view:'recruiters',label:'Recruiters'},{view:'branches',label:'Branches'}]},
     {key:'onboarding', label:'Onboarding', icon:'phone', view:'onboarding'},
     {key:'orderentry', label:'Order Entry', icon:'doc', view:'orderentry'},
-    {key:'rep', label:'Reports', icon:'chart', subs:[{view:'divreport',label:'Division Report'},{view:'pivot',label:'Report Builder'}]},
+    {key:'rep', label:'Report Builder', icon:'chart', subs:[{view:'pivot',label:'Report Builder'}]},
     {key:'act', label:'Action Center', icon:'bell', subs:[{view:'alerts',label:'Needs attention'},{view:'highlights',label:'Performance Trends'}]},
     {key:'settings', label:'Settings', icon:'gear', settings:true}
   ];
@@ -16871,8 +16917,11 @@ document.addEventListener('click',e=>{
   const navBtn=v=>document.querySelector(`#navList button[data-view="${v}"]`);
   const viewOk=v=>{ const b=navBtn(v); return !!b && !b.classList.contains('hidden'); };
   const signedIn=()=>{ try{ return !!(Server&&Server.user); }catch(e){ return false; } };
-  const openGroups=new Set(JSON.parse(localStorage.getItem('ios_open')||'[]'));
-  const saveOpen=()=>{ try{ localStorage.setItem('ios_open',JSON.stringify([...openGroups])); }catch(e){} };
+  // accordion: only one section is open — the one clicked, or the one holding the open page
+  let openKey=null, lastView=null;
+  const openGroups={ has:k=>openKey===k, add:k=>{ openKey=k; }, delete:k=>{ if(openKey===k) openKey=''; } };
+  const saveOpen=()=>{};
+  function groupOf(v){ if(v==='settings') return 'settings'; let from=v; try{ if(v==='history') from=historyState.from||v; }catch(e){} const m=MENU.find(x=>x.view===from||(x.subs||[]).some(s=>s.view===from)); return m?m.key:null; }
   const clean=t=>String(t||'').replace(/\s+/g,' ').trim().replace(/^[^\p{L}\p{N}]+/u,'').replace(/\s*·\s*\d[\d,]*$/,'');
   // the buttons of a page's tab row, as menu entries (and the row is hidden from the page)
   function tabsOf(key){
@@ -16889,11 +16938,12 @@ document.addEventListener('click',e=>{
   const tabHtml=(key,list,parentOn)=>!parentOn||!list.length?'':`<div class="ios-subs">${list.map(t=>`<button type="button" class="ios-sub${t.on?' on':''}" data-ios-tab="${esc(key)}" data-i="${t.i}">${esc(t.label)}</button>`).join('')}</div>`;
   function html(){
     const v=cur(); let from=v; try{ if(v==='history') from=historyState.from||v; }catch(e){}
+    if(v!==lastView){ lastView=v; openKey=groupOf(v); }   // a new page opens its own section and closes the rest
     const items=[];
     for(const m of MENU){
       if(m.settings){
         const tabs=settingsTabs(); if(!tabs.length) continue;
-        const on=v==='settings', open=on||openGroups.has('settings');
+        const on=v==='settings', open=openGroups.has('settings');
         let badge=''; const ab=document.querySelector('#settingsNavBtn .alert-badge'); if(ab&&ab.textContent.trim()) badge=`<span class="ios-badge">${esc(ab.textContent.trim())}</span>`;
         items.push(`<div class="ios-sec">More</div><button type="button" class="ios-item${on?' on':''}${open?' open':''}" data-ios-group="settings">${IC[m.icon]}<span>${m.label}</span>${badge}${IC.chev}</button>`);
         if(open) items.push(`<div class="ios-subs">${tabs.map(t=>`<button type="button" class="ios-sub${on&&t.on?' on':''}" data-ios-set="${esc(t.tab)}">${esc(t.label)}</button>${tabHtml('settings:'+t.tab, tabsOf('settings:'+t.tab), on&&t.on)}`).join('')}</div>`);
@@ -16901,7 +16951,7 @@ document.addEventListener('click',e=>{
       }
       if(m.subs){
         const subs=m.subs.filter(s=>viewOk(s.view)); if(!subs.length) continue;
-        const has=subs.some(s=>s.view===from), open=has||openGroups.has(m.key);
+        const has=subs.some(s=>s.view===from), open=openGroups.has(m.key);
         if(subs.length===1){ const s=subs[0]; items.push(`<button type="button" class="ios-item${has?' on':''}" data-ios-view="${s.view}">${IC[m.icon]}<span>${esc(m.label)}</span></button>${tabHtml(s.view,tabsOf(s.view),has)}`); continue; }
         items.push(`<button type="button" class="ios-item${has?' on':''}${open?' open':''}" data-ios-group="${m.key}">${IC[m.icon]}<span>${esc(m.label)}</span>${IC.chev}</button>`);
         if(open) items.push(`<div class="ios-subs">${subs.map(s=>`<button type="button" class="ios-sub${s.view===from?' on':''}" data-ios-view="${s.view}">${esc(s.label)}</button>${tabHtml(s.view,tabsOf(s.view),s.view===v)}`).join('')}</div>`);
@@ -16909,7 +16959,7 @@ document.addEventListener('click',e=>{
       }
       if(!viewOk(m.view)) continue;
       const on=m.view===from, tabs=tabsOf(m.view);
-      items.push(`<button type="button" class="ios-item${on?' on':''}${tabs.length&&on?' open':''}" data-ios-view="${m.view}">${IC[m.icon]}<span>${esc(m.label)}</span>${tabs.length?IC.chev:''}</button>${tabHtml(m.view,tabs,m.view===v)}`);
+      items.push(`<button type="button" class="ios-item${on?' on':''}${tabs.length&&openGroups.has(m.key)?' open':''}" data-ios-view="${m.view}">${IC[m.icon]}<span>${esc(m.label)}</span>${tabs.length?IC.chev:''}</button>${tabHtml(m.view,tabs,m.view===v&&openGroups.has(m.key))}`);
     }
     let foot='';
     if(signedIn()){ const u=Server.user; foot=`<div class="ios-foot"><span class="ios-av">${esc((u.name||'?').trim().charAt(0).toUpperCase())}</span><button type="button" class="ios-who" data-ios-set="account" title="My account"><b>${esc(u.name)}</b><small>${u.role==='super_admin'?'Super admin':u.role==='admin'?'Admin':'Member'}</small></button><button type="button" class="ios-theme" id="iosThemeBtn" title="${document.documentElement.classList.contains('ios-dark')?'Light theme':'Dark theme'}" aria-label="Switch theme">${document.documentElement.classList.contains('ios-dark')?IC.sun:IC.moon}</button><button type="button" class="ios-out" id="iosSignOut" title="Sign out" aria-label="Sign out">${IC.out}</button></div>`; }
@@ -16932,8 +16982,24 @@ document.addEventListener('click',e=>{
     const goals=document.getElementById('settingsPane-goals');
     if(goals){ const multi=goals.querySelector('.ge-multi'); if(multi&&!multi.closest('.set-adv')){ const host=multi.parentElement; fold(host,'goals',[multi],'Advanced <span>set goals for several weeks at once</span>'); } }
   }
+  // Overview → Onboarding / Order Entry reports: the essentials up front, the rest under "More detail"
+  function tidyReports(){
+    if(cur()!=='performance') return;
+    const host=document.getElementById('view-ovx'); if(!host||host.classList.contains('hidden')) return;
+    const hero=host.querySelector(':scope > section.mr-hero'); if(!hero) return;
+    const oe=!!host.querySelector('#oeRefresh');
+    const nodes=[];
+    if(oe){ nodes.push(hero.querySelector(':scope > ul.mr-notes')); const panels=[...host.querySelectorAll(':scope > section.panel')]; if(panels.length>=3) nodes.push(panels[panels.length-1]); }
+    else { nodes.push(hero.querySelector(':scope > .mr-kpis'), hero.querySelector(':scope > ul.mr-notes')); }
+    host.classList.add('rep-clean', oe?'rep-oe':'rep-onb'); host.classList.remove(oe?'rep-onb':'rep-oe');
+    const list=nodes.filter(n=>n&&!n.closest('.rep-more')); if(!list.length) return;
+    let d=host.querySelector(':scope > details.rep-more');
+    if(!d){ d=document.createElement('details'); d.className='rep-more'; d.innerHTML='<summary>More detail <span>'+(oe?'highlights · daily totals':'status breakdown · handling time · highlights')+'</span></summary><div class="rep-more-body"></div>'; host.appendChild(d); }
+    const body=d.querySelector('.rep-more-body'); list.forEach(n=>body.appendChild(n));
+  }
   function render(){
     try{ tidySettings(); }catch(e){}
+    try{ tidyReports(); }catch(e){}
     const side=document.querySelector('.sidebar'); if(!side) return;
     if(!host){ host=document.createElement('div'); host.id='iosNav'; side.insertBefore(host, side.firstChild); host.addEventListener('click', onClick); }
     const h=html(); if(h!==last){ last=h; host.innerHTML=h; }
@@ -16953,6 +17019,7 @@ document.addEventListener('click',e=>{
       let to=subs[0]; try{ const lastV=localStorage.getItem('ipd_grp_'+g); to=subs.find(s=>s.view===lastV)||to; }catch(x){}
       if(to) navBtn(to.view)?.click(); closeMenu(); schedule(); return;
     }
+    if(b.dataset.iosView && b.classList.contains('ios-item') && cur()===b.dataset.iosView){ const k=groupOf(b.dataset.iosView); openKey=openKey===k?'':k; last=''; render(); return; }   // tap the open page again: fold / unfold its sub-menu
     if(b.dataset.iosView){ const v=b.dataset.iosView; if(cur()==='settings'&&v!=='settings'){ try{ closeSettingsModal(); }catch(x){} } if(cur()!==v) navBtn(v)?.click(); closeMenu(); schedule(); return; }
     if(b.dataset.iosSet){ const t=b.dataset.iosSet; if(cur()==='settings'){ try{ switchSettingsTab(t); }catch(x){ openSettingsModal(t); } } else openSettingsModal(t); closeMenu(); schedule(); return; }
     if(b.dataset.iosTab){ const sel=TABS[b.dataset.iosTab]; const btn=[...document.querySelectorAll(sel)].filter(x=>!x.closest('#iosNav'))[+b.dataset.i]; if(btn) btn.click(); closeMenu(); schedule(300); return; }
@@ -17006,6 +17073,72 @@ document.addEventListener('click',e=>{
   window.loadTeamRoster=loadRoster;
   // after sign-in, then every few minutes (teams change rarely)
   let tries=0; const kick=setInterval(async()=>{ tries++; if(await loadRoster()||tries>120){ clearInterval(kick); setInterval(loadRoster, 5*60*1000); } }, 1000);
+})();
+</script>
+
+<script>
+/* ============================ Active on assignment (AOA) ============================
+   Admins enter how many candidates are active on assignment — due every Monday, Wednesday and Friday.
+   Stored as the shared setting "aoaCounts" [{date, count, by, at}], shown on the Recruiting overview as a line chart. */
+(function(){
+  const DUE=[1,3,5];   // Mon, Wed, Fri
+  const list=()=>{ const v=(typeof KV!=='undefined')?KV.get('aoaCounts'):null; return Array.isArray(v)?v.filter(x=>x&&x.date&&Number.isFinite(Number(x.count))).sort((a,b)=>a.date.localeCompare(b.date)):[]; };
+  const isAdm=()=>{ try{ return Server.isAdmin(); }catch(e){ return false; } };
+  const today=()=>ltToday();
+  const dow=d=>new Date(d+'T12:00:00Z').getUTCDay();
+  const dueToday=()=>DUE.includes(dow(today())) && !list().some(x=>x.date===today());
+  const nice=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'});
+  const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  let formOpen=false, chart=null;
+  function html(){
+    const l=list(), last=l[l.length-1], prev=l[l.length-2], adm=isAdm(), due=adm&&dueToday();
+    const ch=last&&prev?last.count-prev.count:null;
+    const next=(()=>{ let d=today(); for(let i=0;i<8;i++){ if(DUE.includes(dow(d)) && !l.some(x=>x.date===d)) return d; d=tgShift(d,1); } return null; })();
+    return `<div class="section-divider">Active on assignment</div><div class="panel aoa">
+      <div class="aoa-head"><div><h3>Candidates active on assignment</h3><p>${last?`Last updated ${esc(nice(last.date))}${last.by?' by '+esc(last.by):''}`:'No numbers yet'} · updated every Monday, Wednesday and Friday</p></div>
+        <div class="aoa-now">${last?`<b>${Number(last.count).toLocaleString()}</b>${ch==null?'':`<span class="${ch>=0?'up':'down'}">${ch>=0?'▲':'▼'} ${Math.abs(ch).toLocaleString()} since ${esc(nice(prev.date))}</span>`}`:'<b>–</b>'}</div></div>
+      ${due&&!formOpen?`<div class="aoa-due"><span><b>Today’s update is due.</b> Enter the number of candidates active on assignment today.</span><button type="button" class="la-pill" data-aoa-open>Update now</button></div>`:''}
+      ${adm&&formOpen?`<form class="aoa-form" data-aoa-form><label>Date<input type="date" name="d" required value="${today()}" max="${today()}"></label><label>Active on assignment<input type="number" name="n" required min="0" step="1" inputmode="numeric" placeholder="e.g. 245" autofocus></label><div class="aoa-btns"><button type="button" class="la-link" data-aoa-cancel>Cancel</button><button class="la-pill">Save</button></div><p class="aoa-note">Saving a date that already has a number replaces it.</p></form>`:''}
+      ${l.length?`<div class="aoa-chart"><canvas id="aoaChart"></canvas></div>`:`<p class="aoa-empty">${adm?'Add the first number to start the chart.':'An admin hasn’t entered any numbers yet.'}</p>`}
+      ${adm&&!formOpen&&!due?`<div class="aoa-foot"><button type="button" class="la-link" data-aoa-open>＋ Add or correct a number</button>${next?`<span>Next update due ${esc(nice(next))}</span>`:''}</div>`:''}
+    </div>`;
+  }
+  function draw(box){
+    const l=list().slice(-40), c=box.querySelector('#aoaChart'); if(!c||!window.Chart) return;
+    if(chart){ try{ chart.destroy(); }catch(e){} chart=null; }
+    chart=new Chart(c,{type:'line',data:{labels:l.map(x=>new Date(x.date+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'})),
+      datasets:[{label:'Active on assignment',data:l.map(x=>Number(x.count)),borderColor:'#007aff',backgroundColor:'rgba(0,122,255,.10)',fill:true,tension:.35,pointRadius:3.5,pointBackgroundColor:'#007aff',borderWidth:2.5}]},
+      options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},noValueLabels:true,datalabels:false},
+        scales:{x:{grid:{display:false},ticks:{color:'#8e8e93',maxRotation:0,autoSkip:true}},y:{beginAtZero:false,grid:{color:'rgba(60,60,67,.08)'},ticks:{color:'#8e8e93',precision:0}}}}});
+  }
+  function bind(box){
+    box.querySelectorAll('[data-aoa-open]').forEach(b=>b.onclick=()=>{ formOpen=true; paint(box); box.querySelector('input[name=n]')?.focus(); });
+    box.querySelector('[data-aoa-cancel]')?.addEventListener('click',()=>{ formOpen=false; paint(box); });
+    box.querySelector('[data-aoa-form]')?.addEventListener('submit',async e=>{
+      e.preventDefault(); const f=e.currentTarget, d=f.elements.d.value, n=Math.round(Number(f.elements.n.value));
+      if(!d||!Number.isFinite(n)||n<0){ showToast('Enter a number of 0 or more.'); return; }
+      const btn=f.querySelector('.la-pill'); btn.disabled=true;
+      const next=[...list().filter(x=>x.date!==d), {date:d, count:n, by:Server.user.name, at:new Date().toISOString()}].sort((a,b)=>a.date.localeCompare(b.date));
+      try{ await Server.kvSet('aoaCounts', next); formOpen=false; showToast('Active on assignment saved: '+n.toLocaleString()+' on '+nice(d)+'.'); paint(box); }
+      catch(x){ showToast('Not saved: '+cleanErr(x)); btn.disabled=false; }
+    });
+  }
+  function paint(box){ box.innerHTML=html(); bind(box); draw(box); }
+  // put the panel on the Recruiting overview (before the trends) whenever that page is drawn
+  function ensure(){
+    let v; try{ v=currentView; }catch(e){ return; }
+    if(v!=='performance') return;
+    const host=document.getElementById('view-performance'); if(!host||host.classList.contains('hidden')) return;
+    // between the summary and the detailed sections, so it shows in both views
+    const anchor=host.querySelector('#perfDetailWrap') || host.querySelector('section[data-section="perf.trends"]'); if(!anchor) return;
+    if(host.querySelector('#aoaPanel')) return;
+    const box=document.createElement('section'); box.id='aoaPanel'; box.dataset.section='perf.aoa'; box.className='aoa-wrap';
+    anchor.parentNode.insertBefore(box, anchor); paint(box);
+  }
+  new MutationObserver(()=>{ clearTimeout(ensure.t); ensure.t=setTimeout(ensure,120); }).observe(document.body,{childList:true,subtree:true});
+  // one reminder per day for admins on update days
+  setInterval(()=>{ try{ if(!Server.user||!isAdm()||!dueToday()) return; const k='aoa_nag_'+today(); if(sessionStorage.getItem(k)) return; sessionStorage.setItem(k,'1');
+    showToast('Today is an Active on assignment update day — add the number on Overview → Recruiting.'); }catch(e){} }, 15000);
 })();
 </script>
 
