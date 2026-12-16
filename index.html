@@ -3186,6 +3186,11 @@ html body .rmx-t tbody th,html body .rmx-t tbody th *{text-transform:none;letter
 html body .rmx-t .rmx-row th,html body .rmx-t .rmx-sec th{background:#fff}
 html body .rmx-t tbody th b{font-size:14px}html body .rmx-t tbody th small{font-size:12px}
 html body .rmx-t .rmx-mname{font-size:14.5px}html body .rmx-t thead th{font-size:11px}
+
+/* repeat Employee Numbers switch on the Candidates page */
+.ct-dedupe{display:flex;align-items:center;justify-content:space-between;gap:14px;background:#fff;border:.5px solid #e5e5ea;border-radius:14px;padding:11px 16px;margin:0 0 10px}
+.ct-dedupe b{display:block;font-size:14px;font-weight:600;color:#1c1c1e}.ct-dedupe span{display:block;font-size:12.5px;color:#6e6e73;margin-top:2px}
+.ct-sw.ct-sw-dup{cursor:help;opacity:.75}
 </style>
 
 </head>
@@ -3284,7 +3289,7 @@ html body .rmx-t .rmx-mname{font-size:14.5px}html body .rmx-t thead th{font-size
         <div id="settingsPane-goals" class="hidden"><div id="goalsEditor"></div></div>
         <div id="settingsPane-users" class="hidden"><div id="usersAdmin"></div><div id="teamAssignmentsAdmin"></div></div>
         <div id="settingsPane-activity" class="hidden"><div id="activityLog"></div></div>
-        <div id="settingsPane-account" class="hidden"><section class="panel"><h3>Display preferences</h3><div class="set-row"><div><strong>Remove repeat Employee Numbers</strong><span id="dedupePrefText">Deduped — each candidate counts once per week (your view only)</span></div><button type="button" class="switch" role="switch" id="settingsDedupeToggleBtn" aria-label="Remove repeat Employee Numbers" aria-checked="true"><i></i></button></div><div class="set-row"><div><strong>Default page</strong><span>The page that opens when you sign in (this browser)</span></div><select id="defaultViewSelect" aria-label="Default page"></select></div></section><div id="myAccount"></div></div>
+        <div id="settingsPane-account" class="hidden"><section class="panel"><h3>Display preferences</h3><div class="set-row"><div><strong>Default page</strong><span>The page that opens when you sign in (this browser)</span></div><select id="defaultViewSelect" aria-label="Default page"></select></div></section><div id="myAccount"></div></div>
         </div>
       </div>
       <div id="emptyState" class="empty-state">
@@ -17357,10 +17362,13 @@ const CandTable=(function(){
   }
   // same EID, several schedules in one week: the newest is counted, the older ones are duplicates
   function markDuplicates(){
+    st.rows.forEach(r=>{ r.dup=false; });
+    if(!dedupeByEmployeeNumber) return;
+    const t=r=>{ const d=toDateVal(r.data['Created On']); return d?d.getTime():0; };
+    const key=r=>{ const e=normalizeEmployeeNumber(r.data['Employee Number']||''); if(e) return r.sw+'|eid:'+e; const n=String(r.data['Candidate Name']||'').trim().toLowerCase(); if(!n) return ''; const d=toDateVal(r.data['Created On']); return r.sw+'|name:'+n+'|'+(d?toIsoDateOnly(d):''); };
     const g=new Map();
-    st.rows.forEach(r=>{ r.dup=false; if(!r.s) return; const e=normalizeEmployeeNumber(r.data['Employee Number']||''); if(!e) return;
-      const k=r.sw+'|'+e; const cur=g.get(k); if(!cur||String(r.data['Created On']||'')>=String(cur.data['Created On']||'')) g.set(k,r); });
-    st.rows.forEach(r=>{ if(!r.s) return; const e=normalizeEmployeeNumber(r.data['Employee Number']||''); if(e&&g.get(r.sw+'|'+e)!==r) r.dup=true; });
+    st.rows.forEach(r=>{ if(!r.s||r.excluded) return; const k=key(r); if(!k) return; const cur=g.get(k); if(!cur||t(r)>=t(cur)) g.set(k,r); });
+    st.rows.forEach(r=>{ if(!r.s||r.excluded) return; const k=key(r); if(k&&g.get(k)!==r) r.dup=true; });
   }
   // a short while after changes, recount the weeks they touched
   function recount(weeks){ (weeks||[]).forEach(w=>w&&st.pending.add(w)); clearTimeout(st.timer);
@@ -17401,18 +17409,19 @@ const CandTable=(function(){
         <button type="button" class="ct-tb" id="ctRefresh" title="Get the latest records">↻</button>
         ${edit?'<button type="button" class="ct-add" id="ctAddBtn">+ Add candidate</button>':''}</span>
       </div>
+      <div class="ct-dedupe"><div><b>Remove repeat Employee Numbers</b><span>${dedupeByEmployeeNumber?'On — each candidate counts once per week; the newest schedule counts and older repeats are switched off':'Off — every record counts, repeats included'} · your view only</span></div><button type="button" role="switch" class="ct-sw${dedupeByEmployeeNumber?' on':''}" id="ctDedupe" aria-checked="${dedupeByEmployeeNumber}" aria-label="Remove repeat Employee Numbers"><span></span></button></div>
       <div class="ct-chips">${FILTERS.map(([k,l])=>`<button type="button" class="ct-chip${st.filter===k?' on':''}" data-ct-filter="${k}" aria-pressed="${st.filter===k}">${l} <b>${counts[k]}</b></button>`).join('')}</div>
       ${st.adding?addForm(L):''}
       <div class="ct-card">
         <div class="ct-head"><span><b>${rows.length.toLocaleString()}</b> candidate${rows.length===1?'':'s'}${edit?' · <i class="ct-dot on"></i> edited by hand · dates can’t be edited (they decide the week)':' · view only'}</span><span>${st.loading?'Loading…':edit?'Counts update automatically after every change':''}</span></div>
         ${st.error?`<p class="ct-msg" role="alert">${esc(st.error)}</p>`:''}
         <div class="ct-scroll"><table class="ct-t"><thead><tr><th scope="col" style="width:6%">Counted</th>${C.map(c=>`<th scope="col" style="width:${c.w}">${esc(c.l)}</th>`).join('')}${edit?'<th scope="col" style="width:3%"><span class="ct-sr">Actions</span></th>':''}</tr></thead>
-        <tbody>${list.map(r=>`<tr class="${r.excluded||r.dup?'ct-grey':''}" data-row="${esc(r.id)}"><td class="ct-td"><button type="button" role="switch" class="ct-sw${r.excluded?'':' on'}" aria-checked="${!r.excluded}" aria-label="Count this candidate" data-ct-count="${esc(r.id)}" ${edit?'':'disabled'}><span></span></button></td>${C.map(c=>td(r,c)).join('')}${edit?`<td class="ct-td">${r.manual?`<button type="button" class="ct-del" data-ct-del="${esc(r.id)}" title="Delete this hand-added candidate" aria-label="Delete">✕</button>`:''}</td>`:''}</tr>`).join('')}</tbody></table></div>
+        <tbody>${list.map(r=>`<tr class="${r.excluded||r.dup?'ct-grey':''}" data-row="${esc(r.id)}"><td class="ct-td"><button type="button" role="switch" class="ct-sw${r.excluded||r.dup?'':' on'}${r.dup?' ct-sw-dup':''}" aria-checked="${!r.excluded&&!r.dup}" aria-label="Count this candidate" title="${r.dup?'Duplicate — an older schedule of the same candidate this week. The newest one is counted.':''}" data-ct-count="${esc(r.id)}" ${edit||r.dup?'':'disabled'}><span></span></button></td>${C.map(c=>td(r,c)).join('')}${edit?`<td class="ct-td">${r.manual?`<button type="button" class="ct-del" data-ct-del="${esc(r.id)}" title="Delete this hand-added candidate" aria-label="Delete">✕</button>`:''}</td>`:''}</tr>`).join('')}</tbody></table></div>
         ${!st.loading&&!rows.length?`<p class="ct-msg">${st.rows.length?'No candidates match.':'No candidate records for these dates.'}</p>`:''}
         ${rows.length>list.length?`<div class="ct-more"><button type="button" class="ct-tb" id="ctMore">Show ${Math.min(300,rows.length-list.length)} more of ${(rows.length-list.length).toLocaleString()}</button></div>`:''}
       </div>
       <div id="manualEntries" class="ct-adj"></div>
-      <p class="ct-foot">When one EID has several schedules in a week, the newest is counted and the older ones show greyed as “Duplicate”. A later upload never overwrites a cell edited by hand. Switch “Counted” off to leave a candidate out of every number.</p>
+      <p class="ct-foot">With “Remove repeat Employee Numbers” on, when one EID has several schedules in a week the newest is counted and the older ones show greyed with “Counted” switched off. A later upload never overwrites a cell edited by hand. Switch “Counted” off to leave a candidate out of every number.</p>
       <datalist id="ct-dl-rec">${L.rec.map(n=>`<option value="${esc(n)}">`).join('')}</datalist><datalist id="ct-dl-br">${L.br.map(n=>`<option value="${esc(n)}">`).join('')}</datalist>
     </div>`;
     bind(h);
@@ -17462,10 +17471,11 @@ const CandTable=(function(){
     h.querySelectorAll('[data-ct-edit]').forEach(b=>b.onclick=()=>{ if(b.disabled) return; st.editing={id:b.dataset.ctEdit,k:b.dataset.k}; render(); });
     const inp=h.querySelector('[data-ct-input]');
     if(inp){ inp.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); saveCell(inp); } if(e.key==='Escape'){ st.editing=null; render(); } }; inp.onblur=()=>setTimeout(()=>{ if(st.editing&&document.activeElement!==inp) saveCell(inp); },120); }
-    h.querySelectorAll('[data-ct-count]').forEach(b=>b.onclick=async()=>{ const r=st.rows.find(x=>x.id===b.dataset.ctCount); if(!r) return; const was=!!r.excluded;
-      try{ const res=await Server.rpc('dash_master_set_excluded',{p_ids:[r.id],q:{},p_excluded:!was}); r.excluded=!was; st.last={kind:'count',id:r.id,was}; render(); toast(was?'Counted again':'Not counted any more'); recount(res.weeks); }catch(e){ showToast('Not saved: '+cleanErr(e)); } });
+    h.querySelectorAll('[data-ct-count]').forEach(b=>b.onclick=async()=>{ const r=st.rows.find(x=>x.id===b.dataset.ctCount); if(!r) return; if(r.dup){ showToast('This is a repeat of the same candidate in that week, so only the newest schedule counts. Turn off “Remove repeat Employee Numbers” above the table to count every record.'); return; } const was=!!r.excluded;
+      try{ const res=await Server.rpc('dash_master_set_excluded',{p_ids:[r.id],q:{},p_excluded:!was}); r.excluded=!was; st.last={kind:'count',id:r.id,was}; markDuplicates(); render(); toast(was?'Counted again':'Not counted any more'); recount(res.weeks); }catch(e){ showToast('Not saved: '+cleanErr(e)); } });
     h.querySelectorAll('[data-ct-del]').forEach(b=>b.onclick=async()=>{ const r=st.rows.find(x=>x.id===b.dataset.ctDel); if(!r||!confirm('Delete this candidate you added by hand?')) return;
       try{ const res=await Server.rpc('dash_master_delete',{p_id:r.id}); st.rows=st.rows.filter(x=>x.id!==r.id); markDuplicates(); render(); showToast('Deleted.'); recount(res.weeks); }catch(e){ showToast(cleanErr(e)); } });
+    h.querySelector('#ctDedupe')?.addEventListener('click',async()=>{ const b=h.querySelector('#ctDedupe'); b.disabled=true; try{ if(!weeksData.length){ dedupeByEmployeeNumber=!dedupeByEmployeeNumber; await saveDedupeSetting(); } else await setDedupeMode(!dedupeByEmployeeNumber); }catch(e){ showToast(cleanErr(e)); } markDuplicates(); render(); });
     h.querySelector('#ctAddBtn')?.addEventListener('click',()=>{ st.adding=!st.adding; render(); host().querySelector('#ctAddF input[name=rec]')?.focus(); });
     h.querySelector('#ctAddCancel')?.addEventListener('click',()=>{ st.adding=false; render(); });
     h.querySelector('#ctAddF')?.addEventListener('submit',async e=>{ e.preventDefault(); const f=e.currentTarget.elements; const btn=e.currentTarget.querySelector('.ct-add'); btn.disabled=true;
