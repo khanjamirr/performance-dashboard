@@ -3720,6 +3720,13 @@ html body #historyTable td{white-space:nowrap}
 
 /* Overview report tabs: what belongs in "More detail" is hidden from the first paint, so it never flashes before moving */
 html body #view-ovx.rep-onb > section.mr-hero > .mr-kpis{display:none!important}
+
+html body #aoaPanel[hidden]{display:none!important}
+
+#redrawLogBox{position:fixed;right:16px;bottom:16px;z-index:9800;width:min(560px,calc(100vw - 32px));max-height:60vh;display:flex;flex-direction:column;background:#fff;border-radius:14px;box-shadow:0 16px 40px rgba(0,0,0,.22);font-size:12px;color:#1c1c1e}
+#redrawLogBox .rl-h{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid #e5e5ea}#redrawLogBox .rl-h span{color:#8e8e93;margin-left:auto}
+#redrawLogBox .rl-h button{border:0;background:#eee;border-radius:50%;width:24px;height:24px;cursor:pointer}
+#redrawLogBox .rl-b{overflow:auto;padding:4px 12px 10px}#redrawLogBox td{padding:4px 8px 4px 0;border-bottom:1px solid #f2f2f7;vertical-align:top}
 </style>
 
 </head>
@@ -10888,6 +10895,21 @@ const Server = {
 };
 
 // Re-render once after a burst of remote changes; waits while someone is typing or in a dialog.
+// A small record of page redraws and their cause: open it with Ctrl + Alt + D (Option + Ctrl + D on a Mac)
+const __redraws=[];
+function redrawLog(why){ __redraws.push({t:new Date(), why, view:(typeof currentView!=='undefined'?currentView:'')}); if(__redraws.length>60) __redraws.shift(); }
+(function(){
+  const wrap=()=>{ if(typeof refreshUI!=='function'||refreshUI.__logged) return false; const o=refreshUI;
+    window.refreshUI=refreshUI=function(){ const st=(new Error().stack||'').split('\n').slice(2,5).map(x=>(x.match(/at (?:async )?([\w.$<>]+)/)||[])[1]).filter(Boolean).join(' ← ');
+      redrawLog((window.__quietRedraw?'live update · ':'')+(st||'page')); return o.apply(this,arguments); }; refreshUI.__logged=true; return true; };
+  if(!wrap()) document.addEventListener('DOMContentLoaded',wrap);
+  document.addEventListener('keydown',e=>{ if(!(e.ctrlKey&&e.altKey&&(e.key==='d'||e.key==='D'||e.code==='KeyD'))) return; e.preventDefault();
+    let box=document.getElementById('redrawLogBox'); if(box){ box.remove(); return; }
+    box=document.createElement('div'); box.id='redrawLogBox';
+    const rows=__redraws.slice().reverse().map(r=>`<tr><td>${r.t.toLocaleTimeString()}</td><td>${escapeHtml(r.view)}</td><td>${escapeHtml(r.why)}</td></tr>`).join('')||'<tr><td colspan="3">No redraws recorded yet.</td></tr>';
+    box.innerHTML=`<div class="rl-h"><b>Page redraws (newest first)</b><span>${__redraws.length} recorded · ${Server&&Server.since?'live feed #'+Server.since:''}</span><button type="button" aria-label="Close">✕</button></div><div class="rl-b"><table>${rows}</table></div>`;
+    box.querySelector('button').onclick=()=>box.remove(); document.body.appendChild(box); });
+})();
 const LiveReload = {
   timer:null, waits:0, authors:new Set(), stale:false, lastRun:0, MIN_GAP:30000,
   // does a changed setting matter to the page that is open right now?
@@ -10923,9 +10945,19 @@ const LiveReload = {
 };
 // opening a page after a change elsewhere: bring it up to date once
 document.addEventListener('click',e=>{ if(LiveReload.stale && e.target.closest && e.target.closest('#navList button,#iosNav [data-ios-view],#iosNav [data-ios-group]')) setTimeout(()=>{ if(LiveReload.stale) LiveReload.run(); },120); },true);
+function pageDataFingerprint(){
+  try{
+    const kv=[...KV.keys()].filter(k=>!k.endsWith(LISTS_SUFFIX)&&!/^weekly:/.test(k)&&!/^(userDefaultViews|lastUploads|privacyCleanupAt|namesPhase|pivot)/.test(k)).sort()
+      .map(k=>k+'='+JSON.stringify(Map.prototype.get.call(KV,k))).join('\n');
+    const wk=(weeksData||[]).map(w=>w.weekEndDate+':'+JSON.stringify(w.totals||w.summary||'')+':'+Object.keys(w.byRecruiter||{}).length+':'+(w.savedAt||'')).join('|');
+    let h=0; const str=kv+'#'+wk+'#'+(typeof Remarks!=='undefined'?JSON.stringify(Remarks.list||[]).length:0); for(let i=0;i<str.length;i++){ h=(h*31+str.charCodeAt(i))|0; } return h+':'+str.length;
+  }catch(e){ return String(Math.random()); }
+}
 async function reloadAllFromStorage(){
+  const before=window.__quietRedraw?pageDataFingerprint():null;
   await loadDivisionNames(); await loadDedupeSetting(); await loadAllWeeks(); await loadExcludedRecruiters(); await loadExcludedBranches();
   await loadRecruiterDivisions(); await loadBranchDivisions(); await loadDedupeSetting(); await loadPerformerHighlightSetting();
+  if(before!==null && pageDataFingerprint()===before){ redrawLog('live update skipped — nothing on the pages changed'); return; }
   refreshUI();
   if(settingsModalOpen) renderSettingsModalContent();
 }
@@ -11173,7 +11205,7 @@ async function afterLogin(boot, lightReady){
       const lv=Server.can('onboarding')?((()=>{ try{ return JSON.parse(sessionStorage.getItem(NAV_KEY())||'{}').view; }catch(e){ return null; } })()==='orderentry'&&Server.can('orderentry')?'orderentry':'onboarding'):'orderentry';
       currentView=lv;
       applyPermissions(); currentView=lv;
-      document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 16 Dec 2026 (e)';
+      document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 16 Dec 2026 (f)';
       refreshUI();
     }catch(e){ console.error(e); showToast('Could not load: '+cleanErr(e)); }
     finally{ setLoading(null); }
@@ -11200,7 +11232,7 @@ async function afterLogin(boot, lightReady){
     deleteSourceFilesAfterImport = lsGet('ipd_delete_sources')!=='0';
     if(!(await restoreNav())) applyDefaultView();
     applyPermissions(); renderDefaultViewPref();
-    document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 16 Dec 2026 (e)';
+    document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 16 Dec 2026 (f)';
     refreshUI();
     setLoading(null);
     if(boot) Server.startPollingFrom(Server.since); else await Server.startPolling();
@@ -18327,23 +18359,23 @@ document.addEventListener('click',e=>{
   // put the panel on the Recruiting overview (before the trends) whenever that page is drawn
   function ensure(){
     let v; try{ v=currentView; }catch(e){ return; }
-    if(v!=='performance') return;
-    const host=document.getElementById('view-performance'); if(!host||host.classList.contains('hidden')) return;
-    // at the very top of the Recruiting overview, in both Summary and Detailed
-    // the Recruiting view that is showing (week, month or quarter) — not the Onboarding / Order Entry reports
-    const top=[...host.children].find(c=>!c.classList.contains('hidden')&&c.id!=='view-ovx'&&(c.querySelector('#perfDetailWrap')||c.querySelector('section[data-section="perf.trends"]'))); if(!top) return;
-    const ex=host.querySelector('#aoaPanel')||keep;
-    const placed=ex&&ex.parentNode===top&&top.firstElementChild===ex;
-    if(!placed){
-      const box=ex||document.createElement('section'); box.id='aoaPanel'; box.dataset.section='perf.aoa'; box.className='aoa-wrap';
-      top.insertBefore(box, top.firstElementChild); keep=box;
-      if(!ex){ paint(box); return; }
-    }
-    // only when the numbers changed (or a new day began): redraw, without animation unless it is the first time
-    const box=keep||ex; if(box && box.dataset.sig!==sig() && !box.contains(document.activeElement)){ const q=window.__quietRedraw; window.__quietRedraw=true; try{ paint(box); }finally{ window.__quietRedraw=q; } }
+    const host=document.getElementById('view-performance'); if(!host) return;
+    let box=document.getElementById('aoaPanel')||keep;
+    if(!box){ box=document.createElement('section'); box.id='aoaPanel'; box.dataset.section='perf.aoa'; box.className='aoa-wrap'; keep=box; }
+    keep=box;
+    // a direct child of the Overview, just above the Recruiting view: redrawing that view can no longer remove it
+    const ovx=document.getElementById('view-ovx'), mode=document.getElementById('ovModeBar');
+    const anchor=[...host.children].find(c=>c!==box&&c!==ovx&&c!==mode&&c.id!=='ovModeBar'&&!c.classList.contains('ovx-seg')&&(c.id==='view-weekly'||c.id==='view-grouped'||c.querySelector('#perfDetailWrap,section[data-section="perf.trends"]')||/^view-/.test(c.id)));
+    if(box.parentNode!==host){ host.insertBefore(box, anchor||host.firstChild); }
+    else if(anchor && box.nextElementSibling!==anchor && box.compareDocumentPosition(anchor)&Node.DOCUMENT_POSITION_PRECEDING){ host.insertBefore(box, anchor); }
+    // hidden on the Onboarding / Order Entry tabs of the Overview
+    const onRep=!!(ovx&&!ovx.classList.contains('hidden')&&ovx.offsetParent!==null);
+    if(box.hidden!==onRep) box.hidden=onRep;
+    if(!box.dataset.sig){ paint(box); return; }
+    if(v==='performance' && box.dataset.sig!==sig() && !box.contains(document.activeElement)){ const q=window.__quietRedraw; window.__quietRedraw=true; try{ paint(box); }finally{ window.__quietRedraw=q; } }
   }
   // runs in the same moment as the page change (before the screen is painted), so a redraw never shows the panel missing
-  new MutationObserver(()=>{ try{ if(currentView==='performance') ensure(); }catch(e){} }).observe(document.body,{childList:true,subtree:true});
+  new MutationObserver(()=>{ try{ if(currentView==='performance') ensure(); }catch(e){} }).observe(document.getElementById('dashboardViews')||document.body,{childList:true,subtree:true});
   // one reminder per day for admins on update days
   setInterval(()=>{ try{ if(!Server.user||!isAdm()||!dueToday()) return; const k='aoa_nag_'+today(); if(sessionStorage.getItem(k)) return; sessionStorage.setItem(k,'1');
     showToast('Today is an Active on assignment update day — add the number at the top of Overview → Recruiting.'); }catch(e){} }, 15000);
