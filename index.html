@@ -3490,6 +3490,15 @@ details.set-weeks #manageWeeksTable td{padding:9px 10px}
 .rl-more>div button{all:unset;cursor:pointer;padding:8px 12px;border-radius:8px;font-size:13.5px;color:#1c1c1e}
 .rl-more>div button:hover{background:#f2f2f7}.rl-more>div button.danger{color:#d70015}
 @media(max-width:900px){.rl-head{display:none}.rl-row{grid-template-columns:1fr auto;}.rl-rights{grid-column:1}.rl-ppl{grid-column:2;grid-row:1}.rl-acts{grid-column:1/-1;justify-content:flex-start}}
+
+/* Activity list */
+.act-list{list-style:none;margin:6px 0 0;padding:0}
+.act-list li{display:grid;grid-template-columns:150px 150px 180px 1fr;gap:12px;align-items:center;padding:9px 4px;border-bottom:1px solid #f0f0f4;font-size:13.5px}
+.act-list li:last-child{border-bottom:0}
+.act-when{color:#8e8e93;font-variant-numeric:tabular-nums}.act-who{font-weight:600;color:#1c1c1e}.act-what{color:#3c3c43}.act-det{color:#8e8e93;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.act-list li.bad .act-what{color:#d70015;font-weight:600}
+.act-more{margin-top:8px}
+@media(max-width:760px){.act-list li{grid-template-columns:1fr 1fr}.act-det{grid-column:1/-1}}
 </style>
 
 </head>
@@ -13421,16 +13430,25 @@ function drawUserForm(){
   };
   host.querySelector('#ufName').focus();
 }
-async function renderActivityLog(){
+// Activity: short and readable — a browser string becomes "Chrome on Windows"; 12 rows, then "Show more"
+function activityDetail(d){ d=String(d||''); if(!/Mozilla\/|AppleWebKit|Gecko\//.test(d)) return d;
+  const br=/Edg\//.test(d)?'Edge':/OPR\//.test(d)?'Opera':/Firefox\//.test(d)?'Firefox':/Chrome\//.test(d)?'Chrome':/Safari\//.test(d)?'Safari':'a browser';
+  const os=/iPhone|iPad/.test(d)?'iPhone / iPad':/Android/.test(d)?'Android':/Windows/.test(d)?'Windows':/Mac OS X|Macintosh/.test(d)?'Mac':/Linux|X11/.test(d)?'Linux':'';
+  return br+(os?' on '+os:''); }
+let activityShow=12, activityRows=null;
+async function renderActivityLog(more){
   const host = document.getElementById('activityLog'); if(!host || !Server.isAdmin()) return;
-  host.innerHTML = '<p class="hint">Loading…</p>';
+  if(!more){ activityShow=12; host.innerHTML = '<p class="hint">Loading…</p>'; }
   try{
-    const rows = await Server.rpc('dash_activity', {p_limit:300});
-    host.innerHTML = `<div class="panel"><div class="panel-head"><div><h3>Activity</h3><span class="hint">Sign-ins, failed attempts, imports and access changes — newest first.</span></div><button class="btn btn-secondary btn-sm" id="activityRefresh">Refresh</button></div>
-      <div style="max-height:460px;overflow:auto;"><table class="users-table"><thead><tr><th>When</th><th>Name</th><th>What</th><th>Detail</th></tr></thead><tbody>
-      ${rows.map(a=>`<tr class="${/failed/.test(a.action)?'activity-bad':''}"><td style="white-space:nowrap;">${new Date(a.at).toLocaleString()}</td><td>${escapeHtml(a.user_name||'')}</td><td>${escapeHtml(a.action)}</td><td class="hint">${escapeHtml(a.detail||'')}</td></tr>`).join('') || '<tr><td colspan="4" class="hint">Nothing yet.</td></tr>'}
-      </tbody></table></div></div>`;
-    host.querySelector('#activityRefresh').onclick=renderActivityLog;
+    if(!more||!activityRows) activityRows = await Server.rpc('dash_activity', {p_limit:300});
+    const rows=activityRows, now=Date.now();
+    const when=t=>{ const d=new Date(t), m=Math.round((now-d)/60000); return m<1?'just now':m<60?m+' min ago':m<60*24?Math.round(m/60)+' h ago':d.toLocaleDateString('en-US',{month:'short',day:'numeric'})+', '+d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}); };
+    const what=a=>String(a||'').replace(/_/g,' ').replace(/^./,c=>c.toUpperCase());
+    host.innerHTML = `<div class="panel act-panel"><div class="panel-head"><div><h3>Activity</h3><span class="hint">Sign-ins, failed attempts, imports and access changes — newest first.</span></div><button class="btn btn-secondary btn-sm" id="activityRefresh">Refresh</button></div>
+      <ul class="act-list">${rows.slice(0,activityShow).map(a=>`<li class="${/failed/.test(a.action)?'bad':''}"><span class="act-when" title="${escapeHtml(new Date(a.at).toLocaleString())}">${escapeHtml(when(a.at))}</span><span class="act-who">${escapeHtml(a.user_name||'—')}</span><span class="act-what">${escapeHtml(what(a.action))}</span><span class="act-det">${escapeHtml(activityDetail(a.detail))}</span></li>`).join('')||'<li class="act-none">No activity yet.</li>'}</ul>
+      ${rows.length>activityShow?`<button type="button" class="la-link act-more" id="activityMore">Show more (${rows.length-activityShow} older)</button>`:''}</div>`;
+    host.querySelector('#activityRefresh').onclick=()=>renderActivityLog();
+    host.querySelector('#activityMore')?.addEventListener('click',()=>{ activityShow+=25; renderActivityLog(true); });
   }catch(e){ host.innerHTML='<p class="hint">'+escapeHtml(cleanErr(e))+'</p>'; }
 }
 function renderMyAccount(){
@@ -14136,7 +14154,7 @@ function ltRenderMinimal(host,a,today,owner){
  const lbl={done:'Met',ahead:'On track',close:'Close',behind:'Behind',wait:'—'};
  const rateCls=(v,good)=>v==null?'':good(v)?'lt-c-ok':'lt-c-bad';
  host.innerHTML=`<div class="tm">
-  <header class="tm-head"><div>${canViewLeads()?'<button type="button" class="tm-back" id="ltBackLeads">‹ Team Leads</button>':''}<h2>${escapeHtml(a.team_name||'My Team')}</h2><p>${escapeHtml(leader||'')}${rows.length?' · '+rows.length+' recruiter'+(rows.length===1?'':'s'):''}</p></div>${ltTeamPicker()}</header>
+  <header class="tm-head"><div><h2>${escapeHtml(a.team_name||'My Team')}</h2><p>${escapeHtml(leader||'')}${rows.length?' · '+rows.length+' recruiter'+(rows.length===1?'':'s'):''}</p></div>${ltTeamPicker()}</header>
   ${iosDateCtl(mode,p,today)}
   <section class="tm-sum">
    <div class="tm-big"><small>Schedules${going?' so far':''}</small><b>${T.s.toLocaleString()}</b><span>of ${T.target.toLocaleString()} target${going&&T.full!==T.target?` · ${T.full.toLocaleString()} for the ${mode}`:''}</span></div>
@@ -14191,7 +14209,7 @@ function renderTeamGroups(){
  const divisions=[...new Set(g.memberships.flatMap(m=>weeksData.filter(w=>w.weekEndDate>=p.from&&tgShift(w.weekEndDate,-6)<=p.to).map(w=>getEffectiveRecruiterDivision(m.name,w.weekEndDate)||'Unassigned')))].sort();if(g.division&&!divisions.includes(g.division))divisions.push(g.division);
  const rangeText=mode==='day'?fmtDate(p.from):`${fmtDate(p.from)} – ${fmtDate(p.to)}`;
  host.innerHTML=`<div class="lt-sticky">
- <header class="lt-toolbar">${canViewLeads()?'<button type="button" class="btn btn-secondary btn-sm lt-back" id="ltBackLeads">← All team leads</button>':''}<div class="lt-title"><h2>${escapeHtml(a.team_name)}</h2><span>${escapeHtml(leader)} · ${escapeHtml(a.recruiter_name)}</span></div>${ltTeamPicker()}
+ <header class="lt-toolbar"><div class="lt-title"><h2>${escapeHtml(a.team_name)}</h2><span>${escapeHtml(leader)} · ${escapeHtml(a.recruiter_name)}</span></div>${ltTeamPicker()}
  ${ltDatesHtml('lt',p,today,true)}
  <label class="lt-field">Division<select id="ltDivision"><option value="">All team divisions</option>${divisions.map(d=>`<option ${d===g.division?'selected':''}>${escapeHtml(d)}</option>`).join('')}</select></label><label class="rtl-chk basis-sw" title="${p.to>today?'On: goal for the working days so far · Off: the goal for the whole '+mode:'Only while the '+mode+' is still going'}"><button type="button" class="switch" role="switch" id="ltTeamBasisSw" aria-checked="${ltState.basis==='today'&&p.to>today}" ${p.to>today?'':'disabled'}><i></i></button>Goal so far (today)</label><button class="btn btn-secondary" id="ltRefresh" aria-label="Refresh team" title="Refresh team">↻</button></header>
  <div class="lt-scope"><span><strong>${rangeText}</strong> · ${escapeHtml(g.division||'All divisions')}${p.to>today?' · through today':''}</span><span title="Dates and cutoff times use your system timezone">${escapeHtml(zone)}</span></div>
@@ -17220,34 +17238,35 @@ const DatePick=(()=>{
   place();
  }
  // ---------- period picker: Week · Month · Quarter tabs with a stepper and one-click tiles; Custom keeps the calendars ----------
- function periodUnitGuess(){ if(st.all) return 'week'; const a=st.a, b=st.b||st.a; if(!a) return st.mode==='range'?'day':'week';
+ function periodUnitGuess(){ if(st.mode==='single') return 'day'; if(st.mode==='week') return 'week'; if(st.all) return 'week'; const a=st.a, b=st.b||st.a; if(!a) return st.mode==='range'?'day':'week';
   if(st.mode==='range'&&a===b) return 'day';
   if(a===weekStart(a)&&weekStart(b)===a&&(b===weekEnd(a)||b>=today())) return 'week';          // a week, or this week so far
   if(a===monthStart(a)&&a.slice(0,7)===b.slice(0,7)&&(b===monthEnd(a)||b>=today())) return 'month';
   if(a===qStart(a)&&qStart(b)===a&&(b===qEnd(a)||b>=today())) return 'quarter';
   return a===weekStart(a)&&b===weekEnd(b)?'week':'custom'; }
- function tabsHtml(){ return `<div class="pp-tabs" role="tablist" aria-label="Pick by">${[...(st.mode==='range'?[['day','Day']]:[]),['week','Week'],['month','Month'],['quarter','Quarter'],['custom','Custom']].map(([k,l])=>`<button type="button" role="tab" data-pu="${k}" class="${st.unit===k?'on':''}" aria-selected="${st.unit===k}">${l}</button>`).join('')}</div>`; }
+ function tabsHtml(){ return `<div class="pp-tabs" role="tablist" aria-label="Pick by">${(st.mode==='single'?[['day','Day'],['custom','Pick a date']]:st.mode==='week'?[['week','Week'],['custom','Calendar']]:[...(st.mode==='range'?[['day','Day']]:[]),['week','Week'],['month','Month'],['quarter','Quarter'],['custom','Custom']]).map(([k,l])=>`<button type="button" role="tab" data-pu="${k}" class="${st.unit===k?'on':''}" aria-selected="${st.unit===k}">${l}</button>`).join('')}</div>`; }
  function wireTabs(){ pop.querySelectorAll('[data-pu]').forEach(b=>b.onclick=()=>{ st.unit=b.dataset.pu; if(st.unit==='custom'&&st.a) focusMonth(st.b||st.a); draw(); }); }
  function drawPeriod(){
-  const isR=st.mode==='range', t=st.max&&st.max<today()?st.max:today();
-  const W=isR?Array.from({length:30},(_,i)=>add(weekEnd(t),-7*(29-i))):st.weeks.slice().sort(), latest=W[W.length-1]||weekEnd(t);
+  const isS=st.mode==='single', isW=st.mode==='week', isR=st.mode==='range'||isS, t=st.max&&st.max<today()?st.max:today();
+  const W=isW&&Array.isArray(st.weeks)&&st.weeks.length?st.weeks.filter(w=>/^\d{4}-/.test(w)).slice().sort():isR||isW?Array.from({length:30},(_,i)=>add(weekEnd(t),-7*(29-i))):st.weeks.slice().sort(), latest=W[W.length-1]||weekEnd(t);
   const has=isR?((a,b)=>a<=t&&(!st.min||b>=st.min)):((a,b)=>W.some(w=>w>=a&&add(w,-6)<=b));
   const clip=b=>b>t?t:b;
   const short=d=>parse(d).toLocaleDateString(undefined,{month:'short',day:'numeric'});
-  const sel=(a,b)=>!st.all&&st.a===a&&((st.b||st.a)===b||((st.b||st.a)>=today()&&b>=today()));
+  const sel=(a,b)=>isS?st.value===a:isW?st.value===b:!st.all&&st.a===a&&((st.b||st.a)===b||((st.b||st.a)>=today()&&b>=today()));
   let cur, items=[], quick=[], title='';
   if(st.unit==='day'){
    cur=st.cur||t;
    for(let i=13;i>=0;i--){ const d=add(cur,-i), dt=parse(d); items.push({a:d,b:d,top:dt.toLocaleDateString(undefined,{weekday:'short'}),sub:dt.toLocaleDateString(undefined,{month:'short',day:'numeric'}),ok:d<=t&&(!st.min||d>=st.min),now:d===today()}); }
-   quick=[['Today',{a:t,b:t}],['Yesterday',{a:add(t,-1),b:add(t,-1)}],['Last 7 days',{a:add(t,-6),b:t}],['Last 30 days',{a:add(t,-29),b:t}]];
+   quick=isS?[['Today',{a:t,b:t}],['Yesterday',{a:add(t,-1),b:add(t,-1)}]]:[['Today',{a:t,b:t}],['Yesterday',{a:add(t,-1),b:add(t,-1)}],['Last 7 days',{a:add(t,-6),b:t}],['Last 30 days',{a:add(t,-29),b:t}]];
   } else if(st.unit==='week'){
-   cur=st.cur||(st.a&&periodUnitGuess()==='week'?weekEnd(st.a):latest);
-   if(cur<add(latest,-49)) cur=add(cur,49);   // keep the chosen week inside the tiles
+   // tiles end at the latest week; go further back only if the chosen week is older than the 8 shown
+   const chosen=isW&&st.value&&/^\d{4}-/.test(st.value)?weekEnd(st.value):st.a&&periodUnitGuess()==='week'?weekEnd(st.a):null;
+   cur=st.cur||(chosen&&chosen<add(latest,-49)?add(chosen,49>0?0:0):latest);
    const wn=w=>{ const x=(typeof weeksData!=='undefined'?weeksData:[]).find(y=>y.weekEndDate===w); return x&&x.weekNumber!=null?x.weekNumber:weekOfDate(w).number; };
    title=`Week ${wn(cur)} · ${short(weekStart(cur))} – ${fmt(cur)}`;
-   for(let i=7;i>=0;i--){ const we=add(cur,-7*i); items.push({a:weekStart(we),b:isR?clip(we):we,top:'Wk '+wn(we),sub:short(weekStart(we))+' – '+short(we),ok:isR?weekStart(we)<=t:W.includes(we),now:we===weekEnd(today())}); }
+   for(let i=7;i>=0;i--){ const we=add(cur,-7*i); items.push({a:weekStart(we),b:isR?clip(we):we,top:'Wk '+wn(we),sub:short(weekStart(we))+' – '+short(we),ok:isR?weekStart(we)<=t:isW?(W.includes(we)||(!st.weeks||!st.weeks.length)&&weekStart(we)<=t):W.includes(we),now:we===weekEnd(today())}); }
    const lastN=n=>{ const ws=W.slice(-n); return ws.length?{a:weekStart(ws[0]),b:isR?clip(ws[ws.length-1]):ws[ws.length-1]}:null; };
-   quick=[['Last 2 weeks',lastN(2)],['Last 4 weeks',lastN(4)],['Last 8 weeks',lastN(8)],['Last 13 weeks',lastN(13)],['Last 26 weeks',lastN(26)]];
+   quick=isW?[]:[['Last 2 weeks',lastN(2)],['Last 4 weeks',lastN(4)],['Last 8 weeks',lastN(8)],['Last 13 weeks',lastN(13)],['Last 26 weeks',lastN(26)]];
   } else if(st.unit==='month'){
    cur=st.cur||(st.a&&periodUnitGuess()==='month'?monthStart(st.a):monthStart(t));
    title=parse(cur).toLocaleDateString(undefined,{year:'numeric'});
@@ -17264,23 +17283,24 @@ const DatePick=(()=>{
   const stepTo=dir=>{ if(st.unit==='day') return add(cur,14*dir); if(st.unit==='week') return add(cur,7*dir*8); if(st.unit==='month') return mBack(cur,-12*dir); let q=cur; for(let k=0;k<8;k++) q=dir<0?qStart(add(q,-1)):add(qEnd(q),1); return q; };
   const nextCur=stepTo(1), canNext=st.unit==='day'?add(cur,1)<=t:nextCur<=(st.unit==='week'?weekEnd(t):t);
   const tiles=items.map(x=>`<button type="button" class="pp-tile${sel(x.a,x.b)?' on':''}${x.now?' now':''}" ${x.ok?`data-pa="${x.a}" data-pb="${x.b}"`:'disabled title="No uploaded data"'}><b>${x.top}</b><small>${x.now?'This '+st.unit:x.sub}</small></button>`).join('');
-  const chips=quick.filter(([,r])=>r&&has(r.a,r.b)).map(([l,r])=>`<button type="button" class="pp-chip${sel(r.a,r.b)?' on':''}" data-pa="${r.a}" data-pb="${r.b}">${l}</button>`).join('')+(st.unit==='week'&&!isR?`<button type="button" class="pp-chip${st.all?' on':''}" data-pall="1">All ${W.length} weeks</button>`:'');
+  const chips=quick.filter(([,r])=>r&&has(r.a,r.b)).map(([l,r])=>`<button type="button" class="pp-chip${sel(r.a,r.b)?' on':''}" data-pa="${r.a}" data-pb="${r.b}">${l}</button>`).join('')+(st.unit==='week'&&st.mode==='period'?`<button type="button" class="pp-chip${st.all?' on':''}" data-pall="1">All ${W.length} weeks</button>`:'')+(isW?(st.extra||[]).map(o=>`<button type="button" class="pp-chip${st.value===o.value?' on':''}" data-pval="${escapeHtml(o.value)}">${escapeHtml(o.label)}</button>`).join(''):'');
   pop.classList.add('pp');
   pop.innerHTML=`<div class="pp-wrap">${tabsHtml()}
     <div class="pp-head"><button type="button" class="pp-nav" data-pn="-1" aria-label="Earlier">‹</button><span>${escapeHtml(st.unit==='day'?'Recent days':st.unit==='week'?'Recent weeks':st.unit==='month'?'Months':'Quarters')}</span><button type="button" class="pp-nav" data-pn="1" aria-label="Later" ${canNext?'':'disabled'}>›</button></div>
     <div class="pp-tiles ${st.unit}">${tiles}</div>
     ${chips?`<div class="pp-chips">${chips}</div>`:''}
-    <p class="pp-hint">One click applies. Use Custom for any dates.</p></div>`;
+    <p class="pp-hint">One click applies. ${isS?'Use “Pick a date” for any other day.':isW?'Use Calendar for an older week.':'Use Custom for any dates.'}</p></div>`;
   wireTabs();
   pop.querySelectorAll('[data-pn]').forEach(b=>b.onclick=()=>{ st.cur=stepTo(+b.dataset.pn); if(st.unit==='week'&&st.cur>weekEnd(t)) st.cur=weekEnd(t); if(st.unit==='day'&&st.cur>t) st.cur=t; draw(); });
-  pop.querySelectorAll('[data-pa]').forEach(b=>b.onclick=()=>{ st.a=b.dataset.pa; st.b=b.dataset.pb; st.all=false; done(); });
+  pop.querySelectorAll('[data-pa]').forEach(b=>b.onclick=()=>{ if(isS){ st.value=b.dataset.pa; done(); return; } if(isW){ st.value=b.dataset.pb; done(); return; } st.a=b.dataset.pa; st.b=b.dataset.pb; st.all=false; done(); });
+  pop.querySelectorAll('[data-pval]').forEach(b=>b.onclick=()=>{ st.value=b.dataset.pval; done(); });
   pop.querySelector('[data-pall]')?.addEventListener('click',()=>{ st.all=true; st.a=null; st.b=null; done(); });
   place();
  }
  function draw(){
   if(!pop||!st) return;
   if(st.mode==='month') return drawMonth();
-  if(st.mode==='period'||st.mode==='range'){ if(!st.unit) st.unit=periodUnitGuess(); if(st.unit!=='custom') return drawPeriod(); pop.classList.remove('pp'); }
+  if(['period','range','single','week'].includes(st.mode)){ if(!st.unit) st.unit=periodUnitGuess(); if(st.unit!=='custom') return drawPeriod(); pop.classList.remove('pp'); }
   const two=twoUp();
   const next=(()=>{ const d=parse(st.view); d.setMonth(d.getMonth()+1); return iso(d); })();
   let presets='';
@@ -17336,7 +17356,7 @@ const DatePick=(()=>{
    :st.mode==='week'?F('Week from',isDate(st.value)?weekStart(st.value):'','w')+dash+F('Week to',isDate(st.value)?st.value:'','w')
    :F('Date',st.value,'v');
   const months=two?[st.view,next]:[st.view];
-  const tabbed=st.mode==='period'||st.mode==='range';
+  const tabbed=['period','range','single','week'].includes(st.mode);
   pop.innerHTML=(tabbed?tabsHtml():'')+`<div class="dp-presets" role="listbox" aria-label="Quick picks" ${tabbed?'hidden':''}>${presets}</div><div class="dp-main">
     <div class="dp-fields">${fields}</div>
     <div class="dp-months">${months.map((m,i)=>monthGrid(m,i,months.length)).join('')}</div>
