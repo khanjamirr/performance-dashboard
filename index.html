@@ -3218,6 +3218,42 @@ html body table.pt-v2 .entity-link{overflow:hidden;text-overflow:ellipsis;white-
 html body table.pt-v2 .pill{min-width:0!important;max-width:100%;box-sizing:border-box}
 html body table.pt-v2 .entity-link{display:inline-block;padding-bottom:3px;vertical-align:middle}
 html body table.pt-v2 td.remark-td{text-align:center!important}html body table.pt-v2 td.remark-td .remark-cell{margin:0 auto!important;display:block!important;width:100%!important;text-align:center!important}
+
+/* team comparison: just the targets */
+html body table.ta-simple{table-layout:fixed;width:100%;border:1px solid #dcdce1;border-radius:12px;border-spacing:0;border-collapse:separate}
+html body table.ta-simple th,html body table.ta-simple td{text-align:center;padding:13px 10px;border-bottom:1px solid #e8e8ed;border-right:1px solid #e8e8ed}
+html body table.ta-simple tr>:last-child{border-right:0}
+html body table.ta-simple thead th{background:#f8f9fb;color:#6e6e73;font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.03em;vertical-align:middle}
+html body table.ta-simple thead th small{display:block;text-transform:none;letter-spacing:0;font-weight:400;color:#8e8e93;font-size:11.5px;margin-top:2px}
+html body table.ta-simple th:nth-child(1),html body table.ta-simple td:nth-child(1){width:44px}
+html body table.ta-simple th:nth-child(2),html body table.ta-simple td:nth-child(2){width:24%;text-align:left}
+html body table.ta-simple td.ta-cell{font-size:16px;font-weight:700}
+html body table.ta-simple td.ta-g{color:#1d7a3a;background:#effaf2}html body table.ta-simple td.ta-a{color:#9a5b00;background:#fff8ea}html body table.ta-simple td.ta-r{color:#c0262d;background:#fdf0f0}
+html body table.ta-simple tfoot td{background:#f4f6fa;font-weight:700;border-bottom:0}
+html body table.ta-simple thead tr:first-child>:first-child{border-top-left-radius:11px}html body table.ta-simple thead tr:first-child>:last-child{border-top-right-radius:11px}
+/* team editor: names in the recruiter list line up on the left */
+html body #laSelf,html body #laSelf option{text-align:left!important;text-align-last:left!important;direction:ltr!important}
+
+/* AOA: editable numbers table */
+.aoa-wrap{margin-bottom:16px}
+.aoa-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+.aoa-tog{border:0;background:#eef4ff;color:#007aff;font-weight:600;font-size:13.5px;height:34px;border-radius:99px;padding:0 16px;cursor:pointer}
+.aoa-tog.due{background:#fff1e6;color:#c25400}
+.aoa-tbl{margin-top:12px}
+.aoa-tbl table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid #dcdce1;border-radius:12px;font-size:14px;table-layout:fixed}
+.aoa-tbl th{background:#f8f9fb;color:#6e6e73;font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.03em;padding:10px 12px;text-align:left;border-bottom:1px solid #e8e8ed}
+.aoa-tbl th:first-child{border-top-left-radius:11px}.aoa-tbl th:last-child{border-top-right-radius:11px;width:52px}
+.aoa-tbl td{padding:7px 12px;border-bottom:1px solid #efeff4;vertical-align:middle}
+.aoa-tbl tr:last-child td{border-bottom:0}
+.aoa-tbl small{display:block;color:#8e8e93;font-size:11px}
+.aoa-tbl input{width:100%;max-width:180px;box-sizing:border-box;height:34px;border:1px solid transparent;border-radius:8px;background:#f7f7fa;padding:0 10px;font:inherit;font-size:14px;font-variant-numeric:tabular-nums}
+.aoa-tbl input:hover{border-color:#d1d1d6}.aoa-tbl input:focus{outline:0;border-color:#007aff;background:#fff;box-shadow:0 0 0 3px rgba(0,122,255,.15)}
+.aoa-tbl .aoa-new td{background:#f6f9ff}
+.aoa-add{border:0;background:#007aff;color:#fff;font-weight:600;font-size:13.5px;height:34px;border-radius:8px;padding:0 18px;cursor:pointer}
+.aoa-del{border:0;background:none;color:#aeaeb2;font-size:14px;cursor:pointer;width:30px;height:30px;border-radius:8px}.aoa-del:hover{background:#fde7e7;color:#d70015}
+.aoa-tbl .up{color:#1d7a3a;font-weight:600}.aoa-tbl .down{color:#c0262d;font-weight:600}
+.aoa-by{color:#6e6e73}
+.aoa-hint{margin:8px 0 0;color:#8e8e93;font-size:12.5px}
 </style>
 
 </head>
@@ -14083,7 +14119,7 @@ function ltLeadsBreakHtml(p,cutoff,mode,today,division){
 }
 function ltLeadsHtmlBuild(p,cutoff,mode,today,division){
  if(!canViewLeads()) return '';
- const head=`<div class="lt-section-head"><h3>How each team is doing</h3><span class="hint">Every lead’s team for the same ${mode} and division · schedules vs goal, interviews (shows vs no shows) and hires</span><label class="rtl-chk basis-sw" style="margin-left:auto" title="${p.to>today?'On: goal for the working days so far · Off: the goal for the whole '+mode:'Only while the '+mode+' is still going'}"><button type="button" class="switch" role="switch" id="ltBasisSw" aria-checked="${leadsState.basis==='today'&&p.to>today}" ${p.to>today?'':'disabled'}><i></i></button>Goal so far (today)</label><button class="btn btn-secondary btn-sm" id="ltLeadsRefresh">↻ Refresh</button></div>`;
+ const head=`<div class="lt-section-head"><h3>Team scorecard</h3><span class="hint">Every lead’s team for the same ${mode} and division, against the targets</span><label class="rtl-chk basis-sw" style="margin-left:auto" title="${p.to>today?'On: goal for the working days so far · Off: the goal for the whole '+mode:'Only while the '+mode+' is still going'}"><button type="button" class="switch" role="switch" id="ltBasisSw" aria-checked="${leadsState.basis==='today'&&p.to>today}" ${p.to>today?'':'disabled'}><i></i></button>Goal so far (today)</label><button class="btn btn-secondary btn-sm" id="ltLeadsRefresh">↻ Refresh</button></div>`;
  if(ltLeads.owner!==String(Server.user.id)||!ltLeads.teams){ setTimeout(()=>ltLoadLeads(),0); return `<section class="panel ta" data-section="team.leads">${head}<p class="hint">${ltLeads.error?'Could not load teams: '+escapeHtml(ltLeads.error):'Loading every team…'}</p></section>`; }
  if(!ltLeads.teams.length) return `<section class="panel ta" data-section="team.leads">${head}<p class="hint">No teams have been assigned yet.</p></section>`;
  // goal: the whole period's goal (default) or only the working days so far
@@ -14098,17 +14134,10 @@ function ltLeadsHtmlBuild(p,cutoff,mode,today,division){
   const people=r.members.length; if(!people) return null;
   const hprDen=r.hprDenominator||0;
   return {members:r.members,people,T,pace,goal:rate(T.schedules,pace),show:rate(T.shows,T.scheduledDateOf,3),noshow:(T.shows||0)+(T.noShows||0)>=3?rate(T.noShows,T.scheduledDateOf,3):null,hire:rate(T.i9,T.shows,3),
-   hpr:T.i9==null||!hprDen?null:T.i9/hprDen,
+   hpr:T.i9==null||!hprDen?null:T.i9/hprDen, hprDen,
    behind:r.members.filter(x=>{const pc=work.filter(d=>tgActive(g,x.label,d)).reduce((s2,d)=>s2+ltDailyGoal(x.label,d),0);return pc>0&&(x.schedules||0)<pc*.5;}).length};
  };
  const rows=ltLeads.teams.map(tm=>{const x=stat({...ltGroup(tm.a),division});return x?{...x,tm}:null;}).filter(Boolean);
- // Everyone with activity in the period (same people Performance Overview counts), and those not on any team.
- const days=cutoff>=p.from?tgDays(p.from,cutoff):[];
- const everyone=[...new Set(weeksData.filter(w=>w.weekEndDate>=p.from&&tgShift(w.weekEndDate,-6)<=p.to).flatMap(w=>Object.keys(w.byRecruiter||{})))];
- const groups=ltLeads.teams.map(tm=>ltGroup(tm.a));
- const unteamed=[]; everyone.forEach(n=>days.forEach(d=>{ if(!groups.some(gr=>tgActive(gr,n,d))) unteamed.push({name:n,from:d,to:d}); }));
- const offTeam=unteamed.length?stat({name:'Not on a team',memberships:unteamed,division}):null;
- const overall=everyone.length?stat({name:'All recruiters',memberships:everyone.map(n=>({name:n,from:'1900-01-01',to:null})),division}):null;
  if(!rows.length) return `<section class="panel ta" data-section="team.leads">${head}<p class="hint">No team members active in this period${division?' and division':''}.</p></section>`;
  const all=rows.reduce((o,r)=>{for(const k of ['schedules','scheduledDateOf','shows','noShows','i9','placed'])o[k]+=r.T[k]||0;o.pace+=r.pace;return o;},{schedules:0,scheduledDateOf:0,shows:0,noShows:0,i9:0,placed:0,pace:0});
  const avg={hire:rate(all.i9,all.shows,3)};
@@ -14134,17 +14163,12 @@ function ltLeadsHtmlBuild(p,cutoff,mode,today,division){
  const sorted=rows.slice().sort((a,b)=>(b.goal??-1)-(a.goal??-1));
  const clashes=ltAllConflicts(ltLeads.teams).filter(c=>c.from<=p.to&&ltEnd(c.to)>=p.from);
  return `<section class="panel ta" data-section="team.leads">${head}${clashes.length?`<div class="warn-note la-conflicts" role="alert"><strong>${clashes.length} recruiter${clashes.length===1?' is':'s are'} on more than one team in this period</strong> — their numbers count twice. Fix in Settings → Users → Team assignments.<ul>${clashes.map(c=>`<li><b>${escapeHtml(c.name)}</b>: ${escapeHtml(c.lead)} and ${escapeHtml(c.other)} · ${escapeHtml(ltRangeText(c.from,c.to))}</li>`).join('')}</ul></div>`:''}
- <button type="button" class="ta-wins-bar" id="ltWinsTog" aria-expanded="false"><span>🏆 Leading teams <b>${W.length}</b></span><span>⚠️ Teams needing attention <b>${A.length}</b></span><em data-ta-lbl>Show</em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
- <div class="ta-cols" data-ta-wins hidden>
-  <div class="ta-box ta-win"><h4>🏆 Leading teams <span class="pill good">${W.length}</span></h4>${W.length?`<ul>${W.map(x=>`<li><div>${lead(x.r)}</div>${x.items.map(t=>`<span>${t}</span>`).join('')}</li>`).join('')}</ul>`:'<p class="hint">No team is ahead on a measured target yet.</p>'}</div>
-  <div class="ta-box ta-att"><h4>⚠️ Teams needing attention <span class="pill warn">${A.length}</span></h4>${A.length?`<ul>${A.map(x=>`<li><div>${lead(x.r)}</div>${x.items.map(t=>`<span class="ta-sev2">${t}</span>`).join('')}</li>`).join('')}</ul>`:'<p class="hint">Every team is within range. 🎉</p>'}</div>
- </div>
- <div class="hp-table-wrap"><table class="ep-table ta-matrix" id="ltLeadsTable"><thead><tr><th rowspan="2">#</th><th rowspan="2">Team lead</th><th rowspan="2">Recruiters</th><th class="ta-grp">Schedules</th><th class="ta-grp" colspan="3">Interviews</th><th class="ta-grp" colspan="2">Hires</th></tr>
- <tr><th>vs goal<small>${soFar?'so far':(p.to>today?'whole '+mode:'')} · min 90%</small></th><th>Interviews</th><th>Shows<small>show rate · min 70%</small></th><th>No shows<small>no-show rate · under 20%</small></th><th>Hires<small>of shows · avg ${pc(avg.hire)}</small></th><th>Per recruiter<small>min 15 a week</small></th></tr></thead>
- <tbody>${sorted.map((r,i)=>`<tr${r.tm.id===String(ltState.viewingId||Server.user.id)?' class="lt-mine"':''}><td>${i+1}</td><td>${lead(r)}</td><td>${r.people}${r.behind?`<small class="ta-behind">${r.behind} behind</small>`:''}</td>${cell('goal',r.goal,`${fmtNum(r.T.schedules||0)} / ${tgNumber(r.pace)}`)}<td class="ta-cell ta-n ta-plain">${r.T.scheduledDateOf==null?'–':fmtNum(r.T.scheduledDateOf)}</td>${cell('show',r.show,r.T.scheduledDateOf?`${fmtNum(r.T.shows||0)} shows`:'')}${cell('noshow',r.noshow,r.T.scheduledDateOf?`${fmtNum(r.T.noShows||0)} no shows`:'')}<td class="ta-cell ta-${band.hire(r.hire)||'n'}">${r.T.i9==null?'–':fmtNum(r.T.i9)}<small>${r.hire==null?'':pc(r.hire)+' of shows'}</small></td>${cell('hpr',r.hpr,'')}</tr>`).join('')}</tbody>
- <tfoot><tr><td></td><td>All teams</td><td>${rows.reduce((a,r)=>a+r.people,0)}</td><td>${pc(rate(all.schedules,all.pace))}<small class="hint"> ${fmtNum(all.schedules)} / ${tgNumber(all.pace)}</small></td><td>${fmtNum(all.scheduledDateOf)}</td><td>${pc(rate(all.shows,all.scheduledDateOf,3))}<small class="hint"> ${fmtNum(all.shows)}</small></td><td>${pc(rate(all.noShows,all.scheduledDateOf,3))}<small class="hint"> ${fmtNum(all.noShows)}</small></td><td>${fmtNum(all.i9)}<small class="hint"> ${pc(avg.hire)}</small></td><td></td></tr>${[offTeam&&['Not on a team',offTeam,'ta-off'],overall&&['All recruiters',overall,'ta-overall']].filter(Boolean).map(([l,x,cls])=>`<tr class="${cls}"><td></td><td>${l}${cls==='ta-overall'?'<small class="ta-team">everyone — all teams + not on a team</small>':`<details class="ta-off-names"><summary>${x.people} recruiter${x.people===1?'':'s'} who aren’t on any lead’s team — show names</summary><ul>${(x.members||[]).slice().sort((a,b)=>(b.schedules||0)-(a.schedules||0)||a.label.localeCompare(b.label)).map(m=>{ const later=(ltLeads.teams||[]).flatMap(t=>(ltGroup(t.a).memberships||[]).filter(x=>x.name===m.label&&x.from>p.from).map(x=>({lead:t.lead,from:x.from}))).sort((a,b)=>a.from.localeCompare(b.from))[0];
-   return `<li><b>${escapeHtml(m.label)}</b><span>${fmtNum(m.schedules||0)} schedules · ${m.days} day${m.days===1?'':'s'} without a team${later?` — on <b>${escapeHtml(later.lead)}</b>’s team only from ${escapeHtml(fmtDate(later.from))}`:''}</span></li>`; }).join('')}</ul>${Server.isAdmin()?`<small>${(x.members||[]).some(m=>(ltLeads.teams||[]).some(t=>(ltGroup(t.a).memberships||[]).some(y=>y.name===m.label&&y.from>p.from)))?'Their team starts after the first day you picked, so the days before it count here. To credit those days to the team, set an earlier <b>First day</b> in Settings → Users → <b>Team</b>.':'Add them to a lead’s team in Settings → Users → <b>Team</b>.'}</small>`:''}</details>`}</td><td>${x.people}</td><td>${pc(x.goal)}<small class="hint"> ${fmtNum(x.T.schedules||0)} / ${tgNumber(x.pace)}</small></td><td>${x.T.scheduledDateOf==null?'–':fmtNum(x.T.scheduledDateOf)}</td><td>${pc(x.show)}<small class="hint"> ${fmtNum(x.T.shows||0)}</small></td><td>${pc(x.noshow)}<small class="hint"> ${fmtNum(x.T.noShows||0)}</small></td><td>${x.T.i9==null?'–':fmtNum(x.T.i9)}<small class="hint"> ${pc(x.hire)}</small></td><td>${x.hpr==null?'–':x.hpr.toFixed(1)}</td></tr>`).join('')}</tfoot></table></div>
- <p class="hint">“All teams” covers only recruiters on a team; “All recruiters” adds everyone else and matches Performance Overview${soFar?' (Overview compares this week against the full-week goal, so its goal % is lower mid-week; here goals count only the working days so far)':''}. Click a team lead to open their team on My Team. Hires per recruiter is per recruiter per week, the same as on Performance Overview.</p></section>`;
+ <div class="hp-table-wrap"><table class="ep-table ta-matrix ta-simple" id="ltLeadsTable"><thead><tr><th>#</th><th>Team lead</th><th>Recruiters</th><th>Schedules vs goal<small>target 90%+</small></th><th>Show rate<small>target 70%+</small></th><th>No-show rate<small>target under 20%</small></th><th>Hires per recruiter<small>target 15+ a week</small></th></tr></thead>
+ <tbody>${sorted.map((r,i)=>`<tr${r.tm.id===String(ltState.viewingId||Server.user.id)?' class="lt-mine"':''}><td>${i+1}</td><td>${lead(r)}</td><td>${r.people}</td>${cell('goal',r.goal)}${cell('show',r.show)}${cell('noshow',r.noshow)}${cell('hpr',r.hpr)}</tr>`).join('')}</tbody>
+ ${rows.length>1?(()=>{ const den=rows.reduce((a,r)=>a+(r.hprDen||0),0), g=rate(all.schedules,all.pace), sh=rate(all.shows,all.scheduledDateOf,3), ns=rate(all.noShows,all.scheduledDateOf,3), h=den?all.i9/den:null;
+   return `<tfoot><tr><td></td><td>All teams</td><td>${rows.reduce((a,r)=>a+r.people,0)}</td>${cell('goal',g)}${cell('show',sh)}${cell('noshow',ns)}${cell('hpr',h)}</tr></tfoot>`; })():''}
+ </table></div>
+ <p class="hint">Green meets the target, amber is close, red is below it. Click a team lead to open their team on My Team.</p></section>`;
 }
 const leadsState={mode:null,anchor:null,division:'',basis:'week'};
 function renderLeadsView(){
@@ -17281,18 +17305,24 @@ document.addEventListener('click',e=>{
   const dueToday=()=>DUE.includes(dow(today())) && !list().some(x=>x.date===today());
   const nice=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'});
   const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  let formOpen=false, chart=null;
+  let tableOpen=false, showAll=false, chart=null;
+  function tableHtml(l){
+    const rows=l.slice().reverse(), shown=showAll?rows:rows.slice(0,8), t=today(), hasToday=l.some(x=>x.date===t);
+    return `<div class="aoa-tbl"><table><thead><tr><th>Date</th><th>Active on assignment</th><th>Change</th><th>Updated by</th><th><span class="ct-sr">Remove</span></th></tr></thead><tbody>
+      <tr class="aoa-new"><td><input type="date" data-aoa-nd value="${hasToday?'':t}" max="${t}" aria-label="Date"></td><td><input type="number" data-aoa-nn min="0" step="1" inputmode="numeric" placeholder="${hasToday?'Add another day':'Today’s number'}" aria-label="Active on assignment"></td><td colspan="2"><button type="button" class="aoa-add" data-aoa-add>Add</button></td><td></td></tr>
+      ${shown.map(x=>{ const i=l.findIndex(y=>y.date===x.date), pv=l[i-1], ch=pv?x.count-pv.count:null;
+        return `<tr><td><span class="aoa-d">${esc(nice(x.date))}</span>${DUE.includes(dow(x.date))?'':'<small>extra day</small>'}</td><td><input type="number" min="0" step="1" inputmode="numeric" value="${Number(x.count)}" data-aoa-edit="${x.date}" aria-label="Active on assignment on ${esc(nice(x.date))}"></td><td>${ch==null?'–':`<span class="${ch>=0?'up':'down'}">${ch>=0?'▲':'▼'} ${Math.abs(ch).toLocaleString()}</span>`}</td><td class="aoa-by">${esc(x.by||'')}</td><td><button type="button" class="aoa-del" data-aoa-del="${x.date}" title="Remove this number" aria-label="Remove">✕</button></td></tr>`; }).join('')}
+    </tbody></table>${rows.length>8?`<button type="button" class="la-link" data-aoa-all>${showAll?'Show fewer':'Show all '+rows.length}</button>`:''}<p class="aoa-hint">Change a number and press Enter or click away — it saves straight away and the chart updates.</p></div>`;
+  }
   function html(){
     const l=list(), last=l[l.length-1], prev=l[l.length-2], adm=isAdm(), due=adm&&dueToday();
     const ch=last&&prev?last.count-prev.count:null;
     const next=(()=>{ let d=today(); for(let i=0;i<8;i++){ if(DUE.includes(dow(d)) && !l.some(x=>x.date===d)) return d; d=tgShift(d,1); } return null; })();
-    return `<div class="section-divider">Active on assignment</div><div class="panel aoa">
+    return `<div class="panel aoa">
       <div class="aoa-head"><div><h3>Candidates active on assignment</h3><p>${last?`Last updated ${esc(nice(last.date))}${last.by?' by '+esc(last.by):''}`:'No numbers yet'} · updated every Monday, Wednesday and Friday · monthly averages, then the last 3 weeks</p></div>
         <div class="aoa-now">${last?`<b>${Number(last.count).toLocaleString()}</b>${ch==null?'':`<span class="${ch>=0?'up':'down'}">${ch>=0?'▲':'▼'} ${Math.abs(ch).toLocaleString()} since ${esc(nice(prev.date))}</span>`}`:'<b>–</b>'}</div></div>
-      ${due&&!formOpen?`<div class="aoa-due"><span><b>Today’s update is due.</b> Enter the number of candidates active on assignment today.</span><button type="button" class="la-pill" data-aoa-open>Update now</button></div>`:''}
-      ${adm&&formOpen?`<form class="aoa-form" data-aoa-form><label>Date<input type="date" name="d" required value="${today()}" max="${today()}"></label><label>Active on assignment<input type="number" name="n" required min="0" step="1" inputmode="numeric" placeholder="e.g. 245" autofocus></label><div class="aoa-btns"><button type="button" class="la-link" data-aoa-cancel>Cancel</button><button class="la-pill">Save</button></div><p class="aoa-note">Saving a date that already has a number replaces it.</p></form>`:''}
-      ${l.length?`<div class="aoa-chart"><canvas id="aoaChart"></canvas></div>`:`<p class="aoa-empty">${adm?'Add the first number to start the chart.':'An admin hasn’t entered any numbers yet.'}</p>`}
-      ${adm&&!formOpen&&!due?`<div class="aoa-foot"><button type="button" class="la-link" data-aoa-open>＋ Add or correct a number</button>${next?`<span>Next update due ${esc(nice(next))}</span>`:''}</div>`:''}
+      ${l.length?`<div class="aoa-chart"><canvas id="aoaChart"></canvas></div>`:`<p class="aoa-empty">${adm?'Add the first number in the table below to start the chart.':'An admin hasn’t entered any numbers yet.'}</p>`}
+      ${adm?`<div class="aoa-foot"><button type="button" class="aoa-tog${due?' due':''}" data-aoa-tog aria-expanded="${tableOpen||!l.length}">${tableOpen||!l.length?'Hide the numbers':due?'Today’s update is due — enter it':'Update the numbers'}</button>${next?`<span>Next update due ${esc(nice(next))}</span>`:''}</div>${tableOpen||!l.length?tableHtml(l):''}`:''}
     </div>`;
   }
   // monthly average for earlier months, then the last 3 weeks one by one (like the Offshore support chart)
@@ -17318,17 +17348,29 @@ document.addEventListener('click',e=>{
         plugins:{legend:{display:false},tooltip:{callbacks:{title:it=>it[0].label+' · '+s.kinds[it[0].dataIndex],label:it=>' '+Number(it.raw).toLocaleString()+' active on assignment'}}},
         scales:{x:{grid:{display:false},ticks:{color:'#6e6e73',maxRotation:0,autoSkip:false}},y:{beginAtZero:false,grace:'12%',grid:{color:'rgba(60,60,67,.08)'},ticks:{color:'#6e6e73',precision:0}}}}});
   }
+  async function save(next,msg,box){
+    try{ await Server.kvSet('aoaCounts', next.sort((a,b)=>a.date.localeCompare(b.date))); showToast(msg); }
+    catch(x){ showToast('Not saved: '+cleanErr(x)); }
+    paint(box);
+  }
   function bind(box){
-    box.querySelectorAll('[data-aoa-open]').forEach(b=>b.onclick=()=>{ formOpen=true; paint(box); box.querySelector('input[name=n]')?.focus(); });
-    box.querySelector('[data-aoa-cancel]')?.addEventListener('click',()=>{ formOpen=false; paint(box); });
-    box.querySelector('[data-aoa-form]')?.addEventListener('submit',async e=>{
-      e.preventDefault(); const f=e.currentTarget, d=f.elements.d.value, n=Math.round(Number(f.elements.n.value));
-      if(!d||!Number.isFinite(n)||n<0){ showToast('Enter a number of 0 or more.'); return; }
-      const btn=f.querySelector('.la-pill'); btn.disabled=true;
-      const next=[...list().filter(x=>x.date!==d), {date:d, count:n, by:Server.user.name, at:new Date().toISOString()}].sort((a,b)=>a.date.localeCompare(b.date));
-      try{ await Server.kvSet('aoaCounts', next); formOpen=false; showToast('Active on assignment saved: '+n.toLocaleString()+' on '+nice(d)+'.'); paint(box); }
-      catch(x){ showToast('Not saved: '+cleanErr(x)); btn.disabled=false; }
+    box.querySelector('[data-aoa-tog]')?.addEventListener('click',()=>{ tableOpen=!(tableOpen||!list().length); paint(box); if(tableOpen) box.querySelector('[data-aoa-nn]')?.focus(); });
+    box.querySelector('[data-aoa-all]')?.addEventListener('click',()=>{ showAll=!showAll; paint(box); });
+    const add=()=>{ const d=box.querySelector('[data-aoa-nd]').value, v=box.querySelector('[data-aoa-nn]').value, n=Math.round(Number(v));
+      if(!d){ showToast('Pick the date.'); return; } if(v===''||!Number.isFinite(n)||n<0){ showToast('Enter a number of 0 or more.'); return; } if(d>today()){ showToast('That date is in the future.'); return; }
+      const had=list().some(x=>x.date===d);
+      save([...list().filter(x=>x.date!==d),{date:d,count:n,by:Server.user.name,at:new Date().toISOString()}], (had?'Updated ':'Added ')+n.toLocaleString()+' for '+nice(d)+'.', box); };
+    box.querySelector('[data-aoa-add]')?.addEventListener('click',add);
+    box.querySelector('[data-aoa-nn]')?.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); add(); } });
+    box.querySelectorAll('[data-aoa-edit]').forEach(inp=>{
+      const commit=()=>{ const d=inp.dataset.aoaEdit, old=list().find(x=>x.date===d); if(!old) return; const n=Math.round(Number(inp.value));
+        if(inp.value===''||!Number.isFinite(n)||n<0){ inp.value=old.count; showToast('Enter a number of 0 or more.'); return; }
+        if(n===Number(old.count)) return;
+        save(list().map(x=>x.date===d?{...x,count:n,by:Server.user.name,at:new Date().toISOString()}:x),'Saved '+n.toLocaleString()+' for '+nice(d)+'.',box); };
+      inp.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); inp.blur(); } if(e.key==='Escape'){ inp.value=(list().find(x=>x.date===inp.dataset.aoaEdit)||{}).count; inp.blur(); } });
+      inp.addEventListener('blur',commit);
     });
+    box.querySelectorAll('[data-aoa-del]').forEach(b=>b.onclick=()=>{ const d=b.dataset.aoaDel; if(!confirm('Remove the number for '+nice(d)+'?')) return; save(list().filter(x=>x.date!==d),'Removed the number for '+nice(d)+'.',box); });
   }
   function paint(box){ box.innerHTML=html(); bind(box); draw(box); }
   // put the panel on the Recruiting overview (before the trends) whenever that page is drawn
@@ -17336,16 +17378,18 @@ document.addEventListener('click',e=>{
     let v; try{ v=currentView; }catch(e){ return; }
     if(v!=='performance') return;
     const host=document.getElementById('view-performance'); if(!host||host.classList.contains('hidden')) return;
-    // between the summary and the detailed sections, so it shows in both views
-    const anchor=host.querySelector('#perfDetailWrap') || host.querySelector('section[data-section="perf.trends"]'); if(!anchor) return;
-    if(host.querySelector('#aoaPanel')) return;
-    const box=document.createElement('section'); box.id='aoaPanel'; box.dataset.section='perf.aoa'; box.className='aoa-wrap';
-    anchor.parentNode.insertBefore(box, anchor); paint(box);
+    // at the very top of the Recruiting overview, in both Summary and Detailed
+    // the Recruiting view that is showing (week, month or quarter) — not the Onboarding / Order Entry reports
+    const top=[...host.children].find(c=>!c.classList.contains('hidden')&&c.id!=='view-ovx'&&(c.querySelector('#perfDetailWrap')||c.querySelector('section[data-section="perf.trends"]'))); if(!top) return;
+    const ex=host.querySelector('#aoaPanel');
+    if(ex){ if(ex.parentNode===top&&top.firstElementChild===ex) return; ex.remove(); }
+    const box=ex||document.createElement('section'); box.id='aoaPanel'; box.dataset.section='perf.aoa'; box.className='aoa-wrap';
+    top.insertBefore(box, top.firstElementChild); if(!ex) paint(box);
   }
   new MutationObserver(()=>{ clearTimeout(ensure.t); ensure.t=setTimeout(ensure,120); }).observe(document.body,{childList:true,subtree:true});
   // one reminder per day for admins on update days
   setInterval(()=>{ try{ if(!Server.user||!isAdm()||!dueToday()) return; const k='aoa_nag_'+today(); if(sessionStorage.getItem(k)) return; sessionStorage.setItem(k,'1');
-    showToast('Today is an Active on assignment update day — add the number on Overview → Recruiting.'); }catch(e){} }, 15000);
+    showToast('Today is an Active on assignment update day — add the number at the top of Overview → Recruiting.'); }catch(e){} }, 15000);
 })();
 </script>
 
