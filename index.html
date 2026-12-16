@@ -3717,6 +3717,9 @@ html body .rh-o-s{background:rgba(52,199,89,.14);color:#1f8a3b}html body .rh-o-n
 html body #historyInterviews .rh-ph{flex-wrap:wrap}
 @media (max-width:760px){ html body .rh-kpis{grid-template-columns:1fr 1fr} html body .rh-kpi-goal{grid-column:1 / -1} }
 html body #historyTable td{white-space:nowrap}
+
+/* Overview report tabs: what belongs in "More detail" is hidden from the first paint, so it never flashes before moving */
+html body #view-ovx.rep-onb > section.mr-hero > .mr-kpis{display:none!important}
 </style>
 
 </head>
@@ -11170,7 +11173,7 @@ async function afterLogin(boot, lightReady){
       const lv=Server.can('onboarding')?((()=>{ try{ return JSON.parse(sessionStorage.getItem(NAV_KEY())||'{}').view; }catch(e){ return null; } })()==='orderentry'&&Server.can('orderentry')?'orderentry':'onboarding'):'orderentry';
       currentView=lv;
       applyPermissions(); currentView=lv;
-      document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 16 Dec 2026 (c)';
+      document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 16 Dec 2026 (d)';
       refreshUI();
     }catch(e){ console.error(e); showToast('Could not load: '+cleanErr(e)); }
     finally{ setLoading(null); }
@@ -11197,7 +11200,7 @@ async function afterLogin(boot, lightReady){
     deleteSourceFilesAfterImport = lsGet('ipd_delete_sources')!=='0';
     if(!(await restoreNav())) applyDefaultView();
     applyPermissions(); renderDefaultViewPref();
-    document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 16 Dec 2026 (c)';
+    document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 16 Dec 2026 (d)';
     refreshUI();
     setLoading(null);
     if(boot) Server.startPollingFrom(Server.since); else await Server.startPolling();
@@ -16807,7 +16810,7 @@ const Onboarding=(()=>{
   render();
  }
  // the Overview page reads a date range without touching this page's own filters
- async function fetchRange(a,b){ let rows, demo=false;
+ async function fetchRange(a,b){ let rows, demo=false; if(!a||!b||a>b) return {rows:[],demo:false};
   try{ rows=await Server.rpc('dash_onb_list',{p_from:a, p_to:b})||[]; }
   catch(e){ if(!(missing(e)||!Server.token)) throw e; demo=true; const me=Server.user&&Server.user.id; rows=demoRows().filter(r=>r.call_date>=a&&r.call_date<=b&&(ADM()||r.onboarder_id===me)); }
   rows=rows.map(r=>({...r, call_date:String(r.call_date).slice(0,10)})); rows.forEach(r=>{ const ln=linkedName(r.onboarder_id); if(ln) r.onboarder=ln; });
@@ -16859,6 +16862,7 @@ const OrderEntry=(()=>{
  }
  async function load(a,b){
   st.err='';
+  if(!a||!b){ range(); a=a||st.from||add(today(),-13); b=b||st.to||today(); }
   try{ st.rows=(await Server.rpc('dash_oe_list',{p_from:a, p_to:b}))||[]; st.demo=false; }
   catch(e){ if(missing(e)||!Server.token){ st.demo=true; st.rows=demoAll().filter(r=>r.day>=a&&r.day<=b); } else { st.rows=st.rows||[]; st.err=cleanErr(e); } }
   st.rows=st.rows.map(r=>({...r, day:String(r.day).slice(0,10), agent:canon(r.agent), rc:num(r.rc), crm:num(r.crm)}));
@@ -16884,9 +16888,14 @@ const OrderEntry=(()=>{
  }
  // the data covers both the report range and the last two weeks before the entry day
  async function ensure(force){
-  range(); const a=[prevRange()[0], st.from, add(st.day,-13)].sort()[0], b=[st.to, st.day].sort().pop();
-  if(!force&&st.rows&&st.lf<=a&&st.lt>=b) return;
-  await load(force||!st.rows?a:[a,st.lf].sort()[0], force||!st.rows?b:[b,st.lt].sort().pop());
+  range();
+  const ok=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v);            // an empty date used to sort as the text "null" and win
+  const lo=l=>l.filter(ok).sort()[0], hi=l=>l.filter(ok).sort().pop();
+  if(!ok(st.day)) st.day=today();
+  const a=lo([(prevRange()||[])[0], st.from, add(st.day,-13)])||add(today(),-13), b=hi([st.to, st.day])||today();
+  const have=st.rows&&ok(st.lf)&&ok(st.lt);
+  if(!force&&have&&st.lf<=a&&st.lt>=b) return;
+  await load(force||!have?a:lo([a,st.lf]), force||!have?b:hi([b,st.lt]));
  }
  async function saveDay(day, rows){
   if(!st.demo){ try{ await Server.rpc('dash_oe_save',{p_day:day, p_rows:rows}); return; } catch(e){ if(!missing(e)) throw e; st.demo=true; } }
@@ -17403,7 +17412,7 @@ const OrderEntry=(()=>{
   if(st.embed!==el||!el.isConnected) return;
   render();
  }
- async function fetchRange(a,b){ let rows, demo=false;
+ async function fetchRange(a,b){ let rows, demo=false; if(!a||!b||a>b) return {rows:[],demo:false};
   try{ rows=(await Server.rpc('dash_oe_list',{p_from:a, p_to:b}))||[]; }
   catch(e){ if(!(missing(e)||!Server.token)) throw e; demo=true; rows=demoAll().filter(r=>r.day>=a&&r.day<=b); }
   return {rows:rows.map(r=>({...r, day:String(r.day).slice(0,10), agent:canon(r.agent), rc:num(r.rc), crm:num(r.crm)})), demo}; }
@@ -18132,12 +18141,14 @@ document.addEventListener('click',e=>{
     const hero=host.querySelector(':scope > section.mr-hero'); if(!hero) return;
     const oe=!!host.querySelector('#oeRefresh');
     const nodes=[];
-    if(oe){ nodes.push(hero.querySelector(':scope > ul.mr-notes')); const panels=[...host.querySelectorAll(':scope > section.panel')]; if(panels.length>=3) nodes.push(panels[panels.length-1]); }
-    else { nodes.push(hero.querySelector(':scope > .mr-kpis'), hero.querySelector(':scope > ul.mr-notes')); }
+    // insights (ul.mr-notes) stay where they are drawn: moving them after each redraw made them blink in and out
+    if(oe){ const panels=[...host.querySelectorAll(':scope > section.panel')]; if(panels.length>=3) nodes.push(panels[panels.length-1]); }
+    else { nodes.push(hero.querySelector(':scope > .mr-kpis')); }
     host.classList.add('rep-clean', oe?'rep-oe':'rep-onb'); host.classList.remove(oe?'rep-onb':'rep-oe');
+    const stray=host.querySelector(':scope > details.rep-more ul.mr-notes'); if(stray){ const h2=host.querySelector(':scope > section.mr-hero'); if(h2&&!h2.querySelector(':scope > ul.mr-notes')) h2.appendChild(stray); else stray.remove(); }
     const list=nodes.filter(n=>n&&!n.closest('.rep-more')); if(!list.length) return;
     let d=host.querySelector(':scope > details.rep-more');
-    if(!d){ d=document.createElement('details'); d.className='rep-more'; d.innerHTML='<summary>More detail <span>'+(oe?'highlights · daily totals':'status breakdown · handling time · highlights')+'</span></summary><div class="rep-more-body"></div>'; host.appendChild(d); }
+    if(!d){ d=document.createElement('details'); d.className='rep-more'; d.innerHTML='<summary>More detail <span>'+(oe?'daily totals':'status breakdown · handling time')+'</span></summary><div class="rep-more-body"></div>'; host.appendChild(d); }
     const body=d.querySelector('.rep-more-body'); list.forEach(n=>body.appendChild(n));
   }
   function render(){
