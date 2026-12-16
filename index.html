@@ -3256,7 +3256,7 @@ html body #laSelf,html body #laSelf option{text-align:left!important;text-align-
 .aoa-hint{margin:8px 0 0;color:#8e8e93;font-size:12.5px}
 
 /* division cards (replace the three division charts) */
-.dv-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.dv-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
 .dv-card{border:1px solid #e5e5ea;border-radius:14px;padding:14px 16px 12px;background:#fff;display:flex;flex-direction:column;gap:8px;cursor:pointer;transition:border-color .15s,box-shadow .15s}
 .dv-card:hover,.dv-card:focus-visible{border-color:#007aff;box-shadow:0 0 0 3px rgba(0,122,255,.12);outline:0}
 .dv-card.on{border-color:#007aff;background:#f5f9ff}
@@ -3425,6 +3425,7 @@ html body table.pt-v2 tbody tr:last-child td:first-child{z-index:4}
 .pp-nav{width:30px;height:30px;border-radius:50%;border:0;background:#f2f2f7;color:#007aff;font-size:18px;line-height:1;cursor:pointer}
 .pp-nav:disabled{opacity:.35;cursor:default}
 .pp-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.pp-tiles.day{grid-template-columns:repeat(7,1fr);gap:6px}.pp-tiles.day .pp-tile{padding:7px 2px}.pp-tiles.day .pp-tile b{font-size:13px}.pp-tiles.day .pp-tile small{font-size:11px}
 .pp-tiles.month{grid-template-columns:repeat(4,1fr)}
 .pp-tile{border:1px solid #e5e5ea;background:#fff;border-radius:12px;padding:9px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font:inherit}
 .pp-tile b{font-size:14.5px;font-weight:700;color:#1c1c1e}.pp-tile small{font-size:11.5px;color:#8e8e93}
@@ -3447,6 +3448,48 @@ html body table.pt-v2 tbody tr:last-child td:first-child{z-index:4}
 .tm-name{all:unset;cursor:pointer;font:inherit;font-weight:inherit;color:inherit;text-decoration:underline;text-decoration-color:#c7c7cc;text-underline-offset:3px}
 .tm-name:hover{color:#007aff;text-decoration-color:#007aff}
 .tm-name:focus-visible{outline:2px solid #007aff;outline-offset:2px;border-radius:4px}
+
+/* Settings: five sections */
+html body .settings-tab[data-tab="fetched"],html body .settings-tab[data-tab="divisions"],html body .settings-tab[data-tab="branches"],html body .settings-tab[data-tab="activity"]{display:none!important}
+.set-seg{margin:0 0 14px;display:inline-flex}
+#settingsPane-fetched,#settingsPane-activity{margin-top:18px}
+
+/* Data page */
+.set-sumline{margin:12px 0 0;font-size:12.5px;color:#8e8e93}
+.set-sumline span{color:#3c3c43;font-weight:600}
+details.set-weeks{padding:0}
+details.set-weeks>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:16px 22px}
+details.set-weeks>summary::-webkit-details-marker{display:none}
+details.set-weeks>summary::before{content:'›';font-size:20px;color:#8e8e93;margin-right:10px;transition:transform .15s}
+details.set-weeks[open]>summary::before{transform:rotate(90deg)}
+details.set-weeks>summary .sd-title{flex:1;font-weight:600;font-size:15px}
+details.set-weeks>summary .sd-status{font-size:12.5px;color:#8e8e93}
+details.set-weeks>.panel-head,details.set-weeks>table{margin:0 22px 16px;width:calc(100% - 44px)}
+details.set-weeks #manageWeeksTable td{padding:9px 10px}
+
+/* roles: compact list */
+.rl-list{border:1px solid #e5e5ea;border-radius:14px;overflow:visible;background:#fff;margin:10px 0}
+.rl-head,.rl-row{display:grid;grid-template-columns:minmax(0,1fr) 210px 90px 210px;gap:14px;align-items:center;padding:12px 16px}
+.rl-head{background:#f8f9fb;border-bottom:1px solid #e8e8ed;border-radius:14px 14px 0 0;font-size:11px;font-weight:600;color:#8e8e93;text-transform:uppercase;letter-spacing:.04em;padding:9px 16px}
+.rl-row{border-bottom:1px solid #f0f0f4}.rl-row:last-child{border-bottom:0}
+.rl-row:hover{background:#fafbff}
+.rl-main{min-width:0;display:flex;flex-direction:column;gap:2px}
+.rl-main b{font-size:14.5px;font-weight:650;color:#1c1c1e}
+.rl-desc{font-size:12.5px;color:#6e6e73}
+.rl-opens{font-size:12.5px;color:#8e8e93;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rl-opens em{font-style:normal;color:#007aff;cursor:help}
+.rl-rights{font-size:12.5px;color:#3c3c43}
+.rl-ppl{font-size:13px;color:#6e6e73}.rl-ppl b{color:#1c1c1e;font-size:15px}
+.rl-acts{display:flex;gap:6px;justify-content:flex-end;align-items:center}
+.rl-btn{border:0;background:#f2f2f7;color:#007aff;font-weight:600;font-size:13px;height:30px;padding:0 12px;border-radius:8px;cursor:pointer}
+.rl-btn.primary{background:#007aff;color:#fff}
+.rl-more{position:relative}
+.rl-more>summary{list-style:none;width:30px;height:30px;border-radius:8px;background:#f2f2f7;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#3c3c43;font-weight:700}
+.rl-more>summary::-webkit-details-marker{display:none}
+.rl-more>div{position:absolute;right:0;top:34px;z-index:20;background:#fff;border:1px solid #e5e5ea;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.14);padding:4px;min-width:140px;display:flex;flex-direction:column}
+.rl-more>div button{all:unset;cursor:pointer;padding:8px 12px;border-radius:8px;font-size:13.5px;color:#1c1c1e}
+.rl-more>div button:hover{background:#f2f2f7}.rl-more>div button.danger{color:#d70015}
+@media(max-width:900px){.rl-head{display:none}.rl-row{grid-template-columns:1fr auto;}.rl-rights{grid-column:1}.rl-ppl{grid-column:2;grid-row:1}.rl-acts{grid-column:1/-1;justify-content:flex-start}}
 </style>
 
 </head>
@@ -3525,20 +3568,13 @@ html body table.pt-v2 tbody tr:last-child td:first-child{z-index:4}
 
     <div class="content">
       <div id="view-settings" class="hidden settings-page">
-      <nav class="settings-tabs" id="settingsTabs" aria-label="Settings sections"><div class="settings-group">Data</div><button class="settings-tab active" data-tab="sync"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><span>Uploads</span></button><button class="settings-tab" data-tab="fetched"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Saved weeks</span></button><button class="settings-tab" data-tab="candidates"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="11" r="2.5"/><path d="M5.5 17c.6-1.9 1.9-3 3.5-3s2.9 1.1 3.5 3"/><path d="M15 9h3M15 13h3"/></svg><span>Candidates</span></button><div class="settings-group">Team</div><button class="settings-tab" data-tab="goals"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg><span>Goals</span></button><button class="settings-tab" data-tab="recruiters"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M17 11l2 2 4-4"/></svg><span>Recruiters</span></button><button class="settings-tab" data-tab="divisions"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Divisions</span></button><button class="settings-tab" data-tab="branches"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V9l9-5 9 5v12"/><path d="M9 21v-6h6v6"/></svg><span>Branches</span></button><div class="settings-group">Access</div><button class="settings-tab" data-tab="users"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16.8 14.6c2.4.3 4 2 4.7 4.9"/></svg><span>Users</span></button><button class="settings-tab" data-tab="activity"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span>Activity</span></button><button class="settings-tab" data-tab="account"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.2-6 8-6s6.8 2 8 6"/></svg><span>My account</span></button></nav>
+      <nav class="settings-tabs" id="settingsTabs" aria-label="Settings sections"><div class="settings-group">Data</div><button class="settings-tab active" data-tab="sync"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><span>Data</span></button><button class="settings-tab" data-tab="fetched"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Saved weeks</span></button><button class="settings-tab" data-tab="candidates"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="11" r="2.5"/><path d="M5.5 17c.6-1.9 1.9-3 3.5-3s2.9 1.1 3.5 3"/><path d="M15 9h3M15 13h3"/></svg><span>Candidates</span></button><div class="settings-group">Team</div><button class="settings-tab" data-tab="goals"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg><span>Goals</span></button><button class="settings-tab" data-tab="recruiters"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M17 11l2 2 4-4"/></svg><span>Recruiters & branches</span></button><button class="settings-tab" data-tab="divisions"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Divisions</span></button><button class="settings-tab" data-tab="branches"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V9l9-5 9 5v12"/><path d="M9 21v-6h6v6"/></svg><span>Branches</span></button><div class="settings-group">Access</div><button class="settings-tab" data-tab="users"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16.8 14.6c2.4.3 4 2 4.7 4.9"/></svg><span>Users & activity</span></button><button class="settings-tab" data-tab="activity"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span>Activity</span></button><button class="settings-tab" data-tab="account"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.2-6 8-6s6.8 2 8 6"/></svg><span>My account</span></button></nav>
       <div class="settings-tab-content">
         <div id="settingsPane-sync">
           <section class="panel upload-times hidden" id="uploadTimesPanel"><h3>Last uploads</h3><div class="upload-times-grid" id="uploadTimes"></div></section>
           <div id="view-folderUploads"></div>
-          <div id="numberCheck"></div>
           <div id="uploadHistory"></div>
-          <div id="privacyCleanup"></div>
           <div id="serverDownload"></div>
-          <div class="panel set-card settings-only">
-            <h3 class="set-title">Preferences</h3>
-            <div class="set-row"><div><strong>Performer highlights</strong><span>Badges for top and star performers in the recruiter and branch tables</span></div><button type="button" class="switch" role="switch" id="settingsPerformerHighlightBtn" aria-checked="false"><i></i></button></div>
-            
-          </div>
         </div>
         <div id="settingsPane-divisions" class="hidden"><div id="divisionNameSettings"></div></div><div id="settingsPane-recruiters" class="hidden"><p class="hint set-lead">Ticked recruiters show on the dashboard. Untick someone who has left or doesn’t recruit — they’re hidden, and if they aren’t on a team their target no longer counts anywhere. Changes save straight away.</p><div id="settingsRecruiterVisibilityList"></div></div><div id="settingsPane-fetched" class="hidden"><div id="view-manage"></div></div><div id="settingsPane-candidates" class="hidden"></div>
         <div id="settingsPane-branches" class="hidden"><div id="view-branchDivisions"></div></div>
@@ -3741,7 +3777,7 @@ let dedupeByEmployeeNumber = true; // hidden setting: dedupe both files by Emplo
 let showPerformerHighlights = false;
 async function loadPerformerHighlightSetting(){
   const val = await storageGet('showPerformerHighlights');
-  showPerformerHighlights = (val===null || val===undefined) ? false : !!val;
+  showPerformerHighlights = false;   // performer badges are switched off
 }
 async function savePerformerHighlightSetting(){
   await storageSet('showPerformerHighlights', showPerformerHighlights);
@@ -5438,22 +5474,17 @@ function renderFolderUploadExplainer(){
     const t=rec?((rec.deduped||rec).totals||{}):{};
     return `<button type="button" class="wk-chip ${has?'has':'missing'}${we===thisSat?' now':''}" data-upload-week="${we}" ${canUpload?'':'disabled'} title="${has?'Saved '+escapeHtml(saved)+' · '+fmtNum(t.schedules||0)+' schedules · '+fmtNum(t.scheduledDateOf||0)+' interviews — click to replace':'No data — click to upload'}"><b>Wk ${w.number}</b><span>${fmtDate(w.weekStart).replace(/, \d{4}$/,'')} – ${fmtDate(we).replace(/, \d{4}$/,'')}</span><i>${has?(we===thisSat?'In progress':'Saved'):'Missing'}</i></button>`; };
   const missing = cover.slice(1).filter(we=>!KV.has('weekly:'+we)).length;
-  container.innerHTML = `<div class="set-stats" id="setStats">
-      <div><span>Weeks saved</span><strong>${fmtNum(weeksData.length)}</strong></div>
-      <div><span>Latest week</span><strong>${weeksData.length?'Wk '+weeksData[weeksData.length-1].weekNumber:'–'}</strong></div>
-      <div><span>Master sheet</span><strong id="statRows">…</strong></div>
-      <div><span>Last upload</span><strong id="statLast">…</strong></div>
-    </div>
-    <div class="panel import-panel set-card">
+  container.innerHTML = `<div class="panel import-panel set-card">
       <div class="import-row"><div><h3 class="set-title" style="margin:0 0 4px;">Upload data</h3><span class="hint">${canUpload?'Pick the week, then the Created On / Date Of / goals files. That week is replaced; rows from other weeks are rejected.':'Your account can’t upload — ask the super admin for the “Upload spreadsheets” right.'}</span></div>
         ${canUpload?'<button class="btn btn-primary" id="uploadFilesBtn">Upload Excel files</button>':''}</div>
       <div class="wk-strip-head"><span>Last 10 weeks</span>${missing?`<span class="wk-missing">${missing} week${missing===1?'':'s'} missing</span>`:'<span class="wk-ok">✓ no gaps</span>'}</div>
       <div class="wk-strip">${cover.map(chip).join('')}</div>
+      <p class="set-sumline">${fmtNum(weeksData.length)} week${weeksData.length===1?'':'s'} saved · latest ${weeksData.length?'Wk '+weeksData[weeksData.length-1].weekNumber:'–'} · <span id="statRows">…</span> in the master sheet · last upload <span id="statLast">…</span></p>
       ${log}</div>`;
   container.querySelector('#uploadFilesBtn')?.addEventListener('click', ()=>pickSpreadsheetsToUpload());
   container.querySelectorAll('[data-upload-week]').forEach(b=>b.onclick=()=>pickSpreadsheetsToUpload(b.dataset.uploadWeek));
   Server.rpc('dash_master_stats').then(st=>{ const el=document.getElementById('statRows'); if(el) el.textContent = fmtNum(st.rows||0)+' rows'; }).catch(()=>{ const el=document.getElementById('statRows'); if(el) el.textContent='–'; });
-  (Server.can('upload')||Server.can('settings') ? Server.rpc('dash_upload_log', {p_limit:1}) : Promise.resolve([])).then(l=>{ const el=document.getElementById('statLast'); if(!el) return; const x=l&&l[0]; el.textContent = x ? new Date(x.uploaded_at).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}) : '–'; if(x) el.title = (x.uploaded_by||'')+' · '+(x.file_name||''); if(x && x.uploaded_by) el.insertAdjacentHTML('beforeend','<small>'+escapeHtml(x.uploaded_by)+'</small>'); }).catch(()=>{ const el=document.getElementById('statLast'); if(el) el.textContent='–'; });
+  (Server.can('upload')||Server.can('settings') ? Server.rpc('dash_upload_log', {p_limit:1}) : Promise.resolve([])).then(l=>{ const el=document.getElementById('statLast'); if(!el) return; const x=l&&l[0]; el.textContent = x ? new Date(x.uploaded_at).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}) : '–'; if(x) el.title = (x.uploaded_by||'')+' · '+(x.file_name||''); if(x && x.uploaded_by) el.insertAdjacentHTML('beforeend',' by '+escapeHtml(x.uploaded_by)); }).catch(()=>{ const el=document.getElementById('statLast'); if(el) el.textContent='–'; });
 }
 function renderFolderUploadExplainerInner(){
   const container = document.getElementById('view-folderUploads');
@@ -6186,22 +6217,40 @@ function renderGoalsEditor(){
     if(ok){ showToast('Goals saved for week '+w.number+' ('+Object.keys(out).length+' set · others use '+DEFAULT_WEEKLY_GOAL+').'); renderGoalsEditor(); refreshUI(); }
   };
 }
+// Settings is grouped into five sections: Data (uploads + saved weeks) · Goals · Recruiters & branches
+// (recruiters / divisions / branches, one at a time) · Users & activity · My account.
+const SET_GROUP={sync:'sync',fetched:'sync',recruiters:'recruiters',divisions:'recruiters',branches:'recruiters',users:'users',activity:'users',goals:'goals',account:'account',candidates:'candidates'};
+const SET_PANES={sync:['sync','fetched'],recruiters:['recruiters','divisions','branches'],users:['users','activity'],goals:['goals'],account:['account'],candidates:['candidates']};
+let setTeamSub='recruiters';
 function switchSettingsTab(tabName){
   if(settingsActiveTab==='candidates' && tabName!=='candidates'){ const x=document.getElementById('topbarExtra'); if(x) x.innerHTML=''; }
-  settingsActiveTab = tabName;
-  if(tabName==='divisions')renderDivisionNameSettings();
-  if(tabName==='recruiters') renderRecruiterVisibility('settingsRecruiterVisibilityList');
-  document.querySelectorAll('.settings-tab').forEach(b=> b.classList.toggle('active', b.dataset.tab===tabName));
-  const activeTab = document.querySelector('.settings-tab[data-tab="'+tabName+'"]');
+  const group=SET_GROUP[tabName]||tabName;
+  if(group==='recruiters'&&tabName!=='recruiters') setTeamSub=tabName;
+  settingsActiveTab = group;
+  document.querySelectorAll('.settings-tab').forEach(b=> b.classList.toggle('active', b.dataset.tab===group));
+  const activeTab = document.querySelector('.settings-tab[data-tab="'+group+'"]');
   if(currentView==='settings' && activeTab) document.getElementById('viewSub').textContent = activeTab.textContent.trim();
-  if(tabName==='users'){ editingUserId=null; renderUsersAdmin(); }
-  if(tabName==='activity') renderActivityLog();
-  if(tabName==='account') renderMyAccount();
-  if(tabName==='goals') renderGoalsEditor();
-  if(tabName==='candidates') renderSettingsCandidates();
+  const show=group==='recruiters'?[setTeamSub]:(SET_PANES[group]||[group]);
+  if(show.includes('divisions')) renderDivisionNameSettings();
+  if(show.includes('recruiters')) renderRecruiterVisibility('settingsRecruiterVisibilityList');
+  if(show.includes('branches')) try{ renderBranchDivisionsView(); }catch(e){}
+  if(show.includes('fetched')) try{ renderManageView(); }catch(e){}
+  if(group==='users'){ editingUserId=null; renderUsersAdmin(); renderActivityLog(); }
+  if(group==='account') renderMyAccount();
+  if(group==='goals') renderGoalsEditor();
+  if(group==='candidates') renderSettingsCandidates();
   ['sync','fetched','candidates','branches','recruiters','divisions','goals','users','activity','account'].forEach(t=>{
-    document.getElementById('settingsPane-'+t).classList.toggle('hidden', t!==tabName);
+    document.getElementById('settingsPane-'+t).classList.toggle('hidden', !show.includes(t));
   });
+  // the Recruiters / Divisions / Branches switch
+  let seg=document.getElementById('setTeamSeg');
+  if(group==='recruiters'){
+    if(!seg){ seg=document.createElement('div'); seg.id='setTeamSeg'; seg.className='ios-seg set-seg'; seg.setAttribute('role','tablist'); seg.setAttribute('aria-label','Show');
+      seg.innerHTML=[['recruiters','Recruiters'],['divisions','Divisions'],['branches','Branches']].map(([k,l])=>`<button type="button" role="tab" data-set-sub="${k}">${l}</button>`).join('');
+      seg.addEventListener('click',e=>{ const b=e.target.closest('[data-set-sub]'); if(b) switchSettingsTab(b.dataset.setSub); });
+      const pane=document.getElementById('settingsPane-recruiters'); pane.parentNode.insertBefore(seg,pane); }
+    seg.classList.remove('hidden'); seg.querySelectorAll('[data-set-sub]').forEach(b=>{ const on=b.dataset.setSub===setTeamSub; b.classList.toggle('on',on); b.setAttribute('aria-selected',String(on)); });
+  } else if(seg) seg.classList.add('hidden');
 }
 // Settings is a full page like the other sections (it used to be a pop-up dialog).
 let viewBeforeSettings = 'performance';
@@ -6772,7 +6821,7 @@ async function renderWeeklyView(){
 
     <section data-section="perf.divisions"><div class="section-divider">Divisions</div>
     ${divisionChartsHtml('chartWeeklyDivision', (universalDivision ? 'Viewing '+universalDivision+' \u2014 ' : '')+(isMultiWeekMode ? weekLabel+'. Click a division to filter this page.' : weekLabel+'. Click a division to filter this page.'))}
-    ${divisionDetailTableHtml('chartWeeklyDivision')}</section>
+</section>
 
     <section data-section="perf.leaderboards"><div class="section-divider">Leaderboards</div>
     <div class="row-2col">
@@ -7302,8 +7351,8 @@ function computeDivisionBreakdown(weeksList){
   return result;
 }
 function divisionChartsHtml(chartId, subtitle){
-  return `<div class="panel dv-panel"><div class="panel-head"><div><h3>How each division is doing</h3><span class="hint">${subtitle} Against the targets, with the change from the period before (rates only while the week is still going).</span></div></div>
-    <div class="dv-cards" id="${chartId}_cards"><p class="hint">Loading…</p></div></div>`;
+  return `<div class="panel dv-panel"><div class="panel-head"><div><h3>How each division is doing</h3><span class="hint">${subtitle} Against the targets, with the change from the period before (rates only while the week is still going).</span></div><div style="display:flex;align-items:center;gap:8px;flex:none">${copyBtnHtml(chartId+'_table')}${downloadBtnHtml(chartId+'_table','division-detail.xlsx')}</div></div>
+    <div class="dv-cards" id="${chartId}_cards"><p class="hint">Loading…</p></div><table id="${chartId}_table" hidden aria-hidden="true"></table></div>`;
 }
 // one card per division: distance to goal, show / no-show rate and hires per recruiter against target, change vs the period before, and the biggest gap
 async function fillDivisionCards(weeksList, chartId, onDivisionClick, selectedDivision){
@@ -7941,7 +7990,7 @@ async function renderPeriodView(containerId, groups, unitLabel){
 
     <section data-section="perf.divisions"><div class="section-divider">Divisions</div>
     ${divisionChartsHtml('chartDivision_'+containerId, selectedGroupLabel ? escapeHtml(selectedGroupLabel)+', by division. Click a division to filter further.' : 'Across all '+unitLabel.toLowerCase()+'s shown above, by division. Click a division to filter.')}
-    ${divisionDetailTableHtml('chartDivision_'+containerId)}</section>
+</section>
 
     <section data-section="perf.leaderboards"><div class="section-divider">Leaderboards</div>
     <div class="row-2col">
@@ -9454,8 +9503,8 @@ function renderManageView(){
   container.innerHTML = `
     ${storageWarningHtml}
     ${isSnapshotMode ? '<div class="panel" style="background:var(--indigo-light);border-color:#C9DCF3;"><span style="font-size:13px;color:var(--indigo);font-weight:600;">This is a shared, read-only snapshot \u2014 weeks can\u2019t be added or removed here.</span></div>' : ''}
-    <div class="panel">
-      <div class="panel-head"><h3>All Saved Weeks</h3><div style="display:flex;align-items:center;gap:10px;"><span class="hint">${weeksData.length} week${weeksData.length===1?'':'s'}${isSnapshotMode?' in this snapshot':' stored on the server'}</span>${copyBtnHtml('manageWeeksTable')}${downloadBtnHtml('manageWeeksTable','all-saved-weeks.xlsx')}</div></div>
+    <details class="panel set-weeks"><summary><span class="sd-title">All saved weeks</span><span class="sd-status">${weeksData.length} week${weeksData.length===1?'':'s'} · replace or remove a week</span></summary>
+      <div class="panel-head" style="justify-content:flex-end"><h3 class="ct-sr">All saved weeks</h3><div style="display:flex;align-items:center;gap:10px;"><span class="hint">${weeksData.length} week${weeksData.length===1?'':'s'}${isSnapshotMode?' in this snapshot':' stored on the server'}</span>${copyBtnHtml('manageWeeksTable')}${downloadBtnHtml('manageWeeksTable','all-saved-weeks.xlsx')}</div></div>
       <table id="manageWeeksTable">
         <thead><tr><th>Week #</th><th>Week Ending</th><th>Saved</th><th>Schedules</th><th>Shows</th><th>Show Rate</th>${isSnapshotMode?'':'<th></th>'}</tr></thead>
         <tbody>
@@ -9465,12 +9514,12 @@ function renderManageView(){
             <td>${new Date(w.savedAt).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}</td>
             <td>${fmtNum(w.totals.schedules)}</td>
             <td>${fmtNum(w.totals.shows)}</td>
-            <td>${ratePill(pct(w.totals.shows,w.totals.scheduledDateOf))}</td>
-            ${isSnapshotMode ? '' : `<td style="display:flex;gap:6px;"><button class="btn btn-secondary btn-sm" data-replace="${w.weekEndDate}">Replace</button><button class="btn btn-danger btn-sm" data-remove="${w.weekEndDate}">Remove</button></td>`}
+            <td>${(()=>{ const v=pct(w.totals.shows,w.totals.scheduledDateOf); return v==null||isNaN(v)?'–':Number(v).toFixed(1)+'%'; })()}</td>
+            ${isSnapshotMode ? '' : `<td style="display:flex;gap:6px;justify-content:flex-end"><button class="btn btn-secondary btn-sm" data-replace="${w.weekEndDate}">Replace</button><button class="btn btn-danger btn-sm" data-remove="${w.weekEndDate}">Remove</button></td>`}
           </tr>`).join('')}
         </tbody>
       </table>
-    </div>
+    </details>
     <div id="removedWeeksPanel"></div>
   `;
   if(isSnapshotMode) return;
@@ -13076,18 +13125,24 @@ function rolesPanelHtml(){
  const d=rolesData(), sa=Server.isSuperAdmin(), users=(usersCache||[]).filter(u=>u.role==='user');
  const people=id=>users.filter(u=>d.assign[String(u.id)]===id);
  const custom=users.filter(u=>!roleOfUser(u.id));
- const cards=d.roles.map(r=>{ const s=roleSummary(r), ppl=people(r.id);
-  return `<article class="role-card"><header><div><h4>${escapeHtml(r.name)}</h4>${r.desc?`<p>${escapeHtml(r.desc)}</p>`:''}</div><span class="role-ppl" title="${escapeHtml(ppl.map(u=>u.name).join(', '))}">${ppl.length} ${ppl.length===1?'person':'people'}</span></header>
-   <div class="role-pages">${s.pages.length?s.pages.map(x=>`<span class="mod-chip">${escapeHtml(x)}</span>`).join(''):'<span class="hint">No pages yet</span>'}</div>
-   <div class="role-levels"><span class="lv v">View ${s.v}</span><span class="lv e">Edit ${s.e}</span><span class="lv d">Delete & manage ${s.d}</span>${(()=>{ const n=roleSecs(r).filter(k=>Object.values(PAGE_SECTIONS).flat().some(x=>x[0]===k&&!/^·/.test(x[1]))).length; return n?`<span class="lv s">${n} section${n===1?'':'s'} hidden</span>`:'<span class="lv s">All sections shown</span>'; })()}</div>
-   ${sa?`<footer><button type="button" class="btn btn-primary btn-sm" data-role-ppl="${r.id}">👥 Assign people</button><button type="button" class="btn btn-secondary btn-sm" data-role-edit="${r.id}">Edit rights</button><button type="button" class="btn btn-secondary btn-sm" data-role-dup="${r.id}">Duplicate</button><button type="button" class="btn btn-link-danger btn-sm" data-role-del="${r.id}">Delete</button></footer>`:`<footer><button type="button" class="btn btn-secondary btn-sm" data-role-edit="${r.id}">View rights</button></footer>`}</article>`; }).join('');
+ // one compact row per role: name, what it opens, who has it, actions
+ const cards=d.roles.map(r=>{ const s=roleSummary(r), ppl=people(r.id), pg=s.pages, more=pg.length-3;
+  const hid=roleSecs(r).filter(k=>Object.values(PAGE_SECTIONS).flat().some(x=>x[0]===k&&!/^·/.test(x[1]))).length;
+  return `<div class="rl-row" role="listitem">
+   <div class="rl-main"><b>${escapeHtml(r.name)}</b>${r.desc?`<span class="rl-desc">${escapeHtml(r.desc)}</span>`:''}
+    <span class="rl-opens">${pg.length?`Opens ${escapeHtml(pg.slice(0,3).join(' · '))}${more>0?` <em title="${escapeHtml(pg.slice(3).join(', '))}">+${more} more</em>`:''}`:'Opens nothing yet'}</span></div>
+   <div class="rl-rights" title="Pages they can view · add and edit · delete">${s.v} view · ${s.e} edit · ${s.d} delete${hid?` · ${hid} hidden`:''}</div>
+   <div class="rl-ppl" title="${escapeHtml(ppl.map(u=>u.name).join(', ')||'Nobody yet')}"><b>${ppl.length}</b> ${ppl.length===1?'person':'people'}</div>
+   <div class="rl-acts">${sa?`<button type="button" class="rl-btn primary" data-role-ppl="${r.id}">Assign</button><button type="button" class="rl-btn" data-role-edit="${r.id}">Edit</button><details class="rl-more"><summary aria-label="More actions for ${escapeHtml(r.name)}">⋯</summary><div><button type="button" data-role-dup="${r.id}">Duplicate</button><button type="button" class="danger" data-role-del="${r.id}">Delete</button></div></details>`:`<button type="button" class="rl-btn" data-role-edit="${r.id}">View rights</button>`}</div>
+  </div>`; }).join('');
  const admins=(usersCache||[]).filter(u=>u.role==='admin');
  const adminCard=`<article class="role-card role-builtin"><header><div><h4>Admin <span class="role-bi">Built in</span></h4><p>Every page and every right, approves remarks, manages users (not passwords).</p></div><span class="role-ppl" title="${escapeHtml(admins.map(u=>u.name).join(', '))}">${admins.length} ${admins.length===1?'person':'people'}</span></header><div class="role-levels"><span class="lv v">View all</span><span class="lv e">Edit all</span><span class="lv d">Delete & manage all</span></div><footer><span class="hint">Can’t be changed — pick it in the Role list on People.</span></footer></article>`;
- return `<div class="roles-head"><div><h4>Roles</h4><span class="hint">Set what each role can view, edit and delete once — then give people a role. ${sa?'Changing a role updates everyone who has it.':'Only the super admin can change roles or who has them.'}</span></div>${sa?'<button type="button" class="btn btn-primary" id="roleNew">＋ New role</button>':''}</div>
-  ${d.roles.length?`<div class="role-grid">${cards}</div>`:`<div class="role-empty"><strong>No roles yet.</strong><span>Start with the suggested roles — Viewer, Onboarder, Order entry, Team lead and Manager — and adjust them, or build your own.</span>${sa?'<button type="button" class="btn btn-primary" id="roleSeed">Add suggested roles</button>':''}</div>`}
+ return `<div class="roles-head"><div><h4>Roles</h4><span class="hint">A role is a set of rights. Give people a role; ${sa?'changing it updates everyone who has it.':'only the super admin can change roles.'}</span></div>${sa?'<button type="button" class="btn btn-primary" id="roleNew">＋ New role</button>':''}</div>
+  ${d.roles.length?`<div class="rl-list" role="list"><div class="rl-head" aria-hidden="true"><span>Role</span><span>Rights</span><span>People</span><span></span></div>${cards}</div>`:`<div class="role-empty"><strong>No roles yet.</strong><span>Start with the suggested roles — Viewer, Onboarder, Order entry, Team lead and Manager — and adjust them, or build your own.</span>${sa?'<button type="button" class="btn btn-primary" id="roleSeed">Add suggested roles</button>':''}</div>`}
   ${custom.length&&d.roles.length?`<p class="hint role-custom">${custom.length} ${custom.length===1?'person has':'people have'} no role yet (rights set by hand): ${escapeHtml(custom.slice(0,8).map(u=>u.name).join(', '))}${custom.length>8?' and '+(custom.length-8)+' more':''}.</p>`:''}
   <p class="hint">To make someone an admin (every page and right), pick <b>Admin</b> in their Role list on the People tab. The super admin always has everything.</p>`;
 }
+document.addEventListener('click',e=>{ document.querySelectorAll('details.rl-more[open]').forEach(d=>{ if(!d.contains(e.target)) d.open=false; }); });
 function wireRolesPanel(host, rerender){
  const d=rolesData();
  host.querySelector('#roleNew')?.addEventListener('click',()=>openRoleEditor(null, rerender));
@@ -17165,27 +17220,33 @@ const DatePick=(()=>{
   place();
  }
  // ---------- period picker: Week · Month · Quarter tabs with a stepper and one-click tiles; Custom keeps the calendars ----------
- function periodUnitGuess(){ if(st.all) return 'week'; const a=st.a, b=st.b||st.a; if(!a) return 'week';
+ function periodUnitGuess(){ if(st.all) return 'week'; const a=st.a, b=st.b||st.a; if(!a) return st.mode==='range'?'day':'week';
+  if(st.mode==='range'&&a===b) return 'day';
   if(a===weekStart(a)&&weekStart(b)===a&&(b===weekEnd(a)||b>=today())) return 'week';          // a week, or this week so far
   if(a===monthStart(a)&&a.slice(0,7)===b.slice(0,7)&&(b===monthEnd(a)||b>=today())) return 'month';
   if(a===qStart(a)&&qStart(b)===a&&(b===qEnd(a)||b>=today())) return 'quarter';
   return a===weekStart(a)&&b===weekEnd(b)?'week':'custom'; }
- function tabsHtml(){ return `<div class="pp-tabs" role="tablist" aria-label="Pick by">${[['week','Week'],['month','Month'],['quarter','Quarter'],['custom','Custom']].map(([k,l])=>`<button type="button" role="tab" data-pu="${k}" class="${st.unit===k?'on':''}" aria-selected="${st.unit===k}">${l}</button>`).join('')}</div>`; }
+ function tabsHtml(){ return `<div class="pp-tabs" role="tablist" aria-label="Pick by">${[...(st.mode==='range'?[['day','Day']]:[]),['week','Week'],['month','Month'],['quarter','Quarter'],['custom','Custom']].map(([k,l])=>`<button type="button" role="tab" data-pu="${k}" class="${st.unit===k?'on':''}" aria-selected="${st.unit===k}">${l}</button>`).join('')}</div>`; }
  function wireTabs(){ pop.querySelectorAll('[data-pu]').forEach(b=>b.onclick=()=>{ st.unit=b.dataset.pu; if(st.unit==='custom'&&st.a) focusMonth(st.b||st.a); draw(); }); }
  function drawPeriod(){
-  const t=today(), W=st.weeks.slice().sort(), latest=W[W.length-1]||weekEnd(t);
-  const has=(a,b)=>W.some(w=>w>=a&&add(w,-6)<=b);
+  const isR=st.mode==='range', t=st.max&&st.max<today()?st.max:today();
+  const W=isR?Array.from({length:30},(_,i)=>add(weekEnd(t),-7*(29-i))):st.weeks.slice().sort(), latest=W[W.length-1]||weekEnd(t);
+  const has=isR?((a,b)=>a<=t&&(!st.min||b>=st.min)):((a,b)=>W.some(w=>w>=a&&add(w,-6)<=b));
   const clip=b=>b>t?t:b;
   const short=d=>parse(d).toLocaleDateString(undefined,{month:'short',day:'numeric'});
   const sel=(a,b)=>!st.all&&st.a===a&&((st.b||st.a)===b||((st.b||st.a)>=today()&&b>=today()));
   let cur, items=[], quick=[], title='';
-  if(st.unit==='week'){
+  if(st.unit==='day'){
+   cur=st.cur||t;
+   for(let i=13;i>=0;i--){ const d=add(cur,-i), dt=parse(d); items.push({a:d,b:d,top:dt.toLocaleDateString(undefined,{weekday:'short'}),sub:dt.toLocaleDateString(undefined,{month:'short',day:'numeric'}),ok:d<=t&&(!st.min||d>=st.min),now:d===today()}); }
+   quick=[['Today',{a:t,b:t}],['Yesterday',{a:add(t,-1),b:add(t,-1)}],['Last 7 days',{a:add(t,-6),b:t}],['Last 30 days',{a:add(t,-29),b:t}]];
+  } else if(st.unit==='week'){
    cur=st.cur||(st.a&&periodUnitGuess()==='week'?weekEnd(st.a):latest);
    if(cur<add(latest,-49)) cur=add(cur,49);   // keep the chosen week inside the tiles
    const wn=w=>{ const x=(typeof weeksData!=='undefined'?weeksData:[]).find(y=>y.weekEndDate===w); return x&&x.weekNumber!=null?x.weekNumber:weekOfDate(w).number; };
    title=`Week ${wn(cur)} · ${short(weekStart(cur))} – ${fmt(cur)}`;
-   for(let i=7;i>=0;i--){ const we=add(cur,-7*i); items.push({a:weekStart(we),b:we,top:'Wk '+wn(we),sub:short(weekStart(we))+' – '+short(we),ok:W.includes(we),now:we===weekEnd(t)}); }
-   const lastN=n=>{ const ws=W.slice(-n); return ws.length?{a:weekStart(ws[0]),b:ws[ws.length-1]}:null; };
+   for(let i=7;i>=0;i--){ const we=add(cur,-7*i); items.push({a:weekStart(we),b:isR?clip(we):we,top:'Wk '+wn(we),sub:short(weekStart(we))+' – '+short(we),ok:isR?weekStart(we)<=t:W.includes(we),now:we===weekEnd(today())}); }
+   const lastN=n=>{ const ws=W.slice(-n); return ws.length?{a:weekStart(ws[0]),b:isR?clip(ws[ws.length-1]):ws[ws.length-1]}:null; };
    quick=[['Last 2 weeks',lastN(2)],['Last 4 weeks',lastN(4)],['Last 8 weeks',lastN(8)],['Last 13 weeks',lastN(13)],['Last 26 weeks',lastN(26)]];
   } else if(st.unit==='month'){
    cur=st.cur||(st.a&&periodUnitGuess()==='month'?monthStart(st.a):monthStart(t));
@@ -17200,18 +17261,18 @@ const DatePick=(()=>{
    quick=[['Year to date',{a:y+'-01-01',b:t}],['Last year ('+ly+')',{a:ly+'-01-01',b:ly+'-12-31'}]];
   }
   const step=st.unit==='week'?7:0;
-  const stepTo=dir=>{ if(st.unit==='week') return add(cur,7*dir*8); if(st.unit==='month') return mBack(cur,-12*dir); let q=cur; for(let k=0;k<8;k++) q=dir<0?qStart(add(q,-1)):add(qEnd(q),1); return q; };
-  const nextCur=stepTo(1), canNext=(st.unit==='week'?nextCur:nextCur)<=(st.unit==='week'?weekEnd(t):t);
+  const stepTo=dir=>{ if(st.unit==='day') return add(cur,14*dir); if(st.unit==='week') return add(cur,7*dir*8); if(st.unit==='month') return mBack(cur,-12*dir); let q=cur; for(let k=0;k<8;k++) q=dir<0?qStart(add(q,-1)):add(qEnd(q),1); return q; };
+  const nextCur=stepTo(1), canNext=st.unit==='day'?add(cur,1)<=t:nextCur<=(st.unit==='week'?weekEnd(t):t);
   const tiles=items.map(x=>`<button type="button" class="pp-tile${sel(x.a,x.b)?' on':''}${x.now?' now':''}" ${x.ok?`data-pa="${x.a}" data-pb="${x.b}"`:'disabled title="No uploaded data"'}><b>${x.top}</b><small>${x.now?'This '+st.unit:x.sub}</small></button>`).join('');
-  const chips=quick.filter(([,r])=>r&&has(r.a,r.b)).map(([l,r])=>`<button type="button" class="pp-chip${sel(r.a,r.b)?' on':''}" data-pa="${r.a}" data-pb="${r.b}">${l}</button>`).join('')+(st.unit==='week'?`<button type="button" class="pp-chip${st.all?' on':''}" data-pall="1">All ${W.length} weeks</button>`:'');
+  const chips=quick.filter(([,r])=>r&&has(r.a,r.b)).map(([l,r])=>`<button type="button" class="pp-chip${sel(r.a,r.b)?' on':''}" data-pa="${r.a}" data-pb="${r.b}">${l}</button>`).join('')+(st.unit==='week'&&!isR?`<button type="button" class="pp-chip${st.all?' on':''}" data-pall="1">All ${W.length} weeks</button>`:'');
   pop.classList.add('pp');
   pop.innerHTML=`<div class="pp-wrap">${tabsHtml()}
-    <div class="pp-head"><button type="button" class="pp-nav" data-pn="-1" aria-label="Earlier">‹</button><span>${escapeHtml(st.unit==='week'?'Recent weeks':st.unit==='month'?'Months':'Quarters')}</span><button type="button" class="pp-nav" data-pn="1" aria-label="Later" ${canNext?'':'disabled'}>›</button></div>
+    <div class="pp-head"><button type="button" class="pp-nav" data-pn="-1" aria-label="Earlier">‹</button><span>${escapeHtml(st.unit==='day'?'Recent days':st.unit==='week'?'Recent weeks':st.unit==='month'?'Months':'Quarters')}</span><button type="button" class="pp-nav" data-pn="1" aria-label="Later" ${canNext?'':'disabled'}>›</button></div>
     <div class="pp-tiles ${st.unit}">${tiles}</div>
     ${chips?`<div class="pp-chips">${chips}</div>`:''}
     <p class="pp-hint">One click applies. Use Custom for any dates.</p></div>`;
   wireTabs();
-  pop.querySelectorAll('[data-pn]').forEach(b=>b.onclick=()=>{ st.cur=stepTo(+b.dataset.pn); if(st.unit==='week'&&st.cur>weekEnd(t)) st.cur=weekEnd(t); draw(); });
+  pop.querySelectorAll('[data-pn]').forEach(b=>b.onclick=()=>{ st.cur=stepTo(+b.dataset.pn); if(st.unit==='week'&&st.cur>weekEnd(t)) st.cur=weekEnd(t); if(st.unit==='day'&&st.cur>t) st.cur=t; draw(); });
   pop.querySelectorAll('[data-pa]').forEach(b=>b.onclick=()=>{ st.a=b.dataset.pa; st.b=b.dataset.pb; st.all=false; done(); });
   pop.querySelector('[data-pall]')?.addEventListener('click',()=>{ st.all=true; st.a=null; st.b=null; done(); });
   place();
@@ -17219,7 +17280,7 @@ const DatePick=(()=>{
  function draw(){
   if(!pop||!st) return;
   if(st.mode==='month') return drawMonth();
-  if(st.mode==='period'){ if(!st.unit) st.unit=periodUnitGuess(); if(st.unit!=='custom') return drawPeriod(); pop.classList.remove('pp'); }
+  if(st.mode==='period'||st.mode==='range'){ if(!st.unit) st.unit=periodUnitGuess(); if(st.unit!=='custom') return drawPeriod(); pop.classList.remove('pp'); }
   const two=twoUp();
   const next=(()=>{ const d=parse(st.view); d.setMonth(d.getMonth()+1); return iso(d); })();
   let presets='';
@@ -17275,11 +17336,12 @@ const DatePick=(()=>{
    :st.mode==='week'?F('Week from',isDate(st.value)?weekStart(st.value):'','w')+dash+F('Week to',isDate(st.value)?st.value:'','w')
    :F('Date',st.value,'v');
   const months=two?[st.view,next]:[st.view];
-  pop.innerHTML=(st.mode==='period'?tabsHtml():'')+`<div class="dp-presets" role="listbox" aria-label="Quick picks" ${st.mode==='period'?'hidden':''}>${presets}</div><div class="dp-main">
+  const tabbed=st.mode==='period'||st.mode==='range';
+  pop.innerHTML=(tabbed?tabsHtml():'')+`<div class="dp-presets" role="listbox" aria-label="Quick picks" ${tabbed?'hidden':''}>${presets}</div><div class="dp-main">
     <div class="dp-fields">${fields}</div>
     <div class="dp-months">${months.map((m,i)=>monthGrid(m,i,months.length)).join('')}</div>
     </div><div class="dp-foot"><span class="dp-note">${escapeHtml(sum)}</span>${st.weekBtn&&st.mode==='range'&&st.a?`<button type="button" class="btn btn-secondary btn-sm" data-wkall="1" title="Sunday to Saturday">Whole week</button>`:''}${st.clearable&&st.mode==='single'?'<button type="button" class="btn btn-secondary btn-sm dp-clearbtn" data-p1="">Clear</button>':''}<button type="button" class="btn btn-secondary btn-sm" data-act="cancel">Cancel</button><button type="button" class="btn btn-primary btn-sm" data-act="apply" ${canDone()?'':'disabled'}>Done</button></div>`;
-  if(st.mode==='period'){ pop.classList.add('pp-custom'); wireTabs(); } else pop.classList.remove('pp-custom');
+  if(tabbed){ pop.classList.add('pp-custom'); wireTabs(); } else pop.classList.remove('pp-custom');
   pop.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>{ const d=parse(st.view); d.setMonth(d.getMonth()+Number(b.dataset.nav)); st.view=iso(d); draw(); });
   pop.querySelectorAll('.dp-day:not([disabled])').forEach(b=>{
    b.onclick=()=>{ const d=b.dataset.d;
@@ -17489,7 +17551,7 @@ document.addEventListener('click',e=>{
     return btns.map((b,i)=>({i, label:clean((b.querySelector('.ovx-t b')||b).textContent), on:b.classList.contains('on')||b.classList.contains('active')||b.getAttribute('aria-selected')==='true'||b.getAttribute('aria-pressed')==='true'||b.classList.contains('btn-primary')}));
   }
   function settingsTabs(){
-    return [...document.querySelectorAll('#settingsTabs .settings-tab')].filter(t=>!t.classList.contains('hidden')&&t.dataset.tab!=='candidates')
+    return [...document.querySelectorAll('#settingsTabs .settings-tab')].filter(t=>!t.classList.contains('hidden')&&!['candidates','fetched','divisions','branches','activity'].includes(t.dataset.tab))
       .map(t=>({tab:t.dataset.tab, label:clean((t.querySelector('span')||t).textContent), on:t.classList.contains('active')}));
   }
   const tabHtml=(key,list,parentOn)=>!parentOn||!list.length?'':`<div class="ios-subs">${list.map(t=>`<button type="button" class="ios-sub${t.on?' on':''}" data-ios-tab="${esc(key)}" data-i="${t.i}">${esc(t.label)}</button>`).join('')}</div>`;
@@ -17535,7 +17597,7 @@ document.addEventListener('click',e=>{
     if(cur()!=='settings') return;
     const sync=document.getElementById('settingsPane-sync');
     if(sync){ const up=document.getElementById('uploadTimesPanel'); if(up) up.classList.add('ios-moved');
-      fold(sync,'sync',[document.getElementById('numberCheck'),document.getElementById('uploadHistory'),document.getElementById('privacyCleanup'),document.getElementById('serverDownload'),sync.querySelector(':scope > .settings-only')],'Advanced <span>check numbers · recent imports · candidate names · backup &amp; restore · preferences</span>'); }
+      fold(sync,'sync',[document.getElementById('numberCheck'),document.getElementById('uploadHistory'),document.getElementById('privacyCleanup'),document.getElementById('serverDownload'),sync.querySelector(':scope > .settings-only')],'Advanced <span>recent imports · backup &amp; restore</span>'); }
     const goals=document.getElementById('settingsPane-goals');
     if(goals){ const multi=goals.querySelector('.ge-multi'); if(multi&&!multi.closest('.set-adv')){ const host=multi.parentElement; fold(host,'goals',[multi],'Advanced <span>set goals for several weeks at once</span>'); } }
   }
