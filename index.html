@@ -3191,6 +3191,33 @@ html body .rmx-t .rmx-mname{font-size:14.5px}html body .rmx-t thead th{font-size
 .ct-dedupe{display:flex;align-items:center;justify-content:space-between;gap:14px;background:#fff;border:.5px solid #e5e5ea;border-radius:14px;padding:11px 16px;margin:0 0 10px}
 .ct-dedupe b{display:block;font-size:14px;font-weight:600;color:#1c1c1e}.ct-dedupe span{display:block;font-size:12.5px;color:#6e6e73;margin-top:2px}
 .ct-sw.ct-sw-dup{cursor:help;opacity:.75}
+
+/* division boxes: all the same size, fixed in place, text centred — they don't grow, shrink or move */
+html body #topbarExtra .division-chip,html body.scrolled .topbar .division-chip{flex:0 0 112px!important;width:112px!important;min-width:112px!important;max-width:112px!important;height:54px!important;box-sizing:border-box!important;padding:7px 8px!important;margin:0!important;display:inline-flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;text-align:center!important;transition:background .15s,color .15s!important}
+html body #topbarExtra .division-chip>*{display:block!important;width:100%!important;margin:0!important;line-height:1.1!important}
+html body #topbarExtra .division-chip>span:first-child{font-size:10.5px!important;font-weight:700!important;letter-spacing:.04em!important;text-transform:uppercase!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;color:#6e6e73}
+html body #topbarExtra .division-chip strong,html body.scrolled .topbar .division-chip strong{font-size:19px!important;font-weight:700!important;font-variant-numeric:tabular-nums!important;line-height:1.1!important}
+html body #topbarExtra:has(.division-chip){gap:8px!important;flex-wrap:nowrap!important}
+@media(max-width:800px){html body #topbarExtra .division-chip,html body.scrolled .topbar .division-chip{flex-basis:92px!important;width:92px!important;min-width:92px!important;max-width:92px!important;height:50px!important}html body #topbarExtra:has(.division-chip){overflow-x:auto!important}}
+
+/* Detail tables: even columns, full grid border */
+html body table.pt-v2{table-layout:fixed!important;width:100%!important;border:1px solid #dcdce1!important;border-radius:12px;border-spacing:0!important}
+html body table.pt-v2 thead tr:first-child>:first-child{border-top-left-radius:11px}html body table.pt-v2 thead tr:first-child>:last-child{border-top-right-radius:11px}
+html body table.pt-v2 tbody tr:last-child>:first-child{border-bottom-left-radius:11px}html body table.pt-v2 tbody tr:last-child>:last-child{border-bottom-right-radius:11px}
+html body table.pt-v2 th,html body table.pt-v2 td{border-right:1px solid #e8e8ed!important;border-bottom:1px solid #e8e8ed!important;text-align:center!important}
+html body table.pt-v2 tr>:last-child{border-right:0!important}
+html body table.pt-v2 tbody tr:last-child td{border-bottom:0!important}
+html body table.pt-v2 thead th{text-align:center!important;vertical-align:middle!important;padding:11px 6px!important}
+html body table.pt-v2 th:first-child,html body table.pt-v2 td:first-child{text-align:left!important;padding-left:14px!important}
+html body table.pt-v2 th[data-key=name]{width:17%}
+html body table.pt-v2 th[data-key=division]{width:9%}
+html body table.pt-v2 th[data-key=highlightRank]{width:10%}
+html body table.pt-v2 th[data-key=remarkLatest]{width:8%}
+html body table.pt-v2 .recruiter-name{max-width:100%;overflow:hidden}
+html body table.pt-v2 .entity-link{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+html body table.pt-v2 .pill{min-width:0!important;max-width:100%;box-sizing:border-box}
+html body table.pt-v2 .entity-link{display:inline-block;padding-bottom:3px;vertical-align:middle}
+html body table.pt-v2 td.remark-td{text-align:center!important}html body table.pt-v2 td.remark-td .remark-cell{margin:0 auto!important;display:block!important;width:100%!important;text-align:center!important}
 </style>
 
 </head>
@@ -6436,7 +6463,8 @@ async function renderWeeklyView(){
 
   const divisionCounts={};
   [...DIVISIONS,'Unassigned'].forEach(d=>divisionCounts[d]=0);
-  Object.keys(week.byRecruiter).forEach(name=>{const d=getEffectiveRecruiterDivision(name,referenceWeekForDivisions)||'Unassigned';divisionCounts[d]=(divisionCounts[d]||0)+1;});
+  // only recruiters ticked in Settings → Recruiters are counted in the division boxes
+  Object.keys(week.byRecruiter).filter(name=>!excludedRecruitersSet.has(name)).forEach(name=>{const d=getEffectiveRecruiterDivision(name,referenceWeekForDivisions)||'Unassigned';divisionCounts[d]=(divisionCounts[d]||0)+1;});
   renderDivisionFilters(divisionCounts,universalDivision||'',value=>{universalDivision=value||'';renderWeeklyView();});
   const t = sumTotals((isMultiWeekMode ? weeksForAggregate : [week]).map(w=>scopeWeekToDivision(w,universalDivision)));
   const showRate = pct(t.shows, t.scheduledDateOf);
