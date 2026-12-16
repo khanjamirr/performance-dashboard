@@ -3254,6 +3254,70 @@ html body #laSelf,html body #laSelf option{text-align:left!important;text-align-
 .aoa-tbl .up{color:#1d7a3a;font-weight:600}.aoa-tbl .down{color:#c0262d;font-weight:600}
 .aoa-by{color:#6e6e73}
 .aoa-hint{margin:8px 0 0;color:#8e8e93;font-size:12.5px}
+
+/* division cards (replace the three division charts) */
+.dv-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.dv-card{border:1px solid #e5e5ea;border-radius:14px;padding:14px 16px 12px;background:#fff;display:flex;flex-direction:column;gap:8px;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.dv-card:hover,.dv-card:focus-visible{border-color:#007aff;box-shadow:0 0 0 3px rgba(0,122,255,.12);outline:0}
+.dv-card.on{border-color:#007aff;background:#f5f9ff}
+.dv-card header{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.dv-card header b{font-size:15.5px;font-weight:700;color:#1c1c1e}.dv-card header span{font-size:12px;color:#8e8e93}
+.dv-goal{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.dv-goal strong{font-size:30px;font-weight:750;letter-spacing:-.02em;line-height:1}
+.dv-goal span{font-size:12.5px;color:#6e6e73}
+.dv-bar{position:relative;height:7px;border-radius:99px;background:#efeff4}
+.dv-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:currentColor}
+.dv-bar u{position:absolute;left:90%;top:-3px;bottom:-3px;width:2px;background:#8e8e93;border-radius:1px}
+.dv-sub{margin:0;font-size:12.5px;color:#6e6e73}
+.dv-card dl{margin:4px 0 0;display:flex;flex-direction:column;border-top:1px solid #f0f0f4}
+.dv-card dl div{display:grid;grid-template-columns:1fr auto 74px;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #f0f0f4}
+.dv-card dt{font-size:13px;color:#3c3c43}.dv-card dt small{display:block;font-size:11px;color:#8e8e93}
+.dv-card dd{margin:0;font-size:15px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.dv-card dd.dv-c{font-size:12px;font-weight:600}
+.dv-g{color:#1d7a3a}.dv-a{color:#b06a00}.dv-r{color:#c0262d}.dv-n{color:#8e8e93}
+.dv-up{color:#1d7a3a;font-style:normal;font-weight:600}.dv-down{color:#c0262d;font-style:normal;font-weight:600}.dv-flat{color:#8e8e93;font-style:normal}
+.dv-card footer{font-size:12.5px;border-radius:9px;padding:7px 10px;margin-top:2px}
+.dv-card footer.gap{background:#fff6ec;color:#8a4b00}.dv-card footer.ok{background:#effaf2;color:#1d6b32}
+
+/* trend charts */
+.tx-bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 12px}
+.tx-note{font-size:12.5px;color:#8e8e93}.tx-note b{color:#3c3c43;font-weight:600}
+.tx-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+@media(max-width:900px){.tx-grid{grid-template-columns:1fr}}
+.panel.tx-card{padding:18px 20px 14px;margin:0}
+.tx-card.wide{margin-bottom:16px}
+.tx-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:6px}
+.tx-head h3{margin:0;font-size:16px;font-weight:700;color:#1c1c1e}.tx-head>div>span{display:block;font-size:12.5px;color:#8e8e93;margin-top:2px}
+.tx-stat{text-align:right;flex:none}.tx-stat b{display:block;font-size:26px;font-weight:750;letter-spacing:-.02em;line-height:1.05;color:#1c1c1e}
+.tx-stat b small{font-size:12px;font-weight:500;color:#8e8e93;letter-spacing:0}
+.tx-stat span{font-size:12px;color:#8e8e93}
+.tx-g{color:#1d7a3a!important}.tx-r{color:#c0262d!important}
+.tx-up{color:#1d7a3a;font-style:normal;font-weight:600}.tx-down{color:#c0262d;font-style:normal;font-weight:600}
+.tx-card .explorer-canvas{height:230px}.tx-card.wide .explorer-canvas{height:260px}
+.tx-legend{display:flex;gap:16px;flex-wrap:wrap;justify-content:flex-end;font-size:12px;color:#6e6e73;margin-top:6px}
+.tx-legend span{display:inline-flex;align-items:center;gap:6px}
+.tx-legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.tx-legend i.dash{width:16px;height:0;border-top:2px dashed;border-radius:0}
+.tx-legend i.live{background:#fff;border:2px dashed #8e8e93;border-radius:50%;width:9px;height:9px;box-sizing:border-box}
+
+/* AOA: compact strip */
+.panel.aoa.aoa-c{display:grid;grid-template-columns:210px 1fr;gap:6px 22px;padding:16px 20px;align-items:stretch}
+.aoa-side{display:flex;flex-direction:column;gap:2px;border-right:1px solid #efeff4;padding-right:18px}
+.aoa-side h3{margin:0;font-size:13px;font-weight:600;color:#6e6e73}
+.aoa-big{font-size:32px;font-weight:750;letter-spacing:-.02em;line-height:1.1;color:#1c1c1e;font-variant-numeric:tabular-nums}
+.aoa-ch{font-size:13px;font-weight:650}.aoa-ch.up{color:#1d7a3a}.aoa-ch.down{color:#c0262d}.aoa-ch span{color:#8e8e93;font-weight:400}
+.aoa-meta{margin:4px 0 8px;font-size:12px;color:#8e8e93;line-height:1.45}
+.aoa-c .aoa-tog{align-self:flex-start;height:30px;font-size:12.5px;padding:0 13px;margin-top:auto}
+.aoa-main{display:flex;flex-direction:column;min-width:0}
+.aoa-c .aoa-chart{height:128px!important;margin-top:0!important;position:relative}
+.aoa-cap{font-size:11.5px;color:#aeaeb2;text-align:right;margin-top:2px}
+.aoa-full{grid-column:1/-1}
+.aoa-c .aoa-empty{margin:auto;color:#8e8e93;font-size:13px}
+@media(max-width:760px){.panel.aoa.aoa-c{grid-template-columns:1fr}.aoa-side{border-right:0;padding-right:0}}
+.tx-card .explorer-canvas{height:180px!important}.tx-card.wide .explorer-canvas{height:200px!important}
+
+.dv-card{padding:12px 14px 10px;gap:6px}.dv-goal strong{font-size:24px}.dv-card dl div{padding:5px 0}.dv-card dd{font-size:14px}.dv-card footer{padding:6px 9px}
+.dv-panel .panel-head .hint{display:block}
 </style>
 
 </head>
@@ -6584,7 +6648,7 @@ async function renderWeeklyView(){
       </div>
     </div></section>
 
-    <section data-section="perf.divisions"><div class="section-divider">Division Breakdown</div>
+    <section data-section="perf.divisions"><div class="section-divider">Divisions</div>
     ${divisionChartsHtml('chartWeeklyDivision', (universalDivision ? 'Viewing '+universalDivision+' \u2014 ' : '')+(isMultiWeekMode ? weekLabel+'. Click a division to filter this page.' : weekLabel+'. Click a division to filter this page.'))}
     ${divisionDetailTableHtml('chartWeeklyDivision')}</section>
 
@@ -7108,20 +7172,59 @@ function computeDivisionBreakdown(weeksList){
   return result;
 }
 function divisionChartsHtml(chartId, subtitle){
-  return `<div class="row-3col">
-    <div class="panel">
-      <div class="panel-head"><h3>Schedule Distribution</h3><span class="hint">${subtitle}</span></div>
-      <div class="chart-wrap"><canvas id="${chartId}_donut"></canvas></div>
-    </div>
-    <div class="panel">
-      <div class="panel-head"><h3>Show Rate by Division</h3><span class="hint">${subtitle}</span></div>
-      <div class="chart-wrap"><canvas id="${chartId}"></canvas></div>
-    </div>
-    <div class="panel">
-      <div class="panel-head"><h3>Interviews, Shows &amp; No Shows</h3><span class="hint">${subtitle}</span></div>
-      <div class="chart-wrap"><canvas id="${chartId}_metrics"></canvas></div>
-    </div>
-  </div>`;
+  return `<div class="panel dv-panel"><div class="panel-head"><div><h3>How each division is doing</h3><span class="hint">${subtitle} Against the targets, with the change from the period before (rates only while the week is still going).</span></div></div>
+    <div class="dv-cards" id="${chartId}_cards"><p class="hint">Loading…</p></div></div>`;
+}
+// one card per division: distance to goal, show / no-show rate and hires per recruiter against target, change vs the period before, and the biggest gap
+async function fillDivisionCards(weeksList, chartId, onDivisionClick, selectedDivision){
+  const host=document.getElementById(chartId+'_cards'); if(!host) return;
+  const token=(fillDivisionCards.t=(fillDivisionCards.t||0)+1);
+  const real=(weeksList||[]).filter(w=>w&&w.byRecruiter);
+  if(!real.length){ host.innerHTML='<p class="hint">No activity in this period.</p>'; return; }
+  const ends=real.map(w=>w.weekEndDate).filter(Boolean).sort(), first=ends[0];
+  const idx=weeksData.findIndex(w=>w.weekEndDate===first), n=real.length;
+  const prevWeeks=idx>0?weeksData.slice(Math.max(0,idx-n),idx):[];
+  const ref=ends[ends.length-1];
+  const tot=(list,d)=>{ const t=emptyTotals(); const people=new Set();
+    list.forEach(w=>Object.entries(w.byRecruiter||{}).forEach(([name,r])=>{ if(excludedRecruitersSet.has(name)) return; if((getEffectiveRecruiterDivision(name,w.weekEndDate)||'Unassigned')!==d) return; people.add(name); for(const k of Object.keys(t)) t[k]+=r[k]||0; }));
+    return {t,people:people.size}; };
+  const divs=[...DIVISIONS,'Unassigned'].filter(d=>!universalDivision||divisionMatches(d,universalDivision)), cards=[];
+  for(const d of divs){ const cur=tot(real,d); if(!cur.people&&!cur.t.schedules) continue;
+    let goal=0; try{ goal=(await computeGoalsForWeeks(real,d,ref)).total||0; }catch(e){}
+    const pv=prevWeeks.length?tot(prevWeeks,d):null;
+    cards.push({d,...cur,goal,pv}); }
+  if(token!==fillDivisionCards.t||!document.getElementById(chartId+'_cards')) return;
+  if(!cards.length){ host.innerHTML='<p class="hint">No activity in this period.</p>'; return; }
+  const rate=(a,b,min=3)=>b>=min?a/b*100:null;
+  // a week still going: compare rates only, and scale the hires target to the working days so far
+  const today=ltToday(), inProg=ref>=today;
+  const doneDays=inProg?Math.max(1,tgDays(tgShift(ref,-6),today).filter(d=>{const w=new Date(d+'T12:00:00Z').getUTCDay();return w>0&&w<6;}).length):5;
+  const hTarget=15*((n-1)+Math.min(5,doneDays)/5)/n;
+  const band=(v,good,ok,low)=>v==null?'n':(low?(v<good?'g':v<ok?'a':'r'):(v>=good?'g':v>=ok?'a':'r'));
+  const chg=(a,b,pts)=>{ if(a==null||b==null) return ''; if(inProg&&!pts) return ''; const dv=pts?a-b:(b?(a-b)/b*100:null); if(dv==null||!isFinite(dv)) return ''; const r=Math.round(dv); if(!r) return '<em class="dv-flat">no change</em>'; return `<em class="${r>0?'dv-up':'dv-down'}">${r>0?'▲':'▼'} ${Math.abs(r)}${pts?' pts':'%'}</em>`; };
+  host.innerHTML=cards.map(c=>{
+    const t=c.t, gp=c.goal?t.schedules/c.goal*100:null, sr=rate(t.shows,t.scheduledDateOf), ns=rate(t.noShows,t.scheduledDateOf), hpr=c.people?t.i9/c.people/n:null;
+    const P=c.pv&&c.pv.t, psr=P?rate(P.shows,P.scheduledDateOf):null, pns=P?rate(P.noShows,P.scheduledDateOf):null, phpr=P&&c.pv.people?P.i9/c.pv.people/n:null;
+    // the biggest gap against its target
+    const gaps=[]; if(gp!=null&&gp<90) gaps.push([90-gp,`${fmtNum(Math.max(0,Math.round(c.goal*.9)-t.schedules))} more schedules to reach 90% of goal`]);
+    if(sr!=null&&sr<70) gaps.push([(70-sr)*1.2,`show rate ${Math.round(70-sr)} pts under the 70% target`]);
+    if(ns!=null&&ns>=20) gaps.push([(ns-20)*1.2,`no-shows ${Math.round(ns-20)} pts over the 20% limit`]);
+    if(hpr!=null&&hpr<hTarget) gaps.push([(hTarget-hpr)/hTarget*60,`hires ${(hTarget-hpr).toFixed(1)} per recruiter short of ${inProg?'the '+hTarget.toFixed(1)+' due so far':'15 a week'}`]);
+    gaps.sort((a,b)=>b[0]-a[0]);
+    const sel=!!selectedDivision&&divisionMatches(c.d,selectedDivision), gb=band(gp,90,70);
+    return `<article class="dv-card${sel?' on':''}" ${onDivisionClick?`data-dv="${escapeHtml(c.d)}" tabindex="0" role="button" aria-label="Show only ${escapeHtml(c.d)}"`:''}>
+      <header><b>${escapeHtml(c.d)}</b><span>${c.people} recruiter${c.people===1?'':'s'}</span></header>
+      <div class="dv-goal"><strong class="dv-${gb}">${gp==null?'–':Math.round(gp)+'%'}</strong><span>of schedule goal ${chg(t.schedules,P&&P.schedules)}</span></div>
+      <div class="dv-bar"><i class="dv-${gb}" style="width:${gp==null?0:Math.min(100,Math.round(gp))}%"></i><u></u></div>
+      <p class="dv-sub">${fmtNum(t.schedules)} of ${c.goal?fmtNum(c.goal):'–'} schedules${c.goal&&t.schedules<c.goal?` · ${fmtNum(c.goal-t.schedules)} to go`:c.goal?' · goal reached ✓':''}</p>
+      <dl>
+        <div><dt>Show rate <small>70%+</small></dt><dd class="dv-${band(sr,70,60)}">${sr==null?'–':sr.toFixed(0)+'%'}</dd><dd class="dv-c">${chg(sr,psr,true)}</dd></div>
+        <div><dt>No-show rate <small>under 20%</small></dt><dd class="dv-${band(ns,20,30,true)}">${ns==null?'–':ns.toFixed(0)+'%'}</dd><dd class="dv-c">${chg(ns,pns,true).replace('dv-up','dv-tmp').replace('dv-down','dv-up').replace('dv-tmp','dv-down')}</dd></div>
+        <div><dt>Hires / recruiter <small>${inProg?hTarget.toFixed(1)+"+ so far":"15+ a week"}</small></dt><dd class="dv-${band(hpr,hTarget,hTarget*.8)}">${hpr==null?'–':hpr.toFixed(1)}</dd><dd class="dv-c">${phpr==null||hpr==null||inProg?'':(()=>{ const r=Math.round((hpr-phpr)*10)/10; return r?`<em class="${r>0?'dv-up':'dv-down'}">${r>0?'▲':'▼'} ${Math.abs(r).toFixed(1)}</em>`:'<em class="dv-flat">no change</em>'; })()}</dd></div>
+      </dl>
+      <footer class="${gaps.length?'gap':'ok'}">${gaps.length?`<b>Focus:</b> ${gaps[0][1]}`:'On track on every target ✓'}</footer>
+    </article>`; }).join('');
+  if(onDivisionClick) host.querySelectorAll('[data-dv]').forEach(el=>{ const go=e=>onDivisionClick(el.dataset.dv,e.ctrlKey||e.metaKey); el.addEventListener('click',go); el.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(e); } }); });
 }
 function divisionDetailTableHtml(chartId){
   return `<div class="panel">
@@ -7134,6 +7237,7 @@ function divisionBreakdownHtml(chartId, subtitle){
   return divisionChartsHtml(chartId, subtitle) + divisionDetailTableHtml(chartId);
 }
 function drawDivisionBreakdown(weeksList, chartId, onDivisionClick, selectedDivision){
+  fillDivisionCards(weeksList, chartId, onDivisionClick, selectedDivision);
   const divTotals = computeDivisionBreakdown(weeksList);
   const labels = Object.keys(divTotals).filter(d=> divTotals[d].scheduledDateOf>0 || divTotals[d].schedules>0);
   const donutColors = ['#3E7BD6','#0F8A6E','#A6790F','#D6433B','#6B5FBD','#2E5FB0','#8A93A6'];
@@ -7253,34 +7357,75 @@ function drawDivisionBreakdown(weeksList, chartId, onDivisionClick, selectedDivi
 /* ============================= ALL-CATEGORIES TREND ============================= */
 let trendGranularity='weeks', trendScope='Latest 6 available weeks';
 function trendExplorerHtml(){
- return '<div class="trend-explorer" data-export-exclude><div class="trend-controls"><label for="trendScale">Time scale</label><input id="trendScale" aria-label="Time scale: days, weeks, months, quarters" type="range" min="0" max="3" step="1" value="'+['days','weeks','months','quarters'].indexOf(trendGranularity)+'"><strong id="trendScaleLabel">'+trendGranularity+'</strong><span><b id="trendScopeNote">'+escapeHtml(trendScope)+'</b> · division filter applied. Scroll sideways to see every week. Hiring target: 15 per recruiter per week, scaled to the period.</span></div><div class="row-2col">'+explorerPanel('Show Rate','explorerShowRate')+explorerPanel('Hires per Recruiter','explorerHires')+'</div>'+explorerPanel('Performance Trend','explorerActivity')+'</div>';
+ const seg=['days','weeks','months','quarters'].map(u=>`<button type="button" role="tab" data-trend-unit="${u}" class="${u===trendGranularity?'on':''}" aria-selected="${u===trendGranularity}">${u[0].toUpperCase()+u.slice(1)}</button>`).join('');
+ return '<div class="trend-explorer tx" data-export-exclude><div class="tx-bar"><div class="ios-seg" role="tablist" aria-label="Show by">'+seg+'</div><span class="tx-note"><b id="trendScopeNote">'+escapeHtml(trendScope)+'</b> · division filter applied</span></div>'
+  +'<div class="tx-grid">'+explorerPanel('Show rate','explorerShowRate','Interviews that showed up · target 70%+')+explorerPanel('Hires per recruiter','explorerHires','Hires ÷ recruiters · target 15 a week')+'</div>'
+  +explorerPanel('Schedules and shows','explorerActivity','How many were scheduled, and how many of those showed up',true)+'</div>';
 }
-function explorerPanel(title,id){return '<div class="panel"><div class="panel-head"><h3>'+title+'</h3></div><div class="explorer-scroll"><div class="explorer-canvas"><canvas id="'+id+'"></canvas></div></div></div>';}
+function explorerPanel(title,id,sub,wide){return `<div class="panel tx-card${wide?' wide':''}"><div class="tx-head"><div><h3>${title}</h3><span>${sub||''}</span></div><div class="tx-stat" id="${id}_stat"></div></div><div class="explorer-scroll"><div class="explorer-canvas"><canvas id="${id}"></canvas></div></div><div class="tx-legend" id="${id}_legend"></div></div>`;}
 function trendBuckets(weeks,unit){
  const map=new Map();
  for(const w of weeks){
    const parts=unit==='days'?dailyTrendRecords(w,null).days:[w];
    for(const part of parts){
      const date=part.weekEndDate;const key=unit==='days'||unit==='weeks'?date:unit==='months'?date.slice(0,7):date.slice(0,4)+' Q'+(Math.floor((Number(date.slice(5,7))-1)/3)+1);
-     if(!map.has(key))map.set(key,{label:unit==='weeks'?'Wk '+w.weekNumber+' · '+fmtDate(date):unit==='days'?fmtDate(date):key,totals:emptyTotals(),recruiters:new Set(),weight:0});
+     const short=unit==='weeks'?'Wk '+w.weekNumber:unit==='days'?new Date(date+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'}):unit==='months'?new Date(key+'-01T12:00:00Z').toLocaleDateString('en-US',{month:'short',timeZone:'UTC'})+'-'+key.slice(2,4):key;
+     if(!map.has(key))map.set(key,{label:unit==='weeks'?'Wk '+w.weekNumber+' · '+fmtDate(date):unit==='days'?fmtDate(date):key,short,totals:emptyTotals(),recruiters:new Set(),weight:0,end:date});
      const bucket=map.get(key);for(const k of Object.keys(bucket.totals)){if(part.totals[k]===null)bucket.totals[k]=null;else if(bucket.totals[k]!==null)bucket.totals[k]+=part.totals[k]||0;}
+     if(date>bucket.end) bucket.end=date;
      Object.keys(w.byRecruiter||{}).forEach(n=>bucket.recruiters.add(n));bucket.weight+=unit==='days'?1/7:1;
    }
  }
  return [...map.values()];
 }
 function renderTrendExplorer(weeks){
- trendGranularity='weeks';
- const slider=document.getElementById('trendScale');if(!slider)return;
- slider.value='1';
+ const host=document.querySelector('.trend-explorer.tx'); if(!host) return;
+ if(!['days','weeks','months','quarters'].includes(trendGranularity)) trendGranularity='weeks';
+ const today=ltToday();
+ // number on the newest point only, in the line's colour
+ const lastLabel={id:'txLast',afterDatasetsDraw(ch){ const o={fmt:ch.canvas._txFmt}; if(!o.fmt) return; const {ctx}=ch;
+   ch.data.datasets.forEach((ds,di)=>{ if(ds.txTarget||!ch.isDatasetVisible(di)) return; const meta=ch.getDatasetMeta(di); let i=ds.data.length-1; while(i>=0&&ds.data[i]==null) i--; if(i<0) return; const el=meta.data[i]; if(!el) return;
+     const v=ds.data[i], txt=o.fmt(v); ctx.save(); ctx.font='700 12px -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,sans-serif'; const w=ctx.measureText(txt).width+12, x=Math.min(el.x, ch.chartArea.right-w/2), y=(meta.type==='bar'?el.y:el.y)-16;
+     ctx.fillStyle=ds.txColor||ds.borderColor; ctx.beginPath(); if(ctx.roundRect) ctx.roundRect(x-w/2,y-10,w,20,10); else ctx.rect(x-w/2,y-10,w,20); ctx.fill(); ctx.fillStyle='#fff'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(txt,x,y); ctx.restore(); }); }};
+ // the target line's name, at its right end
+ const targetTag={id:'txTarget',afterDatasetsDraw(ch){ const {ctx}=ch; ch.data.datasets.forEach((ds,di)=>{ if(!ds.txTarget) return; const meta=ch.getDatasetMeta(di), el=meta.data[0]; if(!el) return;
+   ctx.save(); ctx.font='600 11px -apple-system,BlinkMacSystemFont,Inter,sans-serif'; ctx.fillStyle='#8e6a2c'; ctx.textAlign='left'; ctx.textBaseline='bottom'; ctx.fillText(ds.label, ch.chartArea.left+6, el.y-4); ctx.restore(); }); }};
+ const grad=(hex)=>c=>{ const ch=c.chart, a=ch.chartArea; if(!a) return hex+'22'; const g=ch.ctx.createLinearGradient(0,a.top,0,a.bottom); g.addColorStop(0,hex+'40'); g.addColorStop(1,hex+'03'); return g; };
  const draw=()=>{
-   trendGranularity=['days','weeks','months','quarters'][+slider.value];document.getElementById('trendScaleLabel').textContent=trendGranularity;
-   const buckets=trendBuckets(weeks,trendGranularity);const labels=buckets.map(b=>b.label);
-   const line=(label,data,color,extra={})=>({label,data,borderColor:color,backgroundColor:color,pointRadius:3,tension:.15,...extra});
-   const configs=[['explorerShowRate','line',[line('Show rate %',buckets.map(b=>b.totals.shows===null||!b.totals.scheduledDateOf?null:100*b.totals.shows/b.totals.scheduledDateOf),'#1e408a'),line('70% minimum',buckets.map(()=>70),'#a67b38',{borderDash:[2,5],pointRadius:0})]],['explorerHires','line',[line('Hires per recruiter',buckets.map(b=>b.totals.i9===null||!b.recruiters.size?null:b.totals.i9/b.recruiters.size),'#8a68b2'),line('Target: 15 per recruiter / week',buckets.map(b=>15*b.weight),'#a67b38',{borderDash:[2,5],pointRadius:0})]],['explorerActivity','bar',[['Schedules','schedules','#467bd1'],['Shows','shows','#1e408a']].map(([label,key,color])=>({label,data:buckets.map(b=>b.totals[key]),backgroundColor:color,borderRadius:3}))]];
-   for(const [id,type,datasets] of configs){destroyChart(id);const canvas=document.getElementById(id);canvas.parentElement.style.width=Math.max(canvas.parentElement.parentElement.clientWidth,labels.length*(type==='bar'?130:85))+'px';charts[id]=safeChart(canvas,{type,data:{labels,datasets},options:{responsive:true,maintainAspectRatio:false,layout:{padding:{top:28,right:20}},plugins:{legend:{position:'bottom'}},scales:{y:{beginAtZero:true,...(id==='explorerShowRate'?{max:100}:{grace:'15%'})},x:{grid:{display:false}}}}});}
+   host.querySelectorAll('[data-trend-unit]').forEach(b=>{ const on=b.dataset.trendUnit===trendGranularity; b.classList.toggle('on',on); b.setAttribute('aria-selected',String(on)); });
+   const buckets=trendBuckets(weeks,trendGranularity), labels=buckets.map(b=>b.short), full=buckets.map(b=>b.label);
+   const live=buckets.map(b=>trendGranularity==='days'?b.end===today:b.end>=today);   // still going
+   const sr=buckets.map(b=>b.totals.shows===null||!b.totals.scheduledDateOf?null:100*b.totals.shows/b.totals.scheduledDateOf);
+   const hp=buckets.map(b=>b.totals.i9===null||!b.recruiters.size?null:b.totals.i9/b.recruiters.size);
+   const hTarget=buckets.map(b=>15*b.weight);
+   const lineDs=(label,data,hex)=>({label,data,borderColor:hex,backgroundColor:grad(hex),fill:true,tension:.35,borderWidth:2.5,spanGaps:true,
+     pointRadius:data.map((v,i)=>i===data.length-1?5:3),pointHoverRadius:6,pointBackgroundColor:data.map((v,i)=>live[i]?'#fff':hex),pointBorderColor:hex,pointBorderWidth:2,
+     segment:{borderDash:c=>live[c.p1DataIndex]?[5,4]:undefined}});
+   const targetDs=(label,data)=>({label,data,txTarget:true,borderColor:'#c9a25a',borderDash:[4,4],borderWidth:1.5,pointRadius:0,pointHoverRadius:0,fill:false,tension:0});
+   const configs=[
+    ['explorerShowRate','line',[lineDs('Show rate',sr,'#2f6fde'),targetDs('Target 70%',buckets.map(()=>70))],v=>v.toFixed(0)+'%',{max:100,ticks:{callback:v=>v+'%'}}],
+    ['explorerHires','line',[lineDs('Hires per recruiter',hp,'#8b5cf6'),targetDs(trendGranularity==='weeks'?'Target 15':'Target (15 a week)',hTarget)],v=>v.toFixed(1),{grace:'20%'}],
+    ['explorerActivity','bar',[['Schedules','schedules','#8db4f5'],['Shows','shows','#2f5fbf']].map(([label,key,hex])=>({label,data:buckets.map(b=>b.totals[key]),txColor:hex==='#8db4f5'?'#4a86e8':hex,
+      backgroundColor:buckets.map((b,i)=>live[i]?hex+'73':hex),borderRadius:6,borderSkipped:false,maxBarThickness:34,categoryPercentage:.62,barPercentage:.9})),v=>fmtNum(v),{grace:'18%'}]];
+   for(const [id,type,datasets,fmt,y] of configs){
+     destroyChart(id); const canvas=document.getElementById(id); if(!canvas) continue; canvas._txFmt=fmt;
+     canvas.parentElement.style.width=Math.max(canvas.parentElement.parentElement.clientWidth,labels.length*(type==='bar'?92:64))+'px';
+     charts[id]=safeChart(canvas,{type,data:{labels,datasets},plugins:[lastLabel,targetTag],options:{responsive:true,maintainAspectRatio:false,layout:{padding:{top:26,right:18,left:4}},interaction:{mode:'index',intersect:false},
+       plugins:{noValueLabels:true,legend:{display:false},tooltip:{filter:it=>!it.dataset.txTarget||id!=='explorerActivity',callbacks:{title:it=>full[it[0].dataIndex]+(live[it[0].dataIndex]?' · so far':''),label:it=>' '+it.dataset.label+': '+(it.raw==null?'–':fmt(it.raw))}}},
+       scales:{y:{beginAtZero:true,border:{display:false},grid:{color:'rgba(60,60,67,.07)'},ticks:{color:'#8e8e93',maxTicksLimit:5,padding:6,...(y.ticks||{})},...(y.max?{max:y.max}:{}),...(y.grace?{grace:y.grace}:{})},
+         x:{grid:{display:false},border:{color:'#e5e5ea'},ticks:{color:'#6e6e73',maxRotation:0,autoSkip:true,autoSkipPadding:14}}}}});
+     // headline: newest value, change since the one before, and the legend
+     const ds=datasets.filter(d=>!d.txTarget), st=document.getElementById(id+'_stat'), lg=document.getElementById(id+'_legend');
+     const lastI=(()=>{ let i=labels.length-1; while(i>=0&&ds[0].data[i]==null) i--; return i; })();
+     if(st){ if(lastI<0) st.innerHTML=''; else { const v=ds[0].data[lastI], pv=lastI>0?ds[0].data[lastI-1]:null, isRate=id!=='explorerActivity';
+       const d=pv==null||(live[lastI]&&!isRate)?null:(id==='explorerShowRate'?v-pv:id==='explorerHires'?v-pv:(pv?(v-pv)/pv*100:null));
+       const good=id==='explorerShowRate'?v>=70:id==='explorerHires'?v>=hTarget[lastI]*(live[lastI]?.5:1):null;
+       st.innerHTML=`<b class="${good==null?'':good?'tx-g':'tx-r'}">${id==='explorerActivity'?fmtNum(v)+'<small> schedules</small>':fmt(v)}</b><span>${escapeHtml(labels[lastI])}${live[lastI]?' · so far':''}${d==null?'':` · <em class="${d>=0?'tx-up':'tx-down'}">${d>=0?'▲':'▼'} ${id==='explorerShowRate'?Math.abs(d).toFixed(1)+' pts':id==='explorerHires'?Math.abs(d).toFixed(1):Math.abs(Math.round(d))+'%'}</em> vs ${escapeHtml(labels[lastI-1])}`}</span>`; } }
+     if(lg) lg.innerHTML=datasets.map(d=>`<span><i class="${d.txTarget?'dash':''}" style="${d.txTarget?'border-color:#c9a25a':'background:'+(d.txColor||d.borderColor||d.backgroundColor)}"></i>${escapeHtml(d.label)}</span>`).join('')+(live.some(Boolean)?'<span><i class="live"></i>Still going</span>':'');
+   }
  };
- slider.oninput=draw;draw();
+ host.querySelectorAll('[data-trend-unit]').forEach(b=>b.onclick=()=>{ trendGranularity=b.dataset.trendUnit; draw(); });
+ draw();
 }
 function allWeeksQualityHtml(){
   return '<div class="row-2col"><div class="panel"><div class="panel-head"><h3>Show Rate</h3><span class="hint">Weekly result · dotted line = 60% minimum</span></div><div class="chart-wrap tall"><canvas id="allWeeksShowRate"></canvas></div></div><div class="panel"><div class="panel-head"><h3>Hires per Recruiter</h3><span class="hint">Weekly hires ÷ recruiters recorded in that week, for the selected division</span></div><div class="chart-wrap tall"><canvas id="allWeeksHires"></canvas></div></div></div>';
@@ -7690,7 +7835,7 @@ async function renderPeriodView(containerId, groups, unitLabel){
       </div>
     </div></section>
 
-    <section data-section="perf.divisions"><div class="section-divider">Division Breakdown</div>
+    <section data-section="perf.divisions"><div class="section-divider">Divisions</div>
     ${divisionChartsHtml('chartDivision_'+containerId, selectedGroupLabel ? escapeHtml(selectedGroupLabel)+', by division. Click a division to filter further.' : 'Across all '+unitLabel.toLowerCase()+'s shown above, by division. Click a division to filter.')}
     ${divisionDetailTableHtml('chartDivision_'+containerId)}</section>
 
@@ -17318,11 +17463,16 @@ document.addEventListener('click',e=>{
     const l=list(), last=l[l.length-1], prev=l[l.length-2], adm=isAdm(), due=adm&&dueToday();
     const ch=last&&prev?last.count-prev.count:null;
     const next=(()=>{ let d=today(); for(let i=0;i<8;i++){ if(DUE.includes(dow(d)) && !l.some(x=>x.date===d)) return d; d=tgShift(d,1); } return null; })();
-    return `<div class="panel aoa">
-      <div class="aoa-head"><div><h3>Candidates active on assignment</h3><p>${last?`Last updated ${esc(nice(last.date))}${last.by?' by '+esc(last.by):''}`:'No numbers yet'} · updated every Monday, Wednesday and Friday · monthly averages, then the last 3 weeks</p></div>
-        <div class="aoa-now">${last?`<b>${Number(last.count).toLocaleString()}</b>${ch==null?'':`<span class="${ch>=0?'up':'down'}">${ch>=0?'▲':'▼'} ${Math.abs(ch).toLocaleString()} since ${esc(nice(prev.date))}</span>`}`:'<b>–</b>'}</div></div>
-      ${l.length?`<div class="aoa-chart"><canvas id="aoaChart"></canvas></div>`:`<p class="aoa-empty">${adm?'Add the first number in the table below to start the chart.':'An admin hasn’t entered any numbers yet.'}</p>`}
-      ${adm?`<div class="aoa-foot"><button type="button" class="aoa-tog${due?' due':''}" data-aoa-tog aria-expanded="${tableOpen||!l.length}">${tableOpen||!l.length?'Hide the numbers':due?'Today’s update is due — enter it':'Update the numbers'}</button>${next?`<span>Next update due ${esc(nice(next))}</span>`:''}</div>${tableOpen||!l.length?tableHtml(l):''}`:''}
+    return `<div class="panel aoa aoa-c">
+      <div class="aoa-side">
+        <h3>Active on assignment</h3>
+        <div class="aoa-big">${last?Number(last.count).toLocaleString():'–'}</div>
+        ${ch==null?'':`<div class="aoa-ch ${ch>=0?'up':'down'}">${ch>=0?'▲':'▼'} ${Math.abs(ch).toLocaleString()} <span>since ${esc(nice(prev.date))}</span></div>`}
+        <p class="aoa-meta">${last?`Updated ${esc(nice(last.date))}${last.by?' · '+esc(last.by):''}`:'No numbers yet'}${adm&&next?`<br>Next due ${esc(nice(next))}`:''}</p>
+        ${adm?`<button type="button" class="aoa-tog${due?' due':''}" data-aoa-tog aria-expanded="${tableOpen||!l.length}">${tableOpen||!l.length?'Close':due?'Update due today':'Update numbers'}</button>`:''}
+      </div>
+      <div class="aoa-main">${l.length?`<div class="aoa-chart"><canvas id="aoaChart" aria-label="Active on assignment: monthly averages, then the last 3 weeks"></canvas></div><span class="aoa-cap">Monthly averages, then the last 3 weeks · updated Mon, Wed and Fri</span>`:`<p class="aoa-empty">${adm?'Add the first number to start the chart.':'An admin hasn’t entered any numbers yet.'}</p>`}</div>
+      ${adm&&(tableOpen||!l.length)?`<div class="aoa-full">${tableHtml(l)}</div>`:''}
     </div>`;
   }
   // monthly average for earlier months, then the last 3 weeks one by one (like the Offshore support chart)
@@ -17343,10 +17493,10 @@ document.addEventListener('click',e=>{
     const c=box.querySelector('#aoaChart'); if(!c||typeof safeChart!=='function') return;
     if(chart){ try{ chart.destroy(); }catch(e){} chart=null; }
     const s=series();
-    chart=safeChart(c,{type:'line',data:{labels:s.labels,datasets:[{label:'Active on assignment',data:s.data,borderColor:'#f07b3f',backgroundColor:'#f07b3f',fill:false,tension:.4,pointRadius:3.5,pointHoverRadius:6,pointBackgroundColor:'#f07b3f',borderWidth:3}]},
-      options:{responsive:true,maintainAspectRatio:false,layout:{padding:{top:22,right:10}},interaction:{mode:'index',intersect:false},
+    chart=safeChart(c,{type:'line',data:{labels:s.labels,datasets:[{label:'Active on assignment',data:s.data,borderColor:'#f07b3f',backgroundColor:'#f07b3f',fill:false,tension:.35,cubicInterpolationMode:'monotone',pointRadius:3,pointHoverRadius:6,pointBackgroundColor:'#f07b3f',borderWidth:3}]},
+      options:{responsive:true,maintainAspectRatio:false,layout:{padding:{top:18,right:14,left:4}},interaction:{mode:'index',intersect:false},
         plugins:{legend:{display:false},tooltip:{callbacks:{title:it=>it[0].label+' · '+s.kinds[it[0].dataIndex],label:it=>' '+Number(it.raw).toLocaleString()+' active on assignment'}}},
-        scales:{x:{grid:{display:false},ticks:{color:'#6e6e73',maxRotation:0,autoSkip:false}},y:{beginAtZero:false,grace:'12%',grid:{color:'rgba(60,60,67,.08)'},ticks:{color:'#6e6e73',precision:0}}}}});
+        scales:{x:{grid:{display:false},border:{color:'#e5e5ea'},ticks:{color:'#8e8e93',font:{size:11},maxRotation:0,autoSkip:true,autoSkipPadding:10}},y:{display:false,beginAtZero:false,grace:'18%'}}}});
   }
   async function save(next,msg,box){
     try{ await Server.kvSet('aoaCounts', next.sort((a,b)=>a.date.localeCompare(b.date))); showToast(msg); }
