@@ -3735,6 +3735,17 @@ html body #view-recruiters #rtlToggle,
 html body #settingsPane-users :has(> [data-ua-tab]),
 html body #settingsPane-candidates :has(> [data-candidate-hub]),
 html body #setTeamSeg,html body #dataSeg{display:none!important}
+
+html body .panel-err{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:12px 0 4px;padding:12px 14px;border-radius:12px;background:#fff4f2;border:1px solid #ffd3cc;color:#a1220e;font-size:13px}
+html body .panel-err span{color:#5c5c62;flex:1 1 300px;word-break:break-word}
+
+/* instant number tips */
+#dataTip{position:fixed;z-index:9600;display:none;max-width:340px;padding:7px 10px;border-radius:10px;background:rgba(28,28,30,.92);color:#fff;font-size:12.5px;line-height:1.35;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+#dataTip.on{display:block}
+html body [data-tip]{cursor:default}
+html body .ta-matrix td[data-tip]:hover{box-shadow:inset 0 0 0 2px rgba(0,122,255,.35)}
+/* Team Leads: the Overview's date button */
+html body .lt-toolbar .ld-date{margin-left:auto}
 </style>
 
 </head>
@@ -8677,7 +8688,37 @@ const peopleSearchTerms={recruiters:'',branches:''};
 let peopleRemarksWeek=null;
 const peopleRerender={};
 let peopleRenderRevision=0;
+// instant hover tip for any element with data-tip (numbers behind a %)
+(function(){
+  let tip=null, cur=null;
+  const hide=()=>{ if(tip) tip.classList.remove('on'); cur=null; };
+  document.addEventListener('mouseover',e=>{
+    const el=e.target.closest&&e.target.closest('[data-tip]'); if(el===cur) return; if(!el){ hide(); return; }
+    cur=el; if(!tip){ tip=document.createElement('div'); tip.id='dataTip'; tip.setAttribute('role','tooltip'); document.body.appendChild(tip); }
+    tip.textContent=el.dataset.tip; tip.classList.add('on');
+    const r=el.getBoundingClientRect(), w=tip.offsetWidth, h=tip.offsetHeight;
+    tip.style.left=Math.max(8,Math.min(r.left+r.width/2-w/2, innerWidth-w-8))+'px';
+    tip.style.top=(r.top-h-8>8?r.top-h-8:r.bottom+8)+'px';
+  });
+  window.addEventListener('scroll',hide,{passive:true,capture:true});
+})();
+function showPanelError(where, e, retry){
+  const msg=String(e&&(e.message||e)||'Unknown error').slice(0,300);
+  try{ redrawLog('⚠ ERROR · '+where+' · '+msg); window.__errCount=(window.__errCount||0)+1; }catch(_){}
+  console.warn(where, e);
+  return `<div class="panel-err" role="alert"><b>Couldn’t draw ${escapeHtml(where)}.</b><span>${escapeHtml(msg)}</span>${retry?`<button type="button" class="btn btn-secondary" data-panel-retry="${retry}">${retry==='table'?'Show the table':'Try again'}</button>`:''}</div>`;
+}
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-panel-retry]'); if(!b) return;
+  if(b.dataset.panelRetry==='table'){ recTl.open=false; } try{ refreshUI(); }catch(_){} });
 async function renderPeopleView(mode){
+  try{ return await renderPeopleViewInner(mode); }
+  catch(e){
+    const c=document.getElementById(mode==='recruiters'?'view-recruiters':'view-branches')||document.getElementById('view-'+mode);
+    const panel=c&&c.querySelector('.panel[data-section]')||c;
+    if(panel){ const box=document.createElement('div'); box.innerHTML=showPanelError(mode==='recruiters'?'the recruiter table':'the branch table', e, mode==='recruiters'&&recTl.open?'table':'retry'); panel.querySelectorAll('.panel-err').forEach(x=>x.remove()); panel.appendChild(box.firstChild); }
+  }
+}
+async function renderPeopleViewInner(mode){
   const revision=++peopleRenderRevision;
   closeEntityPopover();
   const containerId = mode==='recruiters' ? 'view-recruiters' : 'view-branches';
@@ -8801,36 +8842,49 @@ function metricRowsBetween(metric, from, to){
 }
 const recTl={metric:lsGet('ipd_rtl_metric')||'schedules', grain:'day', from:null, to:null, key:'', vsGoal:true, sort:'total', busy:0, open:lsGet('ipd_rtl_open')==='1', soFar:lsGet('ipd_rtl_sofar')!=='0'};
 // the switch in the Recruiter Detail header swaps the table for the day / week comparison
+function recDetailPanel(){ return document.getElementById('recTimeline')?.closest('.panel')||document.querySelector('#view-recruiters #rtlToggle')?.closest('.panel')||null; }
+// one source of truth: recTl.open decides Table or Daily tracker, on the panel that is on screen now
+function syncRecDetailMode(){
+  const panel=recDetailPanel(); if(!panel) return;
+  if(panel.classList.contains('rtl-open')!==!!recTl.open) panel.classList.toggle('rtl-open',!!recTl.open);
+  document.querySelectorAll('#rtlToggle [data-rtlv]').forEach(x=>{ const on=(x.dataset.rtlv==='1')===!!recTl.open; if(x.classList.contains('on')!==on) x.classList.toggle('on',on); x.setAttribute('aria-selected',String(on)); });
+}
+function setRecDetailMode(want){
+  want=!!want; if(want===!!recTl.open){ syncRecDetailMode(); return; }
+  if(!want&&recTl.attDirty) recTl.attDirty=false;
+  recTl.open=want; try{ localStorage.setItem('ipd_rtl_open',want?'1':'0'); }catch(e){}
+  syncRecDetailMode();
+  try{ peopleRerender.recruiters&&peopleRerender.recruiters(); }catch(e){}
+}
 function wireRecTimelineToggle(){
-  const sw=document.getElementById('rtlToggle'); if(!sw) return;
   if(!canSeeSection('rec.timeline')) recTl.open=false;
-  const panel=document.getElementById('recTimeline')?.closest('.panel')||sw.closest('.panel'); if(!panel) return; panel.classList.toggle('rtl-open',recTl.open);
-  sw.querySelectorAll('[data-rtlv]').forEach(b=>{ b.classList.toggle('on',(b.dataset.rtlv==='1')===!!recTl.open); b.onclick=()=>{ const want=b.dataset.rtlv==='1'; if(want===!!recTl.open) return;
-   if(!want&&recTl.attDirty){ recTl.attDirty=false; }
-   recTl.open=want; sw.querySelectorAll('[data-rtlv]').forEach(x=>{ x.classList.toggle('on',x===b); x.setAttribute('aria-selected',String(x===b)); }); panel.classList.toggle('rtl-open',recTl.open); try{ localStorage.setItem('ipd_rtl_open',recTl.open?'1':'0'); }catch(e){}
-   peopleRerender.recruiters&&peopleRerender.recruiters(); }; });
-  placeRtlToggle();
+  // every copy of the switch (there can be two) drives the same state; nothing holds on to an old panel
+  document.querySelectorAll('#rtlToggle [data-rtlv]').forEach(b=>{ b.onclick=()=>setRecDetailMode(b.dataset.rtlv==='1'); });
+  document.querySelectorAll('#ovModeBar .rtl-top').forEach(x=>x.remove());   // the switch lives in the side menu now
+  syncRecDetailMode();
 }
-// Table | Day / week sits in the top bar with the page switcher (like the other pages); without that bar it stays in the panel
-function placeRtlToggle(){
-  if(currentView!=='recruiters') return;
-  const sw=document.getElementById('rtlToggle'), row=document.querySelector('#ovModeBar:not(.hidden) .ovx-row'); if(!sw||!row||innerWidth<=800) return;
-  row.querySelectorAll('.rtl-top').forEach(x=>{ if(!x.contains(sw)) x.remove(); });
-  if(sw.closest('.rtl-top')) return;
-  const w=document.createElement('div'); w.className='rtl-top'; w.innerHTML='<span>View</span>'; w.appendChild(sw); row.appendChild(w);
-}
+function placeRtlToggle(){ /* the switch moved to the side menu (Recruiters → Table / Daily tracker) */ }
 // ---------- Daily tracker: each recruiter's schedules per working day against that day's goal ----------
 // Daily goal = weekly goal ÷ 5 (an absent day's goal is 0). Green: goal met · yellow: 70–99% · red: under 70%.
 async function renderRecruiterTimeline(names){
+  try{ return await renderRecruiterTimelineInner(names); }
+  catch(e){ const host=document.getElementById('recTimeline'); if(host&&recTl.open) host.innerHTML=showPanelError('the daily tracker', e, 'table'); }
+}
+async function renderRecruiterTimelineInner(names){
   const host=document.getElementById('recTimeline'); if(!host) return;
-  if(!recTl.open||!canSeeSection('rec.timeline')){ recTl.busy++; host.innerHTML=''; return; }
+  if(!recTl.open||!canSeeSection('rec.timeline')){ recTl.busy++; host.innerHTML=''; recTl.open=false; syncRecDetailMode(); return; }
+  syncRecDetailMode();
   const today=ltToday();
   if(!recTl.week){ const sw=selectedPeriodWeeks(); recTl.week=sw.length?sw[sw.length-1].weekEndDate:weekOfDate(today).weekEnd; }
   const w=weekOfDate(recTl.week), ws=w.weekStart, we=w.weekEnd, token=++recTl.busy;
   if(!host.querySelector('.dt')) host.innerHTML='<div class="dt"><p class="hint" style="margin:0;padding:14px">Loading…</p></div>';
   let src=null; const ck=ws+'|'+weeksData.length+'|'+((weeksData.find(x=>x.weekEndDate===we)||{}).savedAt||'');
   if(recTl.srcCache&&recTl.srcCache.k===ck) src=recTl.srcCache.src;
-  else { try{ const c=scheduleCountsBetween(ws,we); src=c.have?c.rows:(canSeeCandidates()?await scheduleRowsBetween(ws,we):scheduleRowsFromSummary(ws,we)); recTl.srcCache={k:ck,src}; }catch(e){ src=null; } }
+  else {
+    // one load per week: a redraw while it is still loading waits for the same load (it used to start over, and could never finish)
+    if(!recTl.srcLoad||recTl.srcLoad.k!==ck){ const job=(async()=>{ const c=scheduleCountsBetween(ws,we); return c.have?c.rows:(canSeeCandidates()?await scheduleRowsBetween(ws,we):scheduleRowsFromSummary(ws,we)); })(); recTl.srcLoad={k:ck,job}; job.catch(()=>{ if(recTl.srcLoad&&recTl.srcLoad.job===job) recTl.srcLoad=null; }); }
+    try{ src=await recTl.srcLoad.job; recTl.srcCache={k:ck,src}; }catch(e){ src=null; }
+  }
   if(token!==recTl.busy||!host.isConnected) return;
   const days=tgDays(ws,we), wd=days.filter(d=>{ const n=new Date(d+'T12:00:00Z').getUTCDay(); return n>=1&&n<=5; }), wkend=days.filter(d=>!wd.includes(d));
   const want=new Set(names), by={};
@@ -11221,7 +11275,7 @@ async function afterLogin(boot, lightReady){
       const lv=Server.can('onboarding')?((()=>{ try{ return JSON.parse(sessionStorage.getItem(NAV_KEY())||'{}').view; }catch(e){ return null; } })()==='orderentry'&&Server.can('orderentry')?'orderentry':'onboarding'):'orderentry';
       currentView=lv;
       applyPermissions(); currentView=lv;
-      document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 16 Dec 2026 (h)';
+      document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 18 Dec 2026 (b)';
       refreshUI();
     }catch(e){ console.error(e); showToast('Could not load: '+cleanErr(e)); }
     finally{ setLoading(null); }
@@ -11248,7 +11302,7 @@ async function afterLogin(boot, lightReady){
     deleteSourceFilesAfterImport = lsGet('ipd_delete_sources')!=='0';
     if(!(await restoreNav())) applyDefaultView();
     applyPermissions(); renderDefaultViewPref();
-    document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 16 Dec 2026 (h)';
+    document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 18 Dec 2026 (b)';
     refreshUI();
     setLoading(null);
     if(boot) Server.startPollingFrom(Server.since); else await Server.startPolling();
@@ -15060,14 +15114,20 @@ function ltLeadsHtmlBuild(p,cutoff,mode,today,division){
  rows.filter(r=>r.behind).forEach(r=>att.push({r,t:`<b>${r.behind} of ${r.people}</b> recruiter${r.behind===1?'':'s'} under 50% of schedule pace`}));
  const group=list=>{const m=new Map();list.forEach(x=>{const k=x.r.tm.id;if(!m.has(k))m.set(k,{r:x.r,items:[]});m.get(k).items.push(x.t);});return [...m.values()];};
  const W=group(wins), A=group(att).sort((a,b)=>b.items.length-a.items.length);
- const cell=(k,v,sub)=>`<td class="ta-cell ta-${band[k](v)||'n'}">${k==='hpr'?(v==null?'–':v.toFixed(1)):pc(v)}${sub?`<small>${sub}</small>`:''}</td>`;
+ const tipOf=(k,T,pace,den)=>{ const n=x=>fmtNum(x||0);
+   return k==='goal'?`${n(T.schedules)} schedules of ${tgNumber(pace||0)} due`
+     :k==='show'?`${n(T.shows)} of ${n(T.scheduledDateOf)} interviews showed`
+     :k==='noshow'?`${n(T.noShows)} no-shows of ${n(T.scheduledDateOf)} interviews`
+     :`${n(T.i9)} hires · ${den?(Math.round(den*10)/10):0} recruiter-week${den===1?'':'s'}`; };
+ const cell=(k,v,sub,tip)=>`<td class="ta-cell ta-${band[k](v)||'n'}"${tip?` data-tip="${escapeHtml(tip)}"`:''}>${k==='hpr'?(v==null?'–':v.toFixed(1)):pc(v)}${sub?`<small>${sub}</small>`:''}</td>`;
  const sorted=rows.slice().sort((a,b)=>(b.goal??-1)-(a.goal??-1));
  const clashes=ltAllConflicts(ltLeads.teams).filter(c=>c.from<=p.to&&ltEnd(c.to)>=p.from);
  return `<section class="panel ta" data-section="team.leads">${head}${clashes.length?`<div class="warn-note la-conflicts" role="alert"><strong>${clashes.length} recruiter${clashes.length===1?' is':'s are'} on more than one team in this period</strong> — their numbers count twice. Fix in Settings → Users → Team assignments.<ul>${clashes.map(c=>`<li><b>${escapeHtml(c.name)}</b>: ${escapeHtml(c.lead)} and ${escapeHtml(c.other)} · ${escapeHtml(ltRangeText(c.from,c.to))}</li>`).join('')}</ul></div>`:''}
  <div class="hp-table-wrap"><table class="ep-table ta-matrix ta-simple" id="ltLeadsTable"><thead><tr><th>#</th><th>Team lead</th><th>Recruiters</th><th>Schedules vs goal<small>target 90%+</small></th><th>Show rate<small>target 70%+</small></th><th>No-show rate<small>target under 20%</small></th><th>Hires per recruiter<small>target 15+ a week</small></th></tr></thead>
- <tbody>${sorted.map((r,i)=>`<tr${r.tm.id===String(ltState.viewingId||Server.user.id)?' class="lt-mine"':''}><td>${i+1}</td><td>${lead(r)}</td><td>${r.people}</td>${cell('goal',r.goal)}${cell('show',r.show)}${cell('noshow',r.noshow)}${cell('hpr',r.hpr)}</tr>`).join('')}</tbody>
+ <tbody>${sorted.map((r,i)=>`<tr${r.tm.id===String(ltState.viewingId||Server.user.id)?' class="lt-mine"':''}><td>${i+1}</td><td>${lead(r)}</td><td data-tip="${escapeHtml(r.members.map(m=>m.label).sort().join(' · '))}">${r.people}</td>${cell('goal',r.goal,'',tipOf('goal',r.T,r.pace))}${cell('show',r.show,'',tipOf('show',r.T))}${cell('noshow',r.noshow,'',tipOf('noshow',r.T))}${cell('hpr',r.hpr,'',tipOf('hpr',r.T,0,r.hprDen))}</tr>`).join('')}</tbody>
  ${rows.length>1?(()=>{ const den=rows.reduce((a,r)=>a+(r.hprDen||0),0), g=rate(all.schedules,all.pace), sh=rate(all.shows,all.scheduledDateOf,3), ns=rate(all.noShows,all.scheduledDateOf,3), h=den?all.i9/den:null;
-   return `<tfoot><tr><td></td><td>All teams</td><td>${rows.reduce((a,r)=>a+r.people,0)}</td>${cell('goal',g)}${cell('show',sh)}${cell('noshow',ns)}${cell('hpr',h)}</tr></tfoot>`; })():''}
+   const allT={schedules:all.schedules,scheduledDateOf:all.scheduledDateOf,shows:all.shows,noShows:all.noShows,i9:all.i9};
+   return `<tfoot><tr><td></td><td>All teams</td><td>${rows.reduce((a,r)=>a+r.people,0)}</td>${cell('goal',g,'',tipOf('goal',allT,all.pace))}${cell('show',sh,'',tipOf('show',allT))}${cell('noshow',ns,'',tipOf('noshow',allT))}${cell('hpr',h,'',tipOf('hpr',allT,0,den))}</tr></tfoot>`; })():''}
  </table></div>
  <p class="hint">Green meets the target, amber is close, red is below it. Click a team lead to open their team on My Team.</p></section>`;
 }
@@ -15080,7 +15140,7 @@ function renderLeadsView(){
  const maxAnchor=mode==='week'?weekOfDate(today).weekEnd:today;
  const divs=[...DIVISIONS,'Unassigned'];
  host.innerHTML=`<div class="lt-sticky"><header class="lt-toolbar"><div class="lt-title"><h2>Team Leads</h2><span>All teams · ${escapeHtml(leadsState.division||'All divisions')}</span></div>
-  ${ltDatesHtml('ld',p,today)}
+  <div class="ovx-date ld-date" role="group" aria-label="Dates"><button type="button" class="ovx-dstep" id="ldPrev" aria-label="Earlier" title="Earlier">‹</button><button type="button" class="ovx-dbtn" id="ldDateBtn" title="Pick a week, month, quarter or any dates"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span><small>Dates</small><b>${escapeHtml(dateRangeLabel(p.from,p.to))}</b></span></button><button type="button" class="ovx-dstep" id="ldNext" aria-label="Later" title="Later" ${ltStep(p,1).from>today?'disabled':''}>›</button></div>
   <label class="lt-field">Division<select id="ldDiv"><option value="">All divisions</option>${divs.map(d=>`<option ${d===leadsState.division?'selected':''}>${escapeHtml(d)}</option>`).join('')}</select></label></header>
   <div class="lt-scope"><span><strong>${rangeText}</strong>${p.to>today?' · through today':''}</span></div></div>
   <div id="ldBody"><section class="panel"><p class="hint">Loading teams…</p></section></div>`;
@@ -15089,10 +15149,10 @@ function renderLeadsView(){
  if(ltLeads.teams&&ltLeadsMemo.html) fill(); else requestAnimationFrame(()=>setTimeout(fill,0));
  if(ltLeads.teams) setTimeout(()=>ltLoadLeads(),50);
  const ldSet=(f,t)=>{leadsState.from=f;leadsState.to=t;go();};
- host.querySelector('#ldTo').addEventListener('change',()=>ldSet(host.querySelector('#ldFrom').value,host.querySelector('#ldTo').value));
+ host.querySelector('#ldDateBtn').onclick=e=>DatePick.open(e.currentTarget,{mode:'range', from:p.from, to:p.to>today?today:p.to, max:today, title:'Dates for Team Leads',
+   onPick:([a,b])=>{ if(!a) return; b=b||a; if(b<a) [a,b]=[b,a]; ldSet(a,b); }});
  host.querySelector('#ldPrev').onclick=()=>{const r=ltStep(p,-1);ldSet(r.from,r.to);};
  host.querySelector('#ldNext').onclick=()=>{const r=ltStep(p,1);if(r.from<=today)ldSet(r.from,r.to>today&&mode!=='week'?today:r.to);};
- host.querySelector('#ldToday').onclick=()=>ldSet(today,today);
  host.querySelector('#ldDiv').onchange=e=>{leadsState.division=e.target.value;go();};
  function bindLeadsBody(){
  host.querySelector('#ltLeadsRefresh')?.addEventListener('click',()=>{ltLoadLeads(true);});
