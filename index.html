@@ -3756,6 +3756,12 @@ html body #ltLeadsTable td.ta-cell:hover small{opacity:1;transform:none}
 @media (hover:hover){ html body #ltLeadsTable td.ta-cell{transition:padding .12s} html body #ltLeadsTable td.ta-cell:hover{padding-top:5px!important;padding-bottom:21px!important} }
 html body #ltLeadsTable td.ta-cell:hover{box-shadow:inset 0 0 0 2px rgba(0,122,255,.35)}
 @media (hover:none){ html body #ltLeadsTable td.ta-cell small{position:static;opacity:1;transform:none;margin-top:2px;font-weight:500;color:#6e6e73} }
+
+
+
+/* Team scorecard: bold column titles */
+html body #ltLeadsTable thead th{font-weight:800!important;color:#1c1c1e!important;font-size:13.5px}
+html body #ltLeadsTable thead th small{font-weight:600!important;color:#6e6e73!important}
 </style>
 
 </head>
@@ -11291,7 +11297,7 @@ async function afterLogin(boot, lightReady){
       const lv=Server.can('onboarding')?((()=>{ try{ return JSON.parse(sessionStorage.getItem(NAV_KEY())||'{}').view; }catch(e){ return null; } })()==='orderentry'&&Server.can('orderentry')?'orderentry':'onboarding'):'orderentry';
       currentView=lv;
       applyPermissions(); currentView=lv;
-      document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 18 Dec 2026 (g)';
+      document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 18 Dec 2026 (i)';
       refreshUI();
     }catch(e){ console.error(e); showToast('Could not load: '+cleanErr(e)); }
     finally{ setLoading(null); }
@@ -11318,7 +11324,7 @@ async function afterLogin(boot, lightReady){
     deleteSourceFilesAfterImport = lsGet('ipd_delete_sources')!=='0';
     if(!(await restoreNav())) applyDefaultView();
     applyPermissions(); renderDefaultViewPref();
-    document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 18 Dec 2026 (g)';
+    document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 18 Dec 2026 (i)';
     refreshUI();
     setLoading(null);
     if(boot) Server.startPollingFrom(Server.since); else await Server.startPolling();
