@@ -8761,6 +8761,9 @@ async function renderPeopleViewInner(mode){
   document.getElementById('topbarExtra').insertAdjacentHTML('beforeend',`<div class="header-search"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input type="search" id="peopleSearch_${mode}" aria-label="${searchLabel}" placeholder="${searchLabel}…" autocomplete="off"></div>`);
   document.getElementById('peopleSearch_'+mode).value=peopleSearchTerms[mode];
 
+  // keep the daily tracker grid on screen while the page redraws; the new one replaces it when it is ready (it used to blank out)
+  const keepTl = mode==='recruiters' ? container.querySelector('#recTimeline .dt') && container.querySelector('#recTimeline') : null;
+  const keepTable = container.querySelector('#peopleTable_'+mode+' tbody tr') ? container.querySelector('#peopleTable_'+mode) : null;
   container.innerHTML = `
     <div class="people-layout-grid">
       <div>
@@ -8774,6 +8777,9 @@ async function renderPeopleViewInner(mode){
     </div>
   `;
 
+  if(keepTl){ const fresh=container.querySelector('#recTimeline'); if(fresh) fresh.replaceWith(keepTl); }
+  if(keepTable){ const fresh=container.querySelector('#peopleTable_'+mode); if(fresh){ keepTable.className=fresh.className; fresh.replaceWith(keepTable); } }
+  syncRecDetailMode();
   selectedPieTargets[mode]=[];
   const periodWeeks = selectedPeriodWeeks();
   const latestWeekInPeriod = periodWeeks.length ? periodWeeks[periodWeeks.length-1].weekEndDate : (weeksData.length ? weeksData[weeksData.length-1].weekEndDate : null);
@@ -8815,12 +8821,12 @@ async function renderPeopleViewInner(mode){
     let displayRows = term ? rows.filter(r=> r.name.toLowerCase().includes(term)) : rows;
     Object.entries(peopleColumnFilters[mode]).forEach(([key,set])=>{ if(set) displayRows = displayRows.filter(r=> set.has(key==='division' ? (r.division||'Unassigned') : String(r[key]??''))); });
     renderPeopleTable(mode, rows, displayRows);
-    if(mode==='recruiters'){ clearTimeout(applyFilterAndRender.t); applyFilterAndRender.t=setTimeout(()=>renderRecruiterTimeline(displayRows.map(r=>r.name)),120); }
+    if(mode==='recruiters'){ clearTimeout(applyFilterAndRender.t); const go=()=>renderRecruiterTimeline(displayRows.map(r=>r.name)); if(applyFilterAndRender.typing) applyFilterAndRender.t=setTimeout(go,120); else go(); }
   }
   peopleRerender[mode] = applyFilterAndRender;
   if(mode==='recruiters') wireRecTimelineToggle();
   if(mode==='recruiters' && latestWeekInPeriod) renderSmartAlerts(document.getElementById('smartAlertsHost'), latestWeekInPeriod, rows.map(r=>r.name));
-  document.getElementById('peopleSearch_'+mode).addEventListener('input', applyFilterAndRender);
+  document.getElementById('peopleSearch_'+mode).addEventListener('input', ()=>{ applyFilterAndRender.typing=true; applyFilterAndRender(); applyFilterAndRender.typing=false; });
 
   applyFilterAndRender();
 
@@ -11275,7 +11281,7 @@ async function afterLogin(boot, lightReady){
       const lv=Server.can('onboarding')?((()=>{ try{ return JSON.parse(sessionStorage.getItem(NAV_KEY())||'{}').view; }catch(e){ return null; } })()==='orderentry'&&Server.can('orderentry')?'orderentry':'onboarding'):'orderentry';
       currentView=lv;
       applyPermissions(); currentView=lv;
-      document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 18 Dec 2026 (b)';
+      document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 18 Dec 2026 (c)';
       refreshUI();
     }catch(e){ console.error(e); showToast('Could not load: '+cleanErr(e)); }
     finally{ setLoading(null); }
@@ -11302,7 +11308,7 @@ async function afterLogin(boot, lightReady){
     deleteSourceFilesAfterImport = lsGet('ipd_delete_sources')!=='0';
     if(!(await restoreNav())) applyDefaultView();
     applyPermissions(); renderDefaultViewPref();
-    document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 18 Dec 2026 (b)';
+    document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 18 Dec 2026 (c)';
     refreshUI();
     setLoading(null);
     if(boot) Server.startPollingFrom(Server.since); else await Server.startPolling();
