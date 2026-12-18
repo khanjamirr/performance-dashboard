@@ -3746,6 +3746,16 @@ html body [data-tip]{cursor:default}
 html body .ta-matrix td[data-tip]:hover{box-shadow:inset 0 0 0 2px rgba(0,122,255,.35)}
 /* Team Leads: the Overview's date button */
 html body .lt-toolbar .ld-date{margin-left:auto}
+
+html body .tm .tm-date{margin:0 0 14px}
+
+/* the counts behind each % appear only while the cell is pointed at (no row height change) */
+html body #ltLeadsTable td.ta-cell{position:relative}
+html body #ltLeadsTable td.ta-cell small{position:absolute;left:0;right:0;bottom:4px;display:block;font-size:11.5px;font-weight:600;color:#3a3a3c;letter-spacing:0;opacity:0;transform:translateY(2px);transition:opacity .12s,transform .12s;pointer-events:none}
+html body #ltLeadsTable td.ta-cell:hover small{opacity:1;transform:none}
+@media (hover:hover){ html body #ltLeadsTable td.ta-cell{transition:padding .12s} html body #ltLeadsTable td.ta-cell:hover{padding-top:5px!important;padding-bottom:21px!important} }
+html body #ltLeadsTable td.ta-cell:hover{box-shadow:inset 0 0 0 2px rgba(0,122,255,.35)}
+@media (hover:none){ html body #ltLeadsTable td.ta-cell small{position:static;opacity:1;transform:none;margin-top:2px;font-weight:500;color:#6e6e73} }
 </style>
 
 </head>
@@ -11281,7 +11291,7 @@ async function afterLogin(boot, lightReady){
       const lv=Server.can('onboarding')?((()=>{ try{ return JSON.parse(sessionStorage.getItem(NAV_KEY())||'{}').view; }catch(e){ return null; } })()==='orderentry'&&Server.can('orderentry')?'orderentry':'onboarding'):'orderentry';
       currentView=lv;
       applyPermissions(); currentView=lv;
-      document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 18 Dec 2026 (c)';
+      document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 18 Dec 2026 (d)';
       refreshUI();
     }catch(e){ console.error(e); showToast('Could not load: '+cleanErr(e)); }
     finally{ setLoading(null); }
@@ -11308,7 +11318,7 @@ async function afterLogin(boot, lightReady){
     deleteSourceFilesAfterImport = lsGet('ipd_delete_sources')!=='0';
     if(!(await restoreNav())) applyDefaultView();
     applyPermissions(); renderDefaultViewPref();
-    document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 18 Dec 2026 (c)';
+    document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 18 Dec 2026 (d)';
     refreshUI();
     setLoading(null);
     if(boot) Server.startPollingFrom(Server.since); else await Server.startPolling();
@@ -14466,7 +14476,10 @@ function ltReport(g,from,to,today=ltToday()){
  r.members=names.map(name=>{const found=r.members.find(x=>x.label===name);const x=found||{label:name,...tgBlank()};x.goal=working.filter(d=>tgActive(g,name,d)).reduce((sum,d)=>sum+ltDailyGoal(name,d),0);return x;});
  r.total.goal=r.members.reduce((a,x)=>a+x.goal,0);
  r.hprDenominator=weeksData.filter(w=>w.weekEndDate>=from&&tgShift(w.weekEndDate,-6)<=cutoff).reduce((sum,w)=>{const start=tgShift(w.weekEndDate,-6)>from?tgShift(w.weekEndDate,-6):from,end=w.weekEndDate<cutoff?w.weekEndDate:cutoff;return sum+tgCalculate(g,start,end,[w]).members.filter(x=>TG_METRICS.some(([k])=>x[k]>0)).length;},0);
- if(r.uncovered){for(const [k] of TG_METRICS){r.total[k]=null;r.members.forEach(x=>x[k]=null);}}
+ // days without a day-by-day breakdown are left out, and the rest still count (any such day used to blank the whole report — a quarter showed 0)
+ if(r.uncovered){ r.partial=r.uncovered;
+   const fill=x=>{ for(const [k] of TG_METRICS) if(x[k]==null) x[k]=0; };
+   r.members.forEach(fill); for(const [k] of TG_METRICS){ if(r.total[k]==null) r.total[k]=r.members.reduce((a,x)=>a+(x[k]||0),0); } }
  return r;
 }
 function ltPersonal(name,date){
@@ -14639,7 +14652,13 @@ function ltCompactCards(report,weeks=1,pending=false){
 // ---------- My Team (team leads): a minimal view — members, targets (interview schedules), schedules, visit & no-show rates ----------
 // Day / Week / Month. The target counts the working days up to today (goal ÷ 5 a day, absent days 0) — the same rule as the
 // Recruiters page — and the full target for the period is shown beside it.
-function ltMinPeriod(){ const mode=ltState.mMode||'week', anchor=ltState.mAnchor||ltToday(); return {mode, anchor, p:ltRange(mode,anchor)}; }
+function ltMinPeriod(){
+  if(ltState.mFrom&&ltState.mTo){ // any dates from the calendar
+    const p={from:ltState.mFrom,to:ltState.mTo}, w=weekOfDate(p.from);
+    const mode=p.from===p.to?'day':(p.from===w.weekStart&&p.to===w.weekEnd)?'week':(p.from.endsWith('-01')&&p.to.slice(0,7)===p.from.slice(0,7)&&(p.to===monthEndIso(p.from)||p.to>=ltToday()))?'month':'period';
+    return {mode, anchor:p.from, p};
+  }
+  const mode=ltState.mMode||'week', anchor=ltState.mAnchor||ltToday(); return {mode, anchor, p:ltRange(mode,anchor)}; }
 function ltMinLabel(mode,p){
  if(mode==='day') return new Date(p.from+'T12:00:00Z').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'});
  if(mode==='month') return new Date(p.from+'T12:00:00Z').toLocaleDateString('en-US',{month:'long',year:'numeric',timeZone:'UTC'});
@@ -14717,11 +14736,12 @@ const CandPop=(()=>{
         :`<p class="tm-tip-none">No candidate names for these dates yet — they appear once the schedules file is uploaded.</p>`);
     place(el);
   }
-  return {show, close, hideSoon, cancelHide:()=>clearTimeout(hideT), isFor:el=>forEl===el};
+  return {show, close, hideSoon, cancelHide:()=>clearTimeout(hideT), isFor:el=>forEl===el, closeIfGone(){ if(forEl&&!forEl.isConnected) close(); }};
 })();
 function tmBindCandHover(host,g,p,today){
+  CandPop.closeIfGone();   // the page redrew: a card for a bar that is gone closes
   const to=p.to<today?p.to:today; if(to<p.from) return;
-  const opts=el=>({ title:el.dataset.tmCand, sub:ltMinLabel(ltState.mMode||'week',p),
+  const opts=el=>({ title:el.dataset.tmCand, sub:(m=>ltMinLabel(m==='period'?'week':m,p))(ltMinPeriod().mode),
     load:async()=>(await candNamedRows(p.from,to)).filter(c=>c.recruiter===el.dataset.tmCand && tgActive(g,c.recruiter,c.date)) });
   host.querySelectorAll('[data-tm-cand]').forEach(el=>{
     el.addEventListener('mouseenter',()=>CandPop.show(el,opts(el)));
@@ -14755,9 +14775,9 @@ function ltRenderMinimal(host,a,today,owner){
  const rateCls=(v,good)=>v==null?'':good(v)?'lt-c-ok':'lt-c-bad';
  host.innerHTML=`<div class="tm">
   <header class="tm-head"><div><h2>${escapeHtml(a.team_name||'My Team')}</h2><p>${escapeHtml(leader||'')}${rows.length?' · '+rows.length+' recruiter'+(rows.length===1?'':'s'):''}</p></div>${ltTeamPicker()}</header>
-  ${iosDateCtl(mode,p,today)}
+  <div class="ovx-date tm-date" role="group" aria-label="Dates"><button type="button" class="ovx-dstep" id="tmPrev" aria-label="Earlier" title="Earlier">‹</button><button type="button" class="ovx-dbtn" id="tmDateBtn" title="Pick a week, month, quarter or any dates"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span><small>Dates</small><b>${escapeHtml(dateRangeLabel(p.from,p.to))}</b></span></button><button type="button" class="ovx-dstep" id="tmNext" aria-label="Later" title="Later" ${ltStep(p,1).from>today?'disabled':''}>›</button></div>
   <section class="tm-sum">
-   <div class="tm-big"><small>Schedules${going?' so far':''}</small><b>${T.s.toLocaleString()}</b><span>of ${T.target.toLocaleString()} target${going&&T.full!==T.target?` · ${T.full.toLocaleString()} for the ${mode}`:''}</span></div>
+   <div class="tm-big"><small>Schedules${going?' so far':''}</small><b>${T.s.toLocaleString()}</b><span>of ${T.target.toLocaleString()} target${going&&T.full!==T.target?` · ${T.full.toLocaleString()} for the ${mode==='period'?'whole period':mode}`:''}</span></div>
    <div class="tm-bar"><i style="width:${Math.min(100,tReach||0)}%" class="${tReach==null?'':tReach>=100?'ok':tReach>=80?'mid':'low'}"></i></div>
    <div class="tm-kpis"><span><small>Target reached</small><b>${f(tReach)}</b></span><span><small>Show rate</small><b class="${rateCls(tShow,v=>v>=70)}">${f(tShow)}</b></span><span><small>No-show rate</small><b class="${rateCls(tNs,v=>v<20)}">${f(tNs)}</b></span></div>
   </section>
@@ -14767,16 +14787,16 @@ function ltRenderMinimal(host,a,today,owner){
      <div class="tm-prog"${tmCanHover()?` data-tm-cand="${escapeHtml(r.name)}" tabindex="0"`:''}><div class="lt-c-bar"><i style="width:${Math.min(100,r.reach||0)}%"></i></div><span><b>${r.s}</b> / ${r.target}${r.reach!=null?' · '+f(r.reach):''}${r.note?' · '+escapeHtml(r.note):''}</span></div>
      <div class="tm-rate ${rateCls(r.show,v=>v>=70)}">${f(r.show)}</div><div class="tm-rate ${rateCls(r.ns,v=>v<20)}">${f(r.ns)}</div></div>`).join('')||'<p class="tm-empty">No one is on this team for these dates.</p>'}
   </section>
-  <p class="tm-foot">Targets are interview schedules: each recruiter’s weekly goal ÷ 5 for every working day on the team${going?', counted up to today':''}. Show rate = shows ÷ interviews · No-show rate = no-shows ÷ interviews.</p>
+  <p class="tm-foot">${report.partial?`<b>Some days in these dates have no day-by-day numbers yet, so they aren’t counted.</b> `:''}Targets are interview schedules: each recruiter’s weekly goal ÷ 5 for every working day on the team${going?', counted up to today':''}. Show rate = shows ÷ interviews · No-show rate = no-shows ÷ interviews.</p>
  </div>`;
  ltBindTeamPicker(host);
  if(tmCanHover()) tmBindCandHover(host,g,p,today);
  host.querySelector('#ltBackLeads')?.addEventListener('click',()=>document.querySelector('#navList button[data-view="leads"]')?.click());
- bindIosDateCtl(host,c=>{ const m=ltState.mMode||'week';
-  if(c.mode){ ltState.mMode=c.mode; ltState.mAnchor=ltState.mAnchor||today; }
-  else if(c.today){ ltState.mAnchor=today; }
-  else if(c.step){ ltState.mAnchor=ltMoveRange(m,p.from,c.step); if(ltState.mAnchor>today) ltState.mAnchor=today; }
-  renderTeamGroups(); });
+ { const setR=(a,b)=>{ ltState.mFrom=a; ltState.mTo=b; renderTeamGroups(); };
+   host.querySelector('#tmDateBtn').onclick=e=>DatePick.open(e.currentTarget,{mode:'range', from:p.from, to:p.to>today?today:p.to, max:today, title:'Dates for '+(a.team_name||'this team'),
+     onPick:([x,y])=>{ if(!x) return; y=y||x; if(y<x) [x,y]=[y,x]; setR(x,y); }});
+   host.querySelector('#tmPrev').onclick=()=>{ const r=ltStep(p,-1); setR(r.from,r.to); };
+   host.querySelector('#tmNext').onclick=()=>{ const r=ltStep(p,1); if(r.from<=today) setR(r.from, r.to>today&&mode!=='week'?today:r.to); }; }
 }
 function renderTeamGroups(){
  const host=document.getElementById('view-teams');if(!host||!Server.user)return;
@@ -15080,23 +15100,26 @@ function ltLeadsBreakHtml(p,cutoff,mode,today,division){
 }
 function ltLeadsHtmlBuild(p,cutoff,mode,today,division){
  if(!canViewLeads()) return '';
- const head=`<div class="lt-section-head"><h3>Team scorecard</h3><span class="hint">Every lead’s team for the same ${mode} and division, against the targets</span><label class="rtl-chk basis-sw" style="margin-left:auto" title="${p.to>today?'On: goal for the working days so far · Off: the goal for the whole '+mode:'Only while the '+mode+' is still going'}"><button type="button" class="switch" role="switch" id="ltBasisSw" aria-checked="${leadsState.basis==='today'&&p.to>today}" ${p.to>today?'':'disabled'}><i></i></button>Goal so far (today)</label><button class="btn btn-secondary btn-sm" id="ltLeadsRefresh">↻ Refresh</button></div>`;
+ const head=`<div class="lt-section-head"><h3>Team scorecard</h3><span class="hint">Every lead’s team for the same ${mode} and division, against the targets</span><label class="rtl-chk basis-sw" style="margin-left:auto" title="${p.to>=today&&p.from<=today?'On: the goal up to right now — earlier working days in full, today building up from 9 AM to 5 PM · Off: the goal for the whole '+mode:'Only while the '+mode+' is still going'}"><button type="button" class="switch" role="switch" id="ltBasisSw" aria-checked="${leadsState.basis==='today'&&p.to>=today&&p.from<=today}" ${p.to>=today&&p.from<=today?'':'disabled'}><i></i></button>Goal so far (today)</label><button class="btn btn-secondary btn-sm" id="ltLeadsRefresh">↻ Refresh</button></div>`;
  if(ltLeads.owner!==String(Server.user.id)||!ltLeads.teams){ setTimeout(()=>ltLoadLeads(),0); return `<section class="panel ta" data-section="team.leads">${head}<p class="hint">${ltLeads.error?'Could not load teams: '+escapeHtml(ltLeads.error):'Loading every team…'}</p></section>`; }
  if(!ltLeads.teams.length) return `<section class="panel ta" data-section="team.leads">${head}<p class="hint">No teams have been assigned yet.</p></section>`;
  // goal: the whole period's goal (default) or only the working days so far
- const soFar=leadsState.basis==='today'&&p.to>today, gEnd=soFar?cutoff:p.to;
+ const soFar=leadsState.basis==='today'&&p.to>=today&&p.from<=today, gEnd=soFar?cutoff:p.to;
+ // "Goal so far": today's goal builds up through the working day (none before 9 AM, all of it by 5 PM) — on a Friday it used to equal the whole week
+ const nowH=(()=>{ const d=new Date(); return d.getHours()+d.getMinutes()/60; })(), dayFrac=Math.max(0,Math.min(1,(nowH-9)/8));
+ const dg=(name,d)=>ltDailyGoal(name,d)*(soFar&&d===today?dayFrac:1);
  const work=gEnd>=p.from?(p.from===gEnd?[p.from]:ltWorkdays(p.from,gEnd)):[];
  const rate=(n,d,min=1)=>n==null||d==null||d<min?null:n/d*100;
  const stat=g=>{
   const r=ltReport(g,p.from,p.to,today), T={...r.total};
   // a recruiter without a day-by-day breakdown makes the group total “unavailable” — add up the people that do have it instead
   TG_METRICS.forEach(([k])=>{ if(T[k]===null) T[k]=r.members.reduce((a,m)=>a+(m[k]||0),0); });
-  const pace=r.members.reduce((a,x)=>a+Math.round(work.filter(d=>tgActive(g,x.label,d)).reduce((s2,d)=>s2+ltDailyGoal(x.label,d),0)),0);
+  const pace=r.members.reduce((a,x)=>a+Math.round(work.filter(d=>tgActive(g,x.label,d)).reduce((s2,d)=>s2+dg(x.label,d),0)),0);
   const people=r.members.length; if(!people) return null;
   const hprDen=r.hprDenominator||0;
   return {members:r.members,people,T,pace,goal:rate(T.schedules,pace),show:rate(T.shows,T.scheduledDateOf,3),noshow:(T.shows||0)+(T.noShows||0)>=3?rate(T.noShows,T.scheduledDateOf,3):null,hire:rate(T.i9,T.shows,3),
    hpr:T.i9==null||!hprDen?null:T.i9/hprDen, hprDen,
-   behind:r.members.filter(x=>{const pc=work.filter(d=>tgActive(g,x.label,d)).reduce((s2,d)=>s2+ltDailyGoal(x.label,d),0);return pc>0&&(x.schedules||0)<pc*.5;}).length};
+   behind:r.members.filter(x=>{const pc=work.filter(d=>tgActive(g,x.label,d)).reduce((s2,d)=>s2+dg(x.label,d),0);return pc>0&&(x.schedules||0)<pc*.5;}).length};
  };
  const rows=ltLeads.teams.map(tm=>{const x=stat({...ltGroup(tm.a),division});return x?{...x,tm}:null;}).filter(Boolean);
  if(!rows.length) return `<section class="panel ta" data-section="team.leads">${head}<p class="hint">No team members active in this period${division?' and division':''}.</p></section>`;
@@ -15125,15 +15148,17 @@ function ltLeadsHtmlBuild(p,cutoff,mode,today,division){
      :k==='show'?`${n(T.shows)} of ${n(T.scheduledDateOf)} interviews showed`
      :k==='noshow'?`${n(T.noShows)} no-shows of ${n(T.scheduledDateOf)} interviews`
      :`${n(T.i9)} hires · ${den?(Math.round(den*10)/10):0} recruiter-week${den===1?'':'s'}`; };
- const cell=(k,v,sub,tip)=>`<td class="ta-cell ta-${band[k](v)||'n'}"${tip?` data-tip="${escapeHtml(tip)}"`:''}>${k==='hpr'?(v==null?'–':v.toFixed(1)):pc(v)}${sub?`<small>${sub}</small>`:''}</td>`;
+ const subOf=(k,T,pace)=>{ const n=x=>fmtNum(x||0);
+   return k==='goal'?`${n(T.schedules)} of ${tgNumber(pace||0)}`:k==='show'?`${n(T.shows)} of ${n(T.scheduledDateOf)}`:k==='noshow'?`${n(T.noShows)} of ${n(T.scheduledDateOf)}`:`${n(T.i9)} hires`; };
+ const cell=(k,v,sub,tip)=>`<td class="ta-cell ta-${band[k](v)||'n'}"${tip&&!sub?` data-tip="${escapeHtml(tip)}"`:''}${tip&&sub?` aria-label="${escapeHtml(tip)}"`:''}>${k==='hpr'?(v==null?'–':v.toFixed(1)):pc(v)}${sub?`<small>${sub}</small>`:''}</td>`;
  const sorted=rows.slice().sort((a,b)=>(b.goal??-1)-(a.goal??-1));
  const clashes=ltAllConflicts(ltLeads.teams).filter(c=>c.from<=p.to&&ltEnd(c.to)>=p.from);
  return `<section class="panel ta" data-section="team.leads">${head}${clashes.length?`<div class="warn-note la-conflicts" role="alert"><strong>${clashes.length} recruiter${clashes.length===1?' is':'s are'} on more than one team in this period</strong> — their numbers count twice. Fix in Settings → Users → Team assignments.<ul>${clashes.map(c=>`<li><b>${escapeHtml(c.name)}</b>: ${escapeHtml(c.lead)} and ${escapeHtml(c.other)} · ${escapeHtml(ltRangeText(c.from,c.to))}</li>`).join('')}</ul></div>`:''}
  <div class="hp-table-wrap"><table class="ep-table ta-matrix ta-simple" id="ltLeadsTable"><thead><tr><th>#</th><th>Team lead</th><th>Recruiters</th><th>Schedules vs goal<small>target 90%+</small></th><th>Show rate<small>target 70%+</small></th><th>No-show rate<small>target under 20%</small></th><th>Hires per recruiter<small>target 15+ a week</small></th></tr></thead>
- <tbody>${sorted.map((r,i)=>`<tr${r.tm.id===String(ltState.viewingId||Server.user.id)?' class="lt-mine"':''}><td>${i+1}</td><td>${lead(r)}</td><td data-tip="${escapeHtml(r.members.map(m=>m.label).sort().join(' · '))}">${r.people}</td>${cell('goal',r.goal,'',tipOf('goal',r.T,r.pace))}${cell('show',r.show,'',tipOf('show',r.T))}${cell('noshow',r.noshow,'',tipOf('noshow',r.T))}${cell('hpr',r.hpr,'',tipOf('hpr',r.T,0,r.hprDen))}</tr>`).join('')}</tbody>
+ <tbody>${sorted.map((r,i)=>`<tr${r.tm.id===String(ltState.viewingId||Server.user.id)?' class="lt-mine"':''}><td>${i+1}</td><td>${lead(r)}</td><td data-tip="${escapeHtml(r.members.map(m=>m.label).sort().join(' · '))}">${r.people}</td>${cell('goal',r.goal,subOf('goal',r.T,r.pace),tipOf('goal',r.T,r.pace))}${cell('show',r.show,subOf('show',r.T),tipOf('show',r.T))}${cell('noshow',r.noshow,subOf('noshow',r.T),tipOf('noshow',r.T))}${cell('hpr',r.hpr,subOf('hpr',r.T),tipOf('hpr',r.T,0,r.hprDen))}</tr>`).join('')}</tbody>
  ${rows.length>1?(()=>{ const den=rows.reduce((a,r)=>a+(r.hprDen||0),0), g=rate(all.schedules,all.pace), sh=rate(all.shows,all.scheduledDateOf,3), ns=rate(all.noShows,all.scheduledDateOf,3), h=den?all.i9/den:null;
    const allT={schedules:all.schedules,scheduledDateOf:all.scheduledDateOf,shows:all.shows,noShows:all.noShows,i9:all.i9};
-   return `<tfoot><tr><td></td><td>All teams</td><td>${rows.reduce((a,r)=>a+r.people,0)}</td>${cell('goal',g,'',tipOf('goal',allT,all.pace))}${cell('show',sh,'',tipOf('show',allT))}${cell('noshow',ns,'',tipOf('noshow',allT))}${cell('hpr',h,'',tipOf('hpr',allT,0,den))}</tr></tfoot>`; })():''}
+   return `<tfoot><tr><td></td><td>All teams</td><td>${rows.reduce((a,r)=>a+r.people,0)}</td>${cell('goal',g,subOf('goal',allT,all.pace),tipOf('goal',allT,all.pace))}${cell('show',sh,subOf('show',allT),tipOf('show',allT))}${cell('noshow',ns,subOf('noshow',allT),tipOf('noshow',allT))}${cell('hpr',h,subOf('hpr',allT),tipOf('hpr',allT,0,den))}</tr></tfoot>`; })():''}
  </table></div>
  <p class="hint">Green meets the target, amber is close, red is below it. Click a team lead to open their team on My Team.</p></section>`;
 }
@@ -15169,7 +15194,7 @@ function renderLeadsView(){
  host.querySelectorAll('[data-ldf]').forEach(b=>b.onclick=()=>{ const k=b.dataset.ldf; host.querySelectorAll('[data-ldf]').forEach(x=>x.classList.toggle('on',x===b)); host.querySelectorAll('#ldBrkTable tbody tr').forEach(tr=>tr.hidden=k!=='all'&&tr.dataset.st!==k); });
  host.querySelector('#ldBrkAll')?.addEventListener('click',()=>{ ltLeadsBreak.__open=!ltLeadsBreak.__open; host.querySelectorAll('details.ld-brk').forEach(d=>d.open=ltLeadsBreak.__open); host.querySelector('#ldBrkAll').textContent=ltLeadsBreak.__open?'Collapse all':'Expand all'; });
  host.querySelectorAll('[data-lt-lead]').forEach(b=>b.onclick=()=>{
-  Object.assign(ltState,{owner:String(Server.user.id),viewingId:b.dataset.ltLead,assignment:null,loaded:false,loading:false,error:'',division:leadsState.division,rangeMode:null,anchor:null,from:null,to:null});ltState.requestSeq++;   // a team always opens on its whole current week
+  Object.assign(ltState,{owner:String(Server.user.id),viewingId:b.dataset.ltLead,assignment:null,loaded:false,loading:false,error:'',division:leadsState.division,rangeMode:null,anchor:null,from:null,to:null,mFrom:null,mTo:null,mMode:'week',mAnchor:null});ltState.requestSeq++;   // a team always opens on its whole current week
   currentView='teams'; document.querySelectorAll('#navList button').forEach(x=>x.classList.toggle('active',x.dataset.view==='teams')); refreshUI(); window.scrollTo(0,0);
  });
  }
@@ -18167,7 +18192,7 @@ document.addEventListener('click',e=>{
     {key:'settings', label:'Settings', icon:'gear', settings:true}
   ];
   const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const cur=()=>{ try{ return currentView; }catch(e){ return ''; } };
+  let pendingView=null; const cur=()=>{ if(pendingView) return pendingView; try{ return currentView; }catch(e){ return ''; } };
   const navBtn=v=>document.querySelector(`#navList button[data-view="${v}"]`);
   const viewOk=v=>{ const b=navBtn(v); return !!b && !b.classList.contains('hidden'); };
   const signedIn=()=>{ try{ return !!(Server&&Server.user); }catch(e){ return false; } };
@@ -18275,24 +18300,26 @@ document.addEventListener('click',e=>{
     if(document.body.classList.contains('side-collapsed')) document.body.classList.remove('side-collapsed');   // only when set: a no-op remove still counts as a change and looped the menu
   }
   function closeMenu(){ document.body.classList.remove('ios-menu-open'); }
+  // the menu answers at once (highlight, open its sub-menu); the page is drawn a frame later, so a slow page never makes the menu look stuck
+  function go(view, fn){ if(view){ pendingView=view; } last=''; render(); requestAnimationFrame(()=>setTimeout(()=>{ try{ fn(); }finally{ pendingView=null; last=''; schedule(0); } },0)); }
   function onClick(e){
     const b=e.target.closest('button'); if(!b||!host.contains(b)) return;
     if(b.id==='iosSignOut'){ try{ signOut(); }catch(x){} return; }
     if(b.id==='iosThemeBtn'){ const dark=!document.documentElement.classList.contains('ios-dark'); document.documentElement.classList.toggle('ios-dark',dark); try{ localStorage.setItem('ios_theme',dark?'dark':'light'); }catch(x){} last=''; render(); return; }
     if(b.dataset.iosGroup){
       const g=b.dataset.iosGroup;
-      if(g==='settings'){ if(cur()==='settings'){ openGroups.has('settings')?openGroups.delete('settings'):openGroups.add('settings'); } else { openGroups.add('settings'); openSettingsModal('sync'); closeMenu(); } saveOpen(); schedule(); return; }
+      if(g==='settings'){ if(cur()==='settings'){ openGroups.has('settings')?openGroups.delete('settings'):openGroups.add('settings'); } else { openGroups.add('settings'); saveOpen(); closeMenu(); go('settings',()=>openSettingsModal('sync')); return; } saveOpen(); schedule(); return; }
       const m=MENU.find(x=>x.key===g), subs=(m.subs||[]).filter(s=>viewOk(s.view)), active=subs.some(s=>s.view===cur());
       if(active||openGroups.has(g)){ if(openGroups.has(g)) openGroups.delete(g); else openGroups.add(g); saveOpen(); last=''; render(); if(!active) return; return; }
       openGroups.add(g); saveOpen();
       let to=subs[0]; try{ const lastV=localStorage.getItem('ipd_grp_'+g); to=subs.find(s=>s.view===lastV)||to; }catch(x){}
-      if(to) navBtn(to.view)?.click(); closeMenu(); schedule(); return;
+      closeMenu(); if(to) go(to.view,()=>navBtn(to.view)?.click()); else schedule(); return;
     }
     if(b.dataset.iosView && b.classList.contains('ios-item') && cur()===b.dataset.iosView){ const k=groupOf(b.dataset.iosView); openKey=openKey===k?'':k; last=''; render(); return; }   // tap the open page again: fold / unfold its sub-menu
-    if(b.dataset.iosView){ const v=b.dataset.iosView; if(cur()==='settings'&&v!=='settings'){ try{ closeSettingsModal(); }catch(x){} } if(cur()!==v) navBtn(v)?.click(); closeMenu(); schedule(); return; }
+    if(b.dataset.iosView){ const v=b.dataset.iosView; if(cur()==='settings'&&v!=='settings'){ try{ closeSettingsModal(); }catch(x){} } closeMenu(); if(cur()!==v) go(v,()=>navBtn(v)?.click()); else schedule(); return; }
     if(b.dataset.iosSet==='account'){ openAccountSheet(); return; }
-    if(b.dataset.iosSet){ const t=b.dataset.iosSet; if(cur()==='settings'){ try{ switchSettingsTab(t); }catch(x){ openSettingsModal(t); } } else openSettingsModal(t); closeMenu(); schedule(); return; }
-    if(b.dataset.iosTab){ const sel=TABS[b.dataset.iosTab]; let all=[...document.querySelectorAll(sel)].filter(x=>!x.closest('#iosNav')); const rows=[...new Set(all.map(x=>x.parentElement))]; if(rows.length>1){ const live=rows.find(r=>!r.closest('.hidden')&&!r.closest('#ovModeBar'))||rows[0]; all=all.filter(x=>x.parentElement===live); } const btn=all[+b.dataset.i]; if(btn) btn.click(); closeMenu(); schedule(300); return; }
+    if(b.dataset.iosSet){ const t=b.dataset.iosSet; b.classList.add('ios-press'); closeMenu(); go(null,()=>{ if(currentView==='settings'){ try{ switchSettingsTab(t); }catch(x){ openSettingsModal(t); } } else openSettingsModal(t); }); return; }
+    if(b.dataset.iosTab){ const sel=TABS[b.dataset.iosTab]; let all=[...document.querySelectorAll(sel)].filter(x=>!x.closest('#iosNav')); const rows=[...new Set(all.map(x=>x.parentElement))]; if(rows.length>1){ const live=rows.find(r=>!r.closest('.hidden')&&!r.closest('#ovModeBar'))||rows[0]; all=all.filter(x=>x.parentElement===live); } const btn=all[+b.dataset.i]; b.classList.add('ios-press'); host.querySelectorAll('[data-ios-tab]').forEach(x=>{ if(x!==b&&x.dataset.iosTab===b.dataset.iosTab) x.classList.remove('on'); }); b.classList.add('on'); closeMenu(); requestAnimationFrame(()=>setTimeout(()=>{ if(btn) btn.click(); schedule(300); },0)); return; }
   }
   let t=null, firstAsk=0;
   function schedule(ms){ clearTimeout(t); const now=Date.now(); if(!firstAsk) firstAsk=now;
