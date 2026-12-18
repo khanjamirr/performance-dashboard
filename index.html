@@ -11291,7 +11291,7 @@ async function afterLogin(boot, lightReady){
       const lv=Server.can('onboarding')?((()=>{ try{ return JSON.parse(sessionStorage.getItem(NAV_KEY())||'{}').view; }catch(e){ return null; } })()==='orderentry'&&Server.can('orderentry')?'orderentry':'onboarding'):'orderentry';
       currentView=lv;
       applyPermissions(); currentView=lv;
-      document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 18 Dec 2026 (d)';
+      document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 18 Dec 2026 (f)';
       refreshUI();
     }catch(e){ console.error(e); showToast('Could not load: '+cleanErr(e)); }
     finally{ setLoading(null); }
@@ -11318,7 +11318,7 @@ async function afterLogin(boot, lightReady){
     deleteSourceFilesAfterImport = lsGet('ipd_delete_sources')!=='0';
     if(!(await restoreNav())) applyDefaultView();
     applyPermissions(); renderDefaultViewPref();
-    document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 18 Dec 2026 (d)';
+    document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 18 Dec 2026 (f)';
     refreshUI();
     setLoading(null);
     if(boot) Server.startPollingFrom(Server.since); else await Server.startPolling();
@@ -15100,15 +15100,22 @@ function ltLeadsBreakHtml(p,cutoff,mode,today,division){
 }
 function ltLeadsHtmlBuild(p,cutoff,mode,today,division){
  if(!canViewLeads()) return '';
- const head=`<div class="lt-section-head"><h3>Team scorecard</h3><span class="hint">Every lead’s team for the same ${mode} and division, against the targets</span><label class="rtl-chk basis-sw" style="margin-left:auto" title="${p.to>=today&&p.from<=today?'On: the goal up to right now — earlier working days in full, today building up from 9 AM to 5 PM · Off: the goal for the whole '+mode:'Only while the '+mode+' is still going'}"><button type="button" class="switch" role="switch" id="ltBasisSw" aria-checked="${leadsState.basis==='today'&&p.to>=today&&p.from<=today}" ${p.to>=today&&p.from<=today?'':'disabled'}><i></i></button>Goal so far (today)</label><button class="btn btn-secondary btn-sm" id="ltLeadsRefresh">↻ Refresh</button></div>`;
+ const head=`<div class="lt-section-head"><h3>Team scorecard</h3><span class="hint">Every lead’s team for the same ${mode} and division, against the targets</span><label class="rtl-chk basis-sw" style="margin-left:auto" title="${p.to>=today&&p.from<=today?'On: the goal for the working days up to and including today (Eastern Time); the hires target scales the same way · Off: the goal for the whole '+mode:'Only while the '+mode+' is still going'}"><button type="button" class="switch" role="switch" id="ltBasisSw" aria-checked="${leadsState.basis==='today'&&p.to>=today&&p.from<=today}" ${p.to>=today&&p.from<=today?'':'disabled'}><i></i></button>Goal so far (today)</label><button class="btn btn-secondary btn-sm" id="ltLeadsRefresh">↻ Refresh</button></div>`;
  if(ltLeads.owner!==String(Server.user.id)||!ltLeads.teams){ setTimeout(()=>ltLoadLeads(),0); return `<section class="panel ta" data-section="team.leads">${head}<p class="hint">${ltLeads.error?'Could not load teams: '+escapeHtml(ltLeads.error):'Loading every team…'}</p></section>`; }
  if(!ltLeads.teams.length) return `<section class="panel ta" data-section="team.leads">${head}<p class="hint">No teams have been assigned yet.</p></section>`;
  // goal: the whole period's goal (default) or only the working days so far
  const soFar=leadsState.basis==='today'&&p.to>=today&&p.from<=today, gEnd=soFar?cutoff:p.to;
- // "Goal so far": today's goal builds up through the working day (none before 9 AM, all of it by 5 PM) — on a Friday it used to equal the whole week
- const nowH=(()=>{ const d=new Date(); return d.getHours()+d.getMinutes()/60; })(), dayFrac=Math.max(0,Math.min(1,(nowH-9)/8));
- const dg=(name,d)=>ltDailyGoal(name,d)*(soFar&&d===today?dayFrac:1);
+ // "Goal so far" (on): the goal of every working day up to and including today (Eastern Time) — Monday: Monday's goal; Tuesday: Monday + Tuesday …
+ // off: the whole period's goal. The numbers (schedules, shows …) always run up to today.
+ const et=(()=>{ try{ const o={}; new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).forEach(x=>o[x.type]=x.value);
+   return {date:`${o.year}-${o.month}-${o.day}`, h:(+o.hour%24)+(+o.minute)/60}; }catch(e){ const d=new Date(); return {date:today,h:d.getHours()+d.getMinutes()/60}; } })();
+ const dueFrac=d=>!soFar?1:d<=et.date?1:0;
+ const dg=(name,d)=>ltDailyGoal(name,d)*dueFrac(d);
  const work=gEnd>=p.from?(p.from===gEnd?[p.from]:ltWorkdays(p.from,gEnd)):[];
+ // hires per recruiter target (15 a week) follows the switch the same way: the share of each week's working days that is due by now
+ const hprScale=(()=>{ if(!soFar) return 1; const wks=[...new Set(work.map(d=>weekOfDate(d).weekEnd))]; if(!wks.length) return 1;
+   return wks.reduce((a,we)=>{ let f=0; for(let i=1;i<=5;i++) f+=dueFrac(tgShift(we,-6+i)); return a+f/5; },0)/wks.length; })();
+ const hprT=15*hprScale, hprA=12*hprScale, tN=v=>(Math.round(v*10)/10).toString();
  const rate=(n,d,min=1)=>n==null||d==null||d<min?null:n/d*100;
  const stat=g=>{
   const r=ltReport(g,p.from,p.to,today), T={...r.total};
@@ -15127,7 +15134,7 @@ function ltLeadsHtmlBuild(p,cutoff,mode,today,division){
  const avg={hire:rate(all.i9,all.shows,3)};
  const band={goal:v=>v==null?'':v>=90?'g':v>=50?'a':'r',show:v=>v==null?'':v>=70?'g':v>=60?'a':'r',noshow:v=>v==null?'':v<20?'g':v<30?'a':'r',
   hire:v=>v==null||avg.hire==null?'':v>=avg.hire?'g':v>=avg.hire*.75?'a':'r',
-  hpr:v=>v==null?'':v>=15?'g':v>=12?'a':'r'};
+  hpr:v=>v==null?'':v>=hprT?'g':v>=hprA?'a':'r'};
  const pc=v=>v==null?'–':v.toFixed(0)+'%';
  const lead=r=>`<button class="entity-link" data-lt-lead="${escapeHtml(r.tm.id)}">${escapeHtml(r.tm.lead)}</button><small class="ta-team">${escapeHtml(r.tm.a.team_name||'')}</small>`;
  const M=[['goal','Schedules vs goal',true,pc],['show','Show rate',true,pc],['noshow','No-show rate',false,pc],['hpr','Hires per recruiter',true,v=>v==null?'–':v.toFixed(1)]];
@@ -15154,7 +15161,7 @@ function ltLeadsHtmlBuild(p,cutoff,mode,today,division){
  const sorted=rows.slice().sort((a,b)=>(b.goal??-1)-(a.goal??-1));
  const clashes=ltAllConflicts(ltLeads.teams).filter(c=>c.from<=p.to&&ltEnd(c.to)>=p.from);
  return `<section class="panel ta" data-section="team.leads">${head}${clashes.length?`<div class="warn-note la-conflicts" role="alert"><strong>${clashes.length} recruiter${clashes.length===1?' is':'s are'} on more than one team in this period</strong> — their numbers count twice. Fix in Settings → Users → Team assignments.<ul>${clashes.map(c=>`<li><b>${escapeHtml(c.name)}</b>: ${escapeHtml(c.lead)} and ${escapeHtml(c.other)} · ${escapeHtml(ltRangeText(c.from,c.to))}</li>`).join('')}</ul></div>`:''}
- <div class="hp-table-wrap"><table class="ep-table ta-matrix ta-simple" id="ltLeadsTable"><thead><tr><th>#</th><th>Team lead</th><th>Recruiters</th><th>Schedules vs goal<small>target 90%+</small></th><th>Show rate<small>target 70%+</small></th><th>No-show rate<small>target under 20%</small></th><th>Hires per recruiter<small>target 15+ a week</small></th></tr></thead>
+ <div class="hp-table-wrap"><table class="ep-table ta-matrix ta-simple" id="ltLeadsTable"><thead><tr><th>#</th><th>Team lead</th><th>Recruiters</th><th>Schedules vs goal<small>target 90%+${soFar?' of the goal so far':''}</small></th><th>Show rate<small>target 70%+</small></th><th>No-show rate<small>target under 20%</small></th><th>Hires per recruiter<small>${soFar&&hprScale<1?`target ${tN(hprT)}+ so far (15 a week)`:'target 15+ a week'}</small></th></tr></thead>
  <tbody>${sorted.map((r,i)=>`<tr${r.tm.id===String(ltState.viewingId||Server.user.id)?' class="lt-mine"':''}><td>${i+1}</td><td>${lead(r)}</td><td data-tip="${escapeHtml(r.members.map(m=>m.label).sort().join(' · '))}">${r.people}</td>${cell('goal',r.goal,subOf('goal',r.T,r.pace),tipOf('goal',r.T,r.pace))}${cell('show',r.show,subOf('show',r.T),tipOf('show',r.T))}${cell('noshow',r.noshow,subOf('noshow',r.T),tipOf('noshow',r.T))}${cell('hpr',r.hpr,subOf('hpr',r.T),tipOf('hpr',r.T,0,r.hprDen))}</tr>`).join('')}</tbody>
  ${rows.length>1?(()=>{ const den=rows.reduce((a,r)=>a+(r.hprDen||0),0), g=rate(all.schedules,all.pace), sh=rate(all.shows,all.scheduledDateOf,3), ns=rate(all.noShows,all.scheduledDateOf,3), h=den?all.i9/den:null;
    const allT={schedules:all.schedules,scheduledDateOf:all.scheduledDateOf,shows:all.shows,noShows:all.noShows,i9:all.i9};
