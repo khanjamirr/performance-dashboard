@@ -3912,6 +3912,9 @@ html body .id-del .btn[disabled]{opacity:.45;cursor:not-allowed}
 html body .id-del.id-del-confirm{align-items:flex-start;background:#fff5f4;border:0;border-radius:12px;padding:12px 14px;color:#1c1c1e}
 html body .id-del ul{margin:6px 0 4px 18px;padding:0}html body .id-del li{margin:2px 0}
 html body .id-del small{display:block;color:#636366;font-size:12px;line-height:1.4}
+
+html body #idRecredit{position:fixed;right:20px;bottom:20px;z-index:10040;background:#fff;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.16),0 0 0 .5px rgba(0,0,0,.08);padding:12px 16px;font-size:13px;min-width:260px}
+html body #idRecredit .id-sync-bar{margin-top:8px}
 </style>
 
 </head>
@@ -6984,7 +6987,7 @@ const Identity=(()=>{
         box.innerHTML=`<div><b>Delete ${E(e.real_name)} (${E(e.emp_id)})?</b> This can’t be undone.${live.length?`<ul>${live.map(a=>`<li>Removes <b>${E(a.pseudonym)}</b> · ${E(ID_KIND[a.kind]||a.kind)} · ${E(dt(a.start_at))} – ${a.end_at?E(dt(a.end_at)):'ongoing'}</li>`).join('')}</ul><small>Candidates on those seats in those dates go to whoever else held the seat then; otherwise they show as Unverified.${live.some(a=>!a.end_at)?' A seat they hold now will have nobody on it — assign someone on Mapping.':''}</small>`:''}</div><span class="id-del-btns"><button type="button" class="btn btn-secondary btn-sm" id="sfDelNo">Cancel</button><button type="button" class="btn btn-danger btn-sm" id="sfDelYes">Delete${live.length?' employee and '+live.length+' entr'+(live.length===1?'y':'ies'):''}</button></span>`;
         box.querySelector('#sfDelNo').onclick=()=>empSheet(id);
         box.querySelector('#sfDelYes').onclick=async ev=>{ const btn=ev.currentTarget; btn.disabled=true; btn.textContent='Deleting…';
-          try{ await Server.rpc('dash_emp_delete',{p_emp_id:id, p_reason:(b.querySelector('#sfWhy')?.value||'').trim(), p_force:live.length>0}); showToast(`${e.real_name} deleted`); closeSheet(); await data(true); render(); try{ RealNames.refresh(); }catch(x){} }
+          try{ const rr=await Server.rpc('dash_emp_delete',{p_emp_id:id, p_reason:(b.querySelector('#sfWhy')?.value||'').trim(), p_force:live.length>0}); showToast(`${e.real_name} deleted`); closeSheet(); await data(true); render(); try{ RealNames.refresh(); }catch(x){} if(rr&&Array.isArray(rr.recredit)&&rr.recredit.length) recredit(rr.recredit, `${e.real_name} deleted`); }
           catch(x){ const m=x&&x.message||String(x); const missing=/Could not find|schema cache/i.test(m);
             box.innerHTML=`<span class="id-err" style="margin:0">${missing?'Run the latest supabase_setup.sql in Supabase to turn on deleting employees.':'Couldn’t delete: '+E(m.replace(/^[A-Z_]+:\s*/,''))}</span><button type="button" class="btn btn-secondary btn-sm" id="sfDelNo">OK</button>`;
             box.querySelector('#sfDelNo').onclick=()=>empSheet(id); } };
@@ -7040,9 +7043,35 @@ const Identity=(()=>{
   function handoverAction(p, empId, at){ const cur=coverAt(p, at); const elsewhere=asg().some(a=>a.emp_id===empId&&a.pseudonym!==p&&!a.voided&&a.kind!=='backup'&&a.start_at<=at&&(!a.end_at||a.end_at>=at));
     return elsewhere?'reassign':(cur&&cur.emp_id&&cur.kind!=='backup'&&cur.emp_id!==empId)?'replace':'assign'; }
   async function save(action, data, okMsg){
-    const r=await Server.rpc('dash_assign_save',{p_action:action, p_data:data});
+    // the mapping saves straight away; its candidates are credited afterwards a month at a time (one long request used to time out and undo everything)
+    const r=await Server.rpc('dash_assign_save',{p_action:action, p_data:{...data, defer:true}});
     showToast((okMsg||'Saved')+(r&&r.filled?` · ${r.filled} candidate record${r.filled===1?'':'s'} credited`:r&&r.recredited!=null?` · ${r.recredited} record${r.recredited===1?'':'s'} credited again`:''));
-    st.rowsKey=''; await data_(); }
+    st.rowsKey=''; await data_();
+    if(r&&Array.isArray(r.recredit)&&r.recredit.length) recredit(r.recredit, okMsg||'Saved');
+  }
+  // queue of seat/date ranges to credit again, sent in 31-day pieces
+  const rq={jobs:[], running:false, done:0, total:0, n:0, label:''};
+  function recredit(list, label){
+    list.forEach(x=>{ let f=String(x.f).slice(0,10); const t=String(x.t).slice(0,10); while(f<=t){ const e=tgShift(f,30)<t?tgShift(f,30):t; rq.jobs.push({p:x.p,f,t:e,redo:!!x.redo}); rq.total++; f=tgShift(e,1); } });
+    rq.label=label||rq.label; if(!rq.running) runRecredit();
+  }
+  async function runRecredit(){
+    rq.running=true; recreditBar();
+    while(rq.jobs.length){ const j=rq.jobs[0];
+      try{ const r=await Server.rpc('dash_attr_recredit',{p_pseudonym:j.p, p_from:j.f, p_to:j.t, p_redo:j.redo}); rq.n+=(r&&r.n)||0; rq.jobs.shift(); rq.done++; recreditBar(); }
+      catch(e){ if(/Could not find|schema cache/i.test(e.message||'')){ rq.jobs=[]; showToast('Run the latest supabase_setup.sql in Supabase so candidates get credited after mapping changes.'); break; }
+        j.tries=(j.tries||0)+1; if(j.tries>=3){ rq.jobs.shift(); rq.done++; rq.failed=(rq.failed||0)+1; } await new Promise(r=>setTimeout(r,1500)); } }
+    const msg=`${rq.label} · ${fmtNum(rq.n)} candidate record${rq.n===1?'':'s'} credited`+(rq.failed?` (${rq.failed} month${rq.failed===1?'':'s'} couldn’t be updated — save the mapping again to retry)`:'');
+    rq.running=false; rq.done=rq.total=rq.n=0; rq.failed=0; recreditBar(); showToast(msg);
+    try{ await data(true); if(document.getElementById('idBody')&&!document.querySelector('#idSheet.on')&&!document.querySelector('#empPop.on')) render(); RealNames.refresh(); }catch(e){}
+  }
+  function recreditBar(){
+    let el=document.getElementById('idRecredit');
+    if(!rq.running){ if(el) el.remove(); return; }
+    if(!el){ el=document.createElement('div'); el.id='idRecredit'; el.setAttribute('role','status'); document.body.appendChild(el); }
+    el.innerHTML=`<b>Crediting candidates…</b> ${fmtNum(rq.done)} of ${fmtNum(rq.total)} months<div class="id-sync-bar"><i style="width:${rq.total?Math.round(rq.done/rq.total*100):0}%"></i></div>`;
+  }
+  window.addEventListener('beforeunload',e=>{ if(rq.running){ e.preventDefault(); e.returnValue=''; } });
   async function data_(){ await data(true); }
   function renderMapping(body){
     const now=etNowIso(), ps=pseudonyms();
@@ -12018,7 +12047,7 @@ async function afterLogin(boot, lightReady){
       const lv=Server.can('onboarding')?((()=>{ try{ return JSON.parse(sessionStorage.getItem(NAV_KEY())||'{}').view; }catch(e){ return null; } })()==='orderentry'&&Server.can('orderentry')?'orderentry':'onboarding'):'orderentry';
       currentView=lv;
       applyPermissions(); currentView=lv;
-      document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 19 Dec 2026 (j)';
+      document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 19 Dec 2026 (k)';
       refreshUI();
     }catch(e){ console.error(e); showToast('Could not load: '+cleanErr(e)); }
     finally{ setLoading(null); }
@@ -12045,7 +12074,7 @@ async function afterLogin(boot, lightReady){
     deleteSourceFilesAfterImport = lsGet('ipd_delete_sources')!=='0';
     if(!(await restoreNav())) applyDefaultView();
     applyPermissions(); renderDefaultViewPref();
-    document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 19 Dec 2026 (j)';
+    document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 19 Dec 2026 (k)';
     refreshUI();
     setLoading(null);
     if(boot) Server.startPollingFrom(Server.since); else await Server.startPolling();
