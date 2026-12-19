@@ -3843,6 +3843,11 @@ html body .mp-quick select,html body .mp-quick input{height:36px;border:0;border
 #idSheet .mp-fix{margin-top:12px;border-top:1px solid #e5e5ea;padding-top:10px}
 #idSheet .mp-fix summary{cursor:pointer;color:#007aff;font-weight:600;font-size:13px;margin-bottom:10px}
 @media (max-width:760px){ #idSheet .mp-choices{grid-template-columns:1fr} #idSheet .mp-fields{grid-template-columns:1fr 1fr} html body .mp-row{flex-wrap:wrap;gap:8px} html body .mp-name{min-width:0} html body .mp-since{margin-left:0} }
+
+#idSheet textarea#bkText{width:100%;box-sizing:border-box;border:0;border-radius:12px;background:rgba(118,118,128,.12);padding:10px 12px;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;resize:vertical;min-height:140px}
+#idSheet .bk-prev{margin-top:10px;max-height:320px;overflow:auto}
+#idSheet .bk-tag{font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.bk-new{background:#e3f6e8;color:#1f8a3b}.bk-upd{background:#e8f2ff;color:#0a60d0}.bk-same{background:#f2f2f7;color:#8e8e93}.bk-bad{background:#ffe5e5;color:#c4161c}.bk-skip{background:#fff1dc;color:#a35a00}
 </style>
 
 </head>
@@ -6812,7 +6817,7 @@ const Identity=(()=>{
     const now=etNowIso();
     const working=id=>asg().filter(a=>a.emp_id===id&&!a.voided&&a.start_at<=now&&(!a.end_at||a.end_at>=now)).map(a=>`${a.pseudonym} (${ID_KIND[a.kind]})`).join(', ');
     body.innerHTML=`<section class="panel id-panel">
-      ${manage()?`<div class="id-add"><h3>Add an employee</h3><div class="id-bar"><input id="idNewId" placeholder="Employee ID, e.g. EMP001" maxlength="40"><input id="idNewName" placeholder="Real name" maxlength="120"><label class="ios-pick"><span>Status</span><select id="idNewSt"><option value="active">Active</option><option value="inactive">Inactive</option></select></label><button type="button" class="btn btn-primary" id="idNewGo">Add employee</button></div><p class="hint">The Employee ID is permanent — it stays even after the person leaves (set them to Inactive).</p></div>`:''}
+      ${manage()?`<div class="id-add"><h3>Add an employee</h3><div class="id-bar"><input id="idNewId" placeholder="Employee ID, e.g. EMP001" maxlength="40"><input id="idNewName" placeholder="Real name" maxlength="120"><label class="ios-pick"><span>Status</span><select id="idNewSt"><option value="active">Active</option><option value="inactive">Inactive</option></select></label><button type="button" class="btn btn-primary" id="idNewGo">Add employee</button><button type="button" class="btn btn-secondary" id="idBulk">Paste a list</button></div><p class="hint">Many people at once? Use <b>Paste a list</b> and copy the rows from Excel or Google Sheets. The Employee ID is permanent — it stays even after the person leaves (set them to Inactive).</p></div>`:''}
       <div class="id-tw"><table class="id-t"><thead><tr><th>Employee ID</th><th>Real name</th><th>Status</th><th>Working as now</th><th class="num">Assignments</th></tr></thead><tbody>
       ${emps().map(e=>`<tr class="id-click" data-id-emp="${E(e.emp_id)}"><td><b>${E(e.emp_id)}</b></td><td>${E(e.real_name)}</td><td>${e.status==='active'?'<span class="id-ok">Active</span>':'<span class="id-off">Inactive</span>'}</td><td>${E(working(e.emp_id)||'–')}</td><td class="num">${asg().filter(a=>a.emp_id===e.emp_id&&!a.voided).length}</td></tr>`).join('')||'<tr><td colspan="5" class="hint">No employees yet.</td></tr>'}
       </tbody></table></div><p class="hint" style="margin:10px 0 0">Click an employee to see their assignment history${manage()?' or change their name or status':''}.</p></section>`;
@@ -6822,6 +6827,61 @@ const Identity=(()=>{
       if(emp(id.toUpperCase())) return showToast('That Employee ID already exists — click it in the list to edit');
       go.disabled=true; try{ await Server.rpc('dash_emp_save',{p_emp:{emp_id:id, real_name:nm, status:s}, p_reason:''}); showToast('Employee added'); await data(true); render(); }catch(e){ showToast(e.message||'Couldn’t save'); go.disabled=false; } };
     body.querySelectorAll('[data-id-emp]').forEach(tr=>tr.onclick=()=>empSheet(tr.dataset.idEmp));
+    const bk=body.querySelector('#idBulk'); if(bk) bk.onclick=bulkSheet;
+  }
+  // ---- paste many employees from a spreadsheet ----
+  function parsePaste(text){
+    const lines=String(text||'').replace(/\r/g,'').split('\n').map(l=>l.trim()?l:'').filter(Boolean);
+    if(!lines.length) return {rows:[], header:false};
+    const sep=lines.some(l=>l.includes('\t'))?'\t':(lines[0].split(';').length>lines[0].split(',').length?';':',');
+    const cells=l=>{ if(sep==='\t') return l.split('\t').map(x=>x.trim());
+      const out=[]; let cur='', q=false; for(const ch of l){ if(ch==='"'){ q=!q; continue; } if(ch===sep&&!q){ out.push(cur.trim()); cur=''; } else cur+=ch; } out.push(cur.trim()); return out; };
+    let grid=lines.map(cells), col={id:0,name:1,status:2}, header=false;
+    const h=grid[0].map(x=>x.toLowerCase());
+    if(h.some(x=>/name|employee|emp|status|^id$/.test(x)) && !h.some(x=>/^[a-z]*\d{2,}/i.test(x)&&!/name/.test(x))){
+      header=true; const find=re=>h.findIndex(x=>re.test(x));
+      const iId=find(/(emp(loyee)?[\s_-]*(id|no|number|#|code))|^id$|^emp$/), iName=find(/real|full|name/), iSt=find(/status|active/);
+      col={id:iId>=0?iId:0, name:iName>=0?iName:(iId===1?0:1), status:iSt}; grid=grid.slice(1);
+    }
+    const stOf=v=>{ v=String(v||'').toLowerCase().trim(); return !v?'active':/^(inactive|left|leaver|terminated|resigned|no|n|0|false|exited|former)$/.test(v)?'inactive':'active'; };
+    const seen={};
+    const rows=grid.map((c,i)=>{ const r={line:i+1+(header?1:0), emp_id:String(c[col.id]||'').trim().toUpperCase(), real_name:String(c[col.name]||'').trim().replace(/\s+/g,' '), status:stOf(col.status>=0?c[col.status]:'')};
+      r.problem=!r.emp_id?'No Employee ID':!r.real_name?'No real name':r.emp_id.length>40?'Employee ID too long':r.real_name.length>120?'Name too long':'';
+      if(!r.problem){ if(seen[r.emp_id]) seen[r.emp_id].problem='Listed again further down — the later row is used'; seen[r.emp_id]=r; }
+      return r; });
+    return {rows, header};
+  }
+  function bulkSheet(){
+    sheet('Paste a list of employees', `<p class="mp-sub" style="margin:0 0 8px">Copy the rows from Excel or Google Sheets and paste them below. Columns: <b>Employee ID</b>, <b>Real name</b>, and optionally <b>Status</b> (Active / Inactive). A header row is fine.</p>
+      <textarea id="bkText" rows="8" placeholder="EMP001&#9;Rahul Sharma&#9;Active&#10;EMP002&#9;Priya Patel&#9;Active&#10;EMP003&#9;Amit Singh&#9;Inactive"></textarea>
+      <div id="bkPrev" class="bk-prev"></div>
+      <div class="mp-go"><button type="button" class="btn btn-primary" id="bkGo" disabled>Save</button><span class="mp-sub" id="bkNote">Paste rows to see a preview.</span></div>`, b=>{
+      const ta=b.querySelector('#bkText'), prev=b.querySelector('#bkPrev'), go=b.querySelector('#bkGo'), note=b.querySelector('#bkNote');
+      let parsed={rows:[]};
+      const draw=()=>{
+        parsed=parsePaste(ta.value);
+        const ok=parsed.rows.filter(r=>!r.problem||/Listed again/.test(r.problem));
+        const last={}; ok.forEach(r=>last[r.emp_id]=r);
+        const tagOf=r=>{ if(r.problem&&!/Listed again/.test(r.problem)) return ['Problem','bk-bad']; if(last[r.emp_id]!==r) return ['Skipped','bk-skip'];
+          const e=emp(r.emp_id); return !e?['New','bk-new']:(e.real_name!==r.real_name||e.status!==r.status)?['Update','bk-upd']:['No change','bk-same']; };
+        const tagged=parsed.rows.map(r=>({r, t:tagOf(r)}));
+        const cnt=k=>tagged.filter(x=>x.t[0]===k).length;
+        const saveN=cnt('New')+cnt('Update');
+        go.disabled=!saveN; go.textContent=saveN?`Save ${saveN} employee${saveN===1?'':'s'}`:'Save';
+        note.textContent=!parsed.rows.length?'Paste rows to see a preview.':`${cnt('New')} new · ${cnt('Update')} updated · ${cnt('No change')} no change${cnt('Problem')?` · ${cnt('Problem')} with a problem (left out)`:''}${parsed.header?' · header row recognised':''}`;
+        prev.innerHTML=parsed.rows.length?`<div class="id-tw"><table class="id-t"><thead><tr><th>Row</th><th>Employee ID</th><th>Real name</th><th>Status</th><th></th></tr></thead><tbody>${tagged.slice(0,300).map(({r,t})=>{ const e=emp(r.emp_id);
+          return `<tr><td>${r.line}</td><td><b>${E(r.emp_id||'–')}</b></td><td>${E(r.real_name||'–')}${t[0]==='Update'&&e&&e.real_name!==r.real_name?`<small>was ${E(e.real_name)}</small>`:''}</td><td>${r.status==='active'?'Active':'Inactive'}${t[0]==='Update'&&e&&e.status!==r.status?`<small>was ${e.status==='active'?'Active':'Inactive'}</small>`:''}</td><td><span class="bk-tag ${t[1]}" title="${E(r.problem||'')}">${t[0]}</span>${r.problem?`<small>${E(r.problem)}</small>`:''}</td></tr>`; }).join('')}</tbody></table></div>${tagged.length>300?`<p class="mp-sub">Showing the first 300 of ${tagged.length} rows.</p>`:''}`:'';
+      };
+      let t; ta.addEventListener('input',()=>{ clearTimeout(t); t=setTimeout(draw,150); }); ta.addEventListener('paste',()=>setTimeout(draw,0)); setTimeout(()=>ta.focus(),50);
+      go.onclick=async()=>{
+        const last={}; parsed.rows.filter(r=>!r.problem||/Listed again/.test(r.problem)).forEach(r=>last[r.emp_id]=r);
+        const rows=Object.values(last).filter(r=>{ const e=emp(r.emp_id); return !e||e.real_name!==r.real_name||e.status!==r.status; }).map(r=>({emp_id:r.emp_id, real_name:r.real_name, status:r.status}));
+        if(!rows.length) return;
+        go.disabled=true; go.textContent='Saving…';
+        try{ const r=await Server.rpc('dash_emp_bulk',{p_rows:rows, p_reason:'Pasted list'}); showToast(`${r.added} added · ${r.updated} updated`); closeSheet(); await data(true); render(); }
+        catch(e){ showToast(e.message||'Couldn’t save'); go.disabled=false; draw(); }
+      };
+    });
   }
   function empSheet(id){
     const e=emp(id); if(!e) return;
@@ -11697,7 +11757,7 @@ async function afterLogin(boot, lightReady){
       const lv=Server.can('onboarding')?((()=>{ try{ return JSON.parse(sessionStorage.getItem(NAV_KEY())||'{}').view; }catch(e){ return null; } })()==='orderentry'&&Server.can('orderentry')?'orderentry':'onboarding'):'orderentry';
       currentView=lv;
       applyPermissions(); currentView=lv;
-      document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 19 Dec 2026 (b)';
+      document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 19 Dec 2026 (c)';
       refreshUI();
     }catch(e){ console.error(e); showToast('Could not load: '+cleanErr(e)); }
     finally{ setLoading(null); }
@@ -11724,7 +11784,7 @@ async function afterLogin(boot, lightReady){
     deleteSourceFilesAfterImport = lsGet('ipd_delete_sources')!=='0';
     if(!(await restoreNav())) applyDefaultView();
     applyPermissions(); renderDefaultViewPref();
-    document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 19 Dec 2026 (b)';
+    document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 19 Dec 2026 (c)';
     refreshUI();
     setLoading(null);
     if(boot) Server.startPollingFrom(Server.since); else await Server.startPolling();
