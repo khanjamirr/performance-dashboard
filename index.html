@@ -3908,6 +3908,10 @@ html body .id-del{display:flex;align-items:center;justify-content:space-between;
 html body .id-del-btns{display:flex;gap:8px;flex:none}
 html body .btn-danger{background:#ff3b30!important;color:#fff!important;border:0!important;font-weight:600}
 html body .id-del .btn[disabled]{opacity:.45;cursor:not-allowed}
+
+html body .id-del.id-del-confirm{align-items:flex-start;background:#fff5f4;border:0;border-radius:12px;padding:12px 14px;color:#1c1c1e}
+html body .id-del ul{margin:6px 0 4px 18px;padding:0}html body .id-del li{margin:2px 0}
+html body .id-del small{display:block;color:#636366;font-size:12px;line-height:1.4}
 </style>
 
 </head>
@@ -6973,15 +6977,14 @@ const Identity=(()=>{
       <div class="id-err" id="sfErr" role="alert" hidden></div>
       <button type="button" class="btn btn-primary" id="sfSave">Save</button>`:''}
       <h4>Assignment history</h4>${histTable(list,true)}
-      ${manage()?`<div class="id-del" id="sfDelBox">${(()=>{ const live=list.filter(a=>!a.voided).length;
-        return live?`<span>To delete ${E(e.real_name)}, first remove their ${live} seat entr${live===1?'y':'ies'} on Mapping (End or fix an entry → Remove entry). Or deactivate them instead.</span><button type="button" class="btn btn-danger-soft btn-sm" disabled>Delete employee</button>`
-          :`<span>Added by mistake? Delete removes ${E(e.real_name)} completely. It’s kept in the audit trail.</span><button type="button" class="btn btn-danger-soft btn-sm" id="sfDel">Delete employee</button>`; })()}</div>`:''}`, b=>{
+      ${manage()?`<div class="id-del" id="sfDelBox"><span>${list.some(a=>!a.voided)?`Delete removes ${E(e.real_name)} and their seat entries. If they’ve only left, deactivate them instead — that keeps their history.`:`Added by mistake? Delete removes ${E(e.real_name)} completely.`} Kept in the audit trail.</span><button type="button" class="btn btn-danger-soft btn-sm" id="sfDel">Delete employee</button></div>`:''}`, b=>{
       const err=b.querySelector('#sfErr');
-      const del=b.querySelector('#sfDel'); if(del) del.onclick=()=>{ const box=b.querySelector('#sfDelBox');
-        box.innerHTML=`<span><b>Delete ${E(e.real_name)} (${E(e.emp_id)})?</b> This can’t be undone.</span><span class="id-del-btns"><button type="button" class="btn btn-secondary btn-sm" id="sfDelNo">Cancel</button><button type="button" class="btn btn-danger btn-sm" id="sfDelYes">Delete</button></span>`;
+      const del=b.querySelector('#sfDel'); if(del) del.onclick=()=>{ const box=b.querySelector('#sfDelBox'); const live=list.filter(a=>!a.voided);
+        box.classList.add('id-del-confirm');
+        box.innerHTML=`<div><b>Delete ${E(e.real_name)} (${E(e.emp_id)})?</b> This can’t be undone.${live.length?`<ul>${live.map(a=>`<li>Removes <b>${E(a.pseudonym)}</b> · ${E(ID_KIND[a.kind]||a.kind)} · ${E(dt(a.start_at))} – ${a.end_at?E(dt(a.end_at)):'ongoing'}</li>`).join('')}</ul><small>Candidates on those seats in those dates go to whoever else held the seat then; otherwise they show as Unverified.${live.some(a=>!a.end_at)?' A seat they hold now will have nobody on it — assign someone on Mapping.':''}</small>`:''}</div><span class="id-del-btns"><button type="button" class="btn btn-secondary btn-sm" id="sfDelNo">Cancel</button><button type="button" class="btn btn-danger btn-sm" id="sfDelYes">Delete${live.length?' employee and '+live.length+' entr'+(live.length===1?'y':'ies'):''}</button></span>`;
         box.querySelector('#sfDelNo').onclick=()=>empSheet(id);
         box.querySelector('#sfDelYes').onclick=async ev=>{ const btn=ev.currentTarget; btn.disabled=true; btn.textContent='Deleting…';
-          try{ await Server.rpc('dash_emp_delete',{p_emp_id:id, p_reason:(b.querySelector('#sfWhy')?.value||'').trim()}); showToast(`${e.real_name} deleted`); closeSheet(); await data(true); render(); try{ RealNames.refresh(); }catch(x){} }
+          try{ await Server.rpc('dash_emp_delete',{p_emp_id:id, p_reason:(b.querySelector('#sfWhy')?.value||'').trim(), p_force:live.length>0}); showToast(`${e.real_name} deleted`); closeSheet(); await data(true); render(); try{ RealNames.refresh(); }catch(x){} }
           catch(x){ const m=x&&x.message||String(x); const missing=/Could not find|schema cache/i.test(m);
             box.innerHTML=`<span class="id-err" style="margin:0">${missing?'Run the latest supabase_setup.sql in Supabase to turn on deleting employees.':'Couldn’t delete: '+E(m.replace(/^[A-Z_]+:\s*/,''))}</span><button type="button" class="btn btn-secondary btn-sm" id="sfDelNo">OK</button>`;
             box.querySelector('#sfDelNo').onclick=()=>empSheet(id); } };
@@ -12015,7 +12018,7 @@ async function afterLogin(boot, lightReady){
       const lv=Server.can('onboarding')?((()=>{ try{ return JSON.parse(sessionStorage.getItem(NAV_KEY())||'{}').view; }catch(e){ return null; } })()==='orderentry'&&Server.can('orderentry')?'orderentry':'onboarding'):'orderentry';
       currentView=lv;
       applyPermissions(); currentView=lv;
-      document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 19 Dec 2026 (i)';
+      document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 19 Dec 2026 (j)';
       refreshUI();
     }catch(e){ console.error(e); showToast('Could not load: '+cleanErr(e)); }
     finally{ setLoading(null); }
@@ -12042,7 +12045,7 @@ async function afterLogin(boot, lightReady){
     deleteSourceFilesAfterImport = lsGet('ipd_delete_sources')!=='0';
     if(!(await restoreNav())) applyDefaultView();
     applyPermissions(); renderDefaultViewPref();
-    document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 19 Dec 2026 (i)';
+    document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 19 Dec 2026 (j)';
     refreshUI();
     setLoading(null);
     if(boot) Server.startPollingFrom(Server.since); else await Server.startPolling();
