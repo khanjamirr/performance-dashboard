@@ -3894,6 +3894,20 @@ html body .rn.rn-unv small{color:#b25000}
 
 html body .rn-switch.rn-inpage{margin:10px 0 4px;display:flex;width:max-content}
 html body .rn.rn-unv small{color:#b25000}
+
+html body #toast{z-index:10050!important}
+html body .id-status{display:flex;align-items:center;justify-content:space-between;gap:12px;border-radius:12px;padding:12px 14px;margin-bottom:12px;background:#eef8f0}
+html body .id-status.is-off{background:#f2f2f7}
+html body .id-status b{display:block;font-size:14px}html body .id-status span{font-size:12.5px;color:#636366}
+html body .btn-danger-soft{background:#fff0ef!important;color:#d70015!important;border:0!important;font-weight:600}
+html body .btn-danger-soft:hover{background:#ffe1df!important}
+html body .id-warn{background:#fff8e6;border-radius:10px;padding:8px 12px;margin:0 0 12px;color:#8a5a00;font-size:13px!important;line-height:1.4}
+html body .id-err{background:#fff0ef;color:#a1220e;border-radius:10px;padding:9px 12px;margin:4px 0 10px;font-size:13px}
+
+html body .id-del{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid #e5e5ea;font-size:13px;color:#636366}
+html body .id-del-btns{display:flex;gap:8px;flex:none}
+html body .btn-danger{background:#ff3b30!important;color:#fff!important;border:0!important;font-weight:600}
+html body .id-del .btn[disabled]{opacity:.45;cursor:not-allowed}
 </style>
 
 </head>
@@ -6949,9 +6963,35 @@ const Identity=(()=>{
   function empSheet(id){
     const e=emp(id); if(!e) return;
     const list=asg().filter(a=>a.emp_id===id).sort((a,b)=>String(b.start_at).localeCompare(String(a.start_at)));
-    sheet(`${e.real_name} · ${e.emp_id}`, `${manage()?`<div class="id-form"><label>Real name<input id="sfName" value="${E(e.real_name)}" maxlength="120"></label><label>Status<select id="sfSt"><option value="active" ${e.status==='active'?'selected':''}>Active</option><option value="inactive" ${e.status==='inactive'?'selected':''}>Inactive</option></select></label><label class="id-wide">Reason<input id="sfWhy" placeholder="Why the change (kept in the audit trail)"></label><button type="button" class="btn btn-primary" id="sfSave">Save</button></div>`:''}
-      <h4>Assignment history</h4>${histTable(list,true)}`, b=>{
-      const s=b.querySelector('#sfSave'); if(s) s.onclick=async()=>{ s.disabled=true; try{ await Server.rpc('dash_emp_save',{p_emp:{emp_id:id, real_name:b.querySelector('#sfName').value.trim(), status:b.querySelector('#sfSt').value}, p_reason:b.querySelector('#sfWhy').value.trim()}); showToast('Saved'); closeSheet(); await data(true); render(); }catch(err){ showToast(err.message||'Couldn’t save'); s.disabled=false; } };
+    const open=list.filter(a=>!a.voided&&!a.end_at&&a.kind!=='unassigned');
+    const act=e.status==='active';
+    sheet(`${e.real_name} · ${e.emp_id}`, `${manage()?`
+      <div class="id-status ${act?'is-act':'is-off'}"><div><b>${act?'Active':'Inactive'}</b><span>${act?'Can be assigned to seats.':'Hidden from the employee picker. Past credit stays with them.'}</span></div>
+        <button type="button" class="btn ${act?'btn-danger-soft':'btn-primary'} btn-sm" id="sfToggle">${act?'Deactivate':'Make active again'}</button></div>
+      ${act&&open.length?`<p class="hint id-warn">Still on ${open.map(a=>E(a.pseudonym)).join(', ')} — deactivating doesn’t end that. Hand the seat to someone else on Mapping if they’ve left.</p>`:''}
+      <div class="id-form"><label>Real name<input id="sfName" value="${E(e.real_name)}" maxlength="120"></label><label>Status<select id="sfSt"><option value="active" ${act?'selected':''}>Active</option><option value="inactive" ${!act?'selected':''}>Inactive</option></select></label><label class="id-wide">Reason<input id="sfWhy" placeholder="Why the change (kept in the audit trail)" maxlength="300"></label></div>
+      <div class="id-err" id="sfErr" role="alert" hidden></div>
+      <button type="button" class="btn btn-primary" id="sfSave">Save</button>`:''}
+      <h4>Assignment history</h4>${histTable(list,true)}
+      ${manage()?`<div class="id-del" id="sfDelBox">${(()=>{ const live=list.filter(a=>!a.voided).length;
+        return live?`<span>To delete ${E(e.real_name)}, first remove their ${live} seat entr${live===1?'y':'ies'} on Mapping (End or fix an entry → Remove entry). Or deactivate them instead.</span><button type="button" class="btn btn-danger-soft btn-sm" disabled>Delete employee</button>`
+          :`<span>Added by mistake? Delete removes ${E(e.real_name)} completely. It’s kept in the audit trail.</span><button type="button" class="btn btn-danger-soft btn-sm" id="sfDel">Delete employee</button>`; })()}</div>`:''}`, b=>{
+      const err=b.querySelector('#sfErr');
+      const del=b.querySelector('#sfDel'); if(del) del.onclick=()=>{ const box=b.querySelector('#sfDelBox');
+        box.innerHTML=`<span><b>Delete ${E(e.real_name)} (${E(e.emp_id)})?</b> This can’t be undone.</span><span class="id-del-btns"><button type="button" class="btn btn-secondary btn-sm" id="sfDelNo">Cancel</button><button type="button" class="btn btn-danger btn-sm" id="sfDelYes">Delete</button></span>`;
+        box.querySelector('#sfDelNo').onclick=()=>empSheet(id);
+        box.querySelector('#sfDelYes').onclick=async ev=>{ const btn=ev.currentTarget; btn.disabled=true; btn.textContent='Deleting…';
+          try{ await Server.rpc('dash_emp_delete',{p_emp_id:id, p_reason:(b.querySelector('#sfWhy')?.value||'').trim()}); showToast(`${e.real_name} deleted`); closeSheet(); await data(true); render(); try{ RealNames.refresh(); }catch(x){} }
+          catch(x){ const m=x&&x.message||String(x); const missing=/Could not find|schema cache/i.test(m);
+            box.innerHTML=`<span class="id-err" style="margin:0">${missing?'Run the latest supabase_setup.sql in Supabase to turn on deleting employees.':'Couldn’t delete: '+E(m.replace(/^[A-Z_]+:\s*/,''))}</span><button type="button" class="btn btn-secondary btn-sm" id="sfDelNo">OK</button>`;
+            box.querySelector('#sfDelNo').onclick=()=>empSheet(id); } };
+      };
+      const save=async(status, btn)=>{ if(err){ err.hidden=true; err.textContent=''; } btn.disabled=true; const was=btn.textContent; btn.textContent='Saving…';
+        try{ await Server.rpc('dash_emp_save',{p_emp:{emp_id:id, real_name:(b.querySelector('#sfName').value.trim()||e.real_name), status}, p_reason:b.querySelector('#sfWhy').value.trim()});
+          showToast(status!==e.status?(status==='inactive'?`${e.real_name} deactivated`:`${e.real_name} is active again`):'Saved'); closeSheet(); await data(true); render(); }
+        catch(x){ const m=x&&x.message||String(x); if(err){ err.textContent='Couldn’t save: '+m.replace(/^[A-Z_]+:\s*/,''); err.hidden=false; } showToast('Couldn’t save'); btn.disabled=false; btn.textContent=was; } };
+      const s=b.querySelector('#sfSave'); if(s) s.onclick=()=>save(b.querySelector('#sfSt').value, s);
+      const t=b.querySelector('#sfToggle'); if(t) t.onclick=()=>save(act?'inactive':'active', t);
     });
   }
   function histTable(list, showPs){
@@ -11975,7 +12015,7 @@ async function afterLogin(boot, lightReady){
       const lv=Server.can('onboarding')?((()=>{ try{ return JSON.parse(sessionStorage.getItem(NAV_KEY())||'{}').view; }catch(e){ return null; } })()==='orderentry'&&Server.can('orderentry')?'orderentry':'onboarding'):'orderentry';
       currentView=lv;
       applyPermissions(); currentView=lv;
-      document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 19 Dec 2026 (g)';
+      document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 19 Dec 2026 (i)';
       refreshUI();
     }catch(e){ console.error(e); showToast('Could not load: '+cleanErr(e)); }
     finally{ setLoading(null); }
@@ -12002,7 +12042,7 @@ async function afterLogin(boot, lightReady){
     deleteSourceFilesAfterImport = lsGet('ipd_delete_sources')!=='0';
     if(!(await restoreNav())) applyDefaultView();
     applyPermissions(); renderDefaultViewPref();
-    document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 19 Dec 2026 (g)';
+    document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 19 Dec 2026 (i)';
     refreshUI();
     setLoading(null);
     if(boot) Server.startPollingFrom(Server.since); else await Server.startPolling();
