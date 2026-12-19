@@ -3764,7 +3764,7 @@ html body #ltLeadsTable thead th{font-weight:800!important;color:#1c1c1e!importa
 html body #ltLeadsTable thead th small{font-weight:600!important;color:#6e6e73!important}
 
 /* Recruiter Identity */
-html body #view-identity :has(> [data-id-page]){display:none!important}
+html body #view-identity :has(> [data-id-page]),html body #settingsPane-identity :has(> [data-id-page]){display:none!important}
 html body .id-panel{margin-bottom:16px}
 html body .id-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:12px}
 html body .id-bar input:not([type=checkbox]){height:38px;border:0;border-radius:10px;background:rgba(118,118,128,.12);padding:0 12px;font-size:14px;min-width:220px}
@@ -3878,6 +3878,22 @@ html body .id-sync{margin-top:12px;background:#f2f7ff;border-radius:12px;padding
 html body .id-sync small{color:#8e8e93;flex-basis:100%}
 html body .id-sync-bar{flex-basis:100%;height:6px;border-radius:3px;background:#dbe7fb;overflow:hidden}html body .id-sync-bar i{display:block;height:100%;background:#007aff;transition:width .3s}
 html body .id-sync-err{background:#fff4f2;color:#a1220e}
+
+html body .rn-switch{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#1c1c1e;white-space:nowrap;cursor:pointer;margin:0 10px 0 auto;user-select:none}
+html body .rn-switch.hidden{display:none!important}
+html body .rn-switch input{position:absolute;opacity:0;width:1px;height:1px}
+html body .rn-switch i{width:44px;height:26px;border-radius:13px;background:#e5e5ea;position:relative;transition:background .2s;flex:none}
+html body .rn-switch i::after{content:'';position:absolute;left:2px;top:2px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}
+html body .rn-switch.is-on i{background:#34c759}html body .rn-switch.is-on i::after{transform:translateX(18px)}
+html body .rn-switch .rn-off{color:#1c1c1e}html body .rn-switch.is-on .rn-off,html body .rn-switch:not(.is-on) .rn-on{color:#8e8e93;font-weight:500}
+html body .rn-switch input:focus-visible+i{outline:2px solid #007aff;outline-offset:2px}
+html body .rn.rn-2{display:inline-flex;flex-direction:column;line-height:1.25;vertical-align:middle}
+html body .rn.rn-2 small{font-size:11.5px;color:#8e8e93;font-weight:500;white-space:normal}
+html body .rn.rn-unv small{color:#b25000}
+@media (max-width:700px){html body .rn-switch{margin:6px 0 0;order:3}}
+
+html body .rn-switch.rn-inpage{margin:10px 0 4px;display:flex;width:max-content}
+html body .rn.rn-unv small{color:#b25000}
 </style>
 
 </head>
@@ -3958,7 +3974,7 @@ html body .id-sync-err{background:#fff4f2;color:#a1220e}
 
     <div class="content">
       <div id="view-settings" class="hidden settings-page">
-      <nav class="settings-tabs" id="settingsTabs" aria-label="Settings sections"><div class="settings-group">Data</div><button class="settings-tab active" data-tab="sync"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><span>Data</span></button><button class="settings-tab" data-tab="fetched"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Saved weeks</span></button><button class="settings-tab" data-tab="candidates"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="11" r="2.5"/><path d="M5.5 17c.6-1.9 1.9-3 3.5-3s2.9 1.1 3.5 3"/><path d="M15 9h3M15 13h3"/></svg><span>Candidates</span></button><div class="settings-group">Team</div><button class="settings-tab" data-tab="goals"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg><span>Goals</span></button><button class="settings-tab" data-tab="recruiters"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M17 11l2 2 4-4"/></svg><span>Recruiters & branches</span></button><button class="settings-tab" data-tab="divisions"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Divisions</span></button><button class="settings-tab" data-tab="branches"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V9l9-5 9 5v12"/><path d="M9 21v-6h6v6"/></svg><span>Branches</span></button><div class="settings-group">Access</div><button class="settings-tab" data-tab="users"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16.8 14.6c2.4.3 4 2 4.7 4.9"/></svg><span>Users & roles</span></button><button class="settings-tab" data-tab="activity"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span>Activity</span></button><button class="settings-tab" data-tab="account"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.2-6 8-6s6.8 2 8 6"/></svg><span>My account</span></button></nav>
+      <nav class="settings-tabs" id="settingsTabs" aria-label="Settings sections"><div class="settings-group">Data</div><button class="settings-tab active" data-tab="sync"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><span>Data</span></button><button class="settings-tab" data-tab="fetched"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Saved weeks</span></button><button class="settings-tab" data-tab="candidates"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="11" r="2.5"/><path d="M5.5 17c.6-1.9 1.9-3 3.5-3s2.9 1.1 3.5 3"/><path d="M15 9h3M15 13h3"/></svg><span>Candidates</span></button><div class="settings-group">Team</div><button class="settings-tab" data-tab="goals"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg><span>Goals</span></button><button class="settings-tab" data-tab="recruiters"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M17 11l2 2 4-4"/></svg><span>Recruiters & branches</span></button><button class="settings-tab hidden" data-tab="identity"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 8h5M16 12h5"/></svg><span>Recruiter identity</span></button><button class="settings-tab" data-tab="divisions"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Divisions</span></button><button class="settings-tab" data-tab="branches"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V9l9-5 9 5v12"/><path d="M9 21v-6h6v6"/></svg><span>Branches</span></button><div class="settings-group">Access</div><button class="settings-tab" data-tab="users"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16.8 14.6c2.4.3 4 2 4.7 4.9"/></svg><span>Users & roles</span></button><button class="settings-tab" data-tab="activity"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span>Activity</span></button><button class="settings-tab" data-tab="account"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.2-6 8-6s6.8 2 8 6"/></svg><span>My account</span></button></nav>
       <div class="settings-tab-content">
         <div id="settingsPane-sync">
           <section class="panel upload-times hidden" id="uploadTimesPanel"><h3>Last uploads</h3><div class="upload-times-grid" id="uploadTimes"></div></section>
@@ -3970,7 +3986,7 @@ html body .id-sync-err{background:#fff4f2;color:#a1220e}
         <div id="settingsPane-branches" class="hidden"><div id="view-branchDivisions"></div></div>
         <div id="settingsPane-goals" class="hidden"><div id="goalsEditor"></div></div>
         <div id="settingsPane-users" class="hidden"><div id="usersAdmin"></div><div id="teamAssignmentsAdmin"></div></div>
-        <div id="settingsPane-activity" class="hidden"><div id="activityLog"></div></div>
+        <div id="settingsPane-identity" class="hidden"></div><div id="settingsPane-activity" class="hidden"><div id="activityLog"></div></div>
         <div id="settingsPane-account" class="hidden"><section class="panel"><h3>Display preferences</h3><div class="set-row"><div><strong>Default page</strong><span>The page that opens when you sign in (this browser)</span></div><select id="defaultViewSelect" aria-label="Default page"></select></div></section><div id="myAccount"></div></div>
         </div>
       </div>
@@ -6368,7 +6384,7 @@ function renderRefreshStamp(){
  if(box&&!box.hidden) requestAnimationFrame(()=>{ let fs=10.5; box.style.fontSize=''; const over=()=>[...box.querySelectorAll('span')].some(x=>x.scrollWidth>x.clientWidth+1);
    while(over()&&fs>7.6){ fs-=.3; box.style.fontSize=fs+'px'; } });
 }
-async function refreshUI(){
+async function refreshUI(){ try{ queueMicrotask(()=>{ try{ RealNames.sync(); }catch(e){} }); }catch(e){}
  saveNavSoon();
  renderRefreshStamp();
  document.body.classList.toggle('team-workspace',currentView==='teams'||currentView==='leads');
@@ -6427,7 +6443,7 @@ async function refreshUI(){
   document.getElementById('periodPicker')?.classList.toggle('hidden', (()=>{ try{ return currentView==='performance'&&OverviewX.active(); }catch(e){ return false; } })() || currentView==='teams' || currentView==='leads' || currentView==='candidates' || currentView==='candtable' || currentView==='identity' || currentView==='alerts' || currentView==='highlights' || currentView==='pivot' || currentView==='history' || currentView==='divreport' || currentView==='onboarding' || currentView==='orderentry');
   ['weeklyDivisionSelect','weeklyDivisionSelectLbl'].forEach(id=>document.getElementById(id).classList.toggle('hidden',currentView!=='performance'));
   if(currentView==='candtable'){ CandTable.show(); return; }
-  if(currentView==='identity'){ Identity.show(); return; }
+  if(currentView==='identity'){ currentView='settings'; setTimeout(()=>{ try{ openSettingsModal('identity'); }catch(e){} },0); return; }
   if(currentView==='teams'){ renderTeamGroups(); return; }
   if(currentView==='leads'){ renderLeadsView(); return; }
   if(currentView==='divreport'){ currentView='performance'; }
@@ -6630,8 +6646,8 @@ function renderGoalsEditor(){
 }
 // Settings is grouped into five sections: Data (uploads + saved weeks) · Goals · Recruiters & branches
 // (recruiters / divisions / branches, one at a time) · Users & activity · My account.
-const SET_GROUP={sync:'sync',fetched:'sync',recruiters:'recruiters',divisions:'recruiters',branches:'recruiters',users:'users',activity:'activity',goals:'goals',account:'account',candidates:'candidates'};
-const SET_PANES={sync:['sync','fetched'],recruiters:['recruiters','divisions','branches'],users:['users'],activity:['activity'],goals:['goals'],account:['account'],candidates:['candidates']};
+const SET_GROUP={sync:'sync',fetched:'sync',recruiters:'recruiters',divisions:'recruiters',branches:'recruiters',users:'users',activity:'activity',goals:'goals',account:'account',candidates:'candidates',identity:'identity'};
+const SET_PANES={sync:['sync','fetched'],recruiters:['recruiters','divisions','branches'],users:['users'],activity:['activity'],goals:['goals'],account:['account'],candidates:['candidates'],identity:['identity']};
 let setTeamSub='recruiters';
 function switchSettingsTab(tabName){
   if(tabName==='account'){ openAccountSheet(); return; }
@@ -6652,7 +6668,8 @@ function switchSettingsTab(tabName){
   if(group==='account') renderMyAccount();
   if(group==='goals') renderGoalsEditor();
   if(group==='candidates') renderSettingsCandidates();
-  ['sync','fetched','candidates','branches','recruiters','divisions','goals','users','activity','account'].forEach(t=>{
+  if(group==='identity') try{ Identity.show(); }catch(e){}
+  ['sync','fetched','candidates','branches','recruiters','divisions','goals','users','activity','account','identity'].forEach(t=>{
     const pn=document.getElementById('settingsPane-'+t); if(t==='account'&&pn.closest('#acctSheet')) return; pn.classList.toggle('hidden', !show.includes(t));
   });
   // the Recruiters / Divisions / Branches switch
@@ -6718,9 +6735,9 @@ async function syncIdentityAttr(){
   finally{ identSyncBusy=false; identSync.running=false; if(typeof Identity!=='undefined'){ Identity.progress(); Identity.dirty(); } }
 }
 const Identity=(()=>{
-  const PAGES=[['productivity','Productivity'],['employees','Employees'],['mapping','Recruiter mapping'],['history','Assignment history']];
-  const st={page:'productivity', from:null, to:null, by:'employee', q:'', pseudo:'', kind:'', div:'', team:'', status:'', data:null, rows:null, rowsKey:'', audit:null, open:null, sel:new Set(), histEmp:'', err:'', teams:null};
-  const host=()=>document.getElementById('view-identity');
+  const PAGES=[['employees','Employees'],['mapping','Mapping'],['history','Mapping history']];
+  const st={page:'mapping', from:null, to:null, by:'employee', q:'', pseudo:'', kind:'', div:'', team:'', status:'', data:null, rows:null, rowsKey:'', audit:null, open:null, sel:new Set(), histEmp:'', err:'', teams:null};
+  const host=()=>document.getElementById('settingsPane-identity');
   const E=escapeHtml, n=x=>fmtNum(x||0);
   const dShort=d=>d?new Date(String(d).slice(0,10)+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'}):'';
   const dt=v=>{ if(!v) return ''; const s=String(v); const d=dShort(s), t=s.slice(11,16); return t&&t!=='00:00'&&t!=='23:59'?d+' '+fmtTime(t):d; };
@@ -7104,7 +7121,118 @@ const Identity=(()=>{
   function closeSheet(){ document.getElementById('idSheet')?.classList.remove('on'); }
   // leaving the page lets the next visit draw it fresh
   document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('#navList button[data-view],#iosNav [data-ios-view],#iosNav [data-ios-group]'); if(b&&!(b.dataset.view==='identity'||b.dataset.iosView==='identity')) st.drawn=false; },true);
-  return {show, progress, dirty(){ st.rowsKey=''; if(currentView==='identity'&&st.page==='productivity'&&!st.open&&!document.querySelector('#empPop.on')) render(); }, state:st};
+  document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('#iosNav [data-ios-set]'); if(b&&b.dataset.iosSet!=='identity') st.drawn=false; },true);
+  return {show, progress, dirty(){ st.rowsKey=''; try{ RealNames.refresh(); }catch(e){} }, state:st};
+})();
+
+// ── Real names switch (Recruiting pages): shows the employee behind each pseudonym for the dates on screen.
+// Numbers never change — only the name label. Admins / Recruiter Identity rights see everyone; team leads see their own team.
+const RealNames=(()=>{
+  const VIEWS=['teams','leads','recruiters','branches','history'];
+  let on=false; try{ on=localStorage.getItem('bb.realNames')==='1'; }catch(e){}
+  let data=null, loadedAt=0, loading=null, failed=false;
+  const E=escapeHtml;
+  const fmtD=x=>new Date(String(x).slice(0,10)+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'});
+  const today=()=>etNowIso().slice(0,10);
+  function shown(){ return VIEWS.includes(currentView); }
+  function range(){
+    try{
+      if(currentView==='teams'||currentView==='leads'){ const t=today(); return {from:weekOfDate(t).weekStart, to:t}; }
+      const r=activeRange(); if(r) return {from:r.from, to:r.to};
+      const sel=(selectedWeekEndDates||[]).filter(Boolean).sort();
+      if(sel.length) return {from:weekOfDate(sel[0]).weekStart, to:sel[sel.length-1]};
+      if(currentWeekEndDate&&/^\d{4}-\d{2}-\d{2}$/.test(currentWeekEndDate)) return {from:weekOfDate(currentWeekEndDate).weekStart, to:currentWeekEndDate};
+      const all=(weeksData||[]).map(w=>w.weekEndDate).sort(); if(all.length) return {from:weekOfDate(all[0]).weekStart, to:all[all.length-1]};
+    }catch(e){}
+    const t=today(); return {from:t, to:t};
+  }
+  async function load(force){
+    if(!Server.user) return null;
+    if(data&&!force&&Date.now()-loadedAt<5*60*1000) return data;
+    if(loading) return loading;
+    const t=today(); let from=t; try{ const all=(weeksData||[]).map(w=>w.weekEndDate).sort(); if(all.length) from=weekOfDate(all[0]).weekStart; }catch(e){}
+    if((Date.parse(t)-Date.parse(from))/864e5>790) from=tgShift(t,-790);
+    loading=Server.rpc('dash_real_names',{p_from:from, p_to:t}).then(r=>{ data=r||{scope:'none',segs:[]}; loadedAt=Date.now(); failed=false; return data; })
+      .catch(e=>{ failed=true; if(!data) data={scope:'none',segs:[]}; return data; }).finally(()=>{ loading=null; sync(); });
+    return loading;
+  }
+  function pseudoList(){
+    if(!data) return [];
+    if(data.scope==='team') return (data.team||[]);
+    const s=new Set(); (weeksData||[]).forEach(w=>Object.keys(w.byRecruiter||{}).forEach(k=>s.add(k))); (data.segs||[]).forEach(x=>s.add(x.p)); s.delete('Unassigned'); return [...s];
+  }
+  const counts=new Map(); let cntLoading='';
+  function needCounts(R){ const k=R.from+'|'+R.to; if(counts.has(k)||cntLoading===k) return; cntLoading=k;
+    Server.rpc('dash_seat_counts',{p_from:R.from, p_to:R.to}).then(r=>{ const m=new Map(); (r||[]).forEach(([p,e,c])=>{ if(!m.has(p)) m.set(p,new Map()); m.get(p).set(e||'',c); }); counts.set(k,m); })
+      .catch(()=>counts.set(k,new Map())).finally(()=>{ cntLoading=''; if(on&&shown()){ views().forEach(restore); views().forEach(apply); } }); }
+  function label(ps, R){
+    const f=R.from+'T00:00', t=R.to+'T23:59';
+    const segs=(data.segs||[]).filter(x=>x.p===ps&&x.s<=t&&(!x.t||x.t>=f));
+    const base=segs.filter(x=>x.k!=='backup').sort((a,b)=>a.s.localeCompare(b.s));
+    const main=base[base.length-1];
+    const C=counts.get(R.from+'|'+R.to)?.get(ps); const cnt=e=>C&&C.has(e)?C.get(e):null; needCounts(R);
+    const people=[], seen=new Set();
+    const add=(e,n,note)=>{ if(!e||!n) return; if(seen.has(e)){ return; } seen.add(e); const c=cnt(e); people.push(n+(c!=null?' '+fmtNum(c):'')+(note?' ('+note+')':'')); };
+    const unv=!main||!main.e||main.k==='unassigned';
+    if(!unv) add(main.e, main.n, '');
+    base.slice(0,-1).reverse().forEach(x=>add(x.e, x.n, 'until '+fmtD(x.t||R.to)));
+    segs.filter(x=>x.k==='backup').forEach(x=>{ const a=fmtD(x.s<f?R.from:x.s), b=fmtD(x.t?(x.t>t?R.to:x.t):R.to); add(x.e, x.n, 'covered '+(a===b?a:a+'–'+b)); });
+    if(C) C.forEach((c,e)=>{ if(e&&!seen.has(e)){ seen.add(e); people.push((window.__empName&&window.__empName(e)||e)+' '+fmtNum(c)); } });
+    const u=cnt(''); 
+    const sub=(unv&&!people.length?'No one assigned':people.join(' · '))+(u?` · ${fmtNum(u)} unverified`:'');
+    return {ps, unv:unv&&!people.length, sub};
+  }
+  function map(){ const R=range(), m=new Map(); pseudoList().forEach(ps=>m.set(ps,label(ps,R))); return m; }
+  const SKIP='script,style,select,option,textarea,input,.rn,[data-no-rn],svg,canvas,.period-picker,#rnSwitch';
+  function apply(root){
+    if(!on||!data||data.scope==='none'||!root) return;
+    const m=map(); if(!m.size) return;
+    const w=document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {acceptNode:n=>{ const v=n.nodeValue; if(!v||v.length>80) return NodeFilter.FILTER_REJECT; const k=v.trim(); if(!k||!m.has(k)) return NodeFilter.FILTER_REJECT; return n.parentElement&&!n.parentElement.closest(SKIP)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT; }});
+    const hits=[]; while(w.nextNode()) hits.push(w.currentNode);
+    hits.forEach(n=>{ const L=m.get(n.nodeValue.trim()); const cell=n.parentElement.closest('td,th'); const wide=!!(cell&&cell.parentElement&&cell===cell.parentElement.cells[0])||!!n.parentElement.closest('.tm-who');
+      if(!wide){ const el=n.parentElement; if(!el.dataset.rnTip){ el.dataset.rnTip='1'; el.title=L.ps+': '+L.sub; } return; }
+      const sp=document.createElement('span'); sp.className='rn rn-2'+(L.unv?' rn-unv':''); sp.dataset.ps=n.nodeValue; sp.title='Who worked this seat: '+L.sub;
+      sp.innerHTML=`<b>${E(L.ps)}</b><small>${E(L.sub)}</small>`;
+      n.replaceWith(sp); });
+  }
+  function restore(root){ (root||document).querySelectorAll('.rn').forEach(sp=>sp.replaceWith(document.createTextNode(sp.dataset.ps))); (root||document).querySelectorAll('[data-rn-tip]').forEach(el=>{ el.removeAttribute('title'); delete el.dataset.rnTip; }); }
+  function views(){ return VIEWS.map(v=>document.getElementById('view-'+v)).filter(Boolean); }
+  let mo=null, pend=false;
+  function watch(){
+    if(mo) return; mo=new MutationObserver(()=>{ if(pend) return; pend=true; requestAnimationFrame(()=>{ pend=false; if(!shown()) return; place(); if(on) views().forEach(apply); }); });
+    views().forEach(v=>mo.observe(v,{childList:true,subtree:true}));
+  }
+  function place(sw){
+    sw=sw||document.getElementById('rnSwitch'); if(!sw) return;
+    const tb=document.querySelector('.topbar'), c=document.getElementById('topbarCenter');
+    let host=null, before=null;
+    if((currentView==='teams'||currentView==='leads')){ const v=document.getElementById('view-'+currentView), h=v&&v.querySelector('h2'); if(h){ host=h.parentElement; } }
+    if(!host&&tb&&c){ host=tb; before=c; }
+    if(!host) return;
+    sw.classList.toggle('rn-inpage', host!==tb);
+    if(sw.parentElement!==host||(before&&sw.nextSibling!==before)) host.insertBefore(sw, before);
+  }
+  function chartName(x){ if(!on||!data||data.scope==='none'||!shown()||typeof x!=='string') return x; const R=range(); if(!pseudoList().includes(x)) return x; const L=label(x,R); return L.unv?x:L.name; }
+  function sync(){
+    let sw=document.getElementById('rnSwitch');
+    const ok=shown()&&Server.user&&data&&data.scope!=='none';
+    if(shown()&&Server.user&&!data&&!loading&&!failed) load();
+    if(!sw){ sw=document.createElement('label'); sw.id='rnSwitch'; sw.className='rn-switch hidden';
+      sw.innerHTML='<span class="rn-off">Seats</span><input type="checkbox" role="switch" aria-label="Show who works each seat"><i></i><span class="rn-on">Real names</span>';
+      sw.querySelector('input').addEventListener('change',e=>set(e.target.checked)); }
+    place(sw);
+    sw.classList.toggle('hidden',!ok); sw.querySelector('input').checked=on; sw.classList.toggle('is-on',on);
+    sw.title=data&&data.scope==='team'?'Numbers stay with your seats — this shows who worked each of your seats and how many schedules each made':'Numbers stay with each seat — this shows who worked it and how many schedules each made';
+    if(ok){ watch(); if(on) views().forEach(apply); }
+  }
+  async function set(v){
+    on=!!v; try{ localStorage.setItem('bb.realNames',on?'1':'0'); }catch(e){}
+    if(on){ await load(); watch(); }
+    else views().forEach(restore);
+    sync();
+    try{ window.__quietRedraw=true; await refreshUI(); }catch(e){} finally{ setTimeout(()=>{ window.__quietRedraw=false; },300); }
+  }
+  return {sync, load, chartName, refresh(){ loadedAt=0; if(on) load(true); }, get on(){ return on; }};
 })();
 
 // My account is a small sheet (opened from your name at the bottom of the menu), not a Settings page
@@ -11692,8 +11820,8 @@ function applyPermissions(){
   document.body.classList.toggle('no-upload', !Server.can('upload'));
   document.body.classList.toggle('no-settings', !Server.can('settings'));
   document.body.classList.toggle('no-views', !allowedViews.length);
-  const tabs = {candidates: Server.can('candidates')||Server.can('master'), sync: Server.can('upload')||Server.can('settings'), fetched: Server.can('settings'), divisions: Server.can('settings'), branches: Server.can('settings'), recruiters: Server.can('settings'), goals: Server.can('settings')||Server.can('upload'), users: Server.isAdmin(), activity: Server.isAdmin(), account: true};
-  document.querySelectorAll('#settingsTabs .settings-tab').forEach(t=>t.classList.toggle('hidden', tabs[t.dataset.tab]===false || (!['account','users','activity'].includes(t.dataset.tab) && !canSeeSection('set.'+t.dataset.tab))));
+  const tabs = {candidates: Server.can('candidates')||Server.can('master'), sync: Server.can('upload')||Server.can('settings'), fetched: Server.can('settings'), divisions: Server.can('settings'), branches: Server.can('settings'), recruiters: Server.can('settings'), goals: Server.can('settings')||Server.can('upload'), users: Server.isAdmin(), activity: Server.isAdmin(), account: true, identity: identityAllowed()};
+  document.querySelectorAll('#settingsTabs .settings-tab').forEach(t=>t.classList.toggle('hidden', tabs[t.dataset.tab]===false || (!['account','users','activity','identity'].includes(t.dataset.tab) && !canSeeSection('set.'+t.dataset.tab))));
   document.querySelectorAll('#settingsTabs .settings-group').forEach(g=>{ let n=g.nextElementSibling, any=false; while(n && !n.classList.contains('settings-group')){ if(!n.classList.contains('hidden')) any=true; n=n.nextElementSibling; } g.classList.toggle('hidden', !any); });
   const chip = document.getElementById('userChip');
   if(chip) chip.innerHTML = `<span class="user-dot" aria-hidden="true">${escapeHtml((u.name||'?').trim().charAt(0).toUpperCase())}</span><span class="user-name"><b>${escapeHtml(u.name)}</b><small>${u.role==='super_admin'?'Super admin':u.role==='admin'?'Admin':'Member'}</small></span><svg class="user-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>`;
@@ -11847,7 +11975,7 @@ async function afterLogin(boot, lightReady){
       const lv=Server.can('onboarding')?((()=>{ try{ return JSON.parse(sessionStorage.getItem(NAV_KEY())||'{}').view; }catch(e){ return null; } })()==='orderentry'&&Server.can('orderentry')?'orderentry':'onboarding'):'orderentry';
       currentView=lv;
       applyPermissions(); currentView=lv;
-      document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 19 Dec 2026 (f)';
+      document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 19 Dec 2026 (g)';
       refreshUI();
     }catch(e){ console.error(e); showToast('Could not load: '+cleanErr(e)); }
     finally{ setLoading(null); }
@@ -11874,7 +12002,7 @@ async function afterLogin(boot, lightReady){
     deleteSourceFilesAfterImport = lsGet('ipd_delete_sources')!=='0';
     if(!(await restoreNav())) applyDefaultView();
     applyPermissions(); renderDefaultViewPref();
-    document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 19 Dec 2026 (f)';
+    document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 19 Dec 2026 (g)';
     refreshUI();
     setLoading(null);
     if(boot) Server.startPollingFrom(Server.since); else await Server.startPolling();
@@ -14177,7 +14305,7 @@ const ROLE_ROWS=[
  {k:'onboarding', sec:'onboarding', label:'Onboarding', desc:'The Onboarding page — call log', req:true, v:{m:['onboarding']}, d:{g:['grant.onb_all','grant.onb_lists']}, hv:'Open the page — log and edit their own calls', hd:'Edit / delete anyone’s calls, manage dropdowns'},
  {k:'onbteam', label:'Onboarding — team report', desc:'Everyone’s onboarding numbers and daily assignments', v:{g:['grant.onb_report']}, e:{g:['grant.onb_assign']}, hv:'See everyone’s numbers', he:'Fill in daily assignments'},
  {k:'orderentry', sec:'orderentry', label:'Order Entry', desc:'The Order Entry page — daily Recruitment Cloud and CRM counts', req:true, v:{m:['orderentry']}, d:{g:['grant.oe_bulk','grant.oe_agents']}, hv:'Open the page — enter the daily counts', hd:'Bulk upload past days, manage agent names'},
- {k:'identity', label:'Recruiter Identity', desc:'Real employees behind each pseudonym — productivity, employees, mapping and history', v:{g:['grant.identity_view']}, e:{g:['grant.identity']}, hv:'See real-employee productivity and candidate details', he:'Manage recruiter mapping — add employees, assign, back up, replace, end, reconcile'},
+ {k:'identity', label:'Recruiter Identity', desc:'Settings → Recruiter identity (employees, mapping, history) and the Real names switch on Recruiting pages. Team leads always see real names for their own team.', v:{g:['grant.identity_view']}, e:{g:['grant.identity']}, hv:'See real-employee productivity and candidate details', he:'Manage recruiter mapping — add employees, assign, back up, replace, end, reconcile'},
  {k:'pivot', sec:'pivot', label:'Custom Reports', desc:'Their own tables and charts', v:{m:['pivot']}, hv:'Build reports'},
  {k:'candidates', sec:'candidates', label:'Candidates', desc:'Candidate names and Employee Numbers everywhere', req:true, v:{m:['candidates','master']}, e:{m:['master_edit']}, hv:'See names and browse all records', he:'Exclude or include candidates'},
  {k:'export', label:'Download & share', desc:'Excel, PDF, Word, snapshots', v:{m:['export']}, hv:'Download and share'},
@@ -18740,7 +18868,7 @@ document.addEventListener('click',e=>{
     recruiters:'#rtlToggle [data-rtlv]',
     onboarding:'#view-onboarding [data-onb-page]',
     orderentry:'#view-orderentry [data-oe-page]',
-    identity:'#view-identity [data-id-page]',
+    'settings:identity':'#settingsPane-identity [data-id-page]',
     'settings:users':'#settingsPane-users [data-ua-tab]',
     'settings:recruiters':'#setTeamSeg [data-set-sub]',
     'settings:sync':'#dataSeg [data-dsub]',
@@ -18750,7 +18878,6 @@ document.addEventListener('click',e=>{
     {key:'performance', label:'Overview', icon:'home', view:'performance'},
     {key:'rec', label:'Recruiting', icon:'people', subs:[{view:'teams',label:'My Team'},{view:'leads',label:'Team Leads'},{view:'recruiters',label:'Recruiters'},{view:'branches',label:'Branches'}]},
     {key:'candtable', label:'Candidates', icon:'cand', view:'candtable'},
-    {key:'identity', label:'Recruiter Identity', icon:'people', view:'identity'},
     {key:'onboarding', label:'Onboarding', icon:'phone', view:'onboarding'},
     {key:'orderentry', label:'Order Entry', icon:'doc', view:'orderentry'},
     {key:'rep', label:'Custom Reports', icon:'chart', subs:[{view:'pivot',label:'Custom Reports'}]},
