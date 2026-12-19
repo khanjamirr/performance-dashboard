@@ -3873,6 +3873,11 @@ html body .mp-stat{font-size:12px;color:#636366;background:#f2f2f7;border-radius
 #idSheet .mp-cred{font-size:12px;color:#636366;margin-left:auto}#idSheet .mp-cred b{color:#1c1c1e}
 #idSheet .mp-h-sum{font-weight:500;color:#8e8e93;font-size:12.5px;margin-left:8px}
 @media (max-width:760px){ html body .mp-tiles{grid-template-columns:1fr 1fr} }
+
+html body .id-sync{margin-top:12px;background:#f2f7ff;border-radius:12px;padding:12px 14px;font-size:13px;color:#1c1c1e;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+html body .id-sync small{color:#8e8e93;flex-basis:100%}
+html body .id-sync-bar{flex-basis:100%;height:6px;border-radius:3px;background:#dbe7fb;overflow:hidden}html body .id-sync-bar i{display:block;height:100%;background:#007aff;transition:width .3s}
+html body .id-sync-err{background:#fff4f2;color:#a1220e}
 </style>
 
 </head>
@@ -6685,27 +6690,32 @@ const ID_KIND={primary:'Primary', backup:'Temporary backup', replacement:'Perman
 function etNowIso(){ try{ const o={}; new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).forEach(x=>o[x.type]=x.value); return `${o.year}-${o.month}-${o.day}T${String(+o.hour%24).padStart(2,'0')}:${o.minute}:00`; }catch(e){ return new Date().toISOString().slice(0,19); } }
 // background: store each week's schedules with their credit (uploaders only; weeks already stored keep their credit)
 let identSyncBusy=false, identSyncMissing=false;
+const identSync={done:0, total:0, running:false, error:'', finished:false};
 async function syncIdentityAttr(){
   if(identSyncBusy||identSyncMissing||!Server.user) return;
   if(!(Server.isAdmin()||Server.can('upload'))) return;
-  identSyncBusy=true;
+  identSyncBusy=true; identSync.running=true; identSync.error='';
   try{
-    let have; try{ have=await Server.rpc('dash_attr_weeks')||{}; }catch(e){ if(/Could not find|does not exist|schema cache/i.test(e.message||'')) identSyncMissing=true; return; }
-    const weeks=weeksData.map(w=>w.weekEndDate).sort().reverse();
-    for(const week of weeks){
-      const v=KV.get('weekly:'+week); if(!v) continue;
+    let have; try{ have=await Server.rpc('dash_attr_weeks')||{}; }catch(e){ if(/Could not find|does not exist|schema cache/i.test(e.message||'')) identSyncMissing=true; identSync.error=e.message||''; return; }
+    const todo=weeksData.map(w=>w.weekEndDate).sort().reverse().filter(week=>{ const v=KV.get('weekly:'+week); return v && have[week]!==String(v.savedAt||'')+'|'+(dedupeByEmployeeNumber?'d':'r')+'|a1'; });
+    identSync.total=todo.length; identSync.done=0; if(typeof Identity!=='undefined') Identity.progress();
+    for(const week of todo){
+      const v=KV.get('weekly:'+week); if(!v){ identSync.done++; continue; }
       const sig=String(v.savedAt||'')+'|'+(dedupeByEmployeeNumber?'d':'r')+'|a1';
-      if(have[week]===sig) continue;
-      const got=await candFromWeekLists(week).catch(()=>null); if(!got) continue;
+      const got=await candFromWeekLists(week).catch(()=>null); if(!got){ identSync.done++; continue; }
       await NamePolicy.getKey().catch(()=>null);
       const rows=await Promise.all((got.lists.schedules||[]).filter(c=>c.date&&c.recruiter).map(async c=>{ let n=(c._n!==undefined?c._n:c.name)||'';
         if(NamePolicy.isTok(n)){ const x=NamePolicy.cache.get(n)||await NamePolicy.dec(n).catch(()=>null); if(x&&x!=='(can’t unlock)') n=x; }
         return {d:c.date, t:c.t||'', p:c.recruiter, b:c.branch||'', e:c.eid&&c.eid!=='\u2013'?String(c.eid):'', n}; }));
-      await Server.rpc('dash_attr_put',{p_week:week, p_saved_at:sig, p_rows:rows});
-      if(typeof Identity!=='undefined') Identity.dirty();
+      // one request per day of the week (short requests; empty days clear anything removed from the file)
+      const ws=weekOfDate(week).weekStart; const days=[]; for(let i=0;i<7;i++) days.push(tgShift(ws,i));
+      for(let i=0;i<days.length;i++){ const d=days[i];
+        await Server.rpc('dash_attr_put',{p_week:week, p_saved_at:sig, p_rows:rows.filter(r=>r.d===d).map(({d,...x})=>x), p_day:d, p_final:i===days.length-1}); }
+      identSync.done++; if(typeof Identity!=='undefined') Identity.progress();
     }
-  }catch(e){ console.warn('identity sync', e); }
-  finally{ identSyncBusy=false; }
+    identSync.finished=true;
+  }catch(e){ console.warn('identity sync', e); identSync.error=e.message||String(e); }
+  finally{ identSyncBusy=false; identSync.running=false; if(typeof Identity!=='undefined'){ Identity.progress(); Identity.dirty(); } }
 }
 const Identity=(()=>{
   const PAGES=[['productivity','Productivity'],['employees','Employees'],['mapping','Recruiter mapping'],['history','Assignment history']];
@@ -6756,6 +6766,15 @@ const Identity=(()=>{
     st.rows=raw.map(r=>({id:r[0], day:String(r[1]).slice(0,10), t:r[2]||'', ps:r[3], eid:r[4]||'', cand:r[5]||'', branch:r[6]||'', emp:r[7]||'', kind:r[8]||(r[7]?'manual':''), status:r[9], note:r[10]||'', by:r[11]||''}));
     st.rowsKey=key; return st.rows;
   }
+  function syncBoxHtml(empty){
+    const canRun=Server.isAdmin()||Server.can('upload');
+    if(identSync.running) return `<div class="id-sync"><b>Bringing in candidate records…</b> week ${fmtNum(identSync.done)} of ${fmtNum(identSync.total)}<div class="id-sync-bar"><i style="width:${identSync.total?Math.round(identSync.done/identSync.total*100):0}%"></i></div><small>You can keep using Bay Board; numbers here fill in as weeks are done.</small></div>`;
+    if(identSync.error) return `<div class="id-sync id-sync-err"><b>Couldn’t bring in candidate records.</b> ${E(identSync.error)} ${canRun?'<button type="button" class="btn btn-secondary btn-sm" id="idSyncGo">Try again</button>':''}</div>`;
+    if(!empty) return '';
+    return canRun?`<div class="id-sync"><b>No candidate records stored for these dates yet.</b> They’re stored from each uploaded week. <button type="button" class="btn btn-primary btn-sm" id="idSyncGo">Bring in candidate records now</button></div>`
+      :`<div class="id-sync"><b>No candidate records stored for these dates yet.</b> They’re brought in when an admin or uploader opens Bay Board.</div>`;
+  }
+  function progress(){ const box=document.getElementById('idSyncBox'); if(!box) return; box.innerHTML=syncBoxHtml(!(st.rows&&st.rows.length)); const go=box.querySelector('#idSyncGo'); if(go) go.onclick=()=>{ identSyncMissing=false; identSync.error=''; syncIdentityAttr(); progress(); }; }
   async function renderProd(body){
     const today=ltToday(); if(!st.from){ const w=weekOfDate(today); st.from=w.weekStart; st.to=w.weekEnd>today?today:w.weekEnd; }
     body.innerHTML='<div class="panel"><p class="hint" style="margin:0">Loading candidate records…</p></div>';
@@ -6804,7 +6823,7 @@ const Identity=(()=>{
         <div class="id-tile ${T.unv?'id-tile-warn':''}"><span>Unverified</span><b>${n(T.unv)}</b><small>${T.unv?'actual employee not identified':'every record has an employee'}</small></div>
       </div>
       <div class="id-tw">${table}</div>
-      ${!rows.length?`<p class="hint" style="margin:10px 0 0">No candidate credit is stored for these dates yet. It’s saved when a week is uploaded; past weeks are brought in automatically the next time an admin or uploader opens Bay Board.</p>`:''}
+      <div id="idSyncBox">${syncBoxHtml(!rows.length)}</div>
       <p class="hint" style="margin:10px 0 0">Credit is stored when each week is uploaded, using the mapping in force at the time in “Created On” — changing a mapping later never changes it. Click a count to see the candidates.</p>
     </section><section class="panel id-panel" id="idDetail" ${st.open?'':'hidden'}></section>`;
     const go=(a,b)=>{ st.from=a; st.to=b; st.open=null; render(); };
@@ -6816,6 +6835,7 @@ const Identity=(()=>{
     let qt; body.querySelector('#idQ').oninput=e=>{ clearTimeout(qt); qt=setTimeout(()=>{ st.q=e.target.value; st.open=null; render().then(()=>{ const i=document.getElementById('idQ'); if(i){ i.focus(); i.setSelectionRange(i.value.length,i.value.length); } }); },300); };
     body.querySelectorAll('[data-id-open]').forEach(a=>a.onclick=ev=>{ ev.preventDefault(); st.open=a.dataset.idOpen; st.sel.clear(); drawDetail(F); document.getElementById('idDetail')?.scrollIntoView({behavior:'smooth',block:'start'}); });
     if(st.open) drawDetail(F);
+    progress();
   }
   function drawDetail(F){
     const box=document.getElementById('idDetail'); if(!box) return; box.hidden=false;
@@ -7084,7 +7104,7 @@ const Identity=(()=>{
   function closeSheet(){ document.getElementById('idSheet')?.classList.remove('on'); }
   // leaving the page lets the next visit draw it fresh
   document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('#navList button[data-view],#iosNav [data-ios-view],#iosNav [data-ios-group]'); if(b&&!(b.dataset.view==='identity'||b.dataset.iosView==='identity')) st.drawn=false; },true);
-  return {show, dirty(){ st.rowsKey=''; if(currentView==='identity'&&st.page==='productivity'&&!st.open&&!document.querySelector('#empPop.on')) render(); }, state:st};
+  return {show, progress, dirty(){ st.rowsKey=''; if(currentView==='identity'&&st.page==='productivity'&&!st.open&&!document.querySelector('#empPop.on')) render(); }, state:st};
 })();
 
 // My account is a small sheet (opened from your name at the bottom of the menu), not a Settings page
@@ -11407,6 +11427,7 @@ const Server = {
       if(pending.length){ await loadAllWeeks(); LiveReload.schedule([]); }
       setTimeout(()=>backfillBranchDaily().catch(()=>{}),2000);
       setTimeout(()=>syncTeamCandidates().catch(()=>{}),3500);
+      setTimeout(()=>syncIdentityAttr().catch(()=>{}),8000);
       setTimeout(()=>DivReport.publish().catch(()=>{}),6000);
       // one-time conversion of weeks saved in the older all-in-one format
       if(Server.can('upload') || Server.can('master_edit')){
@@ -11826,7 +11847,7 @@ async function afterLogin(boot, lightReady){
       const lv=Server.can('onboarding')?((()=>{ try{ return JSON.parse(sessionStorage.getItem(NAV_KEY())||'{}').view; }catch(e){ return null; } })()==='orderentry'&&Server.can('orderentry')?'orderentry':'onboarding'):'orderentry';
       currentView=lv;
       applyPermissions(); currentView=lv;
-      document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 19 Dec 2026 (e)';
+      document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 19 Dec 2026 (f)';
       refreshUI();
     }catch(e){ console.error(e); showToast('Could not load: '+cleanErr(e)); }
     finally{ setLoading(null); }
@@ -11853,7 +11874,7 @@ async function afterLogin(boot, lightReady){
     deleteSourceFilesAfterImport = lsGet('ipd_delete_sources')!=='0';
     if(!(await restoreNav())) applyDefaultView();
     applyPermissions(); renderDefaultViewPref();
-    document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 19 Dec 2026 (e)';
+    document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 19 Dec 2026 (f)';
     refreshUI();
     setLoading(null);
     if(boot) Server.startPollingFrom(Server.since); else await Server.startPolling();
