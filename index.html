@@ -3863,6 +3863,16 @@ html body .emp-pick-btn.set{color:#1c1c1e;font-weight:600}
 #empPop .ep-list button i{font-style:normal;color:#8e8e93;font-size:12px}
 #empPop .ep-list button:hover,#empPop .ep-list button.hi{background:#eaf2ff}
 #empPop .ep-list p{color:#8e8e93;font-size:13px;margin:8px}
+
+/* mapping: summary and counts */
+html body .mp-tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:14px}
+html body .mp-tile{background:#fff;border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+html body .mp-tile span{font-size:12px;color:#8e8e93;font-weight:600}html body .mp-tile b{font-size:24px}html body .mp-tile small{font-size:11.5px;color:#8e8e93}
+html body .mp-tile.warn b{color:#b25000}
+html body .mp-stat{font-size:12px;color:#636366;background:#f2f2f7;border-radius:999px;padding:3px 9px;white-space:nowrap}
+#idSheet .mp-cred{font-size:12px;color:#636366;margin-left:auto}#idSheet .mp-cred b{color:#1c1c1e}
+#idSheet .mp-h-sum{font-weight:500;color:#8e8e93;font-size:12.5px;margin-left:8px}
+@media (max-width:760px){ html body .mp-tiles{grid-template-columns:1fr 1fr} }
 </style>
 
 </head>
@@ -6914,6 +6924,12 @@ const Identity=(()=>{
   const KIND_TAG={primary:['Primary','t-p'], replacement:['Replacement','t-r'], reassignment:['Reassigned','t-r'], backup:['Covering','t-b'], unassigned:['Nobody','t-n']};
   const tag=k=>{ const t=KIND_TAG[k]||[k,'t-n']; return `<span class="mp-tag ${t[1]}">${t[0]}</span>`; };
   const person=id=>id?`<span class="mp-who"><b>${E(nameOf(id))}</b><i>${E(id)}</i></span>`:'<span class="mp-who mp-none">Nobody</span>';
+  // how many people a pseudonym has had, and how many times it changed hands
+  function psStats(p){ const A=asg().filter(a=>a.pseudonym===p&&!a.voided);
+    const people=new Set(A.filter(a=>a.emp_id).map(a=>a.emp_id)).size, base=A.filter(a=>a.kind!=='backup'&&a.kind!=='unassigned'&&a.emp_id).length;
+    return {people, changes:Math.max(0,base-1), covers:A.filter(a=>a.kind==='backup').length}; }
+  const credited=id=>(st.data&&st.data.credits&&st.data.credits[String(id)])||0;
+  const plural=(n,a,b)=>`${fmtNum(n)} ${n===1?a:(b||a+'s')}`;
   function firstDay(p){ const w=(weeksData||[]).filter(w=>w.byRecruiter&&w.byRecruiter[p]).map(w=>w.weekEndDate).sort()[0]; return w?weekOfDate(w).weekStart:ltToday(); }
   const empOptions=(sel)=>`<option value="">Pick an employee…</option>${emps().filter(e=>e.status==='active').map(e=>`<option value="${E(e.emp_id)}" ${sel===e.emp_id?'selected':''}>${E(e.real_name)} · ${E(e.emp_id)}</option>`).join('')}`;
   // a light picker: a button + hidden value; one shared search box opens on click (a long native list on every row was slow and hard to use)
@@ -6951,14 +6967,24 @@ const Identity=(()=>{
   function renderMapping(body){
     const now=etNowIso(), ps=pseudonyms();
     const open=ps.filter(p=>{ const c=coverAt(p,now); return !c||!c.emp_id; }), done=ps.filter(p=>!open.includes(p));
+    const changed=ps.map(p=>[p,psStats(p).changes]).filter(x=>x[1]>0), nChanges=changed.reduce((a,x)=>a+x[1],0);
+    const covering=done.filter(p=>coverAt(p,now)?.kind==='backup').length;
+    const unv=Object.values(st.data?.unverified||{}).reduce((a,b)=>a+b,0);
     body.innerHTML=`<div class="mp">
+      <div class="mp-tiles">
+        <div class="mp-tile"><span>Pseudonyms</span><b>${fmtNum(ps.length)}</b></div>
+        <div class="mp-tile"><span>Mapped</span><b>${fmtNum(done.length)}</b><small>${ps.length?Math.round(done.length/ps.length*100):0}% of them</small></div>
+        <div class="mp-tile ${open.length?'warn':''}"><span>Need an employee</span><b>${fmtNum(open.length)}</b><small>${plural(unv,'candidate')} unverified</small></div>
+        <div class="mp-tile"><span>People changed</span><b>${fmtNum(nChanges)}</b><small>${nChanges?'on '+plural(changed.length,'pseudonym'):'no one handed over yet'}</small></div>
+        <div class="mp-tile"><span>Covering now</span><b>${fmtNum(covering)}</b><small>temporary backups today</small></div>
+      </div>
       <div class="mp-top"><label class="id-search"><input id="idMapQ" type="search" placeholder="Find a pseudonym or person"></label>${manage()?'<button type="button" class="btn btn-secondary" id="idMapNew">+ New pseudonym</button>':''}</div>
       ${open.length?`<section class="panel mp-card"><h3>Needs an employee <span>${open.length}</span></h3><p class="mp-sub">Nobody is mapped to these pseudonyms, so their candidates show as Unverified.</p>
         <div class="mp-list">${open.map(p=>`<div class="mp-row mp-open" data-q="${E(p.toLowerCase())}"><button type="button" class="mp-name" data-id-ps="${E(p)}">${E(p)}</button>
           ${manage()?`<div class="mp-quick">${empPick(`data-q-emp="${E(p)}"`,'')}<input type="date" data-q-from="${E(p)}" value="${firstDay(p)}" title="Credit from this date"><button type="button" class="btn btn-primary btn-sm" data-q-go="${E(p)}">Assign</button></div>`:'<span class="mp-none">Not mapped yet</span>'}</div>`).join('')}</div></section>`:''}
       <section class="panel mp-card"><h3>Mapped <span>${done.length}</span></h3>
         <div class="mp-list">${done.map(p=>{ const c=coverAt(p,now); return `<button type="button" class="mp-row mp-link" data-id-ps="${E(p)}" data-q="${E((p+' '+nameOf(c.emp_id)+' '+c.emp_id).toLowerCase())}">
-            <span class="mp-name">${E(p)}</span>${person(c.emp_id)}${tag(c.kind)}<span class="mp-since">${c.kind==='backup'?'until '+E(dt(c.end_at)):'since '+E(dShort(c.start_at))}</span><span class="mp-chev">›</span></button>`; }).join('')||'<p class="mp-sub">No pseudonym is mapped yet.</p>'}</div></section>
+            <span class="mp-name">${E(p)}</span>${person(c.emp_id)}${tag(c.kind)}${(x=>x.people>1||x.covers?`<span class="mp-stat">${plural(x.people,'person','people')}${x.changes?' · '+plural(x.changes,'change'):''}${x.covers?' · '+plural(x.covers,'cover'):''}</span>`:'')(psStats(p))}<span class="mp-since">${c.kind==='backup'?'until '+E(dt(c.end_at)):'since '+E(dShort(c.start_at))}</span><span class="mp-chev">›</span></button>`; }).join('')||'<p class="mp-sub">No pseudonym is mapped yet.</p>'}</div></section>
       <p class="mp-sub">Click a pseudonym to hand it over, add someone covering for a while, or see its history. Candidates keep the credit they had — a change only counts from its date.</p></div>`;
     body.querySelector('#idMapQ').oninput=e=>{ const q=e.target.value.trim().toLowerCase(); body.querySelectorAll('.mp-row[data-q]').forEach(r=>r.hidden=!!q&&!r.dataset.q.includes(q)); };
     body.querySelectorAll('[data-id-ps]').forEach(x=>x.onclick=()=>psSheet(x.dataset.idPs));
@@ -6971,7 +6997,7 @@ const Identity=(()=>{
     const now=etNowIso(), today=ltToday(), cur=p?coverAt(p,now):null;
     const list=asg().filter(a=>a.pseudonym===p&&!a.voided).sort((a,b)=>String(b.start_at).localeCompare(String(a.start_at)));
     const timeline=list.length?`<ol class="mp-tl">${list.map(a=>{ const live=a.start_at<=now&&(!a.end_at||a.end_at>=now);
-      return `<li class="${live?'live':''}"><div class="mp-tl-d">${E(dt(a.start_at))} → ${a.end_at?E(dt(a.end_at)):'<b>now</b>'}</div><div class="mp-tl-w">${person(a.emp_id)}${tag(a.kind)}</div>${a.reason?`<div class="mp-tl-r">“${E(a.reason)}” · ${E(a.created_by||'')}</div>`:''}</li>`; }).join('')}</ol>`:'<p class="mp-sub">No history yet.</p>';
+      return `<li class="${live?'live':''}"><div class="mp-tl-d">${E(dt(a.start_at))} → ${a.end_at?E(dt(a.end_at)):'<b>now</b>'}</div><div class="mp-tl-w">${person(a.emp_id)}${tag(a.kind)}${a.emp_id?`<span class="mp-cred"><b>${fmtNum(credited(a.id))}</b> candidate${credited(a.id)===1?'':'s'} credited</span>`:''}</div>${a.reason?`<div class="mp-tl-r">“${E(a.reason)}” · ${E(a.created_by||'')}</div>`:''}</li>`; }).join('')}</ol>`:'<p class="mp-sub">No history yet.</p>';
     const ask=manage()?`<div class="mp-ask"><p class="mp-q">What do you want to do?</p>
       <div class="mp-choices" role="radiogroup">
         <label><input type="radio" name="mpAct" value="hand" checked><span><b>Hand over to someone</b><i>${cur&&cur.emp_id?'They take over '+E(p)+' from a date':'Give '+(p?E(p):'it')+' to an employee from a date'}</i></span></label>
@@ -6989,14 +7015,15 @@ const Identity=(()=>{
       <div class="mp-go"><button type="button" class="btn btn-primary" id="mpGo">Save</button><span class="mp-sub" id="mpNote"></span></div></div>`:'';
     const fix=manage()&&list.length?`<details class="mp-fix"><summary>End or fix an entry</summary><div class="mp-fields">
         <label class="id-wide">Entry<select id="fxPick">${list.map(a=>`<option value="${a.id}">${E(dt(a.start_at))} → ${a.end_at?E(dt(a.end_at)):'now'} · ${E(nameOf(a.emp_id)||'Nobody')} · ${E((KIND_TAG[a.kind]||[a.kind])[0])}</option>`).join('')}</select></label>
-        <label>Do<select id="fxMode"><option value="end">End it on a date</option>${admin()?'<option value="correct">Change the person or dates (admin)</option><option value="void">Delete — it was a mistake (admin)</option>':''}</select></label>
+        <label>Do<select id="fxMode"><option value="end">End it on a date</option>${admin()?'<option value="correct">Change the person, type or dates (admin)</option><option value="void">Delete — it was a mistake (admin)</option>':''}</select></label>
         <label data-fx="end">Last working day<input type="date" id="fxEnd" value="${today}"></label>
         <label data-fx="correct">Employee${empPick('id="fxEmp"','')}</label>
+        <label data-fx="correct">Type<select id="fxKind"><option value="primary">Primary</option><option value="replacement">Replacement</option><option value="reassignment">Reassigned</option><option value="backup">Covering (backup)</option><option value="unassigned">Nobody</option></select></label>
         <label data-fx="correct">From<input type="date" id="fxFrom"></label>
         <label data-fx="correct">To (empty = ongoing)<input type="date" id="fxTo"></label>
         <label class="id-wide"><span>Reason <em>required</em></span><input id="fxWhy" placeholder="Kept in the audit trail"></label>
         <div class="mp-go id-wide"><button type="button" class="btn btn-secondary" id="fxGo">Apply</button><span class="mp-sub" id="fxNote"></span></div></div></details>`:'';
-    sheet(p?p:'New pseudonym', `${p?`<div class="mp-now"><span>Now</span>${cur&&cur.emp_id?person(cur.emp_id)+tag(cur.kind)+`<span class="mp-since">${cur.kind==='backup'?'until '+E(dt(cur.end_at)):'since '+E(dShort(cur.start_at))}</span>`:'<span class="mp-none">Nobody — candidates show as Unverified</span>'}</div>`:''}${ask}${p?`<h4>History</h4>${timeline}`:''}${fix}`, b=>{
+    sheet(p?p:'New pseudonym', `${p?`<div class="mp-now"><span>Now</span>${cur&&cur.emp_id?person(cur.emp_id)+tag(cur.kind)+`<span class="mp-since">${cur.kind==='backup'?'until '+E(dt(cur.end_at)):'since '+E(dShort(cur.start_at))}</span>`:'<span class="mp-none">Nobody — candidates show as Unverified</span>'}</div>`:''}${ask}${p?(()=>{ const x=psStats(p), u=(st.data?.unverified||{})[p]||0; return `<h4>History <small class="mp-h-sum">${plural(x.people,'person','people')} · ${plural(x.changes,'change')}${x.covers?' · '+plural(x.covers,'cover'):''}${u?` · <span class="mp-none">${plural(u,'candidate')} unverified</span>`:''}</small></h4>${timeline}`; })():''}${fix}`, b=>{
       const act=()=>b.querySelector('input[name=mpAct]:checked')?.value||'hand';
       const sync=()=>{ const v=act(); b.querySelectorAll('.mp-fields [data-show]').forEach(x=>x.hidden=!x.dataset.show.split(' ').includes(v));
         const empId=b.querySelector('#mpEmp')?.value, f=b.querySelector('#mpFrom')?.value||today;
@@ -7014,13 +7041,13 @@ const Identity=(()=>{
         if((action==='replace'||action==='unassign')&&!why) return showToast('Give a reason');
         go.disabled=true; try{ await save(action, d); render(); psSheet(pseudo); }catch(e){ showToast(e.message||'Couldn’t save'); go.disabled=false; } };
       const fm=b.querySelector('#fxMode'); if(fm){ const pick=b.querySelector('#fxPick');
-        const fill=()=>{ const a=list.find(x=>String(x.id)===pick.value); if(!a) return; b.querySelector('#fxFrom').value=String(a.start_at).slice(0,10); b.querySelector('#fxTo').value=a.end_at?String(a.end_at).slice(0,10):''; const fe=b.querySelector('#fxEmp'); fe.value=a.emp_id||''; const fb=fe.parentElement.querySelector('.emp-pick-btn'); if(fb) fb.textContent=a.emp_id?nameOf(a.emp_id)+' · '+a.emp_id:'Pick an employee…'; };
+        const fill=()=>{ const a=list.find(x=>String(x.id)===pick.value); if(!a) return; b.querySelector('#fxFrom').value=String(a.start_at).slice(0,10); b.querySelector('#fxTo').value=a.end_at?String(a.end_at).slice(0,10):''; b.querySelector('#fxKind').value=a.kind; const fe=b.querySelector('#fxEmp'); fe.value=a.emp_id||''; const fb=fe.parentElement.querySelector('.emp-pick-btn'); if(fb) fb.textContent=a.emp_id?nameOf(a.emp_id)+' · '+a.emp_id:'Pick an employee…'; };
         const sync2=()=>{ b.querySelectorAll('[data-fx]').forEach(x=>x.hidden=x.dataset.fx!==fm.value); b.querySelector('#fxNote').textContent=fm.value==='end'?'Past credit doesn’t change.':'Every candidate of '+p+' in the old and new dates is credited again.'; };
         pick.onchange=fill; fm.onchange=sync2; fill(); sync2();
         b.querySelector('#fxGo').onclick=async()=>{ const a=list.find(x=>String(x.id)===pick.value), why=b.querySelector('#fxWhy').value.trim(); if(!a) return; if(!why) return showToast('Give a reason');
           const d={id:a.id, reason:why};
           if(fm.value==='end'){ const e=b.querySelector('#fxEnd').value; if(!e) return showToast('Pick the last working day'); d.end_at=e+' 23:59:59'; }
-          if(fm.value==='correct'){ const ce=b.querySelector('#fxEmp').value, cf=b.querySelector('#fxFrom').value, ct=b.querySelector('#fxTo').value; if(ce) d.emp_id=ce;
+          if(fm.value==='correct'){ const ce=b.querySelector('#fxEmp').value, cf=b.querySelector('#fxFrom').value, ct=b.querySelector('#fxTo').value, ck=b.querySelector('#fxKind').value; if(ce) d.emp_id=ce; if(ck&&ck!==a.kind) d.kind=ck;
             if(cf) d.start_at=cf+(a.kind==='backup'?' '+String(a.start_at).slice(11,19):' 00:00:00'); d.end_at=ct?ct+(a.kind==='backup'&&a.end_at?' '+String(a.end_at).slice(11,19):' 23:59:59'):''; }
           if(fm.value!=='end'&&!confirm(fm.value==='void'?'Delete this entry? Every candidate it covered is credited again.':'Change this entry? Every candidate in the old and new dates is credited again.')) return;
           const btn=b.querySelector('#fxGo'); btn.disabled=true; try{ await save(fm.value, d); render(); psSheet(p); }catch(e){ showToast(e.message||'Couldn’t save'); btn.disabled=false; } }; }
@@ -11799,7 +11826,7 @@ async function afterLogin(boot, lightReady){
       const lv=Server.can('onboarding')?((()=>{ try{ return JSON.parse(sessionStorage.getItem(NAV_KEY())||'{}').view; }catch(e){ return null; } })()==='orderentry'&&Server.can('orderentry')?'orderentry':'onboarding'):'orderentry';
       currentView=lv;
       applyPermissions(); currentView=lv;
-      document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 19 Dec 2026 (d)';
+      document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 19 Dec 2026 (e)';
       refreshUI();
     }catch(e){ console.error(e); showToast('Could not load: '+cleanErr(e)); }
     finally{ setLoading(null); }
@@ -11826,7 +11853,7 @@ async function afterLogin(boot, lightReady){
     deleteSourceFilesAfterImport = lsGet('ipd_delete_sources')!=='0';
     if(!(await restoreNav())) applyDefaultView();
     applyPermissions(); renderDefaultViewPref();
-    document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 19 Dec 2026 (d)';
+    document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 19 Dec 2026 (e)';
     refreshUI();
     setLoading(null);
     if(boot) Server.startPollingFrom(Server.since); else await Server.startPolling();
