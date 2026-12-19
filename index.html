@@ -7099,7 +7099,11 @@ const Identity=(()=>{
     body.querySelectorAll('[data-id-ps]').forEach(x=>x.onclick=()=>psSheet(x.dataset.idPs));
     body.querySelectorAll('[data-q-go]').forEach(btn=>btn.onclick=async()=>{ const p=btn.dataset.qGo, empId=body.querySelector(`[data-q-emp="${CSS.escape(p)}"]`).value, f=body.querySelector(`[data-q-from="${CSS.escape(p)}"]`).value;
       if(!empId) return showToast('Pick an employee'); if(!f) return showToast('Pick the date');
-      btn.disabled=true; try{ await save(handoverAction(p,empId,f+'T00:00:00'), {pseudonym:p, emp_id:empId, start_at:f+' 00:00:00', reason:''}, `${p} → ${nameOf(empId)}`); render(); }catch(e){ showToast(e.message||'Couldn’t save'); btn.disabled=false; } });
+      btn.disabled=true; btn.textContent='Saving…';
+      try{ await save(handoverAction(p,empId,f+'T00:00:00'), {pseudonym:p, emp_id:empId, start_at:f+' 00:00:00', reason:''}, `${p} → ${nameOf(empId)}`); render();
+        // a later hand-over on this seat still wins: say so and open its timeline rather than leaving the row looking untouched
+        const c=coverAt(p, etNowIso()); if(!c||c.emp_id!==empId){ psSheet(p); showToast(`Saved from ${dShort(f)} — but a later entry on ${p} (${c&&c.emp_id?nameOf(c.emp_id):'no one'} from ${c?dShort(c.start_at):'?'}) is still in effect. See the timeline.`); } }
+      catch(e){ showToast('Couldn’t assign: '+(e.message||'').replace(/^[A-Z_]+:\s*/,'')); btn.disabled=false; btn.textContent='Assign'; } });
     const nw=body.querySelector('#idMapNew'); if(nw) nw.onclick=()=>psSheet('');
   }
   function psSheet(p){
@@ -12047,7 +12051,7 @@ async function afterLogin(boot, lightReady){
       const lv=Server.can('onboarding')?((()=>{ try{ return JSON.parse(sessionStorage.getItem(NAV_KEY())||'{}').view; }catch(e){ return null; } })()==='orderentry'&&Server.can('orderentry')?'orderentry':'onboarding'):'orderentry';
       currentView=lv;
       applyPermissions(); currentView=lv;
-      document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 19 Dec 2026 (k)';
+      document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 19 Dec 2026 (l)';
       refreshUI();
     }catch(e){ console.error(e); showToast('Could not load: '+cleanErr(e)); }
     finally{ setLoading(null); }
@@ -12074,7 +12078,7 @@ async function afterLogin(boot, lightReady){
     deleteSourceFilesAfterImport = lsGet('ipd_delete_sources')!=='0';
     if(!(await restoreNav())) applyDefaultView();
     applyPermissions(); renderDefaultViewPref();
-    document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 19 Dec 2026 (k)';
+    document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 19 Dec 2026 (l)';
     refreshUI();
     setLoading(null);
     if(boot) Server.startPollingFrom(Server.since); else await Server.startPolling();
