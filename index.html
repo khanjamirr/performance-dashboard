@@ -3848,6 +3848,21 @@ html body .mp-quick select,html body .mp-quick input{height:36px;border:0;border
 #idSheet .bk-prev{margin-top:10px;max-height:320px;overflow:auto}
 #idSheet .bk-tag{font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 8px;white-space:nowrap}
 .bk-new{background:#e3f6e8;color:#1f8a3b}.bk-upd{background:#e8f2ff;color:#0a60d0}.bk-same{background:#f2f2f7;color:#8e8e93}.bk-bad{background:#ffe5e5;color:#c4161c}.bk-skip{background:#fff1dc;color:#a35a00}
+
+/* employee picker */
+html body .emp-pick{display:inline-flex}
+html body .emp-pick-btn{height:36px;min-width:220px;border:0;border-radius:10px;background:#f2f2f7;padding:0 30px 0 12px;font:inherit;font-size:13.5px;color:#8e8e93;text-align:left;cursor:pointer;position:relative;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:320px}
+html body .emp-pick-btn::after{content:'';position:absolute;right:12px;top:50%;width:7px;height:7px;border-right:2px solid #8e8e93;border-bottom:2px solid #8e8e93;transform:translateY(-70%) rotate(45deg)}
+html body .emp-pick-btn.set{color:#1c1c1e;font-weight:600}
+#idSheet .emp-pick,#idSheet .emp-pick-btn{width:100%;max-width:none;height:38px}
+#empPop{position:fixed;z-index:9700;display:none;flex-direction:column;background:#fff;border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.2);padding:8px;max-height:360px}
+#empPop.on{display:flex}
+#empPop input{height:38px;border:0;border-radius:10px;background:rgba(118,118,128,.12);padding:0 12px;font-size:14px;margin-bottom:6px}
+#empPop .ep-list{overflow:auto;display:flex;flex-direction:column}
+#empPop .ep-list button{display:flex;justify-content:space-between;gap:12px;border:0;background:none;padding:8px 10px;border-radius:8px;font:inherit;font-size:13.5px;text-align:left;cursor:pointer}
+#empPop .ep-list button i{font-style:normal;color:#8e8e93;font-size:12px}
+#empPop .ep-list button:hover,#empPop .ep-list button.hi{background:#eaf2ff}
+#empPop .ep-list p{color:#8e8e93;font-size:13px;margin:8px}
 </style>
 
 </head>
@@ -6709,9 +6724,10 @@ const Identity=(()=>{
   async function show(){
     const h=host(); if(!h) return;
     if(!identityAllowed()){ h.innerHTML='<div class="panel"><p class="hint" style="margin:0">Recruiter Identity isn’t part of your access.</p></div>'; return; }
+    if(h.querySelector('.idm') && st.drawn){ return; }   // already on screen: background refreshes leave it (and any open picker) alone
     if(!h.querySelector('.idm')){ h.innerHTML=shell();
       h.addEventListener('click',e=>{ const b=e.target.closest('[data-id-page]'); if(!b) return; st.page=b.dataset.idPage; h.querySelectorAll('[data-id-page]').forEach(x=>x.classList.toggle('on',x===b)); render(); }); }
-    render();
+    st.drawn=true; render();
   }
   async function render(){
     const body=document.getElementById('idBody'); if(!body) return;
@@ -6900,6 +6916,30 @@ const Identity=(()=>{
   const person=id=>id?`<span class="mp-who"><b>${E(nameOf(id))}</b><i>${E(id)}</i></span>`:'<span class="mp-who mp-none">Nobody</span>';
   function firstDay(p){ const w=(weeksData||[]).filter(w=>w.byRecruiter&&w.byRecruiter[p]).map(w=>w.weekEndDate).sort()[0]; return w?weekOfDate(w).weekStart:ltToday(); }
   const empOptions=(sel)=>`<option value="">Pick an employee…</option>${emps().filter(e=>e.status==='active').map(e=>`<option value="${E(e.emp_id)}" ${sel===e.emp_id?'selected':''}>${E(e.real_name)} · ${E(e.emp_id)}</option>`).join('')}`;
+  // a light picker: a button + hidden value; one shared search box opens on click (a long native list on every row was slow and hard to use)
+  const empPick=(attrs, val)=>`<span class="emp-pick"><input type="hidden" ${attrs} value="${E(val||'')}"><button type="button" class="emp-pick-btn">${val?E(nameOf(val))+' · '+E(val):'Pick an employee…'}</button></span>`;
+  function openEmpPop(btn){
+    const hid=btn.parentElement.querySelector('input[type=hidden]');
+    let pop=document.getElementById('empPop');
+    if(!pop){ pop=document.createElement('div'); pop.id='empPop'; pop.innerHTML='<input type="search" placeholder="Type a name or Employee ID" aria-label="Find an employee"><div class="ep-list" role="listbox"></div>'; document.body.appendChild(pop);
+      document.addEventListener('pointerdown',e=>{ if(pop.classList.contains('on')&&!e.target.closest('#empPop,.emp-pick-btn')) pop.classList.remove('on'); },true);
+      document.addEventListener('keydown',e=>{ if(e.key==='Escape') pop.classList.remove('on'); }); }
+    const q=pop.querySelector('input'), list=pop.querySelector('.ep-list');
+    const all=emps().filter(e=>e.status==='active').sort((a,b)=>a.real_name.localeCompare(b.real_name));
+    let hi=0, shown=[];
+    const draw=()=>{ const t=q.value.trim().toLowerCase(); shown=(t?all.filter(e=>e.real_name.toLowerCase().includes(t)||e.emp_id.toLowerCase().includes(t)):all).slice(0,60); hi=Math.min(hi,Math.max(0,shown.length-1));
+      list.innerHTML=shown.map((e,i)=>`<button type="button" role="option" data-ep="${E(e.emp_id)}" class="${i===hi?'hi':''}"><b>${E(e.real_name)}</b><i>${E(e.emp_id)}</i></button>`).join('')||'<p>No one matches. Add them on the Employees page first.</p>'; };
+    const pick=id=>{ hid.value=id; btn.textContent=nameOf(id)+' · '+id; btn.classList.add('set'); pop.classList.remove('on'); hid.dispatchEvent(new Event('change',{bubbles:true})); btn.focus(); };
+    list.onclick=e=>{ const b=e.target.closest('[data-ep]'); if(b) pick(b.dataset.ep); };
+    q.oninput=()=>{ hi=0; draw(); };
+    q.onkeydown=e=>{ if(e.key==='ArrowDown'){ hi=Math.min(hi+1,shown.length-1); draw(); e.preventDefault(); } else if(e.key==='ArrowUp'){ hi=Math.max(hi-1,0); draw(); e.preventDefault(); } else if(e.key==='Enter'&&shown[hi]){ pick(shown[hi].emp_id); e.preventDefault(); } };
+    q.value=''; draw(); pop.classList.add('on');
+    const r=btn.getBoundingClientRect(), w=Math.max(300,r.width); pop.style.width=w+'px';
+    pop.style.left=Math.max(8,Math.min(r.left, innerWidth-w-8))+'px';
+    const h=Math.min(360, pop.offsetHeight||360); pop.style.top=(r.bottom+h+8<innerHeight?r.bottom+4:Math.max(8,r.top-h-4))+'px';
+    setTimeout(()=>q.focus(),0);
+  }
+  document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('.emp-pick-btn'); if(b) openEmpPop(b); });
   // one "hand over" choice: first assignment, replacement or reassignment is worked out here
   function handoverAction(p, empId, at){ const cur=coverAt(p, at); const elsewhere=asg().some(a=>a.emp_id===empId&&a.pseudonym!==p&&!a.voided&&a.kind!=='backup'&&a.start_at<=at&&(!a.end_at||a.end_at>=at));
     return elsewhere?'reassign':(cur&&cur.emp_id&&cur.kind!=='backup'&&cur.emp_id!==empId)?'replace':'assign'; }
@@ -6915,7 +6955,7 @@ const Identity=(()=>{
       <div class="mp-top"><label class="id-search"><input id="idMapQ" type="search" placeholder="Find a pseudonym or person"></label>${manage()?'<button type="button" class="btn btn-secondary" id="idMapNew">+ New pseudonym</button>':''}</div>
       ${open.length?`<section class="panel mp-card"><h3>Needs an employee <span>${open.length}</span></h3><p class="mp-sub">Nobody is mapped to these pseudonyms, so their candidates show as Unverified.</p>
         <div class="mp-list">${open.map(p=>`<div class="mp-row mp-open" data-q="${E(p.toLowerCase())}"><button type="button" class="mp-name" data-id-ps="${E(p)}">${E(p)}</button>
-          ${manage()?`<div class="mp-quick"><select data-q-emp="${E(p)}">${empOptions('')}</select><input type="date" data-q-from="${E(p)}" value="${firstDay(p)}" title="Credit from this date"><button type="button" class="btn btn-primary btn-sm" data-q-go="${E(p)}">Assign</button></div>`:'<span class="mp-none">Not mapped yet</span>'}</div>`).join('')}</div></section>`:''}
+          ${manage()?`<div class="mp-quick">${empPick(`data-q-emp="${E(p)}"`,'')}<input type="date" data-q-from="${E(p)}" value="${firstDay(p)}" title="Credit from this date"><button type="button" class="btn btn-primary btn-sm" data-q-go="${E(p)}">Assign</button></div>`:'<span class="mp-none">Not mapped yet</span>'}</div>`).join('')}</div></section>`:''}
       <section class="panel mp-card"><h3>Mapped <span>${done.length}</span></h3>
         <div class="mp-list">${done.map(p=>{ const c=coverAt(p,now); return `<button type="button" class="mp-row mp-link" data-id-ps="${E(p)}" data-q="${E((p+' '+nameOf(c.emp_id)+' '+c.emp_id).toLowerCase())}">
             <span class="mp-name">${E(p)}</span>${person(c.emp_id)}${tag(c.kind)}<span class="mp-since">${c.kind==='backup'?'until '+E(dt(c.end_at)):'since '+E(dShort(c.start_at))}</span><span class="mp-chev">›</span></button>`; }).join('')||'<p class="mp-sub">No pseudonym is mapped yet.</p>'}</div></section>
@@ -6940,7 +6980,7 @@ const Identity=(()=>{
       </div>
       <div class="mp-fields">
         ${p?'':'<label class="id-wide">Pseudonym (as in the upload files)<input id="mpPs" maxlength="120" placeholder="e.g. Brock"></label>'}
-        <label data-show="hand backup">Employee<select id="mpEmp">${empOptions('')}</select></label>
+        <label data-show="hand backup">Employee${empPick('id="mpEmp"','')}</label>
         <label data-show="hand stop">From<input type="date" id="mpFrom" value="${today}"></label>
         <label data-show="backup">From<span class="mp-dt"><input type="date" id="mpBFrom" value="${today}"><input type="time" id="mpBFromT" value="09:00"></span></label>
         <label data-show="backup">Until<span class="mp-dt"><input type="date" id="mpBTo" value="${today}"><input type="time" id="mpBToT" value="17:00"></span></label>
@@ -6951,7 +6991,7 @@ const Identity=(()=>{
         <label class="id-wide">Entry<select id="fxPick">${list.map(a=>`<option value="${a.id}">${E(dt(a.start_at))} → ${a.end_at?E(dt(a.end_at)):'now'} · ${E(nameOf(a.emp_id)||'Nobody')} · ${E((KIND_TAG[a.kind]||[a.kind])[0])}</option>`).join('')}</select></label>
         <label>Do<select id="fxMode"><option value="end">End it on a date</option>${admin()?'<option value="correct">Change the person or dates (admin)</option><option value="void">Delete — it was a mistake (admin)</option>':''}</select></label>
         <label data-fx="end">Last working day<input type="date" id="fxEnd" value="${today}"></label>
-        <label data-fx="correct">Employee<select id="fxEmp">${empOptions('')}</select></label>
+        <label data-fx="correct">Employee${empPick('id="fxEmp"','')}</label>
         <label data-fx="correct">From<input type="date" id="fxFrom"></label>
         <label data-fx="correct">To (empty = ongoing)<input type="date" id="fxTo"></label>
         <label class="id-wide"><span>Reason <em>required</em></span><input id="fxWhy" placeholder="Kept in the audit trail"></label>
@@ -6974,7 +7014,7 @@ const Identity=(()=>{
         if((action==='replace'||action==='unassign')&&!why) return showToast('Give a reason');
         go.disabled=true; try{ await save(action, d); render(); psSheet(pseudo); }catch(e){ showToast(e.message||'Couldn’t save'); go.disabled=false; } };
       const fm=b.querySelector('#fxMode'); if(fm){ const pick=b.querySelector('#fxPick');
-        const fill=()=>{ const a=list.find(x=>String(x.id)===pick.value); if(!a) return; b.querySelector('#fxFrom').value=String(a.start_at).slice(0,10); b.querySelector('#fxTo').value=a.end_at?String(a.end_at).slice(0,10):''; b.querySelector('#fxEmp').value=a.emp_id||''; };
+        const fill=()=>{ const a=list.find(x=>String(x.id)===pick.value); if(!a) return; b.querySelector('#fxFrom').value=String(a.start_at).slice(0,10); b.querySelector('#fxTo').value=a.end_at?String(a.end_at).slice(0,10):''; const fe=b.querySelector('#fxEmp'); fe.value=a.emp_id||''; const fb=fe.parentElement.querySelector('.emp-pick-btn'); if(fb) fb.textContent=a.emp_id?nameOf(a.emp_id)+' · '+a.emp_id:'Pick an employee…'; };
         const sync2=()=>{ b.querySelectorAll('[data-fx]').forEach(x=>x.hidden=x.dataset.fx!==fm.value); b.querySelector('#fxNote').textContent=fm.value==='end'?'Past credit doesn’t change.':'Every candidate of '+p+' in the old and new dates is credited again.'; };
         pick.onchange=fill; fm.onchange=sync2; fill(); sync2();
         b.querySelector('#fxGo').onclick=async()=>{ const a=list.find(x=>String(x.id)===pick.value), why=b.querySelector('#fxWhy').value.trim(); if(!a) return; if(!why) return showToast('Give a reason');
@@ -7015,7 +7055,9 @@ const Identity=(()=>{
     sh.classList.add('on'); bind&&bind(sh);
   }
   function closeSheet(){ document.getElementById('idSheet')?.classList.remove('on'); }
-  return {show, dirty(){ st.rowsKey=''; if(currentView==='identity'&&st.page==='productivity'&&!st.open) render(); }, state:st};
+  // leaving the page lets the next visit draw it fresh
+  document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('#navList button[data-view],#iosNav [data-ios-view],#iosNav [data-ios-group]'); if(b&&!(b.dataset.view==='identity'||b.dataset.iosView==='identity')) st.drawn=false; },true);
+  return {show, dirty(){ st.rowsKey=''; if(currentView==='identity'&&st.page==='productivity'&&!st.open&&!document.querySelector('#empPop.on')) render(); }, state:st};
 })();
 
 // My account is a small sheet (opened from your name at the bottom of the menu), not a Settings page
@@ -11757,7 +11799,7 @@ async function afterLogin(boot, lightReady){
       const lv=Server.can('onboarding')?((()=>{ try{ return JSON.parse(sessionStorage.getItem(NAV_KEY())||'{}').view; }catch(e){ return null; } })()==='orderentry'&&Server.can('orderentry')?'orderentry':'onboarding'):'orderentry';
       currentView=lv;
       applyPermissions(); currentView=lv;
-      document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 19 Dec 2026 (c)';
+      document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 19 Dec 2026 (d)';
       refreshUI();
     }catch(e){ console.error(e); showToast('Could not load: '+cleanErr(e)); }
     finally{ setLoading(null); }
@@ -11784,7 +11826,7 @@ async function afterLogin(boot, lightReady){
     deleteSourceFilesAfterImport = lsGet('ipd_delete_sources')!=='0';
     if(!(await restoreNav())) applyDefaultView();
     applyPermissions(); renderDefaultViewPref();
-    document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 19 Dec 2026 (c)';
+    document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 19 Dec 2026 (d)';
     refreshUI();
     setLoading(null);
     if(boot) Server.startPollingFrom(Server.since); else await Server.startPolling();
@@ -18802,7 +18844,17 @@ document.addEventListener('click',e=>{
     const wait=Math.max(0,Math.min(ms==null?60:ms, 250-(now-firstAsk)));
     t=setTimeout(()=>{ firstAsk=0; render(); }, wait); }
   // keep the menu in step with the page (page changes, rights, tabs drawn later)
-  const mo=new MutationObserver(list=>{ if(list.some(r=>!(host&&host.contains(r.target)) && !(r.type==='attributes' && r.target.getAttribute && r.target.getAttribute(r.attributeName)===r.oldValue))) schedule(); });
+  // only what the menu shows matters: which page is open, tab rows (drawn later by pages) and their selected tab, nav buttons shown or hidden
+  const TAB_SEL=()=>Object.values(TABS).join(',');
+  const WATCH='[id^="view-"],#navList button,#dashboardViews,[id^="settingsPane-"],#ovModeBar';
+  const relevant=r=>{
+    if(host&&host.contains(r.target)) return false;
+    if(r.type==='attributes'){ if(r.target.getAttribute&&r.target.getAttribute(r.attributeName)===r.oldValue) return false; const t=r.target; if(!t.matches) return false;
+      try{ return t.matches(WATCH)||t.matches(TAB_SEL()); }catch(e){ return true; } }
+    for(const nd of r.addedNodes){ if(nd.nodeType!==1) continue; try{ if(nd.matches(TAB_SEL())||nd.querySelector(TAB_SEL())) return true; }catch(e){ return true; } }
+    for(const nd of r.removedNodes){ if(nd.nodeType!==1) continue; try{ if(nd.matches(TAB_SEL())||nd.querySelector(TAB_SEL())) return true; }catch(e){ return true; } }
+    return false; };
+  const mo=new MutationObserver(list=>{ if(list.some(relevant)) schedule(); });
   function start(){
     render();
     mo.observe(document.body,{subtree:true,childList:true,attributes:true,attributeOldValue:true,attributeFilter:['class','aria-selected','hidden']});
