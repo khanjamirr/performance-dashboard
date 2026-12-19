@@ -3915,6 +3915,9 @@ html body .id-del small{display:block;color:#636366;font-size:12px;line-height:1
 
 html body #idRecredit{position:fixed;right:20px;bottom:20px;z-index:10040;background:#fff;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.16),0 0 0 .5px rgba(0,0,0,.08);padding:12px 16px;font-size:13px;min-width:260px}
 html body #idRecredit .id-sync-bar{margin-top:8px}
+
+html body .rn.rn-unv{color:#b25000;font-style:italic}
+html body .rn .rn-more{font-size:10px;font-weight:600;color:#8e8e93;margin-left:3px;font-style:normal}
 </style>
 
 </head>
@@ -4998,6 +5001,7 @@ function totalsFooter(values,columns,label='Total'){
 }
 function safeChart(ctx, config){
   // charts appear at their final size straight away: every redraw used to replay the grow-from-zero animation (bars "jumping")
+  try{ if(config&&config.data&&RealNames.on){ if(Array.isArray(config.data.labels)) config.data.labels=config.data.labels.map(RealNames.chartName); (config.data.datasets||[]).forEach(d=>{ if(typeof d.label==='string') d.label=RealNames.chartName(d.label); }); } }catch(e){}
   if(config){ config.options=config.options||{}; config.options.animation=false; config.options.animations=false; config.options.transitions={active:{animation:{duration:0}},resize:{animation:{duration:0}},show:{animations:{}},hide:{animations:{}}}; }
   try{ if(typeof Chart!=='undefined'&&Chart.defaults&&Chart.defaults.animation!==false){ Chart.defaults.animation=false; } }catch(e){}
   if(typeof Chart === 'undefined'){
@@ -7254,9 +7258,13 @@ const RealNames=(()=>{
     base.slice(0,-1).reverse().forEach(x=>add(x.e, x.n, 'until '+fmtD(x.t||R.to)));
     segs.filter(x=>x.k==='backup').forEach(x=>{ const a=fmtD(x.s<f?R.from:x.s), b=fmtD(x.t?(x.t>t?R.to:x.t):R.to); add(x.e, x.n, 'covered '+(a===b?a:a+'–'+b)); });
     if(C) C.forEach((c,e)=>{ if(e&&!seen.has(e)){ seen.add(e); people.push((window.__empName&&window.__empName(e)||e)+' '+fmtNum(c)); } });
-    const u=cnt(''); 
+    const u=cnt('');
     const sub=(unv&&!people.length?'No one assigned':people.join(' · '))+(u?` · ${fmtNum(u)} unverified`:'');
-    return {ps, unv:unv&&!people.length, sub};
+    // the name shown: whoever holds the seat at the end of the dates; else whoever made the most schedules there
+    let name=!unv?main.n:'';
+    if(!name&&C){ let best=null; C.forEach((c,e)=>{ if(e&&(!best||c>best[1])) best=[e,c]; }); if(best){ const sg=segs.find(x=>x.e===best[0]); name=sg?sg.n:''; } }
+    if(!name){ const sg=[...segs].reverse().find(x=>x.n); if(sg) name=sg.n; }
+    return {ps, unv:!name, name:name||ps, others:Math.max(0,people.length-1), sub};
   }
   function map(){ const R=range(), m=new Map(); pseudoList().forEach(ps=>m.set(ps,label(ps,R))); return m; }
   const SKIP='script,style,select,option,textarea,input,.rn,[data-no-rn],svg,canvas,.period-picker,#rnSwitch';
@@ -7265,10 +7273,10 @@ const RealNames=(()=>{
     const m=map(); if(!m.size) return;
     const w=document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {acceptNode:n=>{ const v=n.nodeValue; if(!v||v.length>80) return NodeFilter.FILTER_REJECT; const k=v.trim(); if(!k||!m.has(k)) return NodeFilter.FILTER_REJECT; return n.parentElement&&!n.parentElement.closest(SKIP)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT; }});
     const hits=[]; while(w.nextNode()) hits.push(w.currentNode);
-    hits.forEach(n=>{ const L=m.get(n.nodeValue.trim()); const cell=n.parentElement.closest('td,th'); const wide=!!(cell&&cell.parentElement&&cell===cell.parentElement.cells[0])||!!n.parentElement.closest('.tm-who');
-      if(!wide){ const el=n.parentElement; if(!el.dataset.rnTip){ el.dataset.rnTip='1'; el.title=L.ps+': '+L.sub; } return; }
-      const sp=document.createElement('span'); sp.className='rn rn-2'+(L.unv?' rn-unv':''); sp.dataset.ps=n.nodeValue; sp.title='Who worked this seat: '+L.sub;
-      sp.innerHTML=`<b>${E(L.ps)}</b><small>${E(L.sub)}</small>`;
+    hits.forEach(n=>{ const L=m.get(n.nodeValue.trim());
+      const sp=document.createElement('span'); sp.className='rn'+(L.unv?' rn-unv':''); sp.dataset.ps=n.nodeValue;
+      sp.title=L.unv?`${L.ps}: no one assigned to this seat`:`Seat ${L.ps} · ${L.sub}`;
+      sp.innerHTML=E(L.name)+(L.others?`<sup class="rn-more">+${L.others}</sup>`:'');
       n.replaceWith(sp); });
   }
   function restore(root){ (root||document).querySelectorAll('.rn').forEach(sp=>sp.replaceWith(document.createTextNode(sp.dataset.ps))); (root||document).querySelectorAll('[data-rn-tip]').forEach(el=>{ el.removeAttribute('title'); delete el.dataset.rnTip; }); }
@@ -7288,7 +7296,7 @@ const RealNames=(()=>{
     sw.classList.toggle('rn-inpage', host!==tb);
     if(sw.parentElement!==host||(before&&sw.nextSibling!==before)) host.insertBefore(sw, before);
   }
-  function chartName(x){ if(!on||!data||data.scope==='none'||!shown()||typeof x!=='string') return x; const R=range(); if(!pseudoList().includes(x)) return x; const L=label(x,R); return L.unv?x:L.name; }
+  function chartName(x){ if(!on||!data||data.scope==='none'||!shown()||typeof x!=='string') return x; const R=range(); if(!pseudoList().includes(x)) return x; const L=label(x,R); return L.name; }
   function sync(){
     let sw=document.getElementById('rnSwitch');
     const ok=shown()&&Server.user&&data&&data.scope!=='none';
@@ -7298,7 +7306,7 @@ const RealNames=(()=>{
       sw.querySelector('input').addEventListener('change',e=>set(e.target.checked)); }
     place(sw);
     sw.classList.toggle('hidden',!ok); sw.querySelector('input').checked=on; sw.classList.toggle('is-on',on);
-    sw.title=data&&data.scope==='team'?'Numbers stay with your seats — this shows who worked each of your seats and how many schedules each made':'Numbers stay with each seat — this shows who worked it and how many schedules each made';
+    sw.title='Shows each seat under the real name of the person on it (numbers stay with the seat). Orange = no one assigned. Hover a name to see everyone who worked the seat.';
     if(ok){ watch(); if(on) views().forEach(apply); }
   }
   async function set(v){
@@ -12051,7 +12059,7 @@ async function afterLogin(boot, lightReady){
       const lv=Server.can('onboarding')?((()=>{ try{ return JSON.parse(sessionStorage.getItem(NAV_KEY())||'{}').view; }catch(e){ return null; } })()==='orderentry'&&Server.can('orderentry')?'orderentry':'onboarding'):'orderentry';
       currentView=lv;
       applyPermissions(); currentView=lv;
-      document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 19 Dec 2026 (l)';
+      document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 19 Dec 2026 (m)';
       refreshUI();
     }catch(e){ console.error(e); showToast('Could not load: '+cleanErr(e)); }
     finally{ setLoading(null); }
@@ -12078,7 +12086,7 @@ async function afterLogin(boot, lightReady){
     deleteSourceFilesAfterImport = lsGet('ipd_delete_sources')!=='0';
     if(!(await restoreNav())) applyDefaultView();
     applyPermissions(); renderDefaultViewPref();
-    document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 19 Dec 2026 (l)';
+    document.getElementById('storageModeNote').textContent = 'Signed in as '+Server.user.name+' · data is stored securely on the server · Bay Board version 19 Dec 2026 (m)';
     refreshUI();
     setLoading(null);
     if(boot) Server.startPollingFrom(Server.since); else await Server.startPolling();
