@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Bay Board">
 <meta name="format-detection" content="telephone=no">
-<title>Bay Board · v4.98.0</title>
+<title>Bay Board</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- fonts load without holding up the page (the system font shows for a moment) -->
@@ -6528,7 +6528,7 @@ function renderSettingsModalContent(){
   setTimeout(renderUploadAlerts, 0);
   const stale = document.getElementById('schemaStaleNote');
   if(stale) stale.remove();
-  if(databaseSchemaStale) document.getElementById('settingsPane-sync')?.insertAdjacentHTML('afterbegin', '<div class="panel warn-note" id="schemaStaleNote" style="margin-bottom:16px;"><strong>Database setup is out of date.</strong> This page (v'+APP_VERSION.replace('Version ','')+') needs the matching <code>supabase_setup.sql</code>. Open Supabase → SQL Editor → New query, paste the whole file, click <em>Run</em>, and check it finishes with “Success”. Until then, newer features (for example the Candidates right for users) won’t work.</div>');
+  if(databaseSchemaStale) document.getElementById('settingsPane-sync')?.insertAdjacentHTML('afterbegin', '<div class="panel warn-note" id="schemaStaleNote" style="margin-bottom:16px;"><strong>Database setup is out of date.</strong> This page needs the matching <code>supabase_setup.sql</code>. Open Supabase → SQL Editor → New query, paste the whole file, click <em>Run</em>, and check it finishes with “Success”. Until then, newer features (for example the Candidates right for users) won’t work.</div>');
   renderFolderUploadExplainer();
   renderUploadHistory(); renderPrivacyCleanup(); renderServerDownload();
   renderNumberCheck();
@@ -16235,7 +16235,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&currentVi
 
 
 /* ============================= INIT ============================= */
-const APP_VERSION = '4.98.0';   // shown only in the browser tab title
+const APP_VERSION = '2026.12.21.2';   // not shown anywhere; lets open pages notice a newer file (keep in step with What’s new)
 // Everyone gets the latest look: the page checks the published file for a newer version — right after it opens
 // (switches straight over) and every few minutes / when the tab comes back (offers an Update button).
 const AppUpdate=(()=>{
@@ -16261,7 +16261,7 @@ const AppUpdate=(()=>{
  return {check};
 })();
 async function init(){
-  document.title = 'Bay Board · v'+APP_VERSION;
+  document.title = 'Bay Board';
   { const h=document.getElementById('dashboardTitle'); if(h) h.title='Go to your home page'; }
   document.getElementById('footerCopyrightYear').textContent = new Date().getFullYear();
   if(EMBEDDED_WEEKS && Array.isArray(EMBEDDED_WEEKS) && EMBEDDED_WEEKS.length){
@@ -19523,6 +19523,9 @@ const CandTable=(function(){
 <script>
 // ── What's new: updates named by date (Version YYYY.MM.DD.n), each change under NEW / FIXED / REMOVED
 const WHATS_NEW=[
+ {v:'2026.12.21.2', d:'2026-12-21', items:[
+   ['removed','Version number in the tab name','The browser tab now just says Bay Board.'],
+   ['fixed','Pages update themselves again','An open Bay Board notices a newer version and offers Update now.']]},
  {v:'2026.12.21.1', d:'2026-12-21', items:[
    ['new','A new What’s new','A What’s new pill next to the page title. Updates are named by date (for example Version 2026.12.21.1), each change sits under New, Fixed or Removed, and you can search all updates.'],
    ['removed','Version numbers','The version label is no longer shown at the bottom of the page.']]},
