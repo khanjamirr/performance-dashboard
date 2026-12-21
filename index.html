@@ -3946,6 +3946,34 @@ html body .wn-none{color:#8e8e93;font-size:14px;padding:16px 0}
 html body .wn-foot{display:flex;gap:10px;padding:14px 26px 20px;border-top:1px solid #e5e5ea}
 html body .wn-foot .btn{border-radius:12px;padding:10px 16px;font-weight:600}
 html body .wn-foot [hidden]{display:none}
+
+html body .hol .hol-add{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px;margin:6px 0 4px}
+html body .hol .hol-add label{display:flex;flex-direction:column;gap:5px;font-size:12.5px;font-weight:600;color:#636366}
+html body .hol .hol-add input{border:0;background:#f2f2f7;border-radius:10px;padding:9px 12px;font-size:14px;min-width:170px}
+html body .hol .hol-add .hol-name{flex:1;min-width:200px}
+html body .hol .hol-msg{min-height:18px;margin:2px 0 8px;font-size:13px;color:#636366}html body .hol .hol-msg.err{color:#c4170c}
+html body .hol .hol-h{margin:14px 0 6px;font-size:14px;display:flex;align-items:center;gap:8px}
+html body .hol .hol-list{list-style:none;margin:0;padding:0}
+html body .hol .hol-row{display:flex;align-items:center;gap:14px;padding:11px 4px;border-bottom:1px solid #eef0f3}
+html body .hol .hol-row:last-child{border-bottom:0}
+html body .hol .hol-row.past{opacity:.6}
+html body .hol .hol-date{width:74px;flex:none;text-align:center;background:#f3ecff;border-radius:10px;padding:6px 0}
+html body .hol .hol-date b{display:block;color:#6d28d9;font-size:14px}html body .hol .hol-date small{color:#8e8e93;font-size:11px}
+html body .hol .hol-main{flex:1;min-width:0}html body .hol .hol-main b{display:block;font-size:14.5px}html body .hol .hol-main small{color:#8e8e93;font-size:12.5px}
+html body .hol .hol-del{border:0;background:#f2f2f7;color:#8e8e93;border-radius:8px;min-width:32px;height:30px;cursor:pointer;font-weight:600}
+html body .hol .hol-del:hover,html body .hol .hol-del.sure{background:#ffe9e7;color:#c4170c;padding:0 10px}
+html body .hol .hol-past{margin-top:10px}
+html body .dp-day.hol{color:#6d28d9;font-weight:700;background:#f3ecff}
+html body .dp-day.hol.sel{color:#fff}
+html body .dt-c.dt-hol{background:repeating-linear-gradient(135deg,#f6f1ff 0 6px,#efe6ff 6px 12px)!important;color:#6d28d9}
+html body .dt-c.dt-hol small{color:#7c3aed}
+html body .dt-holtag{display:block;font-style:normal;font-size:10px;font-weight:700;color:#6d28d9;background:#efe6ff;border-radius:5px;padding:1px 5px;margin:3px auto 0;width:max-content;letter-spacing:.02em}
+
+html body .pp-tile.pp-hol{background:#f3ecff!important;border-color:#e2d4ff!important}
+html body .pp-tile.pp-hol b,html body .pp-tile.pp-hol small{color:#6d28d9!important}
+
+html body .hol-tag{display:inline-flex;align-items:center;gap:4px;background:#f3ecff;color:#6d28d9;font-size:12.5px;font-weight:600;border-radius:999px;padding:4px 10px;white-space:nowrap}
+html body .hol-tag.sm{font-size:11px;padding:2px 8px;margin-left:4px}
 </style>
 
 </head>
@@ -4026,7 +4054,7 @@ html body .wn-foot [hidden]{display:none}
 
     <div class="content">
       <div id="view-settings" class="hidden settings-page">
-      <nav class="settings-tabs" id="settingsTabs" aria-label="Settings sections"><div class="settings-group">Data</div><button class="settings-tab active" data-tab="sync"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><span>Data</span></button><button class="settings-tab" data-tab="fetched"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Saved weeks</span></button><button class="settings-tab" data-tab="candidates"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="11" r="2.5"/><path d="M5.5 17c.6-1.9 1.9-3 3.5-3s2.9 1.1 3.5 3"/><path d="M15 9h3M15 13h3"/></svg><span>Candidates</span></button><div class="settings-group">Team</div><button class="settings-tab" data-tab="goals"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg><span>Goals</span></button><button class="settings-tab" data-tab="recruiters"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M17 11l2 2 4-4"/></svg><span>Recruiters & branches</span></button><button class="settings-tab hidden" data-tab="identity"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 8h5M16 12h5"/></svg><span>Recruiter identity</span></button><button class="settings-tab" data-tab="divisions"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Divisions</span></button><button class="settings-tab" data-tab="branches"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V9l9-5 9 5v12"/><path d="M9 21v-6h6v6"/></svg><span>Branches</span></button><div class="settings-group">Access</div><button class="settings-tab" data-tab="users"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16.8 14.6c2.4.3 4 2 4.7 4.9"/></svg><span>Users & roles</span></button><button class="settings-tab" data-tab="activity"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span>Activity</span></button><button class="settings-tab" data-tab="account"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.2-6 8-6s6.8 2 8 6"/></svg><span>My account</span></button></nav>
+      <nav class="settings-tabs" id="settingsTabs" aria-label="Settings sections"><div class="settings-group">Data</div><button class="settings-tab active" data-tab="sync"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><span>Data</span></button><button class="settings-tab" data-tab="fetched"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Saved weeks</span></button><button class="settings-tab" data-tab="candidates"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="11" r="2.5"/><path d="M5.5 17c.6-1.9 1.9-3 3.5-3s2.9 1.1 3.5 3"/><path d="M15 9h3M15 13h3"/></svg><span>Candidates</span></button><div class="settings-group">Team</div><button class="settings-tab" data-tab="goals"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg><span>Goals</span></button><button class="settings-tab" data-tab="holidays"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="m12 12.6.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2-1.45-1.4 2-.3z"/></svg><span>Holidays</span></button><button class="settings-tab" data-tab="recruiters"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M17 11l2 2 4-4"/></svg><span>Recruiters & branches</span></button><button class="settings-tab hidden" data-tab="identity"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 8h5M16 12h5"/></svg><span>Recruiter identity</span></button><button class="settings-tab" data-tab="divisions"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Divisions</span></button><button class="settings-tab" data-tab="branches"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V9l9-5 9 5v12"/><path d="M9 21v-6h6v6"/></svg><span>Branches</span></button><div class="settings-group">Access</div><button class="settings-tab" data-tab="users"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16.8 14.6c2.4.3 4 2 4.7 4.9"/></svg><span>Users & roles</span></button><button class="settings-tab" data-tab="activity"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span>Activity</span></button><button class="settings-tab" data-tab="account"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.2-6 8-6s6.8 2 8 6"/></svg><span>My account</span></button></nav>
       <div class="settings-tab-content">
         <div id="settingsPane-sync">
           <section class="panel upload-times hidden" id="uploadTimesPanel"><h3>Last uploads</h3><div class="upload-times-grid" id="uploadTimes"></div></section>
@@ -4036,7 +4064,7 @@ html body .wn-foot [hidden]{display:none}
         </div>
         <div id="settingsPane-divisions" class="hidden"><div id="divisionNameSettings"></div></div><div id="settingsPane-recruiters" class="hidden"><p class="hint set-lead">Ticked recruiters show on the dashboard. Untick someone who has left or doesn’t recruit — they’re hidden, and their target stops counting from the day you untick them (earlier days keep their target). Tick them back and their target counts again from that day. Changes save straight away.</p><div id="settingsRecruiterVisibilityList"></div></div><div id="settingsPane-fetched" class="hidden"><div id="view-manage"></div></div><div id="settingsPane-candidates" class="hidden"></div>
         <div id="settingsPane-branches" class="hidden"><div id="view-branchDivisions"></div></div>
-        <div id="settingsPane-goals" class="hidden"><div id="goalsEditor"></div></div>
+        <div id="settingsPane-goals" class="hidden"><div id="goalsEditor"></div></div><div id="settingsPane-holidays" class="hidden"><div id="holidaysEditor"></div></div>
         <div id="settingsPane-users" class="hidden"><div id="usersAdmin"></div><div id="teamAssignmentsAdmin"></div></div>
         <div id="settingsPane-identity" class="hidden"></div><div id="settingsPane-activity" class="hidden"><div id="activityLog"></div></div>
         <div id="settingsPane-account" class="hidden"><section class="panel"><h3>Display preferences</h3><div class="set-row"><div><strong>Default page</strong><span>The page that opens when you sign in (this browser)</span></div><select id="defaultViewSelect" aria-label="Default page"></select></div></section><div id="myAccount"></div></div>
@@ -6699,8 +6727,8 @@ function renderGoalsEditor(){
 }
 // Settings is grouped into five sections: Data (uploads + saved weeks) · Goals · Recruiters & branches
 // (recruiters / divisions / branches, one at a time) · Users & activity · My account.
-const SET_GROUP={sync:'sync',fetched:'sync',recruiters:'recruiters',divisions:'recruiters',branches:'recruiters',users:'users',activity:'activity',goals:'goals',account:'account',candidates:'candidates',identity:'identity'};
-const SET_PANES={sync:['sync','fetched'],recruiters:['recruiters','divisions','branches'],users:['users'],activity:['activity'],goals:['goals'],account:['account'],candidates:['candidates'],identity:['identity']};
+const SET_GROUP={sync:'sync',fetched:'sync',recruiters:'recruiters',divisions:'recruiters',branches:'recruiters',users:'users',activity:'activity',goals:'goals',account:'account',candidates:'candidates',identity:'identity',holidays:'holidays'};
+const SET_PANES={sync:['sync','fetched'],recruiters:['recruiters','divisions','branches'],users:['users'],activity:['activity'],goals:['goals'],account:['account'],candidates:['candidates'],identity:['identity'],holidays:['holidays']};
 let setTeamSub='recruiters';
 function switchSettingsTab(tabName){
   if(tabName==='account'){ openAccountSheet(); return; }
@@ -6722,7 +6750,8 @@ function switchSettingsTab(tabName){
   if(group==='goals') renderGoalsEditor();
   if(group==='candidates') renderSettingsCandidates();
   if(group==='identity') try{ Identity.show(); }catch(e){}
-  ['sync','fetched','candidates','branches','recruiters','divisions','goals','users','activity','account','identity'].forEach(t=>{
+  if(group==='holidays') try{ renderHolidays(); }catch(e){}
+  ['sync','fetched','candidates','branches','recruiters','divisions','goals','users','activity','account','identity','holidays'].forEach(t=>{
     const pn=document.getElementById('settingsPane-'+t); if(t==='account'&&pn.closest('#acctSheet')) return; pn.classList.toggle('hidden', !show.includes(t));
   });
   // the Recruiters / Divisions / Branches switch
@@ -8464,8 +8493,8 @@ async function fillDivisionCards(weeksList, chartId, onDivisionClick, selectedDi
   const rate=(a,b,min=3)=>b>=min?a/b*100:null;
   // a week still going: compare rates only, and scale the hires target to the working days so far
   const today=ltToday(), inProg=ref>=today;
-  const doneDays=inProg?Math.max(1,tgDays(tgShift(ref,-6),today).filter(d=>{const w=new Date(d+'T12:00:00Z').getUTCDay();return w>0&&w<6;}).length):5;
-  const hTarget=15*((n-1)+Math.min(5,doneDays)/5)/n;
+  const doneDays=inProg?Math.max(1,tgDays(tgShift(ref,-6),today).filter(isWorkDay).length):workDaysInWeek(ref);
+  const hTarget=15*((n-1)+Math.min(5,doneDays)/5)/n*(workDaysInWeek(ref)/5);
   const band=(v,good,ok,low)=>v==null?'n':(low?(v<good?'g':v<ok?'a':'r'):(v>=good?'g':v>=ok?'a':'r'));
   const chg=(a,b,pts)=>{ if(a==null||b==null) return ''; if(inProg&&!pts) return ''; const dv=pts?a-b:(b?(a-b)/b*100:null); if(dv==null||!isFinite(dv)) return ''; const r=Math.round(dv); if(!r) return '<em class="dv-flat">no change</em>'; return `<em class="${r>0?'dv-up':'dv-down'}">${r>0?'▲':'▼'} ${Math.abs(r)}${pts?' pts':'%'}</em>`; };
   host.innerHTML=cards.map(c=>{
@@ -9711,6 +9740,7 @@ async function renderRecruiterTimelineInner(names){
   const cls=(v,g,d)=>!g?'':v>=g?'dt-g':(d&&d===today)?'dt-now':v>=g*0.7?'dt-y':'dt-r';
   const rowOf=n=>{ const r=by[n]||{}; let tot=0, goal=0;
     const cells=wd.map(d=>{ const v=r[d]||0, ab=isAbsent(n,d), g=ab?0:ltDailyGoal(n,d), fut=d>today; tot+=v; if(d<=today||!recTl.soFarOff) goal+=g;
+      if(isHoliday(d)) return `<td class="dt-c dt-hol" title="${escapeHtml(holidayName(d))} — holiday, goal 0"><b>${v||'–'}</b><small>holiday</small></td>`;
       if(fut&&!v) return `<td class="dt-c dt-fut${markOn?' dt-mark':''}" data-dt-day="${d}" data-dt-n="${escapeHtml(n)}" title="${ab?'Absent':'Still to come'}">${ab?'<small>absent</small>':'<b>–</b>'}</td>`;
       if(ab) return `<td class="dt-c dt-ab${markOn?' dt-mark':''}" data-dt-day="${d}" data-dt-n="${escapeHtml(n)}" title="Absent"><b>${v||'A'}</b><small>absent</small></td>`;
       return `<td class="dt-c ${cls(v,g,d)}${markOn?' dt-mark':''}" data-dt-day="${d}" data-dt-n="${escapeHtml(n)}" title="${escapeHtml(n)} · ${fmtDate(d)}: ${v} of ${Math.round(g*10)/10}"><b>${v}</b><small>/ ${Math.round(g*10)/10}</small></td>`; });
@@ -9723,7 +9753,7 @@ async function renderRecruiterTimelineInner(names){
   const all=names.filter(n=>n&&n!=='Unassigned').map(rowOf).sort((a,b)=>{ const x=sv(a,S.k), y=sv(b,S.k); const c=typeof x==='string'?x.localeCompare(y):x-y; return c*S.dir||a.n.localeCompare(b.n); });
   const th=(k,label,cls='')=>{ const on=S.k===k; return `<th scope="col" class="${cls} dt-sortable${on?' dt-sorted':''}" aria-sort="${on?(S.dir>0?'ascending':'descending'):'none'}"><button type="button" data-dt-sort="${k}">${label}<i aria-hidden="true">${on?(S.dir>0?'▲':'▼'):'↕'}</i></button></th>`; };
   const sumRow=(label,rs,cl)=>{ const t=rs.reduce((a,r)=>a+r.tot,0), g=rs.reduce((a,r)=>a+r.goal,0), dayT=d=>rs.reduce((a,r)=>a+((by[r.n]||{})[d]||0),0), dayG=d=>rs.reduce((a,r)=>a+(isAbsent(r.n,d)?0:ltDailyGoal(r.n,d)),0);
-    return `<tr class="${cl}"><th scope="row" class="dt-name">${escapeHtml(label)} <small>${rs.length}</small></th>${wd.map(d=>{ const v=dayT(d), gg=dayG(d); return d>today&&!v?`<td class="dt-c dt-fut"><b>–</b></td>`:`<td class="dt-c ${cls(v,gg,d)}"><b>${v}</b><small>/ ${Math.round(gg)}</small></td>`; }).join('')}${hasWkend?`<td class="dt-c dt-wk"><b>${wkend.reduce((a,d)=>a+dayT(d),0)}</b></td>`:''}<td class="dt-tot">${t}</td><td class="dt-tot dt-goal">${g}</td><td class="dt-tot"><span class="dt-pc ${cls(t,g)}">${g?Math.round(t/g*100)+'%':'–'}</span></td></tr>`; };
+    return `<tr class="${cl}"><th scope="row" class="dt-name">${escapeHtml(label)} <small>${rs.length}</small></th>${wd.map(d=>{ const v=dayT(d), gg=dayG(d); if(isHoliday(d)) return `<td class="dt-c dt-hol"><b>${v||'–'}</b><small>holiday</small></td>`; return d>today&&!v?`<td class="dt-c dt-fut"><b>–</b></td>`:`<td class="dt-c ${cls(v,gg,d)}"><b>${v}</b><small>/ ${Math.round(gg)}</small></td>`; }).join('')}${hasWkend?`<td class="dt-c dt-wk"><b>${wkend.reduce((a,d)=>a+dayT(d),0)}</b></td>`:''}<td class="dt-tot">${t}</td><td class="dt-tot dt-goal">${g}</td><td class="dt-tot"><span class="dt-pc ${cls(t,g)}">${g?Math.round(t/g*100)+'%':'–'}</span></td></tr>`; };
   let body=''; const cols=wd.length+(hasWkend?1:0)+4;
   if(!recTl.folded) recTl.folded=new Set();
   const groupHead=(k,rs)=>{ const t=rs.reduce((a,r)=>a+r.tot,0), g=rs.reduce((a,r)=>a+r.goal,0), pc=g?Math.round(t/g*100):null, shut=recTl.folded.has(gKey+'|'+k);
@@ -9739,14 +9769,14 @@ async function renderRecruiterTimelineInner(names){
   const isNow=we===weekOfDate(today).weekEnd;
   const gOpts=[['none','No grouping'],['lead','Team lead'],['division','Division'],['branch','Branch']];
   host.innerHTML=`<div class="dt">
-   <div class="dt-top"><div><h3>Week of ${dd(ws)} – ${dd(we)}</h3><p>${all.length} recruiters · schedules each working day against the daily goal (weekly goal ÷ 5) · <i class="dt-key dt-g"></i>met <i class="dt-key dt-y"></i>70–99% <i class="dt-key dt-r"></i>under 70% <i class="dt-key dt-now"></i>today, still going</p></div>
+   <div class="dt-top"><div><h3>Week of ${dd(ws)} – ${dd(we)}</h3><p>${all.length} recruiters · schedules each working day against the daily goal (weekly goal ÷ 5${wd.some(isHoliday)?`; ${wd.filter(isHoliday).map(d=>escapeHtml(holidayName(d))+' '+dd(d)).join(', ')} is a holiday, goal 0`:''}) · <i class="dt-key dt-g"></i>met <i class="dt-key dt-y"></i>70–99% <i class="dt-key dt-r"></i>under 70% <i class="dt-key dt-now"></i>today, still going</p></div>
     <div class="dt-ctl">
      <label class="ios-pick"><span>Group by</span><select id="dtGroup">${gOpts.map(([k,l])=>`<option value="${k}" ${gKey===k?'selected':''}>${l}</option>`).join('')}</select></label>
      <label class="ios-pick"><span>Week</span><select id="dtWeek">${(()=>{ const cur=weekOfDate(today).weekEnd, list=[]; for(let i=0;i<13;i++) list.push(tgShift(cur,-7*i)); if(!list.includes(we)) list.push(we);
         return list.map(x=>{ const o=weekOfDate(x); return `<option value="${x}" ${x===we?'selected':''}>${x===cur?'This week':x===tgShift(cur,-7)?'Last week':'Wk '+o.number} · ${dd(o.weekStart)} – ${dd(x)}</option>`; }).join(''); })()}</select></label>
      ${canMarkAttendance()?`<label class="ios-pick ios-swl"><span>Mark absent</span><button type="button" role="switch" class="ct-sw${markOn?' on':''}" id="dtMark" aria-checked="${markOn}" aria-label="Mark absent"><span></span></button></label>`:''}</div></div>
    ${markOn?'<p class="dt-markhint"><b>Marking absences.</b> Tap a day to mark that recruiter absent — tap again to undo. Tap a name to mark the whole week. An absent day’s goal is 0. Changes save by themselves; turn the switch off when you’re done.</p>':''}
-   <div class="dt-scroll"><table class="dt-t"><thead><tr>${th('name','Recruiter','dt-name')}${wd.map(d=>th(d,`${dn(d)}<small>${dd(d)}</small>`,d===today?'dt-today':'')).join('')}${hasWkend?'<th scope="col">Weekend</th>':''}${th('tot','Schedules')}${th('goal','Goal')}${th('pc','% of goal')}</tr></thead>
+   <div class="dt-scroll"><table class="dt-t"><thead><tr>${th('name','Recruiter','dt-name')}${wd.map(d=>th(d,`${dn(d)}<small>${dd(d)}</small>${isHoliday(d)?`<em class="dt-holtag" title="${escapeHtml(holidayName(d))}">Holiday</em>`:''}`,(d===today?'dt-today ':'')+(isHoliday(d)?'dt-holh':''))).join('')}${hasWkend?'<th scope="col">Weekend</th>':''}${th('tot','Schedules')}${th('goal','Goal')}${th('pc','% of goal')}</tr></thead>
    ${gKey==='none'||!body?`<tbody>${body||`<tr><td colspan="${cols}" class="dt-empty">No recruiters to show.</td></tr>`}</tbody>`:body}
    ${all.length>1?`<tfoot>${sumRow('Everyone',all,'dt-sum')}</tfoot>`:''}</table></div></div>`;
   host.querySelector('#dtGroup')?.addEventListener('change',e=>{ recTl.group=e.target.value; renderRecruiterTimeline(names); });
@@ -11506,6 +11536,15 @@ function goalsFor(we){
     .forEach(k=>{ const m=Map.prototype.get.call(KV,k)||{}; Object.entries(m).forEach(([n,v])=>{ if(v!==undefined&&v!==null&&v!==''&&Number.isFinite(Number(v))) out[n]=Number(v); }); });
   _gfCache.set(we,out); return out;
 }
+// ── Holidays (Settings → Holidays). KV "holidays" = {'2026-12-24':'Christmas Eve', …}. Only Mon–Fri count; a holiday's goal is 0,
+// so a 50 goal becomes 40 in a week with one holiday (each working day is a fifth of the weekly goal).
+function holidayMap(){ const v=(typeof KV!=='undefined')?Map.prototype.get.call(KV,'holidays'):null; return v&&typeof v==='object'&&!Array.isArray(v)?v:{}; }
+function isWeekday(d){ const n=new Date(String(d).slice(0,10)+'T12:00:00Z').getUTCDay(); return n>=1&&n<=5; }
+function isHoliday(d){ d=String(d||'').slice(0,10); return !!d&&isWeekday(d)&&Object.prototype.hasOwnProperty.call(holidayMap(),d); }
+function holidayName(d){ if(!isHoliday(d)) return ''; const v=holidayMap()[String(d).slice(0,10)]; return typeof v==='string'&&v.trim()?v.trim():'Holiday'; }
+function isWorkDay(d){ return isWeekday(d)&&!isHoliday(d); }
+function holidaysInWeek(we){ const ws=tgShift(we,-6); let n=0; for(let i=1;i<=5;i++) if(isHoliday(tgShift(ws,i))) n++; return n; }
+function workDaysInWeek(we){ return 5-holidaysInWeek(we); }
 const _attGoalCache=new Map();
 KV.get=function(k){ const vRaw=Map.prototype.get.call(this,k);
   if(typeof k!=='string'||!k.startsWith('goals:')) return vRaw;
@@ -11513,17 +11552,20 @@ KV.get=function(k){ const vRaw=Map.prototype.get.call(this,k);
   const we=k.slice(6), f=typeof clipGoalFactor==='function'?clipGoalFactor(we):1;
   const att0=Map.prototype.get.call(this,'attendance'), offL=Map.prototype.get.call(this,'recruiterOffLog');
   const att={...((att0&&typeof att0==='object')?att0:{})}; if(offL&&typeof offL==='object') Object.keys(offL).forEach(n=>{ if(!att[n]) att[n]={}; });
-  const hasAtt=!!Object.keys(att).length, attSig=att0+'|'+JSON.stringify(offL||{});
+  const hol=holidaysInWeek(we);
+  const hasAtt=!!Object.keys(att).length, attSig=att0+'|'+JSON.stringify(offL||{})+'|'+(hol?JSON.stringify(holidayMap()):'');
   const baseOf=n=>{ const raw=v0&&v0[n]; return raw!==undefined&&raw!==null&&raw!==''&&Number.isFinite(Number(raw))?Number(raw):DEFAULT_WEEKLY_GOAL; };
   if(f!==1){   // a week cut by an exact date range: goal ÷ 5 for each working day inside the range they were present
     const R=activeRange(), ws=tgShift(we,-6), names=new Set([...Object.keys(v0||{}), ...Object.keys(((weeksData||[]).find(w=>w.weekEndDate===we)||{}).byRecruiter||{})]), o={};
-    names.forEach(n=>{ let d=0; for(let i=1;i<=5;i++){ const x=tgShift(ws,i); if(x>=R.from&&x<=R.to&&!(hasAtt&&(isAbsent(n,x)||recruiterOffOn(n,x)))) d++; } o[n]=Math.round(baseOf(n)*d/5); });
+    names.forEach(n=>{ let d=0; for(let i=1;i<=5;i++){ const x=tgShift(ws,i); if(x>=R.from&&x<=R.to&&!isHoliday(x)&&!(hasAtt&&(isAbsent(n,x)||recruiterOffOn(n,x)))) d++; } o[n]=Math.round(baseOf(n)*d/5); });
     return o; }
-  if(!hasAtt) return v0;
-  const c=_attGoalCache.get(we); if(c&&c.v===v0&&c.att===attSig&&c.a0===att0) return c.out;
+  if(!hasAtt&&!hol) return v0;
+  const c=_attGoalCache.get(we); if(c&&c.v===v0&&c.att===attSig&&c.a0===att0&&c.wn===(weeksData||[]).length) return c.out;
   let out=v0, any=false; const copy={...(v0||{})};
-  Object.keys(att).forEach(n=>{ const ab=absentWeekdays(n,we); if(!ab) return; copy[n]=Math.round(baseOf(n)*(5-ab)/5); any=true; });   // whole numbers
-  if(any) out=copy; _attGoalCache.set(we,{v:v0,att:attSig,a0:att0,out}); return out; };
+  // a holiday week: every recruiter's goal drops, so list everyone who could be asked for (missing names would fall back to the full default)
+  const who=hol?new Set([...Object.keys(att), ...Object.keys(v0||{}), ...(weeksData||[]).flatMap(w=>Object.keys(w.byRecruiter||{}))]):new Set(Object.keys(att));
+  who.forEach(n=>{ const ab=absentWeekdays(n,we); if(!ab) return; copy[n]=Math.round(baseOf(n)*(5-ab)/5); any=true; });   // whole numbers
+  if(any) out=copy; _attGoalCache.set(we,{v:v0,att:attSig,a0:att0,wn:(weeksData||[]).length,out}); return out; };
 const Server = {
   client:null, token:null, user:null, since:0, pollTimer:null, failures:0, own:new Map(), ownMasterUntil:0, status:'connecting',
   cfg:null,
@@ -11932,8 +11974,8 @@ function applyPermissions(){
   document.body.classList.toggle('no-upload', !Server.can('upload'));
   document.body.classList.toggle('no-settings', !Server.can('settings'));
   document.body.classList.toggle('no-views', !allowedViews.length);
-  const tabs = {candidates: Server.can('candidates')||Server.can('master'), sync: Server.can('upload')||Server.can('settings'), fetched: Server.can('settings'), divisions: Server.can('settings'), branches: Server.can('settings'), recruiters: Server.can('settings'), goals: Server.can('settings')||Server.can('upload'), users: Server.isAdmin(), activity: Server.isAdmin(), account: true, identity: identityAllowed()};
-  document.querySelectorAll('#settingsTabs .settings-tab').forEach(t=>t.classList.toggle('hidden', tabs[t.dataset.tab]===false || (!['account','users','activity','identity'].includes(t.dataset.tab) && !canSeeSection('set.'+t.dataset.tab))));
+  const tabs = {candidates: Server.can('candidates')||Server.can('master'), sync: Server.can('upload')||Server.can('settings'), fetched: Server.can('settings'), divisions: Server.can('settings'), branches: Server.can('settings'), recruiters: Server.can('settings'), goals: Server.can('settings')||Server.can('upload'), users: Server.isAdmin(), activity: Server.isAdmin(), account: true, identity: identityAllowed(), holidays: Server.can('settings')||Server.can('upload')};
+  document.querySelectorAll('#settingsTabs .settings-tab').forEach(t=>t.classList.toggle('hidden', tabs[t.dataset.tab]===false || (!['account','users','activity','identity','holidays'].includes(t.dataset.tab) && !canSeeSection('set.'+t.dataset.tab))));
   document.querySelectorAll('#settingsTabs .settings-group').forEach(g=>{ let n=g.nextElementSibling, any=false; while(n && !n.classList.contains('settings-group')){ if(!n.classList.contains('hidden')) any=true; n=n.nextElementSibling; } g.classList.toggle('hidden', !any); });
   const chip = document.getElementById('userChip');
   if(chip) chip.innerHTML = `<span class="user-dot" aria-hidden="true">${escapeHtml((u.name||'?').trim().charAt(0).toUpperCase())}</span><span class="user-name"><b>${escapeHtml(u.name)}</b><small>${u.role==='super_admin'?'Super admin':u.role==='admin'?'Admin':'Member'}</small></span><svg class="user-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>`;
@@ -13894,7 +13936,8 @@ function alertsGoalRows(weekEnd){
   const todayIso = ltToday(), ws = weekOfDate(weekEnd).weekStart;
   const inProgress = todayIso>=ws && todayIso<=weekEnd;
   // pace uses working days (Mon–Fri) so far, like the team pages: daily goal = weekly goal ÷ 5
-  const workdays = inProgress ? ltWorkdays(ws, todayIso).length : 5;
+  const weekDays = workDaysInWeek(weekEnd) || 5;
+  const workdays = inProgress ? ltWorkdays(ws, todayIso).length : weekDays;
   // everyone expected to work this week: active this week, a goal set for this week, or active in the previous 2 weeks
   const idx = weeksData.findIndex(w=>w.weekEndDate===weekEnd);
   const prior = weeksData.slice(Math.max(0,idx-2), Math.max(0,idx));
@@ -13905,12 +13948,12 @@ function alertsGoalRows(weekEnd){
     const r = (week.byRecruiter||{})[name] || {};
     const g = goals[name]; const goal = (g!==undefined && g!==null && g!=='') ? Number(g) : DEFAULT_WEEKLY_GOAL;
     const sched = r.schedules||0, pct = goal>0 ? sched/goal*100 : null;
-    const expected = goal*workdays/5, pace = expected>0 ? sched/expected*100 : null;
+    const expected = goal*workdays/weekDays, pace = expected>0 ? sched/expected*100 : null;
     const score = pct;   // always against the full weekly goal
     return {name, branch:r.branch||lastBranch[name]||'', division:getEffectiveRecruiterDivision(name, weekEnd)||'Unassigned', sched, goal, pct, pace, score, expected,
-      projected: inProgress && workdays ? Math.round(sched/workdays*5) : sched, shows:r.shows||0, interviews:r.scheduledDateOf||0, hires:r.i9||0, noActivity:!((r.schedules||0)+(r.scheduledDateOf||0))};
+      projected: inProgress && workdays ? Math.round(sched/workdays*weekDays) : sched, shows:r.shows||0, interviews:r.scheduledDateOf||0, hires:r.i9||0, noActivity:!((r.schedules||0)+(r.scheduledDateOf||0))};
   }).filter(r=>r.goal>0);
-  return {rows, inProgress, elapsed:workdays, workdays};
+  return {rows, inProgress, elapsed:workdays, workdays, weekDays};
 }
 // Pop-ups close on a backdrop click only when the press also STARTED on the backdrop. Selecting text in a
 // field and releasing the mouse outside the box (or a touch that drifts) used to land a "click" on the
@@ -14105,7 +14148,7 @@ async function renderAlertsView(){
     const sIn = document.getElementById('alertsSearch'); sIn.value = st.search;
     let t; sIn.addEventListener('input', ()=>{ clearTimeout(t); t=setTimeout(()=>{ st.search=sIn.value; renderAlertsView(); }, 200); });
   }
-  const {rows, inProgress, elapsed} = alertsGoalRows(st.week);
+  const {rows, inProgress, elapsed, weekDays=5} = alertsGoalRows(st.week);
   // compare with the full weekly goal, or with the goal so far (working days elapsed × daily goal)
   const today = st.basis==='today' && inProgress;
   rows.forEach(r=>{ r.score = today ? (r.pace??0) : (r.pct??0); r.target = today ? Math.round(r.expected) : r.goal; });
@@ -14143,7 +14186,7 @@ async function renderAlertsView(){
       <label class="cand-field"><span>Group by</span><select id="alGroup"><option value="division" ${st.group==='division'?'selected':''}>Division › Branch</option><option value="branch" ${st.group==='branch'?'selected':''}>Branch</option><option value="none" ${st.group==='none'?'selected':''}>No grouping</option></select></label>
       <div class="cand-field al-basis-pick"><span>Same branch</span><label class="rtl-chk basis-sw" title="Show who else works at each recruiter’s branch on the cards"><button type="button" class="switch" role="switch" id="alPeersSw" aria-checked="${st.peers!==false}"><i></i></button>Show on cards</label></div>
       <div class="cand-field al-basis-pick"><span>Compare with</span><label class="rtl-chk basis-sw" title="${inProgress?'On: target to date (daily goal × working days so far) · Off: the full weekly goal':'Only for the week in progress'}"><button type="button" class="switch" role="switch" id="alBasisSw" aria-checked="${today}" ${inProgress?'':'disabled'}><i></i></button>Target to date</label></div>
-      <p class="hint al-basis">${today?`Week in progress — ${elapsed} of 5 working days so far. Each recruiter’s schedules are compared with their goal so far (daily goal × ${elapsed} day${elapsed===1?'':'s'}).`:inProgress?`Week in progress — ${elapsed} of 5 working days so far. Groups compare schedules with each recruiter’s full weekly goal; each card also shows where they should be by today. Recruiters with no schedules yet are included.`:`Completed week — schedules compared with each recruiter’s weekly goal (default ${DEFAULT_WEEKLY_GOAL}).`}</p>
+      <p class="hint al-basis">${today?`Week in progress — ${elapsed} of ${weekDays} working days so far${weekDays<5?` (${5-weekDays} holiday${5-weekDays===1?'':'s'})`:''}. Each recruiter’s schedules are compared with their goal so far (daily goal × ${elapsed} day${elapsed===1?'':'s'}).`:inProgress?`Week in progress — ${elapsed} of ${weekDays} working days so far${weekDays<5?` (${5-weekDays} holiday${5-weekDays===1?'':'s'})`:''}. Groups compare schedules with each recruiter’s full weekly goal; each card also shows where they should be by today. Recruiters with no schedules yet are included.`:`Completed week — schedules compared with each recruiter’s weekly goal (default ${DEFAULT_WEEKLY_GOAL}).`}</p>
     </div>
     <div class="al-tiles" data-section="alerts.summary">
       <button type="button" class="al-tile bad ${on('below')?'sel':''}" data-band="below" aria-pressed="${on('below')}"><span>Below 50% of goal</span><strong>${below.length}<small class="al-pct-of">${rows.length?Math.round(below.length/rows.length*100):0}% of ${rows.length}</small></strong><em>${noRemark?noRemark+' without a remark':'all have remarks'}</em></button>
@@ -15202,7 +15245,7 @@ function tgCalculate(g,from,to,weeks){
    const goals=KV.get('goals:'+w.weekEndDate)||{},v=goals[name];const goal=v!==undefined&&v!==null&&v!==''?Number(v):DEFAULT_WEEKLY_GOAL;
    // target by working days on this team (Mon–Fri, weekly goal ÷ 5, absent days 0): a recruiter moved mid-week
    // leaves the rest of the week's target with the new team from the day they move
-   const part=tgBlank(), wd=d=>{const n=new Date(d+'T12:00:00Z').getUTCDay();return n>=1&&n<=5;};
+   const part=tgBlank(), wd=isWorkDay;
    const dg=d=>wd(d)?(isAbsent(name,d)?0:goal/5):0;
    part.goal=active.reduce((a,d)=>a+dg(d),0);
    active.forEach(d=>daily.get(d).goal+=dg(d));
@@ -15235,7 +15278,7 @@ function isAbsent(name,d){ const a=attMap()[name]; return !!(a&&a[d]==='A'); }
 // ticking back starts it again from that day. KV "recruiterOffLog" = {name:[{from,to|null}]}
 function recruiterOffLog(){ const v=(typeof KV!=='undefined')?Map.prototype.get.call(KV,'recruiterOffLog'):null; return v&&typeof v==='object'?v:{}; }
 function recruiterOffOn(name,d){ const l=recruiterOffLog()[name]; return !!(l&&l.some(p=>p&&p.from<=d&&(!p.to||p.to>=d))); }
-function absentWeekdays(name,weekEnd){ const a=attMap()[name]||{}, off=recruiterOffLog()[name]; if(!off&&!attMap()[name]) return 0; const ws=tgShift(weekEnd,-6); let n=0; for(let i=1;i<=5;i++){ const d=tgShift(ws,i); if(a[d]==='A'||(off&&recruiterOffOn(name,d))) n++; } return n; }
+function absentWeekdays(name,weekEnd){ const a=attMap()[name]||{}, off=recruiterOffLog()[name]; if(!off&&!attMap()[name]&&!holidaysInWeek(weekEnd)) return 0; const ws=tgShift(weekEnd,-6); let n=0; for(let i=1;i<=5;i++){ const d=tgShift(ws,i); if(isHoliday(d)||a[d]==='A'||(off&&recruiterOffOn(name,d))) n++; } return n; }   // holidays count as days off
 function canMarkAttendance(){ return hasRight('grant.attendance'); }
 // attendance clicks: applied at once in this browser, saved together a moment later (undone if the save fails)
 const attQ={timer:null, before:null, n:0};
@@ -15254,7 +15297,7 @@ async function attFlush(){
 async function setAbsent(name,d,on){ const all=JSON.parse(JSON.stringify(attMap())), r=all[name]||(all[name]={}); if(on) r[d]='A'; else delete r[d]; if(!Object.keys(r).length) delete all[name];
   const ok=await storageSet('attendance',all); if(ok===null) return false; KV.set('attendance',all); return true; }
 function ltWeeklyGoal(name,date){const g=KV.get('goals:'+weekOfDate(date).weekEnd)||{},v=g[name];return v!==undefined&&v!==null&&v!==''&&Number.isFinite(Number(v))?Number(v):DEFAULT_WEEKLY_GOAL;}
-function ltDailyGoal(name,date){ if(isAbsent(name,date)||recruiterOffOn(name,date)) return 0; const g=goalsFor(weekOfDate(date).weekEnd),v=g[name]; return (v!==undefined&&v!==null&&v!==''&&Number.isFinite(Number(v))?Number(v):DEFAULT_WEEKLY_GOAL)/5; }
+function ltDailyGoal(name,date){ if(isHoliday(date)||isAbsent(name,date)||recruiterOffOn(name,date)) return 0; const g=goalsFor(weekOfDate(date).weekEnd),v=g[name]; return (v!==undefined&&v!==null&&v!==''&&Number.isFinite(Number(v))?Number(v):DEFAULT_WEEKLY_GOAL)/5; }
 function ltToday(now=new Date()){return toIsoDateOnly(now);}
 function ltGroup(a){const own=a.recruiter_name;return {name:a.team_name,memberships:[...(a.memberships||[]).filter(m=>m.name!==own),...(own?[{name:own,from:'1900-01-01',to:null}]:[])]};}
 function ltBounds(mode,today=ltToday()){
@@ -15263,7 +15306,7 @@ function ltBounds(mode,today=ltToday()){
  if(mode==='six')return {from:tgShift(w.weekStart,-42),to:tgShift(w.weekStart,-1),label:'Past 6 completed weeks'};
  return {from:w.weekStart,to:w.weekEnd,label:mode==='custom'?'Selected week':'Current week'};
 }
-function ltWorkdays(a,b){return tgDays(a,b).filter(d=>{const n=new Date(d+'T12:00:00Z').getUTCDay();return n>=1&&n<=5;});}
+function ltWorkdays(a,b){return tgDays(a,b).filter(isWorkDay);}
 function ltReport(g,from,to,today=ltToday()){
  if(g.division){const memberships=[];for(const m of g.memberships){for(const d of tgDays(from,to)){if(tgActive({memberships:[m]},m.name,d)&&(getEffectiveRecruiterDivision(m.name,weekOfDate(d).weekEnd)||'Unassigned')===g.division)memberships.push({...m,from:d,to:d});}}g={...g,memberships};}
  const cutoff=to>today?today:to;
@@ -15395,7 +15438,7 @@ function ltBreakCheck(name,date,now=new Date(),scope='day',weekTo=date){
  const status=scope==='day'?(daily===null?'Awaiting daily data':goalMet?'Daily goal met'+(daily>dg?' · '+tgNumber(daily-dg)+' above target':''):late?'Daily goal missed':'Daily goal in progress'):(weekly===null?'Awaiting weekly data':goalMet?'Weekly goal met'+(weekly>wg?' · '+tgNumber(weekly-wg)+' above target':''):late?'Weekly goal missed':'Weekly goal in progress');
  // third break: a fifth of the weekly goal for each working day so far — goal 50 → Mon 10, Tue 20, Wed 30, Thu 40, Fri 50
  // (an absent day adds nothing; the number is rounded up to a whole schedule)
- const wdays=tgDays(w.weekStart,date).filter(d=>{const n=new Date(d+'T12:00:00Z').getUTCDay();return n>=1&&n<=5;});
+ const wdays=tgDays(w.weekStart,date).filter(isWorkDay);
  const days=Math.max(1,wdays.length),required=Math.ceil(wdays.reduce((a,d)=>a+ltDailyGoal(name,d),0)-1e-9);
  const cum=weekTo===date?weekly:ltReport({memberships:[{name,from:w.weekStart,to:date}]},w.weekStart,date,today).total.schedules;
  const daySignal=recruiterSignal(daily,day.shows,day.scheduledDateOf,dg),weekSignal=recruiterSignal(weekly,wk.shows,wk.scheduledDateOf,wg);
@@ -15403,7 +15446,7 @@ function ltBreakCheck(name,date,now=new Date(),scope='day',weekTo=date){
 }
 // ---------- Team goals: what each person still needs, and where to help (top of My Team) ----------
 function ltGoalCoach(g,p,today,report,self){
- const wd=d=>{const n=new Date(d+'T12:00:00Z').getUTCDay();return n>=1&&n<=5;};
+ const wd=isWorkDay;
  const left=tgDays(today>p.from?today:p.from,p.to).filter(wd);           // working days still to come (today included)
  const soFar=tgDays(p.from,today<p.to?today:p.to).filter(wd);           // working days so far
  const pct=(n,d)=>n==null||!d?null:n/d*100;
@@ -15552,7 +15595,7 @@ function ltRenderMinimal(host,a,today,owner){
  const {mode,p}=ltMinPeriod(), g=ltGroup(a), isOwn=String(a.owner_id)===owner;
  const leader=ltState.users?.find(u=>String(u.id)===String(a.owner_id))?.name||(isOwn?Server.user.name:((ltLeads.teams||[]).find(t=>t.id===String(a.owner_id))||{}).lead||a.recruiter_name);
  const report=ltReport(g,p.from,p.to,today);
- const wd=d=>{const n=new Date(d+'T12:00:00Z').getUTCDay();return n>=1&&n<=5;};
+ const wd=isWorkDay;
  const upTo=p.to<today?p.to:today, soFarDays=upTo>=p.from?tgDays(p.from,upTo).filter(wd):[], leftDays=tgDays(today>p.from?today:p.from,p.to).filter(wd);
  const going=p.to>=today&&p.from<=today, future=p.from>today;
  const pct=(n,d)=>n==null||!d?null:n/d*100, f=v=>v==null?'–':Math.round(v)+'%';
@@ -15619,7 +15662,7 @@ function renderTeamGroups(){
  const days=dCut>=dFrom?tgDays(dFrom,dCut):[],byDay=new Map(dReport.daily.map(x=>[x.label,x]));
  const daily=days.map(date=>({date,r:{total:byDay.get(date)||Object.fromEntries(TG_METRICS.map(([k])=>[k,null]))}}));
  // Break eligibility is always tied to one day, shown explicitly when viewing a week/month.
- let checkDay=cutoff;if(mode!=='day'){while(checkDay>p.from&&[0,6].includes(new Date(checkDay+'T12:00:00Z').getUTCDay()))checkDay=tgShift(checkDay,-1);}
+ let checkDay=cutoff;if(mode!=='day'){while(checkDay>p.from&&!isWorkDay(checkDay))checkDay=tgShift(checkDay,-1);}
  const weekTo=weekOfDate(checkDay).weekEnd<today?weekOfDate(checkDay).weekEnd:today;
  const names=[...new Set(g.memberships.filter(m=>m.from<=checkDay&&(!m.to||m.to>=checkDay)).map(m=>m.name))].filter(n=>!g.division||(getEffectiveRecruiterDivision(n,weekOfDate(checkDay).weekEnd)||'Unassigned')===g.division);
  const checks=names.map(n=>ltBreakCheck(n,checkDay,now,mode,weekTo)),eligible=checks.filter(x=>x.eligible),missed=checks.filter(x=>x.late||x.mid),unknown=checks.filter(x=>!x.known);
@@ -15873,7 +15916,7 @@ function ltLeadsHtml(p,cutoff,mode,today,division){
 const ltLeadsBreak={};
 function ltLeadsBreakHtml(p,cutoff,mode,today,division){
  if(!canViewLeads()||!ltLeads.teams||!ltLeads.teams.length||!canSeeSection('team.goals')) return '';
- let checkDay=cutoff; if(mode!=='day'){ while(checkDay>p.from&&[0,6].includes(new Date(checkDay+'T12:00:00Z').getUTCDay())) checkDay=tgShift(checkDay,-1); }
+ let checkDay=cutoff; if(mode!=='day'){ while(checkDay>p.from&&!isWorkDay(checkDay)) checkDay=tgShift(checkDay,-1); }
  if(checkDay<p.from) return '';
  const weekTo=weekOfDate(checkDay).weekEnd<today?weekOfDate(checkDay).weekEnd:today, now=new Date();
  const teams=ltLeads.teams.map(tm=>{ const g={...ltGroup(tm.a),division};
@@ -15910,8 +15953,8 @@ function ltLeadsHtmlBuild(p,cutoff,mode,today,division){
  const dg=(name,d)=>ltDailyGoal(name,d)*dueFrac(d);
  const work=gEnd>=p.from?(p.from===gEnd?[p.from]:ltWorkdays(p.from,gEnd)):[];
  // hires per recruiter target (15 a week) follows the switch the same way: the share of each week's working days that is due by now
- const hprScale=(()=>{ if(!soFar) return 1; const wks=[...new Set(work.map(d=>weekOfDate(d).weekEnd))]; if(!wks.length) return 1;
-   return wks.reduce((a,we)=>{ let f=0; for(let i=1;i<=5;i++) f+=dueFrac(tgShift(we,-6+i)); return a+f/5; },0)/wks.length; })();
+ const hprScale=(()=>{ const wks=[...new Set(work.map(d=>weekOfDate(d).weekEnd))]; if(!wks.length) return 1;
+   return wks.reduce((a,we)=>{ let f=0; for(let i=1;i<=5;i++){ const d=tgShift(we,-6+i); if(isWorkDay(d)) f+=dueFrac(d); } return a+f/5; },0)/wks.length; })();
  const hprT=15*hprScale, hprA=12*hprScale, tN=v=>(Math.round(v*10)/10).toString();
  const rate=(n,d,min=1)=>n==null||d==null||d<min?null:n/d*100;
  const stat=g=>{
@@ -16235,7 +16278,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&currentVi
 
 
 /* ============================= INIT ============================= */
-const APP_VERSION = '2026.12.21.2';   // not shown anywhere; lets open pages notice a newer file (keep in step with What’s new)
+const APP_VERSION = '2026.12.21.3';   // not shown anywhere; lets open pages notice a newer file (keep in step with What’s new)
 // Everyone gets the latest look: the page checks the published file for a newer version — right after it opens
 // (switches straight over) and every few minutes / when the tab comes back (offers an Update button).
 const AppUpdate=(()=>{
@@ -17499,7 +17542,7 @@ const Onboarding=(()=>{
   return `<section class="panel onb-asg">
    <div class="panel-head"><div><h3>Daily assignments</h3><span class="hint"><b class="as-auto-key">Auto</b> columns (${autoList.map(escapeHtml).join(', ')||'none'}) come from Log calls: each EID counts once, on the day of its first call, for whoever made it — a first call that is already EB Complete / I9 Complete counts as ${escapeHtml(alreadyType()||'Already Completed')}. ${manualList.length?`Type ${manualList.map(escapeHtml).join(', ')} and the pool / inactive rows by hand, or paste the daily message.`:''}${A.other?` · ${A.other} candidate${A.other===1?'’s':'s’'} first call that day ${A.other===1?'was':'were'} Outbound / Inbound, so ${A.other===1?'it doesn’t':'they don’t'} fall in a column.`:''}</span></div></div>
    <div class="as-top"><label class="cand-field"><span>Day</span><input type="date" id="asDay" value="${day}" max="${today()}"></label>
-    <span class="hint">${saved?`Saved by ${escapeHtml(saved.updated_by||'')} · ${saved.updated_at?new Date(saved.updated_at).toLocaleString():''}`:'Nothing saved for this day yet.'}</span></div>
+    ${isHoliday(day)?`<span class="hol-tag" title="Set in Settings → Holidays">🗓 ${escapeHtml(holidayName(day))} · holiday</span>`:''}<span class="hint">${saved?`Saved by ${escapeHtml(saved.updated_by||'')} · ${saved.updated_at?new Date(saved.updated_at).toLocaleString():''}`:'Nothing saved for this day yet.'}</span></div>
    <div class="as-tiles">${types.map(t=>{ const pool=data.pool[t], asg=colTot(t), ina=data.inactive[t];
      return `<div class="as-tile" data-tile="${escapeHtml(t)}"><span>${escapeHtml(t)}</span><strong data-tile-total>${pool!==''&&pool!=null?fmtNum(Number(pool)):'–'}</strong><em><b data-tile-asg>${fmtNum(asg)}</b> assigned · <b data-tile-left>${pool!==''&&pool!=null?fmtNum(Math.max(0,Number(pool)-asg)):'–'}</b> not assigned${ina?` · ${fmtNum(Number(ina))} inactive`:''}</em></div>`; }).join('')}
     <div class="as-tile all"><span>All types</span><strong data-tile-total-all>${fmtNum(types.filter(inSum).reduce((a,t)=>a+(Number(data.pool[t])||0),0))||'–'}</strong><em><b data-tile-asg-all>${fmtNum(types.filter(inSum).reduce((a,t)=>a+colTot(t),0))}</b> assigned to onboarders</em></div></div>
@@ -17517,7 +17560,7 @@ const Onboarding=(()=>{
    <div class="onb-form-foot"><span class="hint" id="asCheck"></span><button type="button" class="btn btn-secondary" id="asClear">Clear this day</button><button type="button" class="btn btn-primary" id="asSave">Save ${fmtDate(day)}</button></div>
   </section>
   ${recent.length?`<section class="panel"><div class="panel-head"><div><h3>Recent days</h3><span class="hint">Assigned to onboarders per day · bottom row = totals for these days (and the typed totals)</span></div></div><div class="onb-scroll"><table class="users-table onb-table"><thead><tr><th>Day</th><th class="num">Onboarders</th>${types.map(t=>`<th class="num">${escapeHtml(t)}</th>`).join('')}<th class="num">Total</th><th>Typed in by</th></tr></thead><tbody>
-   ${recent.map(d=>{ const r=(d.data&&d.data.rows)||{}, ct=t=>Object.values(r).reduce((a,x)=>a+(Number(x[t])||0),0); return `<tr><td><button type="button" class="link-btn" data-as-day="${d.day}">${fmtDate(d.day)}</button></td><td class="num">${Object.keys(r).length}</td>${types.map(t=>`<td class="num">${ct(t)||'–'}</td>`).join('')}<td class="num"><strong>${types.filter(inSum).reduce((a,t)=>a+ct(t),0)}</strong></td><td class="hint">${escapeHtml(d.updated_by||'')}</td></tr>`; }).join('')}
+   ${recent.map(d=>{ const r=(d.data&&d.data.rows)||{}, ct=t=>Object.values(r).reduce((a,x)=>a+(Number(x[t])||0),0); return `<tr><td><button type="button" class="link-btn" data-as-day="${d.day}">${fmtDate(d.day)}</button>${isHoliday(d.day)?` <span class="hol-tag sm">${escapeHtml(holidayName(d.day))}</span>`:''}</td><td class="num">${Object.keys(r).length}</td>${types.map(t=>`<td class="num">${ct(t)||'–'}</td>`).join('')}<td class="num"><strong>${types.filter(inSum).reduce((a,t)=>a+ct(t),0)}</strong></td><td class="hint">${escapeHtml(d.updated_by||'')}</td></tr>`; }).join('')}
      <tr class="onb-total"><td><strong>Total · ${recent.length} day${recent.length===1?'':'s'}</strong></td><td></td>${types.map(t=>{ const asg=recent.reduce((x,d)=>x+Object.values(d.data.rows||{}).reduce((y,r)=>y+(Number(r[t])||0),0),0), pool=recent.reduce((x,d)=>x+(Number((d.data.pool||{})[t])||0),0); return `<td class="num"><strong>${fmtNum(asg)}</strong>${pool?`<small>of ${fmtNum(pool)} total</small>`:''}</td>`; }).join('')}<td class="num"><strong>${fmtNum(recent.reduce((x,d)=>x+Object.values(d.data.rows||{}).reduce((y,r)=>y+types.filter(inSum).reduce((z,t)=>z+(Number(r[t])||0),0),0),0))}</strong></td><td></td></tr>
   </tbody></table></div></section>`:''}`;
  }
@@ -17814,6 +17857,8 @@ const OrderEntry=(()=>{
   if(!st.demo){ try{ offs=(await Server.rpc('dash_oe_off_list',{p_from:a, p_to:b}))||[]; }catch(e){ if(!missing(e)) console.warn('oe off',e); } }
   if(offs==null){ st.offLocal=true; offs=offAll().filter(r=>r.day>=a&&r.day<=b); }
   st.off=new Map(); offs.forEach(r=>{ const ag=r.agent==='*'?'*':canon(r.agent); st.off.set(String(r.day).slice(0,10)+'|'+ag,{kind:r.kind, by:r.updated_by||'', at:r.updated_at||''}); });
+  // holidays set in Settings → Holidays are a team holiday here too
+  Object.keys(holidayMap()).forEach(d=>{ if(d>=a&&d<=b&&isHoliday(d)&&!st.off.has(d+'|*')) st.off.set(d+'|*',{kind:'holiday', by:'Settings → Holidays', at:'', name:holidayName(d), fromSettings:true}); });
   st.lf=a; st.lt=b; st.loadedAt=new Date();
  }
  const OFF_KEY='ipd_oe_off';
@@ -18641,8 +18686,9 @@ const DatePick=(()=>{
   return `<div class="dp-month"><div class="dp-mtitle">${i===0?'<button type="button" class="dp-arrow" data-nav="-1" aria-label="Previous month">‹</button>':'<span class="dp-arrow-sp"></span>'}<span>${title}</span>${i===n-1?'<button type="button" class="dp-arrow" data-nav="1" aria-label="Next month">›</button>':'<span class="dp-arrow-sp"></span>'}</div><div class="dp-grid">${head}${cells.map(d=>{
    const ok=clampOk(d,st.min,st.max)&&weekOk(d), other=d.slice(0,7)!==month;
    const sel=(st.mode==='single'&&d===st.value)||ends(d);
-   const cls=['dp-day',other?'other':'',d===t?'today':'',sel?'sel':'',inRange(d)||weekSel(d)?'in':'',weekSel(d)?'wk':'',!ok?'off':''].filter(Boolean).join(' ');
-   return `<button type="button" class="${cls}" data-d="${d}" ${ok?'':'disabled'} tabindex="-1">${+d.slice(8)}</button>`; }).join('')}</div></div>`;
+   const hol=typeof isHoliday==='function'&&isHoliday(d);
+   const cls=['dp-day',other?'other':'',d===t?'today':'',sel?'sel':'',inRange(d)||weekSel(d)?'in':'',weekSel(d)?'wk':'',!ok?'off':'',hol?'hol':''].filter(Boolean).join(' ');
+   return `<button type="button" class="${cls}" data-d="${d}" ${ok?'':'disabled'} tabindex="-1"${hol?` title="${escapeHtml(holidayName(d))} (holiday)"`:''}>${+d.slice(8)}</button>`; }).join('')}</div></div>`;
  }
  function canDone(){ if(!st) return false;
   if(st.mode==='range') return !!st.a; if(st.mode==='single') return !!st.value||(st.clearable&&st.value==='');
@@ -18698,7 +18744,7 @@ const DatePick=(()=>{
   let cur, items=[], quick=[], title='';
   if(st.unit==='day'){
    cur=st.cur||t;
-   for(let i=13;i>=0;i--){ const d=add(cur,-i), dt=parse(d); items.push({a:d,b:d,top:dt.toLocaleDateString(undefined,{weekday:'short'}),sub:dt.toLocaleDateString(undefined,{month:'short',day:'numeric'}),ok:d<=t&&(!st.min||d>=st.min),now:d===today()}); }
+   for(let i=13;i>=0;i--){ const d=add(cur,-i), dt=parse(d); items.push({a:d,b:d,top:dt.toLocaleDateString(undefined,{weekday:'short'}),sub:dt.toLocaleDateString(undefined,{month:'short',day:'numeric'}),ok:d<=t&&(!st.min||d>=st.min),now:d===today(),hol:typeof isHoliday==='function'&&isHoliday(d)}); }
    quick=isS?[['Today',{a:t,b:t}],['Yesterday',{a:add(t,-1),b:add(t,-1)}]]:[['Today',{a:t,b:t}],['Yesterday',{a:add(t,-1),b:add(t,-1)}],['Last 7 days',{a:add(t,-6),b:t}],['Last 30 days',{a:add(t,-29),b:t}]];
   } else if(st.unit==='week'){
    // tiles end at the latest week; go further back only if the chosen week is older than the 8 shown
@@ -18724,7 +18770,7 @@ const DatePick=(()=>{
   const step=st.unit==='week'?7:0;
   const stepTo=dir=>{ if(st.unit==='day') return add(cur,14*dir); if(st.unit==='week') return add(cur,7*dir*8); if(st.unit==='month') return mBack(cur,-12*dir); let q=cur; for(let k=0;k<8;k++) q=dir<0?qStart(add(q,-1)):add(qEnd(q),1); return q; };
   const nextCur=stepTo(1), canNext=st.unit==='day'?add(cur,1)<=t:nextCur<=(st.unit==='week'?weekEnd(t):t);
-  const tiles=items.map(x=>`<button type="button" class="pp-tile${sel(x.a,x.b)?' on':''}${x.now?' now':''}" ${x.ok?`data-pa="${x.a}" data-pb="${x.b}"`:'disabled title="No uploaded data"'}><b>${x.top}</b><small>${x.now?'This '+st.unit:x.sub}</small></button>`).join('');
+  const tiles=items.map(x=>`<button type="button" class="pp-tile${sel(x.a,x.b)?' on':''}${x.now?' now':''}${x.hol?' pp-hol':''}"${x.hol?` title="${escapeHtml(holidayName(x.a))} (holiday)"`:''} ${x.ok?`data-pa="${x.a}" data-pb="${x.b}"`:'disabled title="No uploaded data"'}><b>${x.top}</b><small>${x.now?'This '+st.unit:x.sub}</small></button>`).join('');
   const chips=quick.filter(([,r])=>r&&has(r.a,r.b)).map(([l,r])=>`<button type="button" class="pp-chip${sel(r.a,r.b)?' on':''}" data-pa="${r.a}" data-pb="${r.b}">${l}</button>`).join('')+(st.unit==='week'&&st.mode==='period'?`<button type="button" class="pp-chip${st.all?' on':''}" data-pall="1">All ${W.length} weeks</button>`:'')+(isW?(st.extra||[]).map(o=>`<button type="button" class="pp-chip${st.value===o.value?' on':''}" data-pval="${escapeHtml(o.value)}">${escapeHtml(o.label)}</button>`).join(''):'');
   pop.classList.add('pp');
   pop.innerHTML=`<div class="pp-wrap">${tabsHtml()}
@@ -18872,7 +18918,7 @@ const DatePick=(()=>{
   if(pair){ const from=pair.isFrom?el:pair.other, to=pair.isFrom?pair.other:el;
    open(el,{mode:'range', from:from.value||null, to:to.value||null, min:from.min||to.min||'', max:to.max||from.max||'', title:'Pick dates',
     onPick:([a,b])=>{ from.value=a; to.value=b; fire(from); fire(to); }}); return; }
-  open(el,{mode:'single', value:el.value||'', min:el.min||'', max:el.max||'', clearable:!el.required&&el.hasAttribute('data-la-to'), title:el.getAttribute('aria-label')||'Pick a date',
+  open(el,{mode:'single', ...(el.dataset.dpFuture!==undefined?{unit:'custom'}:{}), value:el.value||'', min:el.min||'', max:el.max||'', clearable:!el.required&&el.hasAttribute('data-la-to'), title:el.getAttribute('aria-label')||'Pick a date',
    onPick:v=>{ el.value=v||''; fire(el); }});
  }
  function isWeekSelect(sel){
@@ -18934,7 +18980,7 @@ const DatePick=(()=>{
 function dateRangeLabel(a,b){ if(!a) return 'Pick dates'; const P=s=>new Date(s+'T12:00:00'); b=b||a;
  if(a===b) return P(a).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric',year:'numeric'});
  const sameY=a.slice(0,4)===b.slice(0,4), n=Math.round((P(b)-P(a))/864e5)+1;
- return P(a).toLocaleDateString(undefined,{month:'short',day:'numeric',...(sameY?{}:{year:'numeric'})})+' – '+P(b).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})+' · '+(()=>{ let w=0; for(let d=P(a); d<=P(b); d.setDate(d.getDate()+1)) if(d.getDay()%6) w++; return w===1?'1 working day':w+' working days'; })(); }
+ return P(a).toLocaleDateString(undefined,{month:'short',day:'numeric',...(sameY?{}:{year:'numeric'})})+' – '+P(b).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})+' · '+(()=>{ let w=0; let h=0; for(let d=P(a); d<=P(b); d.setDate(d.getDate()+1)) if(d.getDay()%6){ const iso=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); if(typeof isHoliday==='function'&&isHoliday(iso)) h++; else w++; } return (w===1?'1 working day':w+' working days')+(h?` · ${h} holiday${h===1?'':'s'}`:''); })(); }
 // every date picker looks like the Overview's: ‹ [📅 Dates · Jul 1 – Sep 30 · 66 working days] › — steps are optional
 function dateRangeBtn(fromId,toId,from,to,max,simple,steps){
  const cal='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>';
@@ -19523,6 +19569,8 @@ const CandTable=(function(){
 <script>
 // ── What's new: updates named by date (Version YYYY.MM.DD.n), each change under NEW / FIXED / REMOVED
 const WHATS_NEW=[
+ {v:'2026.12.21.3', d:'2026-12-21', items:[
+   ['new','Holidays','Settings → Holidays: mark any weekday as a holiday. Its goal is 0 for everyone, so a 50 weekly goal becomes 40 in a week with one holiday — on Recruiting, Team Leads, My Team, the daily tracker, Action Center and Overview. Holidays are marked on the daily tracker, Order Entry (as a team holiday) and in every calendar, and period labels say how many holidays they include.']]},
  {v:'2026.12.21.2', d:'2026-12-21', items:[
    ['removed','Version number in the tab name','The browser tab now just says Bay Board.'],
    ['fixed','Pages update themselves again','An open Bay Board notices a newer version and offers Update now.']]},
@@ -19609,6 +19657,43 @@ const WHATS_NEW=[
   window.WhatsNew={open};
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
 })();
+</script>
+
+<script>
+// ── Settings → Holidays
+const holSt={showPast:false};
+function renderHolidays(){
+  const host=document.getElementById('holidaysEditor'); if(!host) return;
+  const E=escapeHtml, map=holidayMap(), today=ltToday(), can=Server.isAdmin()||Server.can('settings')||Server.can('upload');
+  const all=Object.keys(map).filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)).sort();
+  const up=all.filter(d=>d>=today), past=all.filter(d=>d<today).reverse();
+  const long=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric',timeZone:'UTC'});
+  const weekNote=d=>{ const we=weekOfDate(d).weekEnd, n=holidaysInWeek(we), g=DEFAULT_WEEKLY_GOAL; return `Week ending ${fmtDate(we)} · ${5-n} working day${5-n===1?'':'s'} · goal ${g} → ${Math.round(g*(5-n)/5)}`; };
+  const row=d=>`<li class="hol-row${d<today?' past':''}"><div class="hol-date"><b>${E(new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'}))}</b><small>${E(new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{weekday:'short',year:'numeric',timeZone:'UTC'}))}</small></div>
+    <div class="hol-main"><b>${E(typeof map[d]==='string'&&map[d].trim()?map[d]:'Holiday')}</b><small>${E(long(d))} · ${E(weekNote(d))}</small></div>
+    ${can?`<button type="button" class="hol-del" data-hol-del="${d}" aria-label="Remove ${E(map[d]||'holiday')} on ${E(long(d))}" title="Remove">✕</button>`:''}</li>`;
+  host.innerHTML=`<section class="panel hol">
+    <div class="panel-head"><div><h3>Holidays</h3><span class="hint">A holiday is a day off for everyone. Its goal is 0, so a weekly goal of 50 becomes 40 in a week with one holiday. Holidays show on Recruiting, Onboarding and Order Entry, and in every calendar. Weekends are already days off.</span></div></div>
+    ${can?`<div class="hol-add"><label>Date<input type="date" id="holDate" min="2020-01-01" max="2035-12-31" data-dp-future></label><label class="hol-name">Name<input id="holName" maxlength="60" placeholder="e.g. Christmas Eve"></label><button type="button" class="btn btn-primary" id="holAdd">Add holiday</button></div><p class="hol-msg" id="holMsg" role="status"></p>`:''}
+    <h4 class="hol-h">Upcoming <span class="ios-count">${up.length}</span></h4>
+    ${up.length?`<ul class="hol-list">${up.map(row).join('')}</ul>`:'<p class="hint">No upcoming holidays.</p>'}
+    ${past.length?`<button type="button" class="link-btn hol-past" id="holPast" aria-expanded="${holSt.showPast}">${holSt.showPast?'Hide':'Show'} past holidays (${past.length})</button>${holSt.showPast?`<ul class="hol-list">${past.map(row).join('')}</ul>`:''}`:''}
+  </section>`;
+  const msg=t=>{ const m=host.querySelector('#holMsg'); if(m){ m.textContent=t; m.classList.toggle('err',!!t); } };
+  const save=async(next, done)=>{ try{ await storageSet('holidays', next); KV.set('holidays', next); _attGoalCache.clear(); showToast(done); renderHolidays(); try{ await refreshUI(); }catch(e){} }catch(e){ msg('Couldn’t save: '+cleanErr(e)); } };
+  const add=host.querySelector('#holAdd'); if(add) add.onclick=()=>{
+    const d=host.querySelector('#holDate').value, n=host.querySelector('#holName').value.trim();
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(d)) return msg('Pick a date.');
+    if(!isWeekday(d)) return msg('That’s a weekend — weekends are already days off.');
+    if(map[d]!==undefined) return msg('That day is already a holiday.');
+    msg(''); save({...map, [d]:n||'Holiday'}, `${n||'Holiday'} on ${fmtDate(d)} added — that week’s goals now count ${workDaysInWeekAfter(d,map)} working days`); };
+  host.querySelector('#holName')?.addEventListener('keydown',e=>{ if(e.key==='Enter') add.click(); });
+  host.querySelectorAll('[data-hol-del]').forEach(b=>b.onclick=()=>{ const d=b.dataset.holDel, nm=map[d]||'Holiday';
+    if(b.dataset.sure!=='1'){ b.dataset.sure='1'; b.textContent='Remove?'; b.classList.add('sure'); setTimeout(()=>{ if(b.isConnected){ b.dataset.sure=''; b.textContent='✕'; b.classList.remove('sure'); } },3500); return; }
+    const next={...map}; delete next[d]; save(next, `${nm} on ${fmtDate(d)} removed`); });
+  host.querySelector('#holPast')?.addEventListener('click',()=>{ holSt.showPast=!holSt.showPast; renderHolidays(); });
+}
+function workDaysInWeekAfter(d,map){ const ws=weekOfDate(d).weekStart; let n=0; for(let i=1;i<=5;i++){ const x=tgShift(ws,i); if(x===d||map[x]!==undefined) n++; } return 5-n; }
 </script>
 </body>
 </html>
