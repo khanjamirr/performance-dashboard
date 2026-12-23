@@ -4015,6 +4015,8 @@ html body .ct-whoi{display:flex;flex-direction:column;align-items:flex-start;wid
 html body .ct-whoi b{font-size:14px;font-weight:500;color:#1c1c1e}html body .ct-whoi small{font-size:11.5px;color:#8e8e93}
 html body .ct-whoi:hover,html body .ct-whoi:focus{background:#f2f7ff;outline:0}html body .ct-whoi.on b{color:#007aff;font-weight:600}
 html body .ct-whonone{padding:10px;color:#8e8e93;font-size:13px;margin:0}
+
+html body .ct-whonote .ct-warn{display:block;margin-top:4px;color:#a35200}
 </style>
 
 </head>
@@ -7452,8 +7454,12 @@ const RealNames=(()=>{
     const base=segs.filter(x=>x.k!=='backup').sort((a,b)=>a.s.localeCompare(b.s)); const m=base[base.length-1];
     return m&&m.e&&m.k!=='unassigned'?{e:m.e,n:m.n}:null;
   }
-  function people(){ const m=new Map(); ((data&&data.segs)||[]).forEach(x=>{ if(x.e&&x.n&&!m.has(x.e)) m.set(x.e,{e:x.e,n:x.n,seats:new Set()}); if(x.e&&m.has(x.e)) m.get(x.e).seats.add(x.p); }); return [...m.values()].sort((a,b)=>a.n.localeCompare(b.n)); }
-  return {sync, load, chartName, whoAt, people, get scope(){ return data?data.scope:null; }, refresh(){ loadedAt=0; if(on) load(true); }, get on(){ return on; }};
+  const nkey=n=>String(n||'').trim().toLowerCase().replace(/\s+/g,' ');
+  function people(){ const m=new Map(); ((data&&data.segs)||[]).forEach(x=>{ if(!x.e||!x.n) return; const k=nkey(x.n);
+      if(!m.has(k)) m.set(k,{e:'n:'+k, n:x.n, ids:new Set(), seats:new Set(), roles:[]});
+      const o=m.get(k); o.ids.add(x.e); o.seats.add(x.p); o.roles.push({p:x.p, k:x.k, s:x.s, t:x.t}); });
+    return [...m.values()].sort((a,b)=>a.n.localeCompare(b.n)); }
+  return {sync, load, chartName, whoAt, people, nkey, get scope(){ return data?data.scope:null; }, refresh(){ loadedAt=0; if(on) load(true); }, get on(){ return on; }};
 })();
 
 // My account is a small sheet (opened from your name at the bottom of the menu), not a Settings page
@@ -16365,7 +16371,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&currentVi
 
 
 /* ============================= INIT ============================= */
-const APP_VERSION = '2026.12.23.2';   // not shown anywhere; lets open pages notice a newer file (keep in step with What’s new)
+const APP_VERSION = '2026.12.23.3';   // not shown anywhere; lets open pages notice a newer file (keep in step with What’s new)
 // Everyone gets the latest look: the page checks the published file for a newer version — right after it opens
 // (switches straight over) and every few minutes / when the tab comes back (offers an Update button).
 const AppUpdate=(()=>{
@@ -19455,7 +19461,8 @@ const CandTable=(function(){
   // recruiter filter: 's:<seat>' = everything on that seat · 'e:<employee id>' = what that person made, on whichever seat they held at the time
   const whoOk=r=>{ if(!st.who) return true; const seat=String(r.data['Created By']||'');
     if(st.who.startsWith('s:')) return seat===st.who.slice(2);
-    const w=RealNames.whoAt(seat, r.data['Created On']||r.data['Date Of']); return !!w&&w.e===st.who.slice(2); };
+    const w=RealNames.whoAt(seat, r.data['Created On']||r.data['Date Of']); if(!w) return false;
+    return st.who.startsWith('n:')?RealNames.nkey(w.n)===st.who.slice(2):w.e===st.who.slice(2); };
   const canEdit=()=>Server.can('master_edit');
   const esc=t=>escapeHtml(String(t==null?'':t));
   const day=v=>{ const s=String(v||''); return /^\d{4}-\d{2}-\d{2}/.test(s)?s.slice(0,10):''; };
@@ -19512,14 +19519,14 @@ const CandTable=(function(){
     btn.setAttribute('aria-expanded','true');
     const inp=pop.querySelector('input'), list=pop.querySelector('.ct-wholist');
     const draw=()=>{ const q=inp.value.trim().toLowerCase(), O=st.whoOpts||{ppl:[],seats:[]};
-      const ppl=O.ppl.filter(x=>!q||x.n.toLowerCase().includes(q)||String(x.e).toLowerCase().includes(q));
+      const ppl=O.ppl.filter(x=>!q||x.n.toLowerCase().includes(q)||[...x.ids].some(i=>String(i).toLowerCase().includes(q)));
       const viaSeat=q?O.ppl.filter(x=>!ppl.includes(x)&&[...x.seats].some(z=>z.toLowerCase().includes(q))):[];
       const seats=O.seats.filter(x=>!q||x.k.toLowerCase().includes(q));
       const item=(v,main,sub)=>`<button type="button" role="option" class="ct-whoi${st.who===v?' on':''}" data-who="${esc(v)}" aria-selected="${st.who===v}"><b>${esc(main)}</b>${sub?`<small>${esc(sub)}</small>`:''}</button>`;
       list.innerHTML=(q?'':item('','Everyone','all recruiters'))
-        +(ppl.length?`<div class="ct-whoh">Real names</div>${ppl.map(x=>item('e:'+x.e,x.n,[...x.seats].join(', '))).join('')}`:'')
+        +(ppl.length?`<div class="ct-whoh">Real names</div>${ppl.map(x=>item(x.e,x.n,[...x.seats].join(', '))).join('')}`:'')
         +(seats.length?`<div class="ct-whoh">Seats (pseudonyms)</div>${seats.map(x=>item('s:'+x.k,x.k,x.n?fmtNum(x.n)+' on these dates':'none on these dates')).join('')}`:'')
-        +(viaSeat.length?`<div class="ct-whoh">People who worked these seats</div>${viaSeat.map(x=>item('e:'+x.e,x.n,[...x.seats].join(', '))).join('')}`:'')
+        +(viaSeat.length?`<div class="ct-whoh">People who worked these seats</div>${viaSeat.map(x=>item(x.e,x.n,[...x.seats].join(', '))).join('')}`:'')
         ||'<p class="ct-whonone">No match.</p>'; };
     draw(); setTimeout(()=>inp.focus(),0);
     inp.oninput=draw;
@@ -19550,9 +19557,17 @@ const CandTable=(function(){
     const ppl=RealNames.scope&&RealNames.scope!=='none'?RealNames.people():[];
     if(st.who.startsWith('s:')&&!seatN.has(st.who.slice(2))) seatN.set(st.who.slice(2),0);
     st.whoOpts={ppl, seats:[...seatN.keys()].sort((a,b)=>a.localeCompare(b)).map(k=>({k, n:seatN.get(k)}))};
-    const whoLbl=!st.who?'Everyone':st.who.startsWith('s:')?st.who.slice(2):((ppl.find(x=>'e:'+x.e===st.who)||{}).n||'Real name');
+    const whoLbl=!st.who?'Everyone':st.who.startsWith('s:')?st.who.slice(2):((ppl.find(x=>x.e===st.who)||{}).n||'Real name');
     const whoSel=`<button type="button" class="ct-who${st.who?' set':''}" id="ctWhoBtn" aria-haspopup="listbox" aria-expanded="false"><span>Recruiter</span><b>${esc(whoLbl)}</b>${st.who?'<i class="ct-who-x" data-who-clear role="button" aria-label="Show everyone">✕</i>':''}<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>`;
-    const whoNote=st.who.startsWith('e:')?(()=>{ const x=ppl.find(y=>'e:'+y.e===st.who); return x?`<p class="ct-whonote">Showing candidates <b>${esc(x.n)}</b> made — on whichever seat they held at the time of each record (${esc([...x.seats].join(', '))}).</p>`:''; })():'';
+    const whoNote=st.who.startsWith('n:')?(()=>{ const x=ppl.find(y=>y.e===st.who); if(!x) return '';
+      const f=p.from+'T00:00', t=p.to+'T23:59', sh=d=>fmtDate(String(d).slice(0,10));
+      const inR=x.roles.filter(r=>r.s<=t&&(!r.t||r.t>=f));
+      const own=[...new Set(inR.filter(r=>r.k!=='backup').map(r=>r.p))], cov=inR.filter(r=>r.k==='backup');
+      const parts=[own.length?`own seat${own.length>1?'s':''} ${own.map(esc).join(', ')}`:'', ...cov.map(r=>`covering ${esc(r.p)} ${sh(r.s)}${r.t&&sh(r.t)!==sh(r.s)?' – '+sh(r.t):''}`)].filter(Boolean);
+      const ids=[...x.ids]; const rows=st.rows.filter(whoOk), bySeat={}; rows.forEach(r=>{ const k=r.data['Created By']; bySeat[k]=(bySeat[k]||0)+1; });
+      return `<p class="ct-whonote">Showing candidates <b>${esc(x.n)}</b> made on these dates: ${parts.join(' · ')||'no seat on these dates'}${Object.keys(bySeat).length?` — ${Object.entries(bySeat).map(([k,n])=>esc(k)+' '+fmtNum(n)).join(', ')}`:''}.`
+        +(!own.length?` <span class="ct-warn">No seat of their own is mapped for these dates — map it in Settings → Recruiter identity → Mapping.</span>`:'')
+        +(ids.length>1?` <span class="ct-warn">${esc(x.n)} is in Employees under ${ids.length} IDs (${ids.map(esc).join(', ')}) — counted together here; you may want to delete the duplicate.</span>`:'')+`</p>`; })():'';
     const ed=st.editing;
     const td=(r,c)=>{ const v=r.data[c.k], meta=r.ov[c.k], isEd=ed&&ed.id===r.id&&ed.k===c.k, txt=cellText(r,c), empty=!txt&&!c.lock;
       if(isEd) return `<td class="ct-td ct-editing"><input class="ct-in" data-ct-input value="${esc(c.k==='Candidate Name'&&NamePolicy.isTok(String(v||''))?'':v||'')}" ${c.list?`list="ct-dl-${c.list}"`:''} aria-label="${esc(c.l)}" placeholder="${c.k==='Candidate Name'&&v?'Type the new name':''}"></td>`;
@@ -19713,6 +19728,8 @@ const CandTable=(function(){
 <script>
 // ── What's new: updates named by date (Version YYYY.MM.DD.n), each change under NEW / FIXED / REMOVED
 const WHATS_NEW=[
+ {v:'2026.12.23.3', d:'2026-12-23', items:[
+   ['fixed','Real-name filter counts own seat and covers','Picking a real name on Candidates shows their own seat and any seat they covered, each for the time they held it, and the note lists the seats with counts. If one person is in Employees under two IDs, both are counted together (with a note), and if no seat of their own is mapped the note says so.']]},
  {v:'2026.12.23.2', d:'2026-12-23', items:[
    ['fixed','Recruiter filter on Candidates','The Recruiter filter is now a searchable picker that opens on click: type a real name or seat, use the arrow keys, Enter to pick, ✕ to show everyone.'],
    ['fixed','Recruiters & branches','Clicking Recruiters after Divisions or Branches showed the other page; it now opens the recruiter list.']]},
