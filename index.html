@@ -4001,6 +4001,20 @@ html body .ios-step .ios-dpick:hover{background:rgba(118,118,128,.12)}
 html body .ios-step .ios-dpick b{min-width:0}
 html body .emp-tiles .id-tile{background:#fff;box-shadow:0 0 0 .5px rgba(0,0,0,.06)}
 html body .emp-tiles .id-tile.on{box-shadow:0 0 0 2px #007aff}
+
+html body button.ct-who{border:0;cursor:pointer;font:inherit;gap:6px;padding:0 12px}
+html body button.ct-who b{font-size:14px;font-weight:600;color:#1c1c1e;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body button.ct-who svg{width:16px;height:16px;color:#636366;flex:none}
+html body button.ct-who.set{background:#e8f1ff}html body button.ct-who.set b{color:#0062cc}
+html body .ct-who-x{font-style:normal;font-size:11px;color:#636366;background:rgba(0,0,0,.08);border-radius:50%;width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center}
+html body .ct-whopop{position:fixed;z-index:9700;width:320px;max-width:calc(100vw - 16px);background:#fff;border-radius:14px;box-shadow:0 12px 36px rgba(0,0,0,.18),0 0 0 .5px rgba(0,0,0,.08);padding:8px;display:flex;flex-direction:column}
+html body .ct-whopop input{border:0;background:#f2f2f7;border-radius:9px;padding:9px 11px;font-size:14px;margin-bottom:6px}
+html body .ct-wholist{max-height:360px;overflow:auto}
+html body .ct-whoh{font-size:11px;font-weight:700;color:#8e8e93;letter-spacing:.04em;text-transform:uppercase;padding:8px 8px 4px}
+html body .ct-whoi{display:flex;flex-direction:column;align-items:flex-start;width:100%;border:0;background:transparent;text-align:left;padding:7px 9px;border-radius:9px;cursor:pointer;font:inherit}
+html body .ct-whoi b{font-size:14px;font-weight:500;color:#1c1c1e}html body .ct-whoi small{font-size:11.5px;color:#8e8e93}
+html body .ct-whoi:hover,html body .ct-whoi:focus{background:#f2f7ff;outline:0}html body .ct-whoi.on b{color:#007aff;font-weight:600}
+html body .ct-whonone{padding:10px;color:#8e8e93;font-size:13px;margin:0}
 </style>
 
 </head>
@@ -6791,7 +6805,7 @@ function switchSettingsTab(tabName){
   if(group==='recruiters'){
     if(!seg){ seg=document.createElement('div'); seg.id='setTeamSeg'; seg.className='ios-seg set-seg'; seg.setAttribute('role','tablist'); seg.setAttribute('aria-label','Show');
       seg.innerHTML=[['recruiters','Recruiters'],['divisions','Divisions'],['branches','Branches']].map(([k,l])=>`<button type="button" role="tab" data-set-sub="${k}">${l}</button>`).join('');
-      seg.addEventListener('click',e=>{ const b=e.target.closest('[data-set-sub]'); if(b) switchSettingsTab(b.dataset.setSub); });
+      seg.addEventListener('click',e=>{ const b=e.target.closest('[data-set-sub]'); if(b){ setTeamSub=b.dataset.setSub; switchSettingsTab('recruiters'); } });   // “recruiters” is also the section’s own name, so set the sub-page directly
       const pane=document.getElementById('settingsPane-recruiters'); pane.parentNode.insertBefore(seg,pane); }
     seg.classList.remove('hidden'); seg.querySelectorAll('[data-set-sub]').forEach(b=>{ const on=b.dataset.setSub===setTeamSub; b.classList.toggle('on',on); b.setAttribute('aria-selected',String(on)); });
   } else if(seg) seg.classList.add('hidden');
@@ -16351,7 +16365,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&currentVi
 
 
 /* ============================= INIT ============================= */
-const APP_VERSION = '2026.12.23.1';   // not shown anywhere; lets open pages notice a newer file (keep in step with What’s new)
+const APP_VERSION = '2026.12.23.2';   // not shown anywhere; lets open pages notice a newer file (keep in step with What’s new)
 // Everyone gets the latest look: the page checks the published file for a newer version — right after it opens
 // (switches straight over) and every few minutes / when the tab comes back (offers an Update button).
 const AppUpdate=(()=>{
@@ -19486,6 +19500,36 @@ const CandTable=(function(){
   // ---------- filters ----------
   const FILTERS=[['all','All',()=>true],['int','Interviews',r=>r.v],['show','Shows',r=>yes(r.data['Checked In'])],['ns','No-shows',isNoShow],
     ['hire','Hires',r=>/i-?9 complete/i.test(String(r.data['I-9 Status']||''))],['dup','Duplicates',r=>r.dup],['edited','Edited',r=>Object.keys(r.ov).some(k=>k[0]!=='_')],['off','Not counted',r=>r.excluded]];
+  // ---------- recruiter picker (searchable; lives on <body>, so page refreshes don't close it) ----------
+  function closeWho(){ const p=document.getElementById('ctWhoPop'); if(p) p.remove(); document.removeEventListener('mousedown',whoOut,true); const b=document.getElementById('ctWhoBtn'); if(b) b.setAttribute('aria-expanded','false'); }
+  function whoOut(e){ if(!e.target.closest('#ctWhoPop')&&!e.target.closest('#ctWhoBtn')) closeWho(); }
+  function openWho(btn){
+    if(document.getElementById('ctWhoPop')){ closeWho(); return; }
+    const pop=document.createElement('div'); pop.id='ctWhoPop'; pop.className='ct-whopop'; pop.setAttribute('role','dialog'); pop.setAttribute('aria-label','Choose a recruiter');
+    pop.innerHTML=`<input type="search" placeholder="Search a real name or seat" aria-label="Search recruiters"><div class="ct-wholist" role="listbox"></div>`;
+    document.body.appendChild(pop);
+    const r=btn.getBoundingClientRect(); pop.style.left=Math.max(8,Math.min(r.left, innerWidth-pop.offsetWidth-8))+'px'; pop.style.top=(r.bottom+6)+'px';
+    btn.setAttribute('aria-expanded','true');
+    const inp=pop.querySelector('input'), list=pop.querySelector('.ct-wholist');
+    const draw=()=>{ const q=inp.value.trim().toLowerCase(), O=st.whoOpts||{ppl:[],seats:[]};
+      const ppl=O.ppl.filter(x=>!q||x.n.toLowerCase().includes(q)||String(x.e).toLowerCase().includes(q));
+      const viaSeat=q?O.ppl.filter(x=>!ppl.includes(x)&&[...x.seats].some(z=>z.toLowerCase().includes(q))):[];
+      const seats=O.seats.filter(x=>!q||x.k.toLowerCase().includes(q));
+      const item=(v,main,sub)=>`<button type="button" role="option" class="ct-whoi${st.who===v?' on':''}" data-who="${esc(v)}" aria-selected="${st.who===v}"><b>${esc(main)}</b>${sub?`<small>${esc(sub)}</small>`:''}</button>`;
+      list.innerHTML=(q?'':item('','Everyone','all recruiters'))
+        +(ppl.length?`<div class="ct-whoh">Real names</div>${ppl.map(x=>item('e:'+x.e,x.n,[...x.seats].join(', '))).join('')}`:'')
+        +(seats.length?`<div class="ct-whoh">Seats (pseudonyms)</div>${seats.map(x=>item('s:'+x.k,x.k,x.n?fmtNum(x.n)+' on these dates':'none on these dates')).join('')}`:'')
+        +(viaSeat.length?`<div class="ct-whoh">People who worked these seats</div>${viaSeat.map(x=>item('e:'+x.e,x.n,[...x.seats].join(', '))).join('')}`:'')
+        ||'<p class="ct-whonone">No match.</p>'; };
+    draw(); setTimeout(()=>inp.focus(),0);
+    inp.oninput=draw;
+    inp.onkeydown=e=>{ if(e.key==='Escape'){ closeWho(); btn.focus(); } else if(e.key==='Enter'){ e.preventDefault(); const f=list.querySelector('[data-who]'); if(f) f.click(); }
+      else if(e.key==='ArrowDown'){ e.preventDefault(); list.querySelector('[data-who]')?.focus(); } };
+    list.addEventListener('keydown',e=>{ if(e.key==='Enter'&&document.activeElement.matches('[data-who]')){ e.preventDefault(); document.activeElement.click(); return; } const items=[...list.querySelectorAll('[data-who]')], i=items.indexOf(document.activeElement);
+      if(e.key==='ArrowDown'){ e.preventDefault(); items[Math.min(items.length-1,i+1)]?.focus(); } else if(e.key==='ArrowUp'){ e.preventDefault(); i<=0?inp.focus():items[i-1].focus(); } else if(e.key==='Escape'){ closeWho(); btn.focus(); } });
+    list.addEventListener('click',e=>{ const b=e.target.closest('[data-who]'); if(!b) return; st.who=b.dataset.who; st.show=300; closeWho(); render(); setTimeout(()=>document.getElementById('ctWhoBtn')?.focus(),0); });
+    setTimeout(()=>document.addEventListener('mousedown',whoOut,true),0);
+  }
   function shown(){ const f=(FILTERS.find(x=>x[0]===st.filter)||FILTERS[0])[2], q=st.q.trim().toLowerCase();
     return st.rows.filter(whoOk).filter(f).filter(r=>!q||[r.data['Candidate Name'],NamePolicy.label(r.data['Candidate Name'],r.data['Employee Number']),r.data['Employee Number'],r.data['Created By'],r.data['Branch'],r.data['Notes']].join(' ').toLowerCase().includes(q)); }
   function lists(){ const rec=new Set(), br=new Set(); weeksData.forEach(w=>{ Object.keys(w.byRecruiter||{}).forEach(n=>n!=='Unassigned'&&rec.add(n)); Object.keys(w.byBranch||{}).forEach(n=>n!=='Unassigned'&&br.add(n)); });
@@ -19505,10 +19549,9 @@ const CandTable=(function(){
     const seatN=new Map(); st.rows.forEach(r=>{ const k=String(r.data['Created By']||''); if(k) seatN.set(k,(seatN.get(k)||0)+1); });
     const ppl=RealNames.scope&&RealNames.scope!=='none'?RealNames.people():[];
     if(st.who.startsWith('s:')&&!seatN.has(st.who.slice(2))) seatN.set(st.who.slice(2),0);
-    const whoSel=`<label class="ct-who"><span>Recruiter</span><select id="ctWho" aria-label="Filter by recruiter">
-      <option value="">Everyone</option>
-      ${ppl.length?`<optgroup label="Real names">${ppl.map(x=>`<option value="e:${esc(x.e)}" ${st.who==='e:'+x.e?'selected':''}>${esc(x.n)}</option>`).join('')}</optgroup>`:''}
-      <optgroup label="Seats (pseudonyms)">${[...seatN.keys()].sort((a,b)=>a.localeCompare(b)).map(k=>`<option value="s:${esc(k)}" ${st.who==='s:'+k?'selected':''}>${esc(k)} (${fmtNum(seatN.get(k))})</option>`).join('')}</optgroup></select></label>`;
+    st.whoOpts={ppl, seats:[...seatN.keys()].sort((a,b)=>a.localeCompare(b)).map(k=>({k, n:seatN.get(k)}))};
+    const whoLbl=!st.who?'Everyone':st.who.startsWith('s:')?st.who.slice(2):((ppl.find(x=>'e:'+x.e===st.who)||{}).n||'Real name');
+    const whoSel=`<button type="button" class="ct-who${st.who?' set':''}" id="ctWhoBtn" aria-haspopup="listbox" aria-expanded="false"><span>Recruiter</span><b>${esc(whoLbl)}</b>${st.who?'<i class="ct-who-x" data-who-clear role="button" aria-label="Show everyone">✕</i>':''}<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>`;
     const whoNote=st.who.startsWith('e:')?(()=>{ const x=ppl.find(y=>'e:'+y.e===st.who); return x?`<p class="ct-whonote">Showing candidates <b>${esc(x.n)}</b> made — on whichever seat they held at the time of each record (${esc([...x.seats].join(', '))}).</p>`:''; })():'';
     const ed=st.editing;
     const td=(r,c)=>{ const v=r.data[c.k], meta=r.ov[c.k], isEd=ed&&ed.id===r.id&&ed.k===c.k, txt=cellText(r,c), empty=!txt&&!c.lock;
@@ -19633,7 +19676,7 @@ const CandTable=(function(){
         if(st.mode==='custom'){ const n=Math.round((Date.parse(p.to)-Date.parse(p.from))/864e5)+1; let f=tgShift(p.from,n*c.step), t=tgShift(p.to,n*c.step); if(t>ltToday()){ t=ltToday(); } st.from=f; st.to=t; }
         else { st.anchor=ltMoveRange(st.mode,p.from,c.step); if(st.anchor>ltToday()) st.anchor=ltToday(); } }
       st.show=300; load(); });
-    const ws=h.querySelector('#ctWho'); if(ws) ws.onchange=()=>{ st.who=ws.value; st.show=300; render(); };
+    const wb=h.querySelector('#ctWhoBtn'); if(wb) wb.onclick=e=>{ if(e.target.closest('[data-who-clear]')){ st.who=''; st.show=300; closeWho(); render(); return; } openWho(wb); };
     const q=h.querySelector('#ctQ'); if(q) q.oninput=()=>{ st.q=q.value; clearTimeout(q._t); q._t=setTimeout(()=>{ const pos=q.selectionStart; render(); const n=host().querySelector('#ctQ'); n.focus(); n.setSelectionRange(pos,pos); },250); };
     h.querySelectorAll('[data-ct-filter]').forEach(b=>b.onclick=()=>{ st.filter=b.dataset.ctFilter; st.show=300; render(); });
     h.querySelectorAll('[data-ct-col]').forEach(cb=>cb.onchange=()=>{ const s=hiddenCols(); cb.checked?s.delete(cb.dataset.ctCol):s.add(cb.dataset.ctCol); try{ localStorage.setItem('ipd_ct_hidden',JSON.stringify([...s])); }catch(e){} render(); host().querySelector('.ct-colpick').open=true; });
@@ -19670,6 +19713,9 @@ const CandTable=(function(){
 <script>
 // ── What's new: updates named by date (Version YYYY.MM.DD.n), each change under NEW / FIXED / REMOVED
 const WHATS_NEW=[
+ {v:'2026.12.23.2', d:'2026-12-23', items:[
+   ['fixed','Recruiter filter on Candidates','The Recruiter filter is now a searchable picker that opens on click: type a real name or seat, use the arrow keys, Enter to pick, ✕ to show everyone.'],
+   ['fixed','Recruiters & branches','Clicking Recruiters after Divisions or Branches showed the other page; it now opens the recruiter list.']]},
  {v:'2026.12.23.1', d:'2026-12-23', items:[
    ['fixed','Much less lag','Bay Board froze for up to a second at a time while it loaded each week’s candidates — it re-labelled every candidate in every week each time one week arrived. Now each week is done once, and bringing records into Recruiter Identity runs gently in the background.'],
    ['new','Employee counts','Settings → Recruiter identity → Employees shows how many people are live on a seat, waiting for a seat, inactive (and if any are still on a seat), and how many seats need an employee. Click a count to list those people; search by name, Employee ID or pseudonym.'],
