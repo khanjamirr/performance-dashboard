@@ -3974,6 +3974,33 @@ html body .pp-tile.pp-hol b,html body .pp-tile.pp-hol small{color:#6d28d9!import
 
 html body .hol-tag{display:inline-flex;align-items:center;gap:4px;background:#f3ecff;color:#6d28d9;font-size:12.5px;font-weight:600;border-radius:999px;padding:4px 10px;white-space:nowrap}
 html body .hol-tag.sm{font-size:11px;padding:2px 8px;margin-left:4px}
+
+html body .ct-who{display:flex;align-items:center;gap:8px;background:#e9e9ee;border-radius:12px;padding:0 6px 0 12px;height:40px;flex:none}
+html body .ct-who span{font-size:13px;color:#8e8e93;white-space:nowrap}
+html body .ct-who select{border:0;background:transparent;font:600 14px -apple-system,Inter,sans-serif;color:#1c1c1e;max-width:220px;padding:6px 4px;cursor:pointer}
+html body .ct-who select:focus-visible{outline:2px solid #007aff;border-radius:8px}
+html body .ios-dpick{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;cursor:pointer;padding:6px 8px;border-radius:10px;color:#1c1c1e}
+html body .ios-dpick:hover{background:#e9e9ee}
+html body .ios-dpick svg{width:16px;height:16px;color:#007aff;flex:none}
+html body .ios-dpick b{font-size:16px;white-space:nowrap}
+html body .ct-whonote{margin:0 0 10px;font-size:13px;color:#3a3a3c;background:#f2f7ff;border-radius:10px;padding:8px 12px}
+
+html body .emp-tiles{grid-template-columns:repeat(5,1fr)}
+html body .emp-tile{border:0;text-align:left;cursor:pointer;font:inherit;color:inherit;text-decoration:none;display:flex;flex-direction:column;gap:2px;transition:box-shadow .15s}
+html body .emp-tile:hover{box-shadow:0 0 0 2px #cfe0ff}
+html body .emp-tile.on{box-shadow:0 0 0 2px #007aff}
+html body .emp-tile.warn b{color:#c26a00}
+html body .emp-tile:focus-visible{outline:2px solid #007aff;outline-offset:2px}
+html body .emp-find{display:flex;align-items:center;gap:12px;margin:14px 0 10px}
+html body .emp-find input{flex:1;max-width:420px;border:0;background:#f2f2f7;border-radius:10px;padding:9px 12px;font-size:14px}
+html body .id-wait{color:#c26a00;font-weight:600}
+@media (max-width:900px){ html body .emp-tiles{grid-template-columns:1fr 1fr} }
+
+html body .ios-step .ios-dpick{width:auto;height:auto;border-radius:10px;background:transparent;font-size:inherit;color:#1c1c1e;padding:6px 10px}
+html body .ios-step .ios-dpick:hover{background:rgba(118,118,128,.12)}
+html body .ios-step .ios-dpick b{min-width:0}
+html body .emp-tiles .id-tile{background:#fff;box-shadow:0 0 0 .5px rgba(0,0,0,.06)}
+html body .emp-tiles .id-tile.on{box-shadow:0 0 0 2px #007aff}
 </style>
 
 </head>
@@ -4623,14 +4650,17 @@ const NamePolicy={
   isHash(s){ return typeof s==='string' && s.startsWith('h1:'); },
   // one-way code used when no key is available: still unique per name (so counting works), never readable
   async hash(name){ const d=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(String(name).trim().toLowerCase()))); return 'h1:'+[...d.slice(0,12)].map(b=>b.toString(16).padStart(2,'0')).join(''); },
-  show(){ if(typeof Server==='undefined'||!Server.user||!Server.isAdmin()) return false; try{ return localStorage.getItem('ipd_show_names:'+Server.user.id)==='1'; }catch(e){ return false; } },
-  setShow(on){ try{ localStorage.setItem('ipd_show_names:'+Server.user.id,on?'1':'0'); }catch(e){} applyNamesEverywhere(); if(on) this.decryptPending(); },
+  // remembered per signed-in user (this used to read browser storage once per candidate — hundreds of thousands of times)
+  _show:null, _showFor:null,
+  show(){ if(typeof Server==='undefined'||!Server.user||!Server.isAdmin()) return false; const id=Server.user.id;
+    if(this._showFor!==id){ this._showFor=id; try{ this._show=localStorage.getItem('ipd_show_names:'+id)==='1'; }catch(e){ this._show=false; } } return this._show; },
+  setShow(on){ try{ localStorage.setItem('ipd_show_names:'+Server.user.id,on?'1':'0'); }catch(e){} this._showFor=Server.user.id; this._show=!!on; applyNamesEverywhere(); if(on) this.decryptPending(); },
   // short encrypted code shown in place of a name, e.g. "#7C1E09A4"
   code(raw){ const s=String(raw||'').trim(); if(!s) return '—';
     if(this.isTok(s)||this.isHash(s)) return '#'+s.slice(s.indexOf(':')+1, s.indexOf(':')+9).toUpperCase();
     let h=0x811c9dc5; for(let i=0;i<s.length;i++){ h^=s.toLowerCase().charCodeAt(i); h=Math.imul(h,0x01000193)>>>0; } return '#'+h.toString(16).toUpperCase().padStart(8,'0'); },
-  label(raw,eid){
-    if(this.show()){ if(this.isTok(raw)) return this.cache.get(raw)||'Unlocking…'; if(this.isHash(raw)) return this.code(raw)+' (name not saved)'; return raw||'—'; }
+  label(raw,eid,show){
+    if(show===undefined?this.show():show){ if(this.isTok(raw)) return this.cache.get(raw)||'Unlocking…'; if(this.isHash(raw)) return this.code(raw)+' (name not saved)'; return raw||'—'; }
     return this.code(raw); },
   // a failed lookup is retried after 15 s (or at once with force) — e.g. right after privacy.sql is run
   keyErr:'', keyAt:0,
@@ -4654,11 +4684,13 @@ const NamePolicy={
 };
 // Rewrites the display name on candidate list items (the original stays in c._n).
 function applyNamesTo(list){ if(!Array.isArray(list)) return list; const show=NamePolicy.show(); let need=false;
-  list.forEach(c=>{ if(!c||typeof c!=='object') return; if(c._n===undefined) c._n=c.name; if(NamePolicy.isTok(c._n)){ NamePolicy.toks.add(c._n); if(show&&!NamePolicy.cache.has(c._n)) need=true; } c.name=NamePolicy.label(c._n,c.eid); });
+  list.forEach(c=>{ if(!c||typeof c!=='object') return; if(c._n===undefined) c._n=c.name; if(NamePolicy.isTok(c._n)){ NamePolicy.toks.add(c._n); if(show&&!NamePolicy.cache.has(c._n)) need=true; } c.name=NamePolicy.label(c._n,c.eid,show); });
   if(need) setTimeout(()=>NamePolicy.decryptPending(),0); return list; }
+function applyNamesToWeek(rec){ if(!rec) return; const LK=['schedulesList','interviewsList','showsList','noShowsList','i9List','placedList'];
+  [rec,rec.deduped,rec.raw].forEach(part=>{ if(!part) return; ['byRecruiter','byBranch'].forEach(b=>Object.values(part[b]||{}).forEach(o=>LK.forEach(k=>applyNamesTo(o&&o[k])))); }); }
 function applyNamesEverywhere(){
   const LK=['schedulesList','interviewsList','showsList','noShowsList','i9List','placedList'];
-  const doRec=rec=>{ if(!rec) return; [rec,rec.deduped,rec.raw].forEach(part=>{ if(!part) return; ['byRecruiter','byBranch'].forEach(b=>Object.values(part[b]||{}).forEach(o=>LK.forEach(k=>applyNamesTo(o&&o[k])))); }); };
+  const doRec=applyNamesToWeek;
   [...KV.entries()].forEach(([k,v])=>{ if(k.startsWith('weekly:')&&!k.endsWith('|lists')) doRec(v); });
   (weeksData||[]).forEach(doRec);
 }
@@ -6796,14 +6828,16 @@ async function syncIdentityAttr(){
   identSyncBusy=true; identSync.running=true; identSync.error='';
   try{
     let have; try{ have=await Server.rpc('dash_attr_weeks')||{}; }catch(e){ if(/Could not find|does not exist|schema cache/i.test(e.message||'')) identSyncMissing=true; identSync.error=e.message||''; return; }
-    const todo=weeksData.map(w=>w.weekEndDate).sort().reverse().filter(week=>{ const v=KV.get('weekly:'+week); return v && have[week]!==String(v.savedAt||'')+'|'+(dedupeByEmployeeNumber?'d':'r')+'|a1'; });
+    const todo=weeksData.map(w=>w.weekEndDate).sort().reverse().filter(week=>{ const v=KV.get('weekly:'+week); return v && have[week]!==String(v.savedAt||'')+'|r|a1'; });
     identSync.total=todo.length; identSync.done=0; if(typeof Identity!=='undefined') Identity.progress();
     for(const week of todo){
       const v=KV.get('weekly:'+week); if(!v){ identSync.done++; continue; }
-      const sig=String(v.savedAt||'')+'|'+(dedupeByEmployeeNumber?'d':'r')+'|a1';
-      const got=await candFromWeekLists(week).catch(()=>null); if(!got){ identSync.done++; continue; }
+      // every record is credited, whatever "Remove repeat Employee Numbers" is set to in this browser (that setting used to make two people re-send every week back and forth)
+      const sig=String(v.savedAt||'')+'|r|a1';
+      const got=await candFromWeekLists(week).catch(()=>null); if(!got||!v.raw||!v.raw.byRecruiter){ identSync.done++; continue; }
       await NamePolicy.getKey().catch(()=>null);
-      const rows=await Promise.all((got.lists.schedules||[]).filter(c=>c.date&&c.recruiter).map(async c=>{ let n=(c._n!==undefined?c._n:c.name)||'';
+      const all=Object.entries(v.raw.byRecruiter).flatMap(([rec,o])=>(o.schedulesList||[]).map(c=>({...c, recruiter:rec, branch:branchAlias(c.branch||o.branch||'')})));
+      const rows=await Promise.all(all.filter(c=>c.date&&c.recruiter).map(async c=>{ let n=(c._n!==undefined?c._n:c.name)||'';
         if(NamePolicy.isTok(n)){ const x=NamePolicy.cache.get(n)||await NamePolicy.dec(n).catch(()=>null); if(x&&x!=='(can’t unlock)') n=x; }
         return {d:c.date, t:c.t||'', p:c.recruiter, b:c.branch||'', e:c.eid&&c.eid!=='\u2013'?String(c.eid):'', n}; }));
       // one request per day of the week (short requests; empty days clear anything removed from the file)
@@ -6811,6 +6845,7 @@ async function syncIdentityAttr(){
       for(let i=0;i<days.length;i++){ const d=days[i];
         await Server.rpc('dash_attr_put',{p_week:week, p_saved_at:sig, p_rows:rows.filter(r=>r.d===d).map(({d,...x})=>x), p_day:d, p_final:i===days.length-1}); }
       identSync.done++; if(typeof Identity!=='undefined') Identity.progress();
+      await new Promise(r=>setTimeout(r,120));   // let the page breathe between weeks
     }
     identSync.finished=true;
   }catch(e){ console.warn('identity sync', e); identSync.error=e.message||String(e); }
@@ -6960,11 +6995,29 @@ const Identity=(()=>{
   // ---------- Employees ----------
   function renderEmployees(body){
     const now=etNowIso();
-    const working=id=>asg().filter(a=>a.emp_id===id&&!a.voided&&a.start_at<=now&&(!a.end_at||a.end_at>=now)).map(a=>`${a.pseudonym} (${ID_KIND[a.kind]})`).join(', ');
-    body.innerHTML=`<section class="panel id-panel">
+    // one pass: what each person is on right now, and how many entries they have
+    const cur=new Map(), nAsg=new Map();
+    asg().forEach(a=>{ if(a.voided||!a.emp_id) return; nAsg.set(a.emp_id,(nAsg.get(a.emp_id)||0)+1);
+      if(a.start_at<=now&&(!a.end_at||a.end_at>=now)&&a.kind!=='unassigned'){ if(!cur.has(a.emp_id)) cur.set(a.emp_id,[]); cur.get(a.emp_id).push(a); } });
+    const working=id=>(cur.get(id)||[]).map(a=>`${a.pseudonym} (${ID_KIND[a.kind]})`).join(', ');
+    const all=emps(), act=all.filter(e=>e.status==='active'), live=act.filter(e=>cur.has(e.emp_id)), free=act.filter(e=>!cur.has(e.emp_id)), off=all.filter(e=>e.status!=='active');
+    const offSeat=off.filter(e=>cur.has(e.emp_id)).length;
+    const ps=pseudonyms(), openSeats=ps.filter(p=>{ const c=coverAt(p,now); return !c||!c.emp_id; }).length;
+    const F={all:all, live, free, inactive:off}; if(!F[st.empF]) st.empF='all';
+    const q=(st.empQ||'').trim().toLowerCase();
+    const list=F[st.empF].filter(e=>!q||(e.emp_id+' '+e.real_name+' '+working(e.emp_id)).toLowerCase().includes(q));
+    const tile=(k,label,n,sub,cls='')=>`<button type="button" class="id-tile emp-tile${st.empF===k?' on':''}${cls}" data-emp-f="${k}" aria-pressed="${st.empF===k}"><span>${label}</span><b>${fmtNum(n)}</b><small>${sub}</small></button>`;
+    const tiles=`<div class="id-tiles emp-tiles">
+      ${tile('all','All employees',all.length,`${fmtNum(act.length)} active · ${fmtNum(off.length)} inactive`)}
+      ${tile('live','Live on a seat',live.length,`working as a pseudonym now`)}
+      ${tile('free','Waiting for a seat',free.length,`active, not assigned yet`, free.length?' warn':'')}
+      ${tile('inactive','Inactive',off.length,offSeat?`${offSeat} still on a seat — hand it over`:'left or paused', offSeat?' warn':'')}
+      <a class="id-tile emp-tile emp-seats${openSeats?' warn':''}" href="#" data-emp-seats><span>Seats needing an employee</span><b>${fmtNum(openSeats)}</b><small>of ${fmtNum(ps.length)} seats · open Mapping</small></a></div>`;
+    body.innerHTML=`${tiles}<section class="panel id-panel">
       ${manage()?`<div class="id-add"><h3>Add an employee</h3><div class="id-bar"><input id="idNewId" placeholder="Employee ID, e.g. EMP001" maxlength="40"><input id="idNewName" placeholder="Real name" maxlength="120"><label class="ios-pick"><span>Status</span><select id="idNewSt"><option value="active">Active</option><option value="inactive">Inactive</option></select></label><button type="button" class="btn btn-primary" id="idNewGo">Add employee</button><button type="button" class="btn btn-secondary" id="idBulk">Paste a list</button></div><p class="hint">Many people at once? Use <b>Paste a list</b> and copy the rows from Excel or Google Sheets. The Employee ID is permanent — it stays even after the person leaves (set them to Inactive).</p></div>`:''}
+      <div class="emp-find"><input type="search" id="empQ" value="${E(st.empQ||'')}" placeholder="Search name, Employee ID or pseudonym" aria-label="Search employees"><span class="hint">${fmtNum(list.length)} shown${st.empF!=='all'?` · <button type="button" class="link-btn" data-emp-f="all">show everyone</button>`:''}</span></div>
       <div class="id-tw"><table class="id-t"><thead><tr><th>Employee ID</th><th>Real name</th><th>Status</th><th>Working as now</th><th class="num">Assignments</th></tr></thead><tbody>
-      ${emps().map(e=>`<tr class="id-click" data-id-emp="${E(e.emp_id)}"><td><b>${E(e.emp_id)}</b></td><td>${E(e.real_name)}</td><td>${e.status==='active'?'<span class="id-ok">Active</span>':'<span class="id-off">Inactive</span>'}</td><td>${E(working(e.emp_id)||'–')}</td><td class="num">${asg().filter(a=>a.emp_id===e.emp_id&&!a.voided).length}</td></tr>`).join('')||'<tr><td colspan="5" class="hint">No employees yet.</td></tr>'}
+      ${list.map(e=>{ const w=working(e.emp_id); return `<tr class="id-click" data-id-emp="${E(e.emp_id)}"><td><b>${E(e.emp_id)}</b></td><td>${E(e.real_name)}</td><td>${e.status==='active'?(w?'<span class="id-ok">Live</span>':'<span class="id-wait">Waiting</span>'):'<span class="id-off">Inactive</span>'}</td><td>${E(w||'–')}</td><td class="num">${nAsg.get(e.emp_id)||0}</td></tr>`; }).join('')||(all.length?'<tr><td colspan="5" class="hint">No one matches.</td></tr>':'<tr><td colspan="5" class="hint">No employees yet.</td></tr>')}
       </tbody></table></div><p class="hint" style="margin:10px 0 0">Click an employee to see their assignment history${manage()?' or change their name or status':''}.</p></section>`;
     const go=body.querySelector('#idNewGo'); if(go) go.onclick=async()=>{
       const id=body.querySelector('#idNewId').value.trim(), nm=body.querySelector('#idNewName').value.trim(), s=body.querySelector('#idNewSt').value;
@@ -6972,6 +7025,9 @@ const Identity=(()=>{
       if(emp(id.toUpperCase())) return showToast('That Employee ID already exists — click it in the list to edit');
       go.disabled=true; try{ await Server.rpc('dash_emp_save',{p_emp:{emp_id:id, real_name:nm, status:s}, p_reason:''}); showToast('Employee added'); await data(true); render(); }catch(e){ showToast(e.message||'Couldn’t save'); go.disabled=false; } };
     body.querySelectorAll('[data-id-emp]').forEach(tr=>tr.onclick=()=>empSheet(tr.dataset.idEmp));
+    body.querySelectorAll('[data-emp-f]').forEach(b=>b.onclick=()=>{ st.empF=b.dataset.empF; renderEmployees(body); });
+    body.querySelector('[data-emp-seats]')?.addEventListener('click',e=>{ e.preventDefault(); const t=[...document.querySelectorAll('#iosNav [data-ios-tab]')].find(x=>x.innerText.trim()==='Mapping'); if(t) t.click(); else { st.page='mapping'; render(); } });
+    const eq=body.querySelector('#empQ'); if(eq) eq.oninput=()=>{ st.empQ=eq.value; clearTimeout(eq._t); eq._t=setTimeout(()=>{ const pos=eq.selectionStart; renderEmployees(body); const n=body.querySelector('#empQ'); if(n){ n.focus(); n.setSelectionRange(pos,pos); } },200); };
     const bk=body.querySelector('#idBulk'); if(bk) bk.onclick=bulkSheet;
   }
   // ---- paste many employees from a spreadsheet ----
@@ -7373,7 +7429,17 @@ const RealNames=(()=>{
     sync();
     try{ window.__quietRedraw=true; await refreshUI(); }catch(e){} finally{ setTimeout(()=>{ window.__quietRedraw=false; },300); }
   }
-  return {sync, load, chartName, refresh(){ loadedAt=0; if(on) load(true); }, get on(){ return on; }};
+  // the person behind a seat at a moment (a cover window wins; then the latest hand-over before it)
+  function whoAt(ps, when){
+    if(!data||!data.segs) return null; const w=String(when||''); if(!/^\d{4}-\d{2}-\d{2}/.test(w)) return null;
+    const t=w.length>=16&&w.slice(11,16)!=='00:00'?w.slice(0,10)+'T'+w.slice(11,16):w.slice(0,10)+'T12:00';
+    const segs=data.segs.filter(x=>x.p===ps&&x.s<=t&&(!x.t||x.t>t));
+    const bk=segs.filter(x=>x.k==='backup'&&x.e); if(bk.length) return {e:bk[bk.length-1].e, n:bk[bk.length-1].n};
+    const base=segs.filter(x=>x.k!=='backup').sort((a,b)=>a.s.localeCompare(b.s)); const m=base[base.length-1];
+    return m&&m.e&&m.k!=='unassigned'?{e:m.e,n:m.n}:null;
+  }
+  function people(){ const m=new Map(); ((data&&data.segs)||[]).forEach(x=>{ if(x.e&&x.n&&!m.has(x.e)) m.set(x.e,{e:x.e,n:x.n,seats:new Set()}); if(x.e&&m.has(x.e)) m.get(x.e).seats.add(x.p); }); return [...m.values()].sort((a,b)=>a.n.localeCompare(b.n)); }
+  return {sync, load, chartName, whoAt, people, get scope(){ return data?data.scope:null; }, refresh(){ loadedAt=0; if(on) load(true); }, get on(){ return on; }};
 })();
 
 // My account is a small sheet (opened from your name at the bottom of the menu), not a Settings page
@@ -11515,7 +11581,7 @@ function mergeWeeklyLists(summary, lists){
     if(by) Object.entries(byName).forEach(([name,l])=>{ if(by[name]) Object.assign(by[name], l); });
   });
   summary.listsLoaded = true;
-  applyNamesEverywhere();
+  applyNamesToWeek(summary);   // only this week — re-labelling every week each time one loaded made the page freeze on long histories
   return summary;
 }
 function hasInlineLists(val){ return !!val && !val.listsSplit && JSON.stringify(val).indexOf('List":[')>-1; }
@@ -11709,7 +11775,7 @@ const Server = {
       if(pending.length){ await loadAllWeeks(); LiveReload.schedule([]); }
       setTimeout(()=>backfillBranchDaily().catch(()=>{}),2000);
       setTimeout(()=>syncTeamCandidates().catch(()=>{}),3500);
-      setTimeout(()=>syncIdentityAttr().catch(()=>{}),8000);
+      setTimeout(()=>syncIdentityAttr().catch(()=>{}),20000);
       setTimeout(()=>DivReport.publish().catch(()=>{}),6000);
       // one-time conversion of weeks saved in the older all-in-one format
       if(Server.can('upload') || Server.can('master_edit')){
@@ -15506,8 +15572,14 @@ function ltMinLabel(mode,p){
  return a.toLocaleDateString('en-US',o)+' – '+(a.getUTCMonth()===b.getUTCMonth()?b.getUTCDate():b.toLocaleDateString('en-US',o));
 }
 // simple iOS date control: Day | Week | Month, then ‹ label ›, and "Today" when not on the current period
-function iosDateCtl(mode,p,today){
- const cur=ltRange(mode,today), isNow=cur.from===p.from, nextFrom=ltRange(mode,ltMoveRange(mode,p.from,1)).from;
+function iosDateCtl(mode,p,today,opt){
+ opt=opt||{};
+ const custom=mode==='custom';
+ const cur=custom?null:ltRange(mode,today), isNow=!custom&&cur.from===p.from, nextFrom=custom?tgShift(p.to,1):ltRange(mode,ltMoveRange(mode,p.from,1)).from;
+ const sh=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'});
+ const lbl=custom?(p.from.slice(0,7)===p.to.slice(0,7)?sh(p.from)+' – '+(+p.to.slice(8)):sh(p.from)+' – '+sh(p.to)):ltMinLabel(mode,p);
+ if(opt.pick) return `<div class="ios-date"><div class="ios-seg" role="tablist" aria-label="Period">${[['day','Day'],['week','Week'],['month','Month']].map(([k,l])=>`<button type="button" role="tab" data-iosd-mode="${k}" class="${mode===k?'on':''}" aria-selected="${mode===k}">${l}</button>`).join('')}</div>
+  <div class="ios-step"><button type="button" data-iosd-step="-1" aria-label="Earlier">‹</button><button type="button" class="ios-dpick" data-iosd-pick title="Pick a day, week, month or any dates"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><b>${escapeHtml(lbl)}</b></button><button type="button" data-iosd-step="1" aria-label="Later" ${nextFrom>today?'disabled':''}>›</button>${isNow?'':'<button type="button" class="ios-today" data-iosd-today>Today</button>'}</div></div>`;
  return `<div class="ios-date"><div class="ios-seg" role="tablist" aria-label="Period">${[['day','Day'],['week','Week'],['month','Month']].map(([k,l])=>`<button type="button" role="tab" data-iosd-mode="${k}" class="${mode===k?'on':''}" aria-selected="${mode===k}">${l}</button>`).join('')}</div>
   <div class="ios-step"><button type="button" data-iosd-step="-1" aria-label="Earlier">‹</button><b>${escapeHtml(ltMinLabel(mode,p))}</b><button type="button" data-iosd-step="1" aria-label="Later" ${nextFrom>today?'disabled':''}>›</button>${isNow?'':'<button type="button" class="ios-today" data-iosd-today>Today</button>'}</div></div>`;
 }
@@ -15515,6 +15587,7 @@ function bindIosDateCtl(host, onChange){
  host.querySelectorAll('[data-iosd-mode]').forEach(b=>b.onclick=()=>onChange({mode:b.dataset.iosdMode}));
  host.querySelectorAll('[data-iosd-step]').forEach(b=>b.onclick=()=>onChange({step:+b.dataset.iosdStep}));
  host.querySelector('[data-iosd-today]')?.addEventListener('click',()=>onChange({today:true}));
+ host.querySelector('[data-iosd-pick]')?.addEventListener('click',e=>onChange({pick:e.currentTarget}));
 }
 
 // ---------- candidate card (EID + name): My Team bars on hover, Daily tracker day numbers on click ----------
@@ -16278,7 +16351,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&currentVi
 
 
 /* ============================= INIT ============================= */
-const APP_VERSION = '2026.12.21.3';   // not shown anywhere; lets open pages notice a newer file (keep in step with What’s new)
+const APP_VERSION = '2026.12.23.1';   // not shown anywhere; lets open pages notice a newer file (keep in step with What’s new)
 // Everyone gets the latest look: the page checks the published file for a newer version — right after it opens
 // (switches straight over) and every few minutes / when the tab comes back (offers an Update button).
 const AppUpdate=(()=>{
@@ -19363,8 +19436,12 @@ const CandTable=(function(){
     {k:'Created By',l:'Recruiter',w:'10%',list:'rec'},{k:'Branch',l:'Branch',w:'12%',list:'br'},{k:'Employee Number',l:'EID',w:'6%'},
     {k:'Candidate Name',l:'Candidate',w:'11%'},{k:'Checked In',l:'Checked in',w:'7%'},{k:'Attendance',l:'Attendance',w:'8%'},
     {k:'Status Reason',l:'Status reason',w:'9%'},{k:'I-9 Status',l:'I-9 status',w:'8%'},{k:'Notes',l:'Notes',w:'11%'}];
-  const st={mode:'week',anchor:null,filter:'all',q:'',rows:[],key:'',loading:false,error:'',editing:null,last:null,show:300,hidden:null,adding:false,pending:new Set(),timer:null,busy:false};
+  const st={mode:'week',anchor:null,from:'',to:'',who:'',filter:'all',q:'',rows:[],key:'',loading:false,error:'',editing:null,last:null,show:300,hidden:null,adding:false,pending:new Set(),timer:null,busy:false};
   const host=()=>document.getElementById('view-candtable');
+  // recruiter filter: 's:<seat>' = everything on that seat · 'e:<employee id>' = what that person made, on whichever seat they held at the time
+  const whoOk=r=>{ if(!st.who) return true; const seat=String(r.data['Created By']||'');
+    if(st.who.startsWith('s:')) return seat===st.who.slice(2);
+    const w=RealNames.whoAt(seat, r.data['Created On']||r.data['Date Of']); return !!w&&w.e===st.who.slice(2); };
   const canEdit=()=>Server.can('master_edit');
   const esc=t=>escapeHtml(String(t==null?'':t));
   const day=v=>{ const s=String(v||''); return /^\d{4}-\d{2}-\d{2}/.test(s)?s.slice(0,10):''; };
@@ -19374,10 +19451,11 @@ const CandTable=(function(){
   const cols=()=>COLS.filter(c=>!hiddenCols().has(c.k));
   const yes=v=>/^(yes|y|true|1)$/i.test(String(v||'').trim());
   const isNoShow=r=>/no[\s-]*show/i.test(String(r.data['Attendance']||''));
-  function period(){ const a=st.anchor||ltToday(); return ltRange(st.mode,a); }
+  function period(){ if(st.mode==='custom'&&st.from) return {from:st.from,to:st.to||st.from}; const a=st.anchor||ltToday(); return ltRange(st.mode,a); }
   // ---------- data ----------
   async function load(force){
-    const p=period(), key=st.mode+'|'+p.from;
+    const p=period(), key=st.mode+'|'+p.from+'|'+p.to;
+    if(RealNames.scope==null&&Server.user) RealNames.load().then(()=>{ if(host()) render(); }).catch(()=>{});
     if(!force&&st.key===key&&st.rows.length) return render();
     st.loading=true; st.error=''; st.key=key; render();
     const weeks=[...new Set(tgDays(p.from,p.to).map(d=>weekOfDate(d).weekEnd))];
@@ -19409,7 +19487,7 @@ const CandTable=(function(){
   const FILTERS=[['all','All',()=>true],['int','Interviews',r=>r.v],['show','Shows',r=>yes(r.data['Checked In'])],['ns','No-shows',isNoShow],
     ['hire','Hires',r=>/i-?9 complete/i.test(String(r.data['I-9 Status']||''))],['dup','Duplicates',r=>r.dup],['edited','Edited',r=>Object.keys(r.ov).some(k=>k[0]!=='_')],['off','Not counted',r=>r.excluded]];
   function shown(){ const f=(FILTERS.find(x=>x[0]===st.filter)||FILTERS[0])[2], q=st.q.trim().toLowerCase();
-    return st.rows.filter(f).filter(r=>!q||[r.data['Candidate Name'],NamePolicy.label(r.data['Candidate Name'],r.data['Employee Number']),r.data['Employee Number'],r.data['Created By'],r.data['Branch'],r.data['Notes']].join(' ').toLowerCase().includes(q)); }
+    return st.rows.filter(whoOk).filter(f).filter(r=>!q||[r.data['Candidate Name'],NamePolicy.label(r.data['Candidate Name'],r.data['Employee Number']),r.data['Employee Number'],r.data['Created By'],r.data['Branch'],r.data['Notes']].join(' ').toLowerCase().includes(q)); }
   function lists(){ const rec=new Set(), br=new Set(); weeksData.forEach(w=>{ Object.keys(w.byRecruiter||{}).forEach(n=>n!=='Unassigned'&&rec.add(n)); Object.keys(w.byBranch||{}).forEach(n=>n!=='Unassigned'&&br.add(n)); });
     st.rows.forEach(r=>{ if(r.data['Created By']) rec.add(r.data['Created By']); if(r.data['Branch']) br.add(r.data['Branch']); });
     return {rec:[...rec].sort((a,b)=>a.localeCompare(b)), br:[...br].sort((a,b)=>a.localeCompare(b))}; }
@@ -19421,7 +19499,17 @@ const CandTable=(function(){
   function render(){
     const h=host(); if(!h) return;
     const p=period(), today=ltToday(), edit=canEdit(), rows=shown(), C=cols(), L=lists();
-    const counts=Object.fromEntries(FILTERS.map(([k,,f])=>[k,st.rows.filter(f).length]));
+    const base=st.rows.filter(whoOk);
+    const counts=Object.fromEntries(FILTERS.map(([k,,f])=>[k,base.filter(f).length]));
+    // recruiter choices: real names (people you may see) and seats on these dates
+    const seatN=new Map(); st.rows.forEach(r=>{ const k=String(r.data['Created By']||''); if(k) seatN.set(k,(seatN.get(k)||0)+1); });
+    const ppl=RealNames.scope&&RealNames.scope!=='none'?RealNames.people():[];
+    if(st.who.startsWith('s:')&&!seatN.has(st.who.slice(2))) seatN.set(st.who.slice(2),0);
+    const whoSel=`<label class="ct-who"><span>Recruiter</span><select id="ctWho" aria-label="Filter by recruiter">
+      <option value="">Everyone</option>
+      ${ppl.length?`<optgroup label="Real names">${ppl.map(x=>`<option value="e:${esc(x.e)}" ${st.who==='e:'+x.e?'selected':''}>${esc(x.n)}</option>`).join('')}</optgroup>`:''}
+      <optgroup label="Seats (pseudonyms)">${[...seatN.keys()].sort((a,b)=>a.localeCompare(b)).map(k=>`<option value="s:${esc(k)}" ${st.who==='s:'+k?'selected':''}>${esc(k)} (${fmtNum(seatN.get(k))})</option>`).join('')}</optgroup></select></label>`;
+    const whoNote=st.who.startsWith('e:')?(()=>{ const x=ppl.find(y=>'e:'+y.e===st.who); return x?`<p class="ct-whonote">Showing candidates <b>${esc(x.n)}</b> made — on whichever seat they held at the time of each record (${esc([...x.seats].join(', '))}).</p>`:''; })():'';
     const ed=st.editing;
     const td=(r,c)=>{ const v=r.data[c.k], meta=r.ov[c.k], isEd=ed&&ed.id===r.id&&ed.k===c.k, txt=cellText(r,c), empty=!txt&&!c.lock;
       if(isEd) return `<td class="ct-td ct-editing"><input class="ct-in" data-ct-input value="${esc(c.k==='Candidate Name'&&NamePolicy.isTok(String(v||''))?'':v||'')}" ${c.list?`list="ct-dl-${c.list}"`:''} aria-label="${esc(c.l)}" placeholder="${c.k==='Candidate Name'&&v?'Type the new name':''}"></td>`;
@@ -19433,7 +19521,8 @@ const CandTable=(function(){
     const list=rows.slice(0,st.show);
     h.innerHTML=`<div class="ct">
       <div class="ct-bar">
-        ${iosDateCtl(st.mode,p,today)}
+        ${iosDateCtl(st.mode,p,today,{pick:true})}
+        ${whoSel}
         <label class="ct-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="ct-sr">Search</span><input id="ctQ" value="${esc(st.q)}" placeholder="Search name, EID, recruiter, branch, notes…" autocomplete="off"></label>
         <span class="ct-acts"><details class="ct-colpick"><summary class="ct-tb">Columns</summary><div class="ct-colpop">${COLS.map(c=>`<label><input type="checkbox" data-ct-col="${esc(c.k)}" ${hiddenCols().has(c.k)?'':'checked'}> ${esc(c.l)}</label>`).join('')}</div></details>
         ${Server.can('export')?'<button type="button" class="ct-tb" id="ctXlsx">Download Excel</button>':''}
@@ -19441,7 +19530,7 @@ const CandTable=(function(){
         ${edit?'<button type="button" class="ct-add" id="ctAddBtn">+ Add candidate</button>':''}</span>
       </div>
       <div class="ct-prefs">${Server.isAdmin()?`<div class="ct-dedupe"><div><b>Show candidate names</b><span>${NamePolicy.show()?'On — real names are unlocked on this device only':'Off — everyone sees a short code such as #7C1E09A4'} · admins only, this browser only</span></div><button type="button" role="switch" class="ct-sw${NamePolicy.show()?' on':''}" id="ctNames" aria-checked="${NamePolicy.show()}" aria-label="Show candidate names"><span></span></button></div>`:''}<div class="ct-dedupe"><div><b>Remove repeat Employee Numbers</b><span>${dedupeByEmployeeNumber?'On — each candidate counts once per week; the newest schedule counts and older repeats are switched off':'Off — every record counts, repeats included'} · your view only</span></div><button type="button" role="switch" class="ct-sw${dedupeByEmployeeNumber?' on':''}" id="ctDedupe" aria-checked="${dedupeByEmployeeNumber}" aria-label="Remove repeat Employee Numbers"><span></span></button></div></div>
-      <div class="ct-chips">${FILTERS.map(([k,l])=>`<button type="button" class="ct-chip${st.filter===k?' on':''}" data-ct-filter="${k}" aria-pressed="${st.filter===k}">${l} <b>${counts[k]}</b></button>`).join('')}</div>
+      ${whoNote}<div class="ct-chips">${FILTERS.map(([k,l])=>`<button type="button" class="ct-chip${st.filter===k?' on':''}" data-ct-filter="${k}" aria-pressed="${st.filter===k}">${l} <b>${counts[k]}</b></button>`).join('')}</div>
       ${st.adding?addForm(L):''}
       <div class="ct-card">
         <div class="ct-head"><span><b>${rows.length.toLocaleString()}</b> candidate${rows.length===1?'':'s'}${edit?' · <i class="ct-dot on"></i> edited by hand · dates can’t be edited (they decide the week)':' · view only'}</span><span>${st.loading?'Loading…':edit?'Counts update automatically after every change':''}</span></div>
@@ -19532,7 +19621,19 @@ const CandTable=(function(){
   }
   function toast(msg){ showToast(msg); const t=document.getElementById('toast'); if(t&&st.last){ const b=document.createElement('button'); b.type='button'; b.className='ct-undo'; b.textContent='Undo'; b.onclick=e=>{ e.stopPropagation(); undo(); t.classList.remove('show'); }; t.appendChild(document.createTextNode(' ')); t.appendChild(b); } }
   function bind(h){
-    bindIosDateCtl(h,c=>{ if(c.mode){ st.mode=c.mode; } else if(c.today){ st.anchor=ltToday(); } else if(c.step){ const p=period(); st.anchor=ltMoveRange(st.mode,p.from,c.step); if(st.anchor>ltToday()) st.anchor=ltToday(); } st.show=300; load(); });
+    bindIosDateCtl(h,c=>{
+      if(c.pick){ const p=period(); DatePick.open(c.pick,{mode:'range', from:p.from, to:p.to, max:ltToday(), title:'Pick a day, a week, a month or any dates', onPick:([x,y])=>{ if(!x) return; y=y||x; if(y<x) [x,y]=[y,x];
+          if((Date.parse(y)-Date.parse(x))/864e5>92){ showToast('Pick up to 3 months at a time.'); return; }
+          const w=ltRange('week',x), m=ltRange('month',x);
+          if(x===y){ st.mode='day'; st.anchor=x; } else if(w.from===x&&w.to===y){ st.mode='week'; st.anchor=x; } else if(m.from===x&&(m.to===y||(y===ltToday()&&m.to>y))){ st.mode='month'; st.anchor=x; } else { st.mode='custom'; st.from=x; st.to=y; }
+          st.show=300; load(); }}); return; }
+      if(c.mode){ if(st.mode==='custom') st.anchor=st.from; st.mode=c.mode; }
+      else if(c.today){ if(st.mode==='custom') st.mode='week'; st.anchor=ltToday(); }
+      else if(c.step){ const p=period();
+        if(st.mode==='custom'){ const n=Math.round((Date.parse(p.to)-Date.parse(p.from))/864e5)+1; let f=tgShift(p.from,n*c.step), t=tgShift(p.to,n*c.step); if(t>ltToday()){ t=ltToday(); } st.from=f; st.to=t; }
+        else { st.anchor=ltMoveRange(st.mode,p.from,c.step); if(st.anchor>ltToday()) st.anchor=ltToday(); } }
+      st.show=300; load(); });
+    const ws=h.querySelector('#ctWho'); if(ws) ws.onchange=()=>{ st.who=ws.value; st.show=300; render(); };
     const q=h.querySelector('#ctQ'); if(q) q.oninput=()=>{ st.q=q.value; clearTimeout(q._t); q._t=setTimeout(()=>{ const pos=q.selectionStart; render(); const n=host().querySelector('#ctQ'); n.focus(); n.setSelectionRange(pos,pos); },250); };
     h.querySelectorAll('[data-ct-filter]').forEach(b=>b.onclick=()=>{ st.filter=b.dataset.ctFilter; st.show=300; render(); });
     h.querySelectorAll('[data-ct-col]').forEach(cb=>cb.onchange=()=>{ const s=hiddenCols(); cb.checked?s.delete(cb.dataset.ctCol):s.add(cb.dataset.ctCol); try{ localStorage.setItem('ipd_ct_hidden',JSON.stringify([...s])); }catch(e){} render(); host().querySelector('.ct-colpick').open=true; });
@@ -19569,6 +19670,11 @@ const CandTable=(function(){
 <script>
 // ── What's new: updates named by date (Version YYYY.MM.DD.n), each change under NEW / FIXED / REMOVED
 const WHATS_NEW=[
+ {v:'2026.12.23.1', d:'2026-12-23', items:[
+   ['fixed','Much less lag','Bay Board froze for up to a second at a time while it loaded each week’s candidates — it re-labelled every candidate in every week each time one week arrived. Now each week is done once, and bringing records into Recruiter Identity runs gently in the background.'],
+   ['new','Employee counts','Settings → Recruiter identity → Employees shows how many people are live on a seat, waiting for a seat, inactive (and if any are still on a seat), and how many seats need an employee. Click a count to list those people; search by name, Employee ID or pseudonym.'],
+   ['new','Filter candidates by recruiter','Candidates has a Recruiter filter: pick a seat (pseudonym) to see everything on it, or a real name to see what that person made — on whichever seat they held at the time of each record, covers included. Team leads see real names for their own team.'],
+   ['new','Pick any dates on Candidates','Click the dates to pick a day, a week, a month or any range up to 3 months; the arrows step through ranges of the same length.']]},
  {v:'2026.12.21.3', d:'2026-12-21', items:[
    ['new','Holidays','Settings → Holidays: mark any weekday as a holiday. Its goal is 0 for everyone, so a 50 weekly goal becomes 40 in a week with one holiday — on Recruiting, Team Leads, My Team, the daily tracker, Action Center and Overview. Holidays are marked on the daily tracker, Order Entry (as a team holiday) and in every calendar, and period labels say how many holidays they include.']]},
  {v:'2026.12.21.2', d:'2026-12-21', items:[
