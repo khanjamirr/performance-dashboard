@@ -4160,6 +4160,33 @@ html body #dpPanel .dp-report{padding:4px 24px 24px;background:#f2f2f7;min-heigh
 html body #dpPanel.big .dp-body{background:#f2f2f7}
 html body .dp-range{font-size:13px;font-weight:600;color:rgba(60,60,67,.6);margin-left:4px}
 @media (max-width:900px){ html body #dpPanel .dp-card{width:100vw;height:100%;top:0;left:0;border-radius:0;transform:translateY(12px);} html body #dpPanel.on .dp-card{transform:none} }
+
+/* management Overview: tiles + three section cards; the long recruiting detail opens in the pop-up */
+html body.ov-mgmt #view-performance #view-weekly,html body.ov-mgmt #view-performance #aoaPanel{display:none!important}
+html body #dpPanel .dp-rec #view-weekly,html body #dpPanel .dp-rec #aoaPanel{display:block!important}
+html body .gl-s{display:flex;align-items:center;gap:6px}
+html body .gl-g{margin-right:auto;font-style:normal;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:rgba(60,60,67,.45)}
+html body .gl-secs{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr))}
+html body .gl-secs.n2{grid-template-columns:repeat(2,minmax(0,1fr))}html body .gl-secs.n1{grid-template-columns:1fr}
+html body .gl-sec{background:#fff;border-radius:18px;padding:16px 18px 14px;display:flex;flex-direction:column;min-width:0}
+html body .gl-sec header{display:flex;align-items:center;gap:8px}html body .gl-sec h3{margin:0;font-size:16px;font-weight:700;flex:1}
+html body .gl-open{border:0;background:#eaf3ff;color:#007aff;border-radius:999px;padding:6px 11px;font:600 12.5px inherit;cursor:pointer}
+html body .gl-head{display:flex;align-items:baseline;gap:8px;margin:10px 0 8px;flex-wrap:wrap}
+html body .gl-head b{font-size:30px;font-weight:800;letter-spacing:-.02em}html body .gl-head span{font-size:12.5px;color:#636366}
+html body .gl-sts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+html body .gl-st{background:#f6f7f9;border-radius:12px;padding:8px 10px;min-width:0}
+html body .gl-st span{display:block;font-size:11.5px;color:#636366;font-weight:600}html body .gl-st b{display:block;font-size:17px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}html body .gl-st small{display:block;font-size:11px;color:#8e8e93}
+html body .gl-sub{font-size:12.5px;font-weight:600;color:#3a3a3c;margin-top:auto}html body .gl-sub span{font-weight:400;color:#8e8e93}
+html body .gl-k{display:inline-block;width:9px;height:9px;border-radius:3px;vertical-align:-1px;margin:0 3px}
+html body .gl-k.g,html body .gl-k.b{background:#007aff}html body .gl-k.l{background:#cfe0ff}html body .gl-k.t{background:#14b8a6}
+html body .gl-bars.sm{height:150px;margin-top:6px;gap:6px}
+html body .gl-stack{display:flex;flex-direction:column;width:100%;max-width:56px;border-radius:6px 6px 0 0;overflow:hidden}
+html body .gl-stack i{display:block;background:#007aff;min-height:0}
+html body #glOnb .gl-stack i.v2{background:#cfe0ff}html body #glOe .gl-stack i.v2{background:#14b8a6}
+html body .gl-bar.low .gl-stack i{background:#ff9500}
+html body .gl-bar.fut .gl-stack{background:#e5e5ea}html body .gl-bar.fut .gl-stack i{background:transparent}
+html body .gl-bar.hol .gl-stack{background:repeating-linear-gradient(135deg,#f3ecff 0 6px,#e7dbff 6px 12px)}html body .gl-bar.hol .gl-stack i{background:transparent}
+@media (max-width:1250px){ html body .gl-secs{grid-template-columns:1fr} }
 </style>
 
 </head>
@@ -8077,7 +8104,7 @@ async function renderWeeklyView(){
   const week = isAllWeeks ? buildAllWeeksPseudoRecord()
     : isMultiSelectMode ? buildWeeksSubsetPseudoRecord(weeksForAggregate.length?weeksForAggregate:weeksData.slice(-1), 'multi-select', 'Selected')
     : clipWeek(weeksData.find(w=>w.weekEndDate===currentWeekEndDate));
-  if(!week){ container.innerHTML='<div class="muted-note">Week not found.</div>'; return; }
+  if(!week){ container.innerHTML='<div class="muted-note">Week not found.</div>'; try{ ovGlanceMount(ovGlance({t:emptyTotals(), goal:0, byRec:{}, goals:{}, hpr:null, weeks:[], label:''})); }catch(e){} return; }
   const idx = isMultiWeekMode ? -1 : weeksData.findIndex(w=>w.weekEndDate===currentWeekEndDate);
   const prev = idx>0 ? weeksData[idx-1] : null;
   const multiSelectLabel = isMultiSelectMode ? (weeksForAggregate.length ? weeksForAggregate.length+' selected weeks ('+fmtDate(weeksForAggregate[0].weekEndDate)+' \u2013 '+fmtDate(weeksForAggregate[weeksForAggregate.length-1].weekEndDate)+')' : 'No weeks selected') : '';
@@ -16517,7 +16544,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&currentVi
 
 
 /* ============================= INIT ============================= */
-const APP_VERSION = '2026.12.24.1';   // not shown anywhere; lets open pages notice a newer file (keep in step with What’s new)
+const APP_VERSION = '2026.12.24.2';   // not shown anywhere; lets open pages notice a newer file (keep in step with What’s new)
 // Everyone gets the latest look: the page checks the published file for a newer version — right after it opens
 // (switches straight over) and every few minutes / when the tab comes back (offers an Update button).
 const AppUpdate=(()=>{
@@ -18844,7 +18871,7 @@ const OverviewX=(()=>{
     scales:{x:{stacked:true, grid:{display:false}}, y:{stacked:true, beginAtZero:true, ticks:{precision:0}}}}});
   if(ch) st.charts.push(ch);
  }
- return {bar, render, mode, active:()=>mode()!=='recruiting', has:k=>modes().some(([x])=>x===k), setMode:k=>{ st.mode=k; }, pickerLabel, openPicker, step, canStep, barOn:()=>modes().length>1, syncFromRecruiting};
+ return {bar, render, mode, range:()=>{ const r=range(); return {from:r.from,to:r.to}; }, active:()=>mode()!=='recruiting', has:k=>modes().some(([x])=>x===k), setMode:k=>{ st.mode=k; }, pickerLabel, openPicker, step, canStep, barOn:()=>modes().length>1, syncFromRecruiting};
 })();
 function renderDivReportView(){ DivReport.show(); }
 
@@ -19873,6 +19900,9 @@ const CandTable=(function(){
 <script>
 // ── What's new: updates named by date (Version YYYY.MM.DD.n), each change under NEW / FIXED / REMOVED
 const WHATS_NEW=[
+ {v:'2026.12.24.2', d:'2026-12-24', items:[
+   ['new','Overview for management','One page for a quick look: ten At a glance tiles across Recruiting, Onboarding (how many completed onboarding, how many were reached), Order Entry (orders, orders a day) and People; then three cards — Recruiting, Onboarding and Order Entry — each with its headline, four key numbers and a day-by-day chart. “Full report →” opens the whole report in a large pop-up; the long recruiting detail (divisions, leaderboards, trends, history) moved there.'],
+   ['fixed','Cards stuck on “loading”','Orders entered and Seats need someone waited forever when the chosen dates had no uploaded recruiting data yet. They now always load, using the dates in the date picker.']]},
  {v:'2026.12.24.1', d:'2026-12-24', items:[
    ['removed','Overview sub-items','Recruiting / Onboarding / Order Entry under Overview are gone: the Overview has everything, and the Onboarding and Orders cards open those full reports.'],
    ['new','Large pop-ups','Clicking a card, ring or day opens a large pop-up in the middle of the screen; the Onboarding and Orders entered cards open their whole report there.'],
@@ -20054,7 +20084,8 @@ DP.draw=function(){
   el.querySelectorAll('[data-dp-sort]').forEach(b=>b.onclick=()=>{ if(DP.sortK===b.dataset.dpSort) DP.desc=!DP.desc; else { DP.sortK=b.dataset.dpSort; DP.desc=true; } DP.draw(); });
   el.querySelectorAll('[data-dp-open]').forEach(b=>b.onclick=()=>{ const n=b.dataset.dpOpen; DP.close(); o.open(n); });
 };
-DP.close=function(){ const el=document.getElementById('dpPanel'); if(el){ el.classList.remove('on'); el.classList.remove('big'); } };
+DP.close=function(){ const el=document.getElementById('dpPanel'); if(el){ el.classList.remove('on'); el.classList.remove('big'); }
+  if(DP.moved){ DP.moved.forEach(([n,p,nx])=>{ try{ p.insertBefore(n, nx&&nx.parentNode===p?nx:null); }catch(e){} }); DP.moved=null; setTimeout(()=>window.dispatchEvent(new Event('resize')),60); } };
 // a whole report (onboarding, order entry) in the large pop-up
 DP.report=async function(title, sub, fill){
   DP.open({title, cols:[], rows:[]}); const el=document.getElementById('dpPanel'); el.classList.add('big');
@@ -20068,91 +20099,112 @@ window.DetailPanel=DP;
 const pill=(v,lo,hi)=>v==null?'–':`<span class="dp-pill ${v>=hi?'g':v>=lo?'o':'r'}">${v.toFixed(1)}%</span>`;
 const openRec=n=>{ try{ openHistoryPage('recruiters', n); }catch(e){} };
 let G=null;   // what the tiles were drawn from
+function ovRange(){ const c=G||{}, ws=c.weeks||[]; const or=ok(()=>OverviewX.range()); if(or&&or.from) return {a:or.from,b:or.to}; const pr=ok(()=>activeRange()); if(pr) return {a:pr.from,b:pr.to};
+  if(ws.length) return {a:weekOfDate(ws[0].weekEndDate).weekStart, b:ws[ws.length-1].weekEndDate}; const t=ltToday(); return {a:weekOfDate(t).weekStart, b:t}; }
 window.ovGlance=function(c){
   G=c; const t=c.t, rec=Object.values(c.byRec||{}).filter(r=>r.schedules||r.scheduledDateOf||r.placed);
-  const reach=P(t.schedules,c.goal), sr=P(t.shows,t.scheduledDateOf), nsr=P(t.noShows,t.scheduledDateOf);
+  const reach=P(t.schedules,c.goal), sr=P(t.shows,t.scheduledDateOf);
   const behind=rec.filter(r=>{ const g=c.goals[r.name]; return g>0&&r.schedules/g<.7; });
-  const aoa=(()=>{ const v=KV.get('aoaCounts'); return Array.isArray(v)?v.filter(x=>x&&x.date).sort((a,b)=>a.date.localeCompare(b.date)):[]; })();
-  const al=aoa[aoa.length-1], ap=aoa[aoa.length-2];
   const hol=Object.keys(holidayMap()).filter(d=>d>=ltToday()&&isWeekday(d)).sort()[0];
-  const ident=ok(()=>identityAllowed());
-  const tile=(k,cls,ic,lbl,big,sub)=>`<button type="button" class="gl-tile ${cls}" data-gl="${k}"><span class="gl-t"><em>${ic}</em>${lbl}</span><b>${big}</b><span class="gl-c">${sub}</span><span class="gl-s">See all →</span></button>`;
-  return `<div class="gl"><div class="gl-lbl">At a glance <span>· ${E(c.label)}</span></div><div class="gl-grid">
-    ${tile('sch','gl6','📅','Schedules',`${N(t.schedules)}${c.goal?` <small>/ ${N(c.goal)}</small>`:''}`, reach!=null?`${reach.toFixed(1)}% of goal`:'no goal set')}
-    ${tile('int','gl1','🗣️','Interviews',N(t.scheduledDateOf),'scheduled for these dates')}
-    ${tile('shw','gl5','✅','Shows',N(t.shows), sr!=null?`${sr.toFixed(1)}% show rate`:'–')}
-    ${tile('nsh','gl3','🚫','No-shows',N(t.noShows), nsr!=null?`${nsr.toFixed(1)}% no-show rate`:'–')}
-    ${tile('hir','gl2','🤝','Hires',N(t.placed), c.hpr&&c.hpr.value!=null?`${c.hpr.value.toFixed(1)} per recruiter · target 15`:'')}
-    ${tile('beh','gl4','⚠️','Behind goal',N(behind.length), `recruiters under 70% of goal`)}
-    ${ok(()=>OverviewX.has('onboarding'))?tile('onb','gl8','📞','Onboarding','<span data-gl-onb>…</span>','<span data-gl-onb-sub>loading</span>'):tile('aoa','gl8','👷','Active on assignment', al?N(al.count):'–', al?`${ap?(al.count-ap.count>=0?'▲ ':'▼ ')+N(Math.abs(al.count-ap.count))+' since '+nice(ap.date):'as of '+nice(al.date)}`:'not entered yet')}
-    ${ok(()=>OverviewX.has('orderentry'))?tile('oe','gl7','🧾','Orders entered','<span data-gl-oe>…</span>','<span data-gl-oe-sub>loading</span>'):''}
-    ${ident?tile('seat','gl9','🪑','Seats need someone','<span data-gl-seat>…</span>','<span data-gl-seat-sub>loading</span>'):tile('rcs','gl9','👥','Recruiters',N(rec.length),'with activity on these dates')}
-    ${tile('hol','gl10','🗓️','Next holiday', hol?nice(hol):'None', hol?`${E(holidayName(hol))} · goals ${DEFAULT_WEEKLY_GOAL} → ${Math.round(DEFAULT_WEEKLY_GOAL*workDaysInWeek(weekOfDate(hol).weekEnd)/5)}`:'set one in Settings → Holidays')}
+  const ident=ok(()=>identityAllowed()), onbOn=ok(()=>OverviewX.has('onboarding')), oeOn=ok(()=>OverviewX.has('orderentry'));
+  const R=ovRange(); G.range=R;
+  const tile=(k,cls,ic,lbl,big,sub,grp)=>`<button type="button" class="gl-tile ${cls}" data-gl="${k}"><span class="gl-t"><em>${ic}</em>${lbl}</span><b>${big}</b><span class="gl-c">${sub}</span><span class="gl-s">${grp?`<i class="gl-g">${grp}</i>`:''}See all →</span></button>`;
+  const wait=k=>`<span data-gl-${k}>…</span>`, waitS=k=>`<span data-gl-${k}-sub>loading</span>`;
+  return `<div class="gl"><div class="gl-lbl">At a glance <span>· ${E(dateRangeLabel(R.a,R.b).replace(/ · .*$/,''))}</span></div><div class="gl-grid">
+    ${tile('sch','gl6','📅','Schedules',`${N(t.schedules)}${c.goal?` <small>/ ${N(c.goal)}</small>`:''}`, reach!=null?`${reach.toFixed(1)}% of goal`:'no schedules yet for these dates','Recruiting')}
+    ${tile('shw','gl5','✅','Show rate', sr!=null?sr.toFixed(1)+'%':'–', `${N(t.shows)} shows · ${N(t.noShows)} no-shows`,'Recruiting')}
+    ${tile('hir','gl2','🤝','Hires',N(t.placed), c.hpr&&c.hpr.value!=null?`${c.hpr.value.toFixed(1)} per recruiter · target 15`:'–','Recruiting')}
+    ${onbOn?tile('onbdone','gl1','🎉','Onboarding complete',wait('onbdone'),waitS('onbdone'),'Onboarding'):''}
+    ${onbOn?tile('onb','gl8','📞','Candidates reached',wait('onb'),waitS('onb'),'Onboarding'):''}
+    ${oeOn?tile('oe','gl7','🧾','Orders entered',wait('oe'),waitS('oe'),'Order Entry'):''}
+    ${oeOn?tile('oeday','gl3','📈','Orders per day',wait('oeday'),waitS('oeday'),'Order Entry'):''}
+    ${tile('beh','gl4','⚠️','Behind goal',N(behind.length), `recruiters under 70% of goal`,'People')}
+    ${ident?tile('seat','gl9','🪑','Seats need someone',wait('seat'),waitS('seat'),'People'):tile('rcs','gl9','👥','Recruiters',N(rec.length),'with activity on these dates','People')}
+    ${tile('hol','gl10','🗓️','Next holiday', hol?nice(hol):'None', hol?`${E(holidayName(hol))} · goals ${DEFAULT_WEEKLY_GOAL} → ${Math.round(DEFAULT_WEEKLY_GOAL*workDaysInWeek(weekOfDate(hol).weekEnd)/5)}`:'set one in Settings → Holidays','People')}
   </div></div>`;
 };
 window.ovGlanceMount=function(html){
   let h=document.getElementById('glHost');
   if(!h){ const aoa=document.getElementById('aoaPanel'), wk=document.getElementById('view-weekly'); const ref=aoa||wk; if(!ref) return; h=document.createElement('div'); h.id='glHost'; ref.parentNode.insertBefore(h, ref); }
-  h.innerHTML=html? html+glanceCharts() : ''; h.hidden=!html;
-  const g=h.querySelector('.gl-grid'); if(g){ g.dataset.filled='1'; fillAsync(g); }
+  if(DP.moved) return;   // the full recruiting report is open in the pop-up
+  h.innerHTML=html? html+sections() : ''; h.hidden=!html;
+  document.body.classList.toggle('ov-mgmt', !!html);
+  const g=h.querySelector('.gl-grid'); if(g) fillAsync(h);
 };
 function dayStats(){
-  const c=G; if(!c) return []; const ws=c.weeks||[]; if(!ws.length) return [];
-  const pr=ok(()=>activeRange()); const a=pr?pr.from:weekOfDate(ws[0].weekEndDate).weekStart, b=pr?pr.to:ws[ws.length-1].weekEndDate;
-  const days=tgDays(a,b).filter(isWeekday); if(days.length>31) return [];
+  const c=G; if(!c) return []; const R=c.range||ovRange();
+  const days=tgDays(R.a,R.b).filter(isWeekday); if(!days.length||days.length>31) return [];
   const t=ltToday(), by={}; days.forEach(d=>by[d]={d, n:0, g:0, rec:{}});
   Object.values(c.byRec||{}).forEach(r=>{ (r.schedulesList||[]).forEach(x=>{ const d=String(x.date||'').slice(0,10); if(by[d]){ by[d].n++; by[d].rec[r.name]=(by[d].rec[r.name]||0)+1; } });
     days.forEach(d=>{ by[d].g+=ok(()=>ltDailyGoal(r.name,d))||0; }); });
   return days.map(d=>({...by[d], hol:isHoliday(d), fut:d>t}));
 }
-function ring(pctv,color,label,sub,k){ const v=pctv==null?0:Math.max(0,Math.min(100,pctv));
-  return `<button type="button" class="gl-ring" data-gl="${k}"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.5" fill="none" stroke="#e5e5ea" stroke-width="4"/><circle cx="18" cy="18" r="15.5" fill="none" stroke="${color}" stroke-width="4" stroke-dasharray="${v} 100" pathLength="100" transform="rotate(-90 18 18)" stroke-linecap="round"/><text x="18" y="20.4" text-anchor="middle" font-size="7.2" font-weight="800" fill="#1c1c1e">${pctv==null?'–':Math.round(pctv)+'%'}</text></svg><b>${label}</b><span>${sub}</span></button>`; }
-function glanceCharts(){
-  const c=G; if(!c) return ''; const t=c.t;
-  const reach=P(t.schedules,c.goal), sr=P(t.shows,t.scheduledDateOf), hv=c.hpr&&c.hpr.value!=null?c.hpr.value/15*100:null;
-  const days=dayStats(), mx=Math.max(1,...days.map(d=>Math.max(d.n,d.g)));
-  const bars=days.map((d,i)=>{ const h=Math.round(d.n/mx*150), gh=Math.round(d.g/mx*150), wd=new Date(d.d+'T12:00:00Z').toLocaleDateString('en-US',{weekday:'short',timeZone:'UTC'});
-    const cls=d.hol?'hol':d.fut&&!d.n?'fut':(d.g&&d.n/d.g<.7?'low':'');
-    return `<button type="button" class="gl-bar ${cls}" data-gl-day="${d.d}" title="${E(wd+' '+nice(d.d))}: ${fmtNum(d.n)} schedules${d.hol?' · holiday, goal 0':d.g?` · goal ${fmtNum(Math.round(d.g))}`:''}">
-      <span class="gl-bv">${d.fut&&!d.n?'':fmtNum(d.n)}</span><i style="height:${d.hol||(d.fut&&!d.n)?Math.max(gh,40):Math.max(h,3)}px"></i>${d.g&&!d.hol?`<u style="bottom:${gh+22}px"></u>`:''}<span class="gl-bl">${days.length>7?+d.d.slice(8):wd}${d.hol?' · Holiday':''}</span></button>`; }).join('');
-  return `<div class="gl-row">
-    <section class="gl-card"><h3>So far</h3><p>Click a ring to see the people behind it</p><div class="gl-rings">
-      ${ring(reach,'#007aff','Goal reach',`${fmtNum(t.schedules)} of ${fmtNum(c.goal||0)}`,'sch')}
-      ${ring(sr,'#34c759','Show rate',`${fmtNum(t.shows)} shows`,'shw')}
-      ${ring(hv,'#ff9500','Hires vs target',c.hpr&&c.hpr.value!=null?`${c.hpr.value.toFixed(1)} per recruiter of 15`:'–','hir')}</div></section>
-    <section class="gl-card"><h3>Schedules by day vs goal</h3><p>Click a bar to open that day</p>
-      ${days.length?`<div class="gl-bars">${bars}</div><div class="gl-legend"><span><i style="background:#007aff"></i>Schedules</span><span><i style="background:#ff9500"></i>Under 70% of the day’s goal</span><span><i class="gl-gl"></i>Day’s goal</span><span><i style="background:#e5e5ea"></i>To come</span>${days.some(d=>d.hol)?'<span><i style="background:#e7dbff"></i>Holiday — goal 0</span>':''}</div>`:'<p class="gl-none">Pick up to a month to see each day.</p>'}</section></div>`;
+// small day-by-day bars for a section card: [{d, v, v2?, g?}]
+function miniBars(days, opt){
+  if(!days.length) return `<p class="gl-none">${opt.empty||'Nothing yet for these dates.'}</p>`;
+  const mx=Math.max(1,...days.map(d=>Math.max((d.v||0)+(d.v2||0), d.g||0)));
+  return `<div class="gl-bars sm">${days.map(d=>{ const wd=new Date(d.d+'T12:00:00Z').toLocaleDateString('en-US',{weekday:'short',timeZone:'UTC'}), tot=(d.v||0)+(d.v2||0);
+    const cls=d.hol?'hol':d.fut&&!tot?'fut':(opt.low&&d.g&&tot/d.g<.7?'low':'');
+    return `<button type="button" class="gl-bar ${cls}" ${opt.click?`data-gl-${opt.click}="${d.d}"`:''} title="${E(wd+' '+nice(d.d))}: ${fmtNum(tot)} ${opt.unit}${d.hol?' · holiday':''}${d.g&&!d.hol?' · goal '+fmtNum(Math.round(d.g)):''}">
+      <span class="gl-bv">${d.fut&&!tot?'':fmtNum(tot)}</span><span class="gl-stack" style="height:${d.hol||(d.fut&&!tot)?40:Math.max(3,Math.round(tot/mx*110))}px">${d.v2?`<i class="v2" style="flex:${d.v2}"></i>`:''}<i style="flex:${d.v||(d.v2?0:1)}"></i></span>${d.g&&!d.hol?`<u style="bottom:${Math.round(d.g/mx*110)+22}px"></u>`:''}<span class="gl-bl">${days.length>7?+d.d.slice(8):wd}</span></button>`; }).join('')}</div>`;
+}
+function stat(l,v,sub){ return `<div class="gl-st"><span>${l}</span><b>${v}</b>${sub?`<small>${sub}</small>`:''}</div>`; }
+function sections(){
+  const c=G; if(!c) return ''; const t=c.t, reach=P(t.schedules,c.goal), sr=P(t.shows,t.scheduledDateOf), nsr=P(t.noShows,t.scheduledDateOf);
+  const onbOn=ok(()=>OverviewX.has('onboarding')), oeOn=ok(()=>OverviewX.has('orderentry'));
+  const days=dayStats();
+  const recCard=`<section class="gl-sec"><header><h3>Recruiting</h3><button type="button" class="gl-open" data-gl="recfull">Full report →</button></header>
+    <div class="gl-head"><b>${reach!=null?Math.round(reach)+'%':'–'}</b><span>of schedule goal · ${fmtNum(t.schedules)} of ${fmtNum(c.goal||0)}</span></div>
+    <div class="gl-sts">${stat('Interviews',fmtNum(t.scheduledDateOf))}${stat('Show rate',sr!=null?sr.toFixed(1)+'%':'–',`${fmtNum(t.shows)} shows`)}${stat('No-show rate',nsr!=null?nsr.toFixed(1)+'%':'–')}${stat('Hires',fmtNum(t.placed),c.hpr&&c.hpr.value!=null?c.hpr.value.toFixed(1)+' per recruiter':'')}</div>
+    <div class="gl-sub">Schedules by day <span>· dashed line = the day’s goal</span></div>${miniBars(days.map(d=>({d:d.d, v:d.n, g:d.g, hol:d.hol, fut:d.fut})),{unit:'schedules', low:true, click:'day', empty:'No schedules uploaded for these dates yet.'})}</section>`;
+  const onbCard=onbOn?`<section class="gl-sec" id="glOnb"><header><h3>Onboarding</h3><button type="button" class="gl-open" data-gl="onb">Full report →</button></header><p class="gl-none">Loading onboarding…</p></section>`:'';
+  const oeCard=oeOn?`<section class="gl-sec" id="glOe"><header><h3>Order Entry</h3><button type="button" class="gl-open" data-gl="oe">Full report →</button></header><p class="gl-none">Loading orders…</p></section>`:'';
+  return `<div class="gl-secs n${1+(onbOn?1:0)+(oeOn?1:0)}">${recCard}${onbCard}${oeCard}</div>`;
 }
 document.addEventListener('click',e=>{ const b=e.target.closest('[data-gl-day]'); if(!b) return; const d=b.dataset.glDay, st=dayStats().find(x=>x.d===d); if(!st) return;
   const rec=Object.values(G.byRec||{}); const rows=rec.map(r=>{ const g=ok(()=>ltDailyGoal(r.name,d))||0, n=st.rec[r.name]||0; return {name:r.name, div:ok(()=>getEffectiveRecruiterDivision(r.name,d))||'Unassigned', n, g:g?Math.round(g*10)/10:null, reach:g?n/g*100:null}; }).filter(r=>r.n||r.g);
   DP.open({title:`Schedules on ${new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'})}`, note:st.hol?`${holidayName(d)} — a holiday, so the goal is 0.`:'', sort:'n', name:'name', open:n=>openRec(n), rows,
     cols:[{k:'name',l:'Recruiter'},{k:'div',l:'Division'},{k:'n',l:'Schedules',num:1},{k:'g',l:'Day’s goal',num:1,fmt:v=>v==null?'–':fmtNum(v)},{k:'reach',l:'Reach',num:1,fmt:v=>pill(v,70,100)}]}); });
-// tiles that need a server call fill in after the page is drawn
+// server-backed numbers fill in after the page is drawn — and never stay on “loading”
 async function fillAsync(root){
-  if(!G) return; const ws=G.weeks||[]; if(!ws.length) return;
-  const pr=ok(()=>activeRange());
-  const a=pr?pr.from:weekOfDate(ws[0].weekEndDate).weekStart, b=pr?pr.to:ws[ws.length-1].weekEndDate;
-  G.range={a,b};
-  const onb=root.querySelector('[data-gl-onb]');
-  if(onb){ try{ const {rows}=await Onboarding.fetchRange(a,b); const C=Onboarding.candidates(rows), S=Onboarding.summary(C,rows);
-      onb.textContent=N(S.reached); root.querySelector('[data-gl-onb-sub]').textContent=`reached · ${N(S.by.finalized)} finalized · ${N(S.by.complete)} complete`; }
-    catch(e){ onb.textContent='–'; root.querySelector('[data-gl-onb-sub]').textContent='couldn’t load'; } }
-  const oe=root.querySelector('[data-gl-oe]');
-  if(oe){ try{ const rows=(await Server.rpc('dash_oe_list',{p_from:a,p_to:b}))||[]; const by={}; let tot=0;
-      rows.forEach(r=>{ const n=(+r.rc||0)+(+r.crm||0); tot+=n; const k=r.agent||'?'; by[k]=by[k]||{agent:k,rc:0,crm:0,days:new Set()}; by[k].rc+=+r.rc||0; by[k].crm+=+r.crm||0; by[k].days.add(String(r.day).slice(0,10)); });
-      G.oe={rows:Object.values(by).map(x=>({agent:x.agent, rc:x.rc, crm:x.crm, total:x.rc+x.crm, days:x.days.size})), a, b};
-      oe.textContent=N(tot); root.querySelector('[data-gl-oe-sub]').textContent=`${Object.keys(by).length} agent${Object.keys(by).length===1?'':'s'} · ${nice(a)} – ${nice(b)}`; }
-    catch(e){ oe.textContent='–'; root.querySelector('[data-gl-oe-sub]').textContent='no access'; G.oe=null; } }
-  const st=root.querySelector('[data-gl-seat]');
-  if(st){ try{ const d=await Server.rpc('dash_emp_list')||{}; const now=etNowIso(), A=(d.assignments||[]).filter(x=>!x.voided);
+  if(!G) return; const R=G.range||ovRange(), a=R.a, b=R.b, put=(k,v,sub)=>{ const x=root.querySelector(`[data-gl-${k}]`); if(x) x.innerHTML=v; const y=root.querySelector(`[data-gl-${k}-sub]`); if(y) y.innerHTML=sub; };
+  const days=tgDays(a,b).filter(isWeekday), t=ltToday();
+  const jobs=[];
+  if(ok(()=>OverviewX.has('onboarding'))) jobs.push((async()=>{ const card=root.querySelector('#glOnb');
+    try{ const {rows}=await Onboarding.fetchRange(a,b); const C=Onboarding.candidates(rows), S=Onboarding.summary(C,rows), by=S.by, n=S.n||0, pc=v=>n?Math.round(v/n*100)+'%':'–';
+      const done=(by.complete||0)+(by.finalized||0);
+      G.onb={rows, C, S};
+      put('onbdone', N(done), n?`${pc(done)} of ${N(n)} candidates · ${N(by.finalized)} finalized`:'no onboarding calls yet');
+      put('onb', N(S.reached), n?`${pc(S.reached)} of ${N(n)} called`:'no onboarding calls yet');
+      const perDay=days.map(d=>{ const rs=rows.filter(r=>r.call_date===d); const cs=Onboarding.candidates(rs); const dn=cs.filter(x=>x.calls.some(y=>['complete','finalized'].includes(Onboarding.catOf(y.status,y.call_type)))).length; return {d, v:dn, v2:Math.max(0,cs.length-dn), hol:isHoliday(d), fut:d>t}; });
+      if(card) card.innerHTML=`<header><h3>Onboarding</h3><button type="button" class="gl-open" data-gl="onb">Full report →</button></header>
+        <div class="gl-head"><b>${pc(done)}</b><span>completed onboarding · ${N(done)} of ${N(n)} candidates</span></div>
+        <div class="gl-sts">${stat('Reached',N(S.reached),pc(S.reached))}${stat('Finalized',N(by.finalized),'EB / I-9 done')}${stat('In between',N(by.in_process))}${stat('No answer',N((by.lvm||0)+(by.no_response||0)),'LVM or never responded')}</div>
+        <div class="gl-sub">Candidates called by day <span>· <i class="gl-k g"></i>completed · <i class="gl-k l"></i>still going</span></div>${miniBars(perDay,{unit:'candidates', empty:'No onboarding calls for these dates.'})}`; }
+    catch(e){ put('onbdone','–','couldn’t load'); put('onb','–','couldn’t load'); if(card) card.innerHTML=`<header><h3>Onboarding</h3></header><p class="gl-none">Couldn’t load onboarding: ${E(cleanErr(e))}</p>`; } })());
+  if(ok(()=>OverviewX.has('orderentry'))) jobs.push((async()=>{ const card=root.querySelector('#glOe');
+    try{ const {rows}=await OrderEntry.fetchRange(a,b); const by={}; let rc=0, crm=0; const dayT={};
+      rows.forEach(r=>{ const x=+r.rc||0, y=+r.crm||0, d=String(r.day).slice(0,10); rc+=x; crm+=y; const k=r.agent||'?'; by[k]=by[k]||{agent:k,rc:0,crm:0,days:new Set()}; by[k].rc+=x; by[k].crm+=y; if(x||y) by[k].days.add(d); dayT[d]=dayT[d]||{rc:0,crm:0}; dayT[d].rc+=x; dayT[d].crm+=y; });
+      const tot=rc+crm, list=Object.values(by).map(x=>({agent:x.agent, rc:x.rc, crm:x.crm, total:x.rc+x.crm, days:x.days.size})).sort((p,q)=>q.total-p.total);
+      const worked=Object.keys(dayT).filter(d=>dayT[d].rc+dayT[d].crm>0).length, perDay=worked?tot/worked:null, top=list[0];
+      G.oe={rows:list, a, b};
+      put('oe', N(tot), tot?`${list.length} agent${list.length===1?'':'s'} · RC ${N(rc)} · CRM ${N(crm)}`:'no orders entered yet');
+      put('oeday', perDay!=null?perDay.toFixed(1):'–', worked?`over ${worked} day${worked===1?'':'s'} with entries`:'no entries yet');
+      if(card) card.innerHTML=`<header><h3>Order Entry</h3><button type="button" class="gl-open" data-gl="oe">Full report →</button></header>
+        <div class="gl-head"><b>${N(tot)}</b><span>orders entered${perDay!=null?` · ${perDay.toFixed(1)} a day`:''}</span></div>
+        <div class="gl-sts">${stat('Recruitment Cloud',N(rc),tot?Math.round(rc/tot*100)+'%':'')}${stat('CRM',N(crm),tot?Math.round(crm/tot*100)+'%':'')}${stat('Top agent',top?E(top.agent):'–',top?N(top.total)+' orders':'')}${stat('Agents',N(list.length))}</div>
+        <div class="gl-sub">Orders by day <span>· <i class="gl-k b"></i>Recruitment Cloud · <i class="gl-k t"></i>CRM</span></div>${miniBars(days.map(d=>({d, v:(dayT[d]||{}).rc||0, v2:(dayT[d]||{}).crm||0, hol:isHoliday(d), fut:d>t})),{unit:'orders', empty:'No orders for these dates.'})}`; }
+    catch(e){ put('oe','–','couldn’t load'); put('oeday','–','couldn’t load'); G.oe=null; if(card) card.innerHTML=`<header><h3>Order Entry</h3></header><p class="gl-none">Couldn’t load orders: ${E(cleanErr(e))}</p>`; } })());
+  if(root.querySelector('[data-gl-seat]')) jobs.push((async()=>{ try{ const d=await Server.rpc('dash_emp_list')||{}; const now=etNowIso(), A=(d.assignments||[]).filter(x=>!x.voided);
       const seats=new Set(); (weeksData||[]).slice(-8).forEach(w=>Object.keys(w.byRecruiter||{}).forEach(k=>{ if(!excludedRecruitersSet.has(k)) seats.add(k); })); A.forEach(x=>seats.add(x.pseudonym));
       const cur=p=>{ const L=A.filter(x=>x.pseudonym===p&&x.kind!=='backup'&&x.start_at<=now&&(!x.end_at||x.end_at>=now)).sort((x,y)=>String(x.start_at).localeCompare(String(y.start_at))); return L[L.length-1]; };
       const open=[...seats].filter(p=>{ const c=cur(p); return !c||!c.emp_id||c.kind==='unassigned'; }).sort();
       const busy=new Set(A.filter(x=>x.emp_id&&x.kind!=='unassigned'&&x.start_at<=now&&(!x.end_at||x.end_at>=now)).map(x=>x.emp_id));
       const wait=(d.employees||[]).filter(e=>e.status==='active'&&!busy.has(e.emp_id));
       G.seats={open, wait, total:seats.size};
-      st.textContent=N(open.length); root.querySelector('[data-gl-seat-sub]').textContent=`of ${N(seats.size)} seats · ${N(wait.length)} people waiting`; }
-    catch(e){ st.textContent='–'; root.querySelector('[data-gl-seat-sub]').textContent='couldn’t load'; } }
+      put('seat', N(open.length), `of ${N(seats.size)} seats · ${N(wait.length)} people waiting`); }
+    catch(e){ put('seat','–','couldn’t load'); } })());
+  await Promise.all(jobs);
 }
 function goSettings(tab, sub){ try{ openSettingsModal(tab); if(sub) setTimeout(()=>{ const b=[...document.querySelectorAll('#iosNav [data-ios-tab]')].find(x=>x.innerText.trim()===sub); if(b) b.click(); },250); }catch(e){} }
 function tileClick(k){
@@ -20177,7 +20229,10 @@ function tileClick(k){
   if(k==='seat'){ if(c.seats) DP.open({title:'Seats need someone', note:`${fmtNum(c.seats.wait.length)} active employees are waiting for a seat. Assign them in Settings → Recruiter identity → Mapping.`, rows:c.seats.open.map(p=>({seat:p})), cols:[{k:'seat',l:'Seat (pseudonym)'}], name:'seat', open:()=>goSettings('identity','Mapping')}); else goSettings('identity','Mapping'); return; }
   if(k==='hol'){ goSettings('holidays'); return; }
   const R=c.range||{}, rl=R.a?`· ${nice(R.a)} – ${nice(R.b)}`:'';
-  if(k==='oe'){ DP.report('Order Entry', rl, host=>OrderEntry.showReport(host, R.a, R.b)); return; }
+  if(k==='oe'||k==='oeday'){ DP.report('Order Entry', rl, host=>OrderEntry.showReport(host, R.a, R.b)); return; }
+  if(k==='onbdone'){ DP.report('Onboarding', rl, host=>Onboarding.showReport(host, R.a, R.b)); return; }
+  if(k==='recfull'){ DP.report('Recruiting', rl, host=>{ const wk=document.getElementById('view-weekly'), aoa=document.getElementById('aoaPanel'); DP.moved=[];
+      [aoa,wk].forEach(el=>{ if(el){ DP.moved.push([el, el.parentNode, el.nextSibling]); host.appendChild(el); } }); host.querySelector('p.hint')?.remove(); host.classList.add('dp-rec'); setTimeout(()=>window.dispatchEvent(new Event('resize')),60); }); return; }
   if(k==='onb'){ DP.report('Onboarding', rl, host=>Onboarding.showReport(host, R.a, R.b)); return; }
   const o=cfg[k]&&cfg[k](); if(!o) return;
   if(o.cols[0].k==='name'){ o.name='name'; o.open=openRec; }
