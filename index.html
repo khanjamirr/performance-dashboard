@@ -4187,6 +4187,46 @@ html body .gl-bar.low .gl-stack i{background:#ff9500}
 html body .gl-bar.fut .gl-stack{background:#e5e5ea}html body .gl-bar.fut .gl-stack i{background:transparent}
 html body .gl-bar.hol .gl-stack{background:repeating-linear-gradient(135deg,#f3ecff 0 6px,#e7dbff 6px 12px)}html body .gl-bar.hol .gl-stack i{background:transparent}
 @media (max-width:1250px){ html body .gl-secs{grid-template-columns:1fr} }
+
+html body #historyBranches .rh-br{cursor:pointer}html body #historyBranches .rh-br:hover td{background:#f2f7ff}
+html body #historyBranches .rh-br:focus-visible{outline:2px solid #007aff;outline-offset:-2px}
+html body #oeBulkHost .onb-navbar{display:none}
+
+html body #bellPop{position:fixed;z-index:5000;width:380px;max-width:calc(100vw - 16px);max-height:min(560px,75vh);background:#fff;border-radius:14px;box-shadow:0 12px 32px rgba(17,24,39,.16),0 0 0 .5px rgba(0,0,0,.08);display:none;flex-direction:column;overflow:hidden}
+html body #bellPop.on{display:flex;animation:bpin .1s ease-out}@keyframes bpin{from{opacity:0;transform:translateY(-4px)}}
+html body #bellPop header{display:flex;align-items:center;gap:8px;padding:12px 14px 8px}html body #bellPop header b{font-size:16px;flex:1}html body #bellPop header small{color:#8e8e93}
+html body .bp-list{overflow:auto;padding:0 6px 8px}
+html body .bp-h{font-size:11px;font-weight:700;color:#8e8e93;letter-spacing:.05em;text-transform:uppercase;padding:10px 8px 4px}
+html body .bp-i{display:flex;gap:10px;align-items:flex-start;width:100%;border:0;background:none;text-align:left;padding:9px 8px;border-radius:10px;cursor:pointer;font:inherit}
+html body .bp-i:hover{background:#f2f2f7}html body .bp-i.new{background:#eaf3ff}html body .bp-i.low{background:#fff8ec}
+html body .bp-ic{width:28px;height:28px;border-radius:8px;background:#f2f2f7;display:grid;place-items:center;flex:none;font-size:14px}
+html body .bp-i b{display:block;font-size:13.5px;font-weight:600;color:#1c1c1e;line-height:1.3}html body .bp-i small{display:block;font-size:12px;color:#8e8e93;margin-top:1px}
+html body .bp-more{border:0;background:none;color:#007aff;font:600 13px inherit;padding:6px 8px;cursor:pointer}
+html body .bp-none{color:#8e8e93;font-size:13px;padding:6px 8px;margin:0}
+html body #ntGate{position:fixed;inset:0;z-index:99990;background:rgba(242,242,247,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);display:flex;align-items:center;justify-content:center;padding:20px}
+html body .ng-card{background:#fff;border-radius:22px;box-shadow:0 24px 60px rgba(17,24,39,.18);padding:30px 28px 22px;width:min(440px,100%);text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
+html body .ng-ic{width:64px;height:64px;border-radius:18px;background:#eaf3ff;display:grid;place-items:center;font-size:32px}
+html body .ng-card h2{margin:4px 0 0;font-size:21px;font-weight:800;letter-spacing:-.02em}html body .ng-card p{margin:0;color:#3a3a3c;font-size:14px;line-height:1.5}
+html body .ng-go{width:100%;height:46px;border-radius:12px;font-size:16px;margin-top:6px}html body .ng-card small{color:#8e8e93;font-size:12.5px}
+html body .ng-steps{background:#fff4e0;border-radius:12px;padding:12px 14px;text-align:left;font-size:13.5px;color:#5c3b00;width:100%;box-sizing:border-box}html body .ng-steps ol{margin:6px 0 0 18px;padding:0}html body .ng-steps li{margin:3px 0}
+html body .ng-out{border:0;background:none;color:#8e8e93;font:13px inherit;cursor:pointer;margin-top:4px}
+
+/* top 5 lists */
+html body .top5{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+html body .top5-card{padding:16px 18px!important}
+html body .top5-h h3{margin:0 0 8px;font-size:15px}
+html body .top5 ol{list-style:none;margin:0;padding:0}
+html body .top5 li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(60,60,67,.1)}
+html body .top5 li:last-child{border-bottom:0}
+html body .top5-r{width:24px;height:24px;border-radius:50%;background:#f2f2f7;display:grid;place-items:center;font-size:12px;font-weight:700;color:#636366;flex:none}
+html body .top5-r.r1{background:#ffe9a8;color:#8a5a00}html body .top5-r.r2{background:#e5e5ea;color:#3a3a3c}html body .top5-r.r3{background:#f6dcc4;color:#7a4313}
+html body .top5-n{flex:1;min-width:0;border:0;background:none;text-align:left;padding:0;cursor:pointer;font:inherit}
+html body .top5-n b{display:block;font-size:14px;color:#007aff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}html body .top5-n small{display:block;font-size:11.5px;color:#8e8e93;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .top5-v{font-weight:800;font-size:15px;font-variant-numeric:tabular-nums}html body .top5-v.g{color:#1a7f37}html body .top5-v.b{color:#0062cc}html body .top5-v.t{color:#0f766e}
+@media (max-width:1000px){ html body .top5{grid-template-columns:1fr} }
+/* divisions side by side in one row */
+html body .dv-cards{display:grid!important;grid-auto-flow:column;grid-auto-columns:minmax(230px,1fr);grid-template-columns:none!important;overflow-x:auto;gap:12px}
+html body .prev-seg{height:32px}html body .prev-seg button{padding:4px 12px!important;font-size:13px}
 </style>
 
 </head>
@@ -4267,7 +4307,7 @@ html body .gl-bar.hol .gl-stack{background:repeating-linear-gradient(135deg,#f3e
 
     <div class="content">
       <div id="view-settings" class="hidden settings-page">
-      <nav class="settings-tabs" id="settingsTabs" aria-label="Settings sections"><div class="settings-group">Data</div><button class="settings-tab active" data-tab="sync"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><span>Data</span></button><button class="settings-tab" data-tab="fetched"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Saved weeks</span></button><button class="settings-tab" data-tab="candidates"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="11" r="2.5"/><path d="M5.5 17c.6-1.9 1.9-3 3.5-3s2.9 1.1 3.5 3"/><path d="M15 9h3M15 13h3"/></svg><span>Candidates</span></button><div class="settings-group">Team</div><button class="settings-tab" data-tab="goals"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg><span>Goals</span></button><button class="settings-tab" data-tab="holidays"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="m12 12.6.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2-1.45-1.4 2-.3z"/></svg><span>Holidays</span></button><button class="settings-tab" data-tab="recruiters"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M17 11l2 2 4-4"/></svg><span>Recruiters & branches</span></button><button class="settings-tab hidden" data-tab="identity"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 8h5M16 12h5"/></svg><span>Recruiter identity</span></button><button class="settings-tab" data-tab="divisions"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Divisions</span></button><button class="settings-tab" data-tab="branches"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V9l9-5 9 5v12"/><path d="M9 21v-6h6v6"/></svg><span>Branches</span></button><div class="settings-group">Access</div><button class="settings-tab" data-tab="users"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16.8 14.6c2.4.3 4 2 4.7 4.9"/></svg><span>Users & roles</span></button><button class="settings-tab" data-tab="activity"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span>Activity</span></button><button class="settings-tab" data-tab="account"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.2-6 8-6s6.8 2 8 6"/></svg><span>My account</span></button></nav>
+      <nav class="settings-tabs" id="settingsTabs" aria-label="Settings sections"><div class="settings-group">Data</div><button class="settings-tab active" data-tab="sync"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><span>Data</span></button><button class="settings-tab" data-tab="fetched"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Saved weeks</span></button><button class="settings-tab hidden" data-tab="oebulk"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8M8 12h5"/><path d="M15 18v-5M12.8 15.2 15 13l2.2 2.2"/></svg><span>Upload past orders</span></button><button class="settings-tab" data-tab="candidates"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="11" r="2.5"/><path d="M5.5 17c.6-1.9 1.9-3 3.5-3s2.9 1.1 3.5 3"/><path d="M15 9h3M15 13h3"/></svg><span>Candidates</span></button><div class="settings-group">Team</div><button class="settings-tab" data-tab="goals"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg><span>Goals</span></button><button class="settings-tab" data-tab="holidays"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="m12 12.6.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2-1.45-1.4 2-.3z"/></svg><span>Holidays</span></button><button class="settings-tab" data-tab="recruiters"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M17 11l2 2 4-4"/></svg><span>Recruiters & branches</span></button><button class="settings-tab hidden" data-tab="identity"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 8h5M16 12h5"/></svg><span>Recruiter identity</span></button><button class="settings-tab" data-tab="divisions"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Divisions</span></button><button class="settings-tab" data-tab="branches"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V9l9-5 9 5v12"/><path d="M9 21v-6h6v6"/></svg><span>Branches</span></button><div class="settings-group">Access</div><button class="settings-tab" data-tab="users"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16.8 14.6c2.4.3 4 2 4.7 4.9"/></svg><span>Users & roles</span></button><button class="settings-tab" data-tab="activity"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span>Activity</span></button><button class="settings-tab" data-tab="account"><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.2-6 8-6s6.8 2 8 6"/></svg><span>My account</span></button></nav>
       <div class="settings-tab-content">
         <div id="settingsPane-sync">
           <section class="panel upload-times hidden" id="uploadTimesPanel"><h3>Last uploads</h3><div class="upload-times-grid" id="uploadTimes"></div></section>
@@ -4277,7 +4317,7 @@ html body .gl-bar.hol .gl-stack{background:repeating-linear-gradient(135deg,#f3e
         </div>
         <div id="settingsPane-divisions" class="hidden"><div id="divisionNameSettings"></div></div><div id="settingsPane-recruiters" class="hidden"><p class="hint set-lead">Ticked recruiters show on the dashboard. Untick someone who has left or doesn’t recruit — they’re hidden, and their target stops counting from the day you untick them (earlier days keep their target). Tick them back and their target counts again from that day. Changes save straight away.</p><div id="settingsRecruiterVisibilityList"></div></div><div id="settingsPane-fetched" class="hidden"><div id="view-manage"></div></div><div id="settingsPane-candidates" class="hidden"></div>
         <div id="settingsPane-branches" class="hidden"><div id="view-branchDivisions"></div></div>
-        <div id="settingsPane-goals" class="hidden"><div id="goalsEditor"></div></div><div id="settingsPane-holidays" class="hidden"><div id="holidaysEditor"></div></div>
+        <div id="settingsPane-goals" class="hidden"><div id="goalsEditor"></div></div><div id="settingsPane-holidays" class="hidden"><div id="holidaysEditor"></div></div><div id="settingsPane-oebulk" class="hidden"><p class="hint set-lead">Load Order Entry numbers for earlier days in one go — from an Excel / CSV file or pasted cells (Date · Agent · Recruitment Cloud · CRM). Today’s numbers are typed on Order Entry → Daily entry.</p><div id="oeBulkHost"></div></div>
         <div id="settingsPane-users" class="hidden"><div id="usersAdmin"></div><div id="teamAssignmentsAdmin"></div></div>
         <div id="settingsPane-identity" class="hidden"></div><div id="settingsPane-activity" class="hidden"><div id="activityLog"></div></div>
         <div id="settingsPane-account" class="hidden"><section class="panel"><h3>Display preferences</h3><div class="set-row"><div><strong>Default page</strong><span>The page that opens when you sign in (this browser)</span></div><select id="defaultViewSelect" aria-label="Default page"></select></div></section><div id="myAccount"></div></div>
@@ -6945,8 +6985,8 @@ function renderGoalsEditor(){
 }
 // Settings is grouped into five sections: Data (uploads + saved weeks) · Goals · Recruiters & branches
 // (recruiters / divisions / branches, one at a time) · Users & activity · My account.
-const SET_GROUP={sync:'sync',fetched:'sync',recruiters:'recruiters',divisions:'recruiters',branches:'recruiters',users:'users',activity:'activity',goals:'goals',account:'account',candidates:'candidates',identity:'identity',holidays:'holidays'};
-const SET_PANES={sync:['sync','fetched'],recruiters:['recruiters','divisions','branches'],users:['users'],activity:['activity'],goals:['goals'],account:['account'],candidates:['candidates'],identity:['identity'],holidays:['holidays']};
+const SET_GROUP={sync:'sync',fetched:'sync',recruiters:'recruiters',divisions:'recruiters',branches:'recruiters',users:'users',activity:'activity',goals:'goals',account:'account',candidates:'candidates',identity:'identity',holidays:'holidays',oebulk:'oebulk'};
+const SET_PANES={sync:['sync','fetched'],recruiters:['recruiters','divisions','branches'],users:['users'],activity:['activity'],goals:['goals'],account:['account'],candidates:['candidates'],identity:['identity'],holidays:['holidays'],oebulk:['oebulk']};
 let setTeamSub='recruiters';
 function switchSettingsTab(tabName){
   if(tabName==='account'){ openAccountSheet(); return; }
@@ -6969,7 +7009,8 @@ function switchSettingsTab(tabName){
   if(group==='candidates') renderSettingsCandidates();
   if(group==='identity') try{ Identity.show(); }catch(e){}
   if(group==='holidays') try{ renderHolidays(); }catch(e){}
-  ['sync','fetched','candidates','branches','recruiters','divisions','goals','users','activity','account','identity','holidays'].forEach(t=>{
+  if(group==='oebulk') try{ OrderEntry.showBulk(document.getElementById('oeBulkHost')); }catch(e){}
+  ['sync','fetched','candidates','branches','recruiters','divisions','goals','users','activity','account','identity','holidays','oebulk'].forEach(t=>{
     const pn=document.getElementById('settingsPane-'+t); if(t==='account'&&pn.closest('#acctSheet')) return; pn.classList.toggle('hidden', !show.includes(t));
   });
   // the Recruiters / Divisions / Branches switch
@@ -8061,7 +8102,7 @@ function execSummaryHtml(o){
      ${kpi('Show rate',sr==null?'–':sr.toFixed(1)+'%',`${fmtNum(t.shows)} showed · ${fmtNum(t.noShows)} no-shows · min 70%`,chip(sr,psr,{pts:true}),sr==null?'':sr>=70?'good':'bad','shows')}
      ${kpi('Hires',fmtNum(t.i9),hpr&&hpr.value!=null?`${hpr.value.toFixed(1)} per recruiter · target 15`:'',pend?'':chip(t.i9,prevT&&prevT.i9),'fin','hires')}
     </div>
-    ${notes.length?`<ul class="mr-notes">${notes.map(n=>`<li><span>${n}</span></li>`).join('')}</ul>`:''}
+    
    </div>
   </section>`;
 }
@@ -8199,23 +8240,14 @@ async function renderWeeklyView(){
 </section>
 
     <section data-section="perf.leaderboards"><div class="section-divider">Leaderboards</div>
-    <div class="row-2col">
-      <div class="panel">
-        <div class="panel-head"><h3>Recruiter Snapshot</h3><div style="display:flex;align-items:center;gap:10px;"><span class="hint">${Object.keys(week.byRecruiter).length} recruiters</span>${copyBtnHtml('weeklyRecruiterMiniTable')}${downloadBtnHtml('weeklyRecruiterMiniTable','weekly-recruiter-snapshot.xlsx')}</div></div>
-        ${renderSnapshotHtml('weeklyRecruiterMiniTable', true)}
-      </div>
-      <div class="panel">
-        <div class="panel-head"><h3>Branch Snapshot</h3><div style="display:flex;align-items:center;gap:10px;"><span class="hint">${Object.keys(week.byBranch).length} branches</span>${copyBtnHtml('weeklyBranchMiniTable')}${downloadBtnHtml('weeklyBranchMiniTable','weekly-branch-snapshot.xlsx')}</div></div>
-        ${renderSnapshotHtml('weeklyBranchMiniTable', false)}
-      </div>
-    </div></section>
+    ${topFiveHtml(filteredByRecruiter, goalsForWeek||{}, referenceWeekForDivisions)}</section>
 
     <section data-section="perf.trends"><div class="section-divider">Trends</div>
     ${trendExplorerHtml()}</section>
 
     <section data-section="perf.history"><div class="section-divider">Historical Reference</div>
     <div class="panel">
-      <div class="panel-head"><h3>Previous 6 Weeks</h3><div style="display:flex;align-items:center;gap:10px;"><span class="hint">Click a row (or several) to show those weeks on this page</span><button class="btn btn-secondary btn-sm" id="copyPrevWeeksBtn">&#128203; Copy</button></div></div>
+      <div class="panel-head"><h3 id="prevHistTitle">Previous 6 Weeks</h3><div style="display:flex;align-items:center;gap:10px;"><span class="hint" id="prevHistHint">Click a row (or several) to show those weeks</span><div class="ios-seg prev-seg" role="tablist" aria-label="Show"><button type="button" role="tab" data-prev-mode="weeks">Weeks</button><button type="button" role="tab" data-prev-mode="months">Months</button></div><button class="btn btn-secondary btn-sm" id="copyPrevWeeksBtn">&#128203; Copy</button></div></div>
       <table id="prevSixWeeksTable"></table>
     </div></section>
     </div>
@@ -8233,10 +8265,10 @@ async function renderWeeklyView(){
     Promise.all(ew.map(w=>computeGoalsForWeeks([w],universalDivision,w.weekEndDate).then(g=>g.total))).then(g=>{ if(revision===weeklyRenderRevision&&currentView==='performance'){ drawExecTrend(ew,g); const n=document.getElementById('execTrendNote'); if(n) n.textContent=(isMultiWeekMode?ew.length+' selected weeks':'Last '+ew.length+' weeks')+' · green bar = goal reached · dashed line = goal'; } }); }
   if(!perfDetailOpen) return;
 
-  drawSnapshotTable('weeklyRecruiterMiniTable', true);
-  drawSnapshotTable('weeklyBranchMiniTable', false);
+  container.querySelectorAll('[data-top-rec]').forEach(b=>b.onclick=()=>openHistoryPage('recruiters', b.dataset.topRec));
   destroyChart('chartWeeklyBars'); destroyChart('chartGoalsVsSchedules');
-  drawPrevSixWeeksTable();
+  container.querySelectorAll('[data-prev-mode]').forEach(b=>b.onclick=()=>{ prevMode=b.dataset.prevMode; drawPrevTable(); });
+  drawPrevTable();
   const scopedWeeks=(isMultiWeekMode ? (weeksForAggregate||weeksData) : [week]).map(w=>scopeWeekToDivision(w,universalDivision));
   drawKpiMiniPies(scopedWeeks);
   const filteredWeekForInsights = {...week, totals: t, byRecruiter: filteredByRecruiter, byBranch: filteredByBranch};
@@ -8332,6 +8364,34 @@ function showRateCellHtml(shows, scheduledDateOf, weekEndDate){
   if(weekEndDate && weekIsFullyPending(weekEndDate)) return '<span class="pill warn">Pending</span>';
   return ratePill(pct(shows, scheduledDateOf));
 }
+// top 5 recruiters: goal achieved, interviews, show rate (at least 5 interviews)
+function topFiveHtml(byRec, goals, ref){
+  const rows=Object.values(byRec||{}).filter(r=>!excludedRecruitersSet.has(r.name));
+  const div=n=>getEffectiveRecruiterDivision(n, ref)||'';
+  const goalOf=n=>{ const g=goals[n]; return g!=null&&g!==''?Number(g):DEFAULT_WEEKLY_GOAL; };
+  const lists=[
+    ['Goal achieved','of goal', rows.filter(r=>goalOf(r.name)>0&&r.schedules>0).map(r=>({n:r.name, v:r.schedules/goalOf(r.name)*100, sub:`${fmtNum(r.schedules)} of ${fmtNum(goalOf(r.name))} schedules`})).sort((a,b)=>b.v-a.v), v=>v.toFixed(1)+'%','g'],
+    ['Interviews','interviews', rows.filter(r=>r.scheduledDateOf>0).map(r=>({n:r.name, v:r.scheduledDateOf, sub:`${fmtNum(r.shows)} showed`})).sort((a,b)=>b.v-a.v), v=>fmtNum(v),'b'],
+    ['Show rate','show rate', rows.filter(r=>r.scheduledDateOf>=5).map(r=>({n:r.name, v:r.shows/r.scheduledDateOf*100, sub:`${fmtNum(r.shows)} of ${fmtNum(r.scheduledDateOf)} interviews`})).sort((a,b)=>b.v-a.v), v=>v.toFixed(1)+'%','t']];
+  return `<div class="top5">${lists.map(([t,u,l,f,c])=>`<div class="panel top5-card"><div class="top5-h"><h3>Top 5 · ${t}</h3></div>
+    ${l.length?`<ol>${l.slice(0,5).map((x,i)=>`<li><span class="top5-r r${i+1}">${i+1}</span><button type="button" class="top5-n" data-top-rec="${escapeHtml(x.n)}"><b>${escapeHtml(x.n)}</b><small>${escapeHtml(div(x.n))}${div(x.n)?' · ':''}${escapeHtml(x.sub)}</small></button><span class="top5-v ${c}">${f(x.v)}</span></li>`).join('')}</ol>`:'<p class="hint">Nothing yet for these dates.</p>'}</div>`).join('')}</div>`;
+}
+let prevMode='weeks';   // Historical reference: last 6 weeks or last 6 months
+function drawPrevSixMonthsTable(){
+  const table=document.getElementById('prevSixWeeksTable'); if(!table) return;
+  const by=new Map(); [...weeksData].sort((a,b)=>a.weekEndDate.localeCompare(b.weekEndDate)).forEach(w=>{ const k=w.weekEndDate.slice(0,7); if(!by.has(k)) by.set(k,[]); by.get(k).push(scopeWeekToDivision(w,universalDivision)); });
+  const months=[...by.keys()].sort().reverse().slice(0,6);
+  if(!months.length){ table.innerHTML='<tbody><tr><td style="padding:14px;color:var(--text-tertiary);">No months yet.</td></tr></tbody>'; return; }
+  const tot=k=>sumTotals(by.get(k));
+  table.innerHTML=`<thead><tr>${['Month','Weeks','Schedules','Interviews','Shows','No Shows','Hires','Show Rate'].map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${months.map(k=>{ const t=tot(k), ws=by.get(k);
+    return `<tr data-month="${k}" style="cursor:pointer"><td>${new Date(k+'-15T12:00:00Z').toLocaleDateString('en-US',{month:'long',year:'numeric',timeZone:'UTC'})}</td><td>${ws.length}</td><td>${fmtNum(t.schedules)}</td><td>${fmtNum(t.scheduledDateOf)}</td><td>${fmtNum(t.shows)}</td><td>${fmtNum(t.noShows)}</td><td>${fmtNum(t.i9)}</td><td>${showRateCellHtml(t.shows,t.scheduledDateOf,ws[ws.length-1].weekEndDate)}</td></tr>`; }).join('')}</tbody>`;
+  table.insertAdjacentHTML('beforeend',totalsFooter(months.map(tot),['label','blank','schedules','scheduledDateOf','shows','noShows','i9','rate'],'Total · displayed months'));
+  table.querySelectorAll('tr[data-month]').forEach(r=>r.onclick=()=>{ const ws=by.get(r.dataset.month).map(w=>w.weekEndDate); selectedWeekEndDates=ws.length>1?ws:[]; currentWeekEndDate=ws[ws.length-1]; DetailPanel.close(); refreshUI(); });
+}
+function drawPrevTable(){ document.querySelectorAll('[data-prev-mode]').forEach(b=>{ const on=b.dataset.prevMode===prevMode; b.classList.toggle('on',on); b.setAttribute('aria-selected',on); });
+  const h=document.getElementById('prevHistHint'); if(h) h.textContent=prevMode==='weeks'?'Click a row (or several) to show those weeks':'Click a month to show its weeks';
+  const t=document.getElementById('prevHistTitle'); if(t) t.textContent=prevMode==='weeks'?'Previous 6 Weeks':'Previous 6 Months';
+  prevMode==='weeks'?drawPrevSixWeeksTable():drawPrevSixMonthsTable(); }
 function drawPrevSixWeeksTable(){
   const table = document.getElementById('prevSixWeeksTable');
   if(!table) return;
@@ -10313,6 +10373,23 @@ async function verifyRecruiterHistory(name){
 }
 function canOpenHistory(mode,name){return mode==='recruiters'?hasRecruiterHistoryAccess(name):Server.can(mode);}
 function hasRecruiterHistoryAccess(name){return Server.isAdmin()||hasRight('grant.history_all')||(recruiterHistoryAccess.owner===String(Server.user?.id)&&recruiterHistoryAccess.name===name&&recruiterHistoryAccess.date===ltToday());}
+// the branches a recruiter worked for, over the weeks shown on their history page (by each candidate's branch when the lists are loaded)
+function renderHistoryBranches(name, rows){
+  const host=document.getElementById('historyBranches'); if(!host) return;
+  const by={}, add=(b,k,n)=>{ b=branchAlias(b||'')||'–'; by[b]=by[b]||{branch:b, weeks:new Set(), schedules:0, interviews:0, shows:0, noShows:0, hires:0}; by[b][k]+=n; return by[b]; };
+  rows.forEach(({w,x})=>{ const L=k=>Array.isArray(x[k])?x[k]:null;
+    const sl=L('schedulesList'), il=L('interviewsList'), shl=L('showsList'), nl=L('noShowsList'), hl=L('i9List');
+    const full=sl&&sl.length===(x.schedules||0)&&sl.length>0;
+    if(full){ [['schedules',sl],['interviews',il||[]],['shows',shl||[]],['noShows',nl||[]],['hires',hl||[]]].forEach(([k,list])=>list.forEach(c=>add(c.branch||x.branch,k,1).weeks.add(w.weekEndDate))); }
+    else { const o=add(x.branch,'schedules',x.schedules||0); o.interviews+=x.scheduledDateOf||0; o.shows+=x.shows||0; o.noShows+=x.noShows||0; o.hires+=x.i9||0; o.weeks.add(w.weekEndDate); } });
+  const list=Object.values(by).filter(b=>b.schedules||b.interviews||b.hires).sort((a,b)=>b.schedules-a.schedules);
+  const tot=list.reduce((n,b)=>n+b.schedules,0), canOpen=Server.can('branches');
+  const sr=b=>b.interviews?Math.round(b.shows/b.interviews*100):null;
+  host.innerHTML=`<div class="rh-ph"><h3>Branches</h3><span>${list.length} branch${list.length===1?'':'es'} over the ${rows.length} week${rows.length===1?'':'s'} shown${canOpen?' · click a branch for its own history':''}</span></div>
+    ${list.length?`<div class="rh-tw"><table class="rh-t"><thead><tr><th>Branch</th><th class="num">Weeks</th><th class="num">Schedules</th><th class="num">Share</th><th class="num">Interviews</th><th class="num">Shows</th><th class="num">Show rate</th><th class="num">Hires</th></tr></thead><tbody>
+    ${list.map(b=>`<tr${canOpen&&b.branch!=='–'?` class="rh-br" data-hist-branch="${escapeHtml(b.branch)}" tabindex="0"`:''}><td><b>${escapeHtml(b.branch)}</b></td><td class="num">${b.weeks.size}</td><td class="num"><b>${fmtNum(b.schedules)}</b></td><td class="num">${tot?Math.round(b.schedules/tot*100)+'%':'–'}</td><td class="num">${fmtNum(b.interviews)}</td><td class="num">${fmtNum(b.shows)}</td><td class="num">${sr(b)==null?'–':sr(b)+'%'}</td><td class="num">${fmtNum(b.hires)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="hint">No branch data for these weeks.</p>'}`;
+  host.querySelectorAll('[data-hist-branch]').forEach(tr=>{ const go=()=>openHistoryPage('branches', tr.dataset.histBranch); tr.onclick=go; tr.onkeydown=e=>{ if(e.key==='Enter') go(); }; });
+}
 async function openHistoryPage(mode, name){
   if(mode==='recruiters'&&!await verifyRecruiterHistory(name)){showToast('History is available only for recruiters currently assigned to you.');return;}
   if(mode!=='recruiters' && !Server.can(mode)) return;
@@ -10652,6 +10729,7 @@ function renderRecruiterHistorySimple(el, name, all, rows, ranges){
           <td><b>${fmtNum(x.noShows||0)}</b> <small class="rh-${band(n1,20,30,true)}">${n1==null?'':n1+'%'}</small></td></tr>`; }).join('')}</tbody></table></div></section>`
     :`<div class="panel"><p class="hint">No activity for ${escapeHtml(name)} yet.</p></div>`}
   </div>`;
+  if(rows.length){ el.insertAdjacentHTML('beforeend','<section class="panel rh-panel" id="historyBranches" data-section="hist.branches"></section>'); renderHistoryBranches(name, rows); }
   if(all.length){ el.insertAdjacentHTML('beforeend','<section class="panel rh-panel" id="historyInterviews"></section>'); renderHistoryInterviews(name, all); }
   { const tb=document.getElementById('topBack'); tb.querySelector('span').textContent='Back to '+(VIEW_META[historyState.from]||VIEW_META.performance).title; tb.classList.remove('hidden'); tb.onclick=()=>leaveHistoryPage(false); document.body.classList.add('on-history'); }
   el.querySelector('#historyRange').onchange=e=>{ historyState.range=e.target.value; renderHistoryView(); };
@@ -12233,8 +12311,8 @@ function applyPermissions(){
   document.body.classList.toggle('no-upload', !Server.can('upload'));
   document.body.classList.toggle('no-settings', !Server.can('settings'));
   document.body.classList.toggle('no-views', !allowedViews.length);
-  const tabs = {candidates: Server.can('candidates')||Server.can('master'), sync: Server.can('upload')||Server.can('settings'), fetched: Server.can('settings'), divisions: Server.can('settings'), branches: Server.can('settings'), recruiters: Server.can('settings'), goals: Server.can('settings')||Server.can('upload'), users: Server.isAdmin(), activity: Server.isAdmin(), account: true, identity: identityAllowed(), holidays: Server.can('settings')||Server.can('upload')};
-  document.querySelectorAll('#settingsTabs .settings-tab').forEach(t=>t.classList.toggle('hidden', tabs[t.dataset.tab]===false || (!['account','users','activity','identity','holidays'].includes(t.dataset.tab) && !canSeeSection('set.'+t.dataset.tab))));
+  const tabs = {candidates: Server.can('candidates')||Server.can('master'), sync: Server.can('upload')||Server.can('settings'), fetched: Server.can('settings'), divisions: Server.can('settings'), branches: Server.can('settings'), recruiters: Server.can('settings'), goals: Server.can('settings')||Server.can('upload'), users: Server.isAdmin(), activity: Server.isAdmin(), account: true, identity: identityAllowed(), holidays: Server.can('settings')||Server.can('upload'), oebulk: hasRight('grant.oe_bulk')&&Server.can('orderentry')};
+  document.querySelectorAll('#settingsTabs .settings-tab').forEach(t=>t.classList.toggle('hidden', tabs[t.dataset.tab]===false || (!['account','users','activity','identity','holidays','oebulk'].includes(t.dataset.tab) && !canSeeSection('set.'+t.dataset.tab))));
   document.querySelectorAll('#settingsTabs .settings-group').forEach(g=>{ let n=g.nextElementSibling, any=false; while(n && !n.classList.contains('settings-group')){ if(!n.classList.contains('hidden')) any=true; n=n.nextElementSibling; } g.classList.toggle('hidden', !any); });
   const chip = document.getElementById('userChip');
   if(chip) chip.innerHTML = `<span class="user-dot" aria-hidden="true">${escapeHtml((u.name||'?').trim().charAt(0).toUpperCase())}</span><span class="user-name"><b>${escapeHtml(u.name)}</b><small>${u.role==='super_admin'?'Super admin':u.role==='admin'?'Admin':'Member'}</small></span><svg class="user-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>`;
@@ -16544,7 +16622,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&currentVi
 
 
 /* ============================= INIT ============================= */
-const APP_VERSION = '2026.12.24.2';   // not shown anywhere; lets open pages notice a newer file (keep in step with What’s new)
+const APP_VERSION = '2026.12.24.6';   // not shown anywhere; lets open pages notice a newer file (keep in step with What’s new)
 // Everyone gets the latest look: the page checks the published file for a newer version — right after it opens
 // (switches straight over) and every few minutes / when the tab comes back (offers an Update button).
 const AppUpdate=(()=>{
@@ -18184,7 +18262,8 @@ const OrderEntry=(()=>{
   if(!embed&&!Server.can('orderentry')){ host.innerHTML='<div class="panel"><p class="hint" style="margin:0">Ask an admin for the Order Entry right.</p></div>'; return; }
   if(OrderEntry._chart){ try{ OrderEntry._chart.destroy(); }catch(e){} OrderEntry._chart=null; }
   const adm=canAgents(), bulkOk=canBulk(); if(!st.page||(st.page==='bulk'&&!bulkOk)) st.page='entry';
-  let pages=embed?[['report','📊 Report']]:[['entry','✏️ Daily entry'],...(repOnOv?[]:[['report','📊 Report']]),...(bulkOk?[['bulk','⬆ Bulk upload']]:[])].filter(([k])=>k==='bulk'||canSeeSection('oe.'+k)); if(!pages.length) pages=[['entry','✏️ Daily entry']];
+  if(embed&&st.embedMode==='bulk') st.page='bulk';
+  let pages=embed?(st.embedMode==='bulk'?[['bulk','Upload past orders']]:[['report','📊 Report']]):[['entry','✏️ Daily entry'],...(repOnOv?[]:[['report','📊 Report']])].filter(([k])=>k==='bulk'||canSeeSection('oe.'+k)); if(!pages.length) pages=[['entry','✏️ Daily entry']];
   if(!pages.some(([k])=>k===st.page)) st.page=pages[0][0];
   const nav=`<div class="onb-navbar">${embed?'<span></span>':''}<div class="onb-nav" role="tablist" ${embed?'style="display:none"':''}>${pages.map(([k,l])=>`<button type="button" role="tab" data-oe-page="${k}" class="${st.page===k?'on':''}" aria-selected="${st.page===k}">${l}</button>`).join('')}</div><span class="onb-updated">${st.loadedAt?'Updated '+st.loadedAt.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'}):''}</span><button type="button" class="btn btn-secondary btn-sm onb-refresh" id="oeRefresh" ${st.refreshing?'disabled':''} title="Get the latest numbers and agent names without reloading the page">${st.refreshing?'Refreshing…':'↻ Refresh'}</button></div>`;
   const top=`${adm&&!embed?`<div class="onb-admin"><span><strong>${Server.isAdmin()?'Admin':'Manage'}</strong> · order entry agent names</span><button type="button" class="btn btn-primary btn-sm" id="oeAgents">⚙ Manage agents</button></div>`:''}${st.demo?'<div class="onb-demo"><strong>Demo mode</strong> — numbers are saved in this browser only. Run <code>order_entry.sql</code> in Supabase to share them with everyone.</div>':''}${st.err?`<div class="onb-demo bad">Could not load: ${escapeHtml(st.err)}</div>`:''}${nav}`;
@@ -18658,7 +18737,7 @@ const OrderEntry=(()=>{
  }
  // Overview → Order Entry shows this page's report
  async function showReport(el, from, to){
-  st.embed=el; st.page='report';
+  st.embed=el; st.page='report'; st.embedMode='report';
   if(from&&to&&(st.from!==from||st.to!==to||!st.custom)){ const n=Math.round((parse(to)-parse(from))/864e5)+1;
     st.from=from; st.to=to; st.custom=true; st.group=n<=45?'day':n<=140?'week':n<=400?'month':'quarter'; }
   if(st.rows==null){ el.innerHTML='<div class="panel"><p class="hint" style="margin:0">Loading order entry numbers…</p></div>'; }
@@ -18670,7 +18749,12 @@ const OrderEntry=(()=>{
   try{ rows=(await Server.rpc('dash_oe_list',{p_from:a, p_to:b}))||[]; }
   catch(e){ if(!(missing(e)||!Server.token)) throw e; demo=true; rows=demoAll().filter(r=>r.day>=a&&r.day<=b); }
   return {rows:rows.map(r=>({...r, day:String(r.day).slice(0,10), agent:canon(r.agent), rc:num(r.rc), crm:num(r.crm)})), demo}; }
- return {show, showReport, _st:st, fetchRange, roster};
+ // Settings → Upload past orders: the bulk upload, on its own
+ async function showBulk(el){ st.embed=el; st.embedMode='bulk'; st.page='bulk';
+  if(!canBulk()){ el.innerHTML='<div class="panel"><p class="hint" style="margin:0">Uploading past orders needs the “Bulk upload past days” right (Settings → Users & roles → Order Entry).</p></div>'; return; }
+  if(st.rows==null){ el.innerHTML='<div class="panel"><p class="hint" style="margin:0">Loading…</p></div>'; try{ await load(); }catch(e){} }
+  if(st.embed!==el||!el.isConnected) return; render(); }
+ return {show, showReport, showBulk, _st:st, fetchRange, roster};
 })();
 /* ============================= OVERVIEW: ONBOARDING + ORDER ENTRY ============================= */
 // The Overview page has a switch: Recruiting (the weekly dashboard) · Onboarding · Order Entry.
@@ -19271,6 +19355,7 @@ document.addEventListener('click',e=>{
 (function(){
   const S='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
   const IC={
+    lead:S+'<path d="M4 18h16"/><path d="M5 18l-1-9 4.5 3.5L12 6l3.5 6.5L20 9l-1 9"/></svg>',
     home:S+'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>',
     people:S+'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.4 3-5.4 6-5.4s5.4 2 6 5.4"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14.6c2.4.2 4 1.9 4.5 4.6"/></svg>',
     phone:S+'<path d="M5 4h3.5l1.7 4.3-2.2 1.4a11 11 0 0 0 6.3 6.3l1.4-2.2L20 15.5V19a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg>',
@@ -19299,7 +19384,8 @@ document.addEventListener('click',e=>{
   };
   const MENU=[
     {key:'performance', label:'Overview', icon:'home', view:'performance'},
-    {key:'rec', label:'Recruiting', icon:'people', subs:[{view:'teams',label:'My Team'},{view:'leads',label:'Team Leads'},{view:'recruiters',label:'Recruiters'},{view:'branches',label:'Branches'}]},
+    {key:'rec', label:'Recruiting', icon:'people', subs:[{view:'teams',label:'My Team'},{view:'recruiters',label:'Recruiters'}]},
+    {key:'leads', label:'Team Leads', icon:'lead', view:'leads'},
     {key:'candtable', label:'Candidates', icon:'cand', view:'candtable'},
     {key:'onboarding', label:'Onboarding', icon:'phone', view:'onboarding'},
     {key:'orderentry', label:'Order Entry', icon:'doc', view:'orderentry'},
@@ -19900,6 +19986,24 @@ const CandTable=(function(){
 <script>
 // ── What's new: updates named by date (Version YYYY.MM.DD.n), each change under NEW / FIXED / REMOVED
 const WHATS_NEW=[
+ {v:'2026.12.24.6', d:'2026-12-24', items:[
+   ['new','Top 5 lists','In the recruiting report, the Recruiter Snapshot is replaced by three Top 5 lists: goal achieved, interviews and show rate (at least 5 interviews). Click a name for their history.'],
+   ['new','Weeks or months','Historical reference has a Weeks / Months switch (weeks first): the last 6 weeks, or the last 6 months added up.'],
+   ['new','Active on assignment card','At a glance shows Active on assignment, with the change since the last count.'],
+   ['fixed','Divisions in one row','The division cards sit side by side in a single row.'],
+   ['removed','Branch Snapshot, insights and Seats card','The Branch Snapshot, the insight bullets under the summary, and the “Seats need someone” card are gone (seats are still in Settings → Recruiter identity).']]},
+ {v:'2026.12.24.5', d:'2026-12-24', items:[
+   ['new','Notifications','The bell now lists what admins changed — numbers uploaded, goals, holidays, recruiters and branches, attendance, hand adjustments, order entry and onboarding lists — with who did it and when; click one to go there. Team leads also see who on their team is behind pace this week (admins see everyone). The red number counts what you haven’t opened yet; opening the bell marks it read.'],
+   ['new','Browser notifications','Bay Board sends a browser notification for each new update and, once a day, for who is behind. Everyone has to turn notifications on to use Bay Board; if they were blocked, it shows how to allow them.'],
+   ['removed','Bell opening Action Center','The bell no longer jumps to Action Center; “See all” in the bell still goes there.']]},
+ {v:'2026.12.24.4', d:'2026-12-24', items:[
+   ['new','Team Leads in the menu','Team Leads is now its own item in the menu instead of sitting under Recruiting.'],
+   ['new','Branches on the recruiter’s history','A recruiter’s history page lists the branches they worked for — weeks, schedules, share, interviews, shows, show rate and hires — for the weeks shown; click a branch for its own history.'],
+   ['new','Upload past orders in Settings','Order Entry’s bulk upload moved to Settings → Upload past orders.'],
+   ['removed','Branches page','The Branches page is gone from the menu; branch numbers are on each recruiter’s history page and on the Overview.'],
+   ['removed','Bulk upload under Order Entry','Order Entry now has just Daily entry; the upload is in Settings.']]},
+ {v:'2026.12.24.3', d:'2026-12-24', items:[
+   ['fixed','Overview cards keep their numbers','Onboarding, Orders and Seats cards no longer blink back to “…” or stay on loading: background redraws keep the numbers already fetched, each date range is fetched once, and a slow answer shows “took too long — click ↻ Refresh” instead of waiting forever. ↻ Refresh fetches them again.']]},
  {v:'2026.12.24.2', d:'2026-12-24', items:[
    ['new','Overview for management','One page for a quick look: ten At a glance tiles across Recruiting, Onboarding (how many completed onboarding, how many were reached), Order Entry (orders, orders a day) and People; then three cards — Recruiting, Onboarding and Order Entry — each with its headline, four key numbers and a day-by-day chart. “Full report →” opens the whole report in a large pop-up; the long recruiting detail (divisions, leaderboards, trends, history) moved there.'],
    ['fixed','Cards stuck on “loading”','Orders entered and Seats need someone waited forever when the chosen dates had no uploaded recruiting data yet. They now always load, using the dates in the date picker.']]},
@@ -20119,7 +20223,8 @@ window.ovGlance=function(c){
     ${oeOn?tile('oe','gl7','🧾','Orders entered',wait('oe'),waitS('oe'),'Order Entry'):''}
     ${oeOn?tile('oeday','gl3','📈','Orders per day',wait('oeday'),waitS('oeday'),'Order Entry'):''}
     ${tile('beh','gl4','⚠️','Behind goal',N(behind.length), `recruiters under 70% of goal`,'People')}
-    ${ident?tile('seat','gl9','🪑','Seats need someone',wait('seat'),waitS('seat'),'People'):tile('rcs','gl9','👥','Recruiters',N(rec.length),'with activity on these dates','People')}
+    ${(()=>{ const v=KV.get('aoaCounts'); const L=(Array.isArray(v)?v:[]).filter(x=>x&&x.date).sort((a,b)=>a.date.localeCompare(b.date)), al=L[L.length-1], ap=L[L.length-2];
+      return tile('aoa','gl9','👷','Active on assignment', al?N(al.count):'–', al?`${ap?(al.count-ap.count>=0?'▲ ':'▼ ')+N(Math.abs(al.count-ap.count))+' since '+nice(ap.date):'as of '+nice(al.date)}`:'not entered yet','People'); })()}
     ${tile('hol','gl10','🗓️','Next holiday', hol?nice(hol):'None', hol?`${E(holidayName(hol))} · goals ${DEFAULT_WEEKLY_GOAL} → ${Math.round(DEFAULT_WEEKLY_GOAL*workDaysInWeek(weekOfDate(hol).weekEnd)/5)}`:'set one in Settings → Holidays','People')}
   </div></div>`;
 };
@@ -20127,10 +20232,21 @@ window.ovGlanceMount=function(html){
   let h=document.getElementById('glHost');
   if(!h){ const aoa=document.getElementById('aoaPanel'), wk=document.getElementById('view-weekly'); const ref=aoa||wk; if(!ref) return; h=document.createElement('div'); h.id='glHost'; ref.parentNode.insertBefore(h, ref); }
   if(DP.moved) return;   // the full recruiting report is open in the pop-up
-  h.innerHTML=html? html+sections() : ''; h.hidden=!html;
-  document.body.classList.toggle('ov-mgmt', !!html);
-  const g=h.querySelector('.gl-grid'); if(g) fillAsync(h);
+  const full=html? html+sections() : '';
+  document.body.classList.toggle('ov-mgmt', !!html); h.hidden=!html;
+  // redraws with nothing new leave the cards alone (they used to blink back to “…”)
+  if(h.dataset.sig!==full){ h.innerHTML=full; h.dataset.sig=full; }
+  if(!html) return;
+  applyCache(h);
+  const R=G.range||ovRange(), c=GC[R.a+'|'+R.b];
+  if(!c||Date.now()-c.at>90000) fillAsync(h);
 };
+// numbers already fetched for a date range: {at, tiles:{k:[big,sub]}, cards:{id:html}}
+const GC={}, GF={};
+function applyCache(root){ const R=(G&&G.range)||ovRange(), c=GC[R.a+'|'+R.b]; if(!c) return;
+  Object.entries(c.tiles).forEach(([k,[v,sub]])=>{ const x=root.querySelector(`[data-gl-${k}]`); if(x&&x.innerHTML!==v) x.innerHTML=v; const y=root.querySelector(`[data-gl-${k}-sub]`); if(y&&y.innerHTML!==sub) y.innerHTML=sub; });
+  Object.entries(c.cards).forEach(([id,html])=>{ const el=root.querySelector('#'+id); if(el&&el.dataset.sig!==html){ el.innerHTML=html; el.dataset.sig=html; } });
+  if(c.oe!==undefined) G.oe=c.oe; if(c.onb) G.onb=c.onb; if(c.seats) G.seats=c.seats; }
 function dayStats(){
   const c=G; if(!c) return []; const R=c.range||ovRange();
   const days=tgDays(R.a,R.b).filter(isWeekday); if(!days.length||days.length>31) return [];
@@ -20167,22 +20283,27 @@ document.addEventListener('click',e=>{ const b=e.target.closest('[data-gl-day]')
     cols:[{k:'name',l:'Recruiter'},{k:'div',l:'Division'},{k:'n',l:'Schedules',num:1},{k:'g',l:'Day’s goal',num:1,fmt:v=>v==null?'–':fmtNum(v)},{k:'reach',l:'Reach',num:1,fmt:v=>pill(v,70,100)}]}); });
 // server-backed numbers fill in after the page is drawn — and never stay on “loading”
 async function fillAsync(root){
-  if(!G) return; const R=G.range||ovRange(), a=R.a, b=R.b, put=(k,v,sub)=>{ const x=root.querySelector(`[data-gl-${k}]`); if(x) x.innerHTML=v; const y=root.querySelector(`[data-gl-${k}-sub]`); if(y) y.innerHTML=sub; };
+  if(!G) return; const R=G.range||ovRange(), a=R.a, b=R.b, key=a+'|'+b;
+  if(GF[key]) return GF[key].then(()=>applyCache(document.getElementById('glHost')||root));   // already fetching these dates
+  const C=GC[key]||{tiles:{}, cards:{}, at:0}; const NEW={tiles:{...C.tiles}, cards:{...C.cards}, at:0};
+  const put=(k,v,sub)=>{ NEW.tiles[k]=[String(v),String(sub)]; };
+  const setCard=(id,html)=>{ NEW.cards[id]=html; };
+  GF[key]=(async()=>{
   const days=tgDays(a,b).filter(isWeekday), t=ltToday();
   const jobs=[];
-  if(ok(()=>OverviewX.has('onboarding'))) jobs.push((async()=>{ const card=root.querySelector('#glOnb');
+  if(ok(()=>OverviewX.has('onboarding'))) jobs.push((async()=>{
     try{ const {rows}=await Onboarding.fetchRange(a,b); const C=Onboarding.candidates(rows), S=Onboarding.summary(C,rows), by=S.by, n=S.n||0, pc=v=>n?Math.round(v/n*100)+'%':'–';
       const done=(by.complete||0)+(by.finalized||0);
       G.onb={rows, C, S};
       put('onbdone', N(done), n?`${pc(done)} of ${N(n)} candidates · ${N(by.finalized)} finalized`:'no onboarding calls yet');
       put('onb', N(S.reached), n?`${pc(S.reached)} of ${N(n)} called`:'no onboarding calls yet');
       const perDay=days.map(d=>{ const rs=rows.filter(r=>r.call_date===d); const cs=Onboarding.candidates(rs); const dn=cs.filter(x=>x.calls.some(y=>['complete','finalized'].includes(Onboarding.catOf(y.status,y.call_type)))).length; return {d, v:dn, v2:Math.max(0,cs.length-dn), hol:isHoliday(d), fut:d>t}; });
-      if(card) card.innerHTML=`<header><h3>Onboarding</h3><button type="button" class="gl-open" data-gl="onb">Full report →</button></header>
+      setCard('glOnb',`<header><h3>Onboarding</h3><button type="button" class="gl-open" data-gl="onb">Full report →</button></header>
         <div class="gl-head"><b>${pc(done)}</b><span>completed onboarding · ${N(done)} of ${N(n)} candidates</span></div>
         <div class="gl-sts">${stat('Reached',N(S.reached),pc(S.reached))}${stat('Finalized',N(by.finalized),'EB / I-9 done')}${stat('In between',N(by.in_process))}${stat('No answer',N((by.lvm||0)+(by.no_response||0)),'LVM or never responded')}</div>
-        <div class="gl-sub">Candidates called by day <span>· <i class="gl-k g"></i>completed · <i class="gl-k l"></i>still going</span></div>${miniBars(perDay,{unit:'candidates', empty:'No onboarding calls for these dates.'})}`; }
-    catch(e){ put('onbdone','–','couldn’t load'); put('onb','–','couldn’t load'); if(card) card.innerHTML=`<header><h3>Onboarding</h3></header><p class="gl-none">Couldn’t load onboarding: ${E(cleanErr(e))}</p>`; } })());
-  if(ok(()=>OverviewX.has('orderentry'))) jobs.push((async()=>{ const card=root.querySelector('#glOe');
+        <div class="gl-sub">Candidates called by day <span>· <i class="gl-k g"></i>completed · <i class="gl-k l"></i>still going</span></div>${miniBars(perDay,{unit:'candidates', empty:'No onboarding calls for these dates.'})}`); NEW.onb=G.onb; }
+    catch(e){ put('onbdone','–','couldn’t load'); put('onb','–','couldn’t load'); setCard('glOnb',`<header><h3>Onboarding</h3></header><p class="gl-none">Couldn’t load onboarding: ${E(cleanErr(e))}</p>`); } })());
+  if(ok(()=>OverviewX.has('orderentry'))) jobs.push((async()=>{
     try{ const {rows}=await OrderEntry.fetchRange(a,b); const by={}; let rc=0, crm=0; const dayT={};
       rows.forEach(r=>{ const x=+r.rc||0, y=+r.crm||0, d=String(r.day).slice(0,10); rc+=x; crm+=y; const k=r.agent||'?'; by[k]=by[k]||{agent:k,rc:0,crm:0,days:new Set()}; by[k].rc+=x; by[k].crm+=y; if(x||y) by[k].days.add(d); dayT[d]=dayT[d]||{rc:0,crm:0}; dayT[d].rc+=x; dayT[d].crm+=y; });
       const tot=rc+crm, list=Object.values(by).map(x=>({agent:x.agent, rc:x.rc, crm:x.crm, total:x.rc+x.crm, days:x.days.size})).sort((p,q)=>q.total-p.total);
@@ -20190,11 +20311,11 @@ async function fillAsync(root){
       G.oe={rows:list, a, b};
       put('oe', N(tot), tot?`${list.length} agent${list.length===1?'':'s'} · RC ${N(rc)} · CRM ${N(crm)}`:'no orders entered yet');
       put('oeday', perDay!=null?perDay.toFixed(1):'–', worked?`over ${worked} day${worked===1?'':'s'} with entries`:'no entries yet');
-      if(card) card.innerHTML=`<header><h3>Order Entry</h3><button type="button" class="gl-open" data-gl="oe">Full report →</button></header>
+      setCard('glOe',`<header><h3>Order Entry</h3><button type="button" class="gl-open" data-gl="oe">Full report →</button></header>
         <div class="gl-head"><b>${N(tot)}</b><span>orders entered${perDay!=null?` · ${perDay.toFixed(1)} a day`:''}</span></div>
         <div class="gl-sts">${stat('Recruitment Cloud',N(rc),tot?Math.round(rc/tot*100)+'%':'')}${stat('CRM',N(crm),tot?Math.round(crm/tot*100)+'%':'')}${stat('Top agent',top?E(top.agent):'–',top?N(top.total)+' orders':'')}${stat('Agents',N(list.length))}</div>
-        <div class="gl-sub">Orders by day <span>· <i class="gl-k b"></i>Recruitment Cloud · <i class="gl-k t"></i>CRM</span></div>${miniBars(days.map(d=>({d, v:(dayT[d]||{}).rc||0, v2:(dayT[d]||{}).crm||0, hol:isHoliday(d), fut:d>t})),{unit:'orders', empty:'No orders for these dates.'})}`; }
-    catch(e){ put('oe','–','couldn’t load'); put('oeday','–','couldn’t load'); G.oe=null; if(card) card.innerHTML=`<header><h3>Order Entry</h3></header><p class="gl-none">Couldn’t load orders: ${E(cleanErr(e))}</p>`; } })());
+        <div class="gl-sub">Orders by day <span>· <i class="gl-k b"></i>Recruitment Cloud · <i class="gl-k t"></i>CRM</span></div>${miniBars(days.map(d=>({d, v:(dayT[d]||{}).rc||0, v2:(dayT[d]||{}).crm||0, hol:isHoliday(d), fut:d>t})),{unit:'orders', empty:'No orders for these dates.'})}`); NEW.oe=G.oe; }
+    catch(e){ put('oe','–','couldn’t load'); put('oeday','–','couldn’t load'); G.oe=null; NEW.oe=null; setCard('glOe',`<header><h3>Order Entry</h3></header><p class="gl-none">Couldn’t load orders: ${E(cleanErr(e))}</p>`); } })());
   if(root.querySelector('[data-gl-seat]')) jobs.push((async()=>{ try{ const d=await Server.rpc('dash_emp_list')||{}; const now=etNowIso(), A=(d.assignments||[]).filter(x=>!x.voided);
       const seats=new Set(); (weeksData||[]).slice(-8).forEach(w=>Object.keys(w.byRecruiter||{}).forEach(k=>{ if(!excludedRecruitersSet.has(k)) seats.add(k); })); A.forEach(x=>seats.add(x.pseudonym));
       const cur=p=>{ const L=A.filter(x=>x.pseudonym===p&&x.kind!=='backup'&&x.start_at<=now&&(!x.end_at||x.end_at>=now)).sort((x,y)=>String(x.start_at).localeCompare(String(y.start_at))); return L[L.length-1]; };
@@ -20202,9 +20323,14 @@ async function fillAsync(root){
       const busy=new Set(A.filter(x=>x.emp_id&&x.kind!=='unassigned'&&x.start_at<=now&&(!x.end_at||x.end_at>=now)).map(x=>x.emp_id));
       const wait=(d.employees||[]).filter(e=>e.status==='active'&&!busy.has(e.emp_id));
       G.seats={open, wait, total:seats.size};
-      put('seat', N(open.length), `of ${N(seats.size)} seats · ${N(wait.length)} people waiting`); }
+      put('seat', N(open.length), `of ${N(seats.size)} seats · ${N(wait.length)} people waiting`); NEW.seats=G.seats; }
     catch(e){ put('seat','–','couldn’t load'); } })());
-  await Promise.all(jobs);
+  // a request that never answers can’t leave a card on “loading”
+  await Promise.race([Promise.all(jobs), new Promise(r=>setTimeout(r,25000))]);
+  ['onbdone','onb','oe','oeday','seat'].forEach(k=>{ if(root.querySelector(`[data-gl-${k}]`)&&!NEW.tiles[k]) NEW.tiles[k]=['–','took too long — click ↻ Refresh']; });
+  NEW.at=Date.now(); GC[key]=NEW;
+  })().finally(()=>{ delete GF[key]; });
+  await GF[key]; applyCache(document.getElementById('glHost')||root);
 }
 function goSettings(tab, sub){ try{ openSettingsModal(tab); if(sub) setTimeout(()=>{ const b=[...document.querySelectorAll('#iosNav [data-ios-tab]')].find(x=>x.innerText.trim()===sub); if(b) b.click(); },250); }catch(e){} }
 function tileClick(k){
@@ -20243,7 +20369,76 @@ document.addEventListener('click',e=>{ const t=e.target.closest('[data-gl]'); if
 
 
 /* ---------- top bar: search · refresh · What's new · bell ---------- */
-function bellCount(){ try{ const we=(weeksData.at(-1)||{}).weekEndDate; if(!we) return 0; const r=alertsGoalRows(we).rows||[]; return r.filter(x=>x.pace!=null&&x.pace<70).length; }catch(e){ return 0; } }
+/* ---------- notifications: what admins changed + who on your team is behind ---------- */
+const NT={items:[], low:[], lowWeek:'', loaded:false};
+const uidKey=k=>'bb.nt.'+k+':'+ok(()=>Server.user.id);
+const lsGet=(k,d)=>{ try{ const v=localStorage.getItem(uidKey(k)); return v==null?d:v; }catch(e){ return d; } }, lsSet=(k,v)=>{ try{ localStorage.setItem(uidKey(k),String(v)); }catch(e){} };
+const NT_IC={upload:'📤',goals:'🎯',holidays:'🗓️',setup:'🏢',aoa:'👷',attendance:'🗒️',adjust:'✏️',oe:'🧾',onb:'📞',users:'👤',low:'⚠️'};
+function ntGo(kind){ const nav=v=>document.querySelector(`#navList button[data-view="${v}"]`)?.click();
+  ({upload:()=>nav('performance'), aoa:()=>nav('performance'), goals:()=>openSettingsModal('goals'), holidays:()=>openSettingsModal('holidays'), setup:()=>openSettingsModal('recruiters'), attendance:()=>nav('recruiters'), adjust:()=>nav('recruiters'), oe:()=>nav('orderentry'), onb:()=>nav('onboarding'), users:()=>openSettingsModal('users')}[kind]||(()=>{}))(); }
+function ago(t){ const m=Math.round((Date.now()-new Date(t).getTime())/60000); if(m<1) return 'just now'; if(m<60) return m+' min ago'; const h=Math.round(m/60); if(h<24) return h+' h ago'; const d=Math.round(h/24); return d===1?'yesterday':d+' days ago'; }
+// who is behind pace this week: a team lead sees their own team, an admin everyone
+async function lowPerformers(){
+  try{ const we=weekOfDate(ltToday()).weekEnd, has=(weeksData||[]).some(w=>w.weekEndDate===we); const wk=has?we:(weeksData.at(-1)||{}).weekEndDate; if(!wk) return {rows:[],week:''};
+    const A=alertsGoalRows(wk); let rows=(A.rows||[]).filter(r=>(A.inProgress?r.pace:r.pct)!=null&&(A.inProgress?r.pace:r.pct)<70);
+    const adm=Server.isAdmin(); let team=null;
+    if(!adm){ try{ const d=await RealNames.load(); team=d&&d.scope==='team'?new Set(d.team||[]):null; }catch(e){} if(!team) return {rows:[],week:wk}; rows=rows.filter(r=>team.has(r.name)); }
+    rows.sort((a,b)=>(a.pace??a.pct)-(b.pace??b.pct));
+    return {rows:rows.map(r=>({name:r.name, v:Math.round(A.inProgress?r.pace:r.pct), sched:r.sched, goal:r.goal})), week:wk, inProgress:A.inProgress, team:!adm}; }catch(e){ return {rows:[],week:''}; } }
+async function ntLoad(notify){
+  if(!ok(()=>!!Server.user)) return;
+  try{ NT.items=(await Server.rpc('dash_notices',{p_limit:60}))||[]; }catch(e){ NT.items=NT.items||[]; }
+  const L=await lowPerformers(); NT.low=L.rows; NT.lowInfo=L; NT.loaded=true;
+  const me=ok(()=>Server.user.name)||'';
+  const lastN=+lsGet('notified',0), newest=NT.items.reduce((m,x)=>Math.max(m,+x.id),0);
+  if(notify&&lastN){ NT.items.filter(x=>+x.id>lastN&&x.by!==me).slice(0,3).reverse().forEach(x=>pushNote(`${x.by||'Someone'}: ${x.title}`, 'Bay Board update', ()=>ntGo(x.kind), 'n'+x.id)); }
+  if(newest) lsSet('notified', Math.max(lastN,newest));
+  // the low-performer alert once a day
+  const today=ltToday(); if(notify&&NT.low.length&&lsGet('lowDay','')!==today){ lsSet('lowDay',today);
+    pushNote(`${NT.low.length} ${L.team?'on your team':'recruiters'} behind ${L.inProgress?'pace':'goal'}: `+NT.low.slice(0,3).map(r=>`${r.name} ${r.v}%`).join(', ')+(NT.low.length>3?'…':''), 'Bay Board · needs attention', ()=>openBell(), 'low'+today); }
+  syncBar();
+}
+function unread(){ const seen=+lsGet('seen',0); const n=NT.items.filter(x=>+x.id>seen&&x.by!==ok(()=>Server.user.name)).length; return n+(NT.low.length&&lsGet('lowSeen','')!==ltToday()?1:0); }
+function bellCount(){ return NT.loaded?unread():0; }
+function pushNote(body, title, onClick, tag){
+  try{ if(!('Notification' in window)||Notification.permission!=='granted') return; const n=new Notification(title||'Bay Board',{body, tag, icon:document.querySelector('link[rel~="icon"]')?.href});
+    n.onclick=()=>{ window.focus(); try{ onClick&&onClick(); }catch(e){} n.close(); }; }catch(e){} }
+function openBell(){
+  let pop=document.getElementById('bellPop'); const btn=document.getElementById('abBell');
+  if(pop&&pop.classList.contains('on')){ pop.classList.remove('on'); return; }
+  if(!pop){ pop=document.createElement('div'); pop.id='bellPop'; pop.setAttribute('role','dialog'); pop.setAttribute('aria-label','Notifications'); document.body.appendChild(pop);
+    document.addEventListener('mousedown',e=>{ if(pop.classList.contains('on')&&!e.target.closest('#bellPop,#abBell')) pop.classList.remove('on'); });
+    document.addEventListener('keydown',e=>{ if(e.key==='Escape') pop.classList.remove('on'); }); }
+  const seen=+lsGet('seen',0), me=ok(()=>Server.user.name)||'', L=NT.lowInfo||{};
+  pop.innerHTML=`<header><b>Notifications</b>${!NT.loaded?'<small>loading…</small>':''}</header><div class="bp-list">
+    ${NT.low.length?`<div class="bp-h">${L.team?'Your team':'Behind'} · ${L.inProgress?'behind pace this week':'under 70% of goal'}</div>${NT.low.slice(0,8).map(r=>`<button type="button" class="bp-i low" data-bp-rec="${E(r.name)}"><span class="bp-ic">⚠️</span><span><b>${E(r.name)}</b><small>${r.v}% of ${L.inProgress?'the pace for today':'goal'} · ${fmtNum(r.sched)} of ${fmtNum(r.goal)} schedules</small></span></button>`).join('')}${NT.low.length>8?`<button type="button" class="bp-more" data-bp-alerts>See all ${NT.low.length} in Action Center</button>`:''}`:''}
+    <div class="bp-h">Updates</div>
+    ${NT.items.length?NT.items.slice(0,25).map(x=>`<button type="button" class="bp-i${+x.id>seen&&x.by!==me?' new':''}" data-bp-kind="${E(x.kind)}"><span class="bp-ic">${NT_IC[x.kind]||'•'}</span><span><b>${E(x.title)}</b><small>${E(x.by||'')} · ${ago(x.at)}</small></span></button>`).join(''):'<p class="bp-none">No updates yet. When an admin uploads numbers or changes goals, holidays or settings, it shows here.</p>'}</div>`;
+  pop.querySelectorAll('[data-bp-rec]').forEach(b=>b.onclick=()=>{ pop.classList.remove('on'); openRec(b.dataset.bpRec); });
+  pop.querySelectorAll('[data-bp-kind]').forEach(b=>b.onclick=()=>{ pop.classList.remove('on'); ntGo(b.dataset.bpKind); });
+  pop.querySelector('[data-bp-alerts]')?.addEventListener('click',()=>{ pop.classList.remove('on'); document.querySelector('#navList button[data-view="alerts"]')?.click(); });
+  const r=btn.getBoundingClientRect(); pop.style.top=(r.bottom+8)+'px'; pop.style.right=Math.max(8,innerWidth-r.right)+'px';
+  pop.classList.add('on');
+  // opening the bell marks everything read
+  lsSet('seen', NT.items.reduce((m,x)=>Math.max(m,+x.id),0)); if(NT.low.length) lsSet('lowSeen', ltToday()); syncBar();
+}
+/* ---------- browser notifications are required ---------- */
+function gate(){
+  const on=ok(()=>!!Server.user); let g=document.getElementById('ntGate');
+  const sup='Notification' in window && window.isSecureContext;
+  const need=on&&sup&&Notification.permission!=='granted';
+  if(!need){ if(g) g.remove(); return; }
+  if(!g){ g=document.createElement('div'); g.id='ntGate'; g.setAttribute('role','dialog'); g.setAttribute('aria-modal','true'); g.setAttribute('aria-labelledby','ntGateT'); document.body.appendChild(g); }
+  const denied=Notification.permission==='denied', sig=denied?'d':'a'; if(g.dataset.sig===sig) return; g.dataset.sig=sig;
+  g.innerHTML=`<div class="ng-card"><div class="ng-ic">🔔</div><h2 id="ntGateT">Turn on notifications to continue</h2>
+    <p>Bay Board tells you when an admin uploads new numbers or changes goals, holidays and settings${ok(()=>Server.isAdmin())?'':', and team leads hear when someone on their team falls behind'}.</p>
+    ${denied?`<div class="ng-steps"><b>Notifications are blocked for this site.</b><ol><li>Click the 🔒 or ⓘ icon at the left of the address bar.</li><li>Set <b>Notifications</b> to <b>Allow</b>.</li><li>Click <b>Reload</b> below.</li></ol></div><button type="button" class="btn btn-primary ng-go" id="ntReload">Reload</button>`
+      :`<button type="button" class="btn btn-primary ng-go" id="ntAllow">Turn on notifications</button><small>Your browser will ask — choose <b>Allow</b>.</small>`}
+    <button type="button" class="ng-out" id="ntOut">Sign out</button></div>`;
+  g.querySelector('#ntAllow')?.addEventListener('click',async()=>{ try{ const r=await Notification.requestPermission(); if(r==='granted'){ pushNote('Notifications are on — you’ll hear about updates here.','Bay Board'); g.remove(); ntLoad(false); } else { g.dataset.sig=''; gate(); } }catch(e){} });
+  g.querySelector('#ntReload')?.addEventListener('click',()=>location.reload());
+  g.querySelector('#ntOut')?.addEventListener('click',()=>{ try{ document.querySelector('.ios-out')?.click(); }catch(e){} });
+}
 function buildBar(){
   if(document.getElementById('appBar')) return;
   const top=document.querySelector('.topbar'); if(!top) return;
@@ -20257,8 +20452,9 @@ function buildBar(){
   if(wn) wn.textContent='✦ What’s new', wn.appendChild(Object.assign(document.createElement('i'),{className:'wn-dot',hidden:true}));
   try{ window.WhatsNew&&WhatsNew.open; const s=localStorage.getItem('bb.wnSeen'); const d=wn&&wn.querySelector('.wn-dot'); if(d) d.hidden=(s===WHATS_NEW[0].v); }catch(e){}
   bar.querySelector('#abSearch').onclick=()=>Search.open();
-  bar.querySelector('#abRefresh').onclick=async e=>{ const b=e.currentTarget; b.classList.add('spin'); try{ await reloadAllFromStorage(); showToast('Up to date'); }catch(x){ showToast('Couldn’t refresh'); } setTimeout(()=>b.classList.remove('spin'),500); };
-  bar.querySelector('#abBell').onclick=()=>{ try{ document.querySelector('#navList button[data-view="alerts"]')?.click(); }catch(e){} };
+  bar.querySelector('#abRefresh').onclick=async e=>{ const b=e.currentTarget; b.classList.add('spin'); Object.keys(GC).forEach(k=>delete GC[k]); const gh=document.getElementById('glHost'); if(gh) gh.dataset.sig=''; try{ await reloadAllFromStorage(); showToast('Up to date'); }catch(x){ showToast('Couldn’t refresh'); } setTimeout(()=>b.classList.remove('spin'),500); };
+  bar.querySelector('#abBell').onclick=()=>openBell();
+  bar.querySelector('#abBell').setAttribute('aria-label','Notifications'); bar.querySelector('#abBell').title='Notifications';
 }
 function syncBar(){ const bar=document.getElementById('appBar'); if(!bar) return; const on=ok(()=>!!Server.user); bar.hidden=!on;
   const n=on?bellCount():0, b=bar.querySelector('#abBell b'); b.hidden=!n; b.textContent=n>99?'99+':n; }
@@ -20267,7 +20463,7 @@ function syncBar(){ const bar=document.getElementById('appBar'); if(!bar) return
 const Search={chip:'all', sel:0, items:[]};
 function sources(){
   const out=[];
-  Object.entries(VIEW_META||{}).forEach(([k,m])=>{ const b=document.querySelector(`#navList button[data-view="${k}"]`); if(b&&!b.classList.contains('hidden')&&m&&m.title&&k!=='identity'&&k!=='history') out.push({g:'go', t:m.title, s:m.sub||'', run:()=>b.click()}); });
+  Object.entries(VIEW_META||{}).forEach(([k,m])=>{ const b=document.querySelector(`#navList button[data-view="${k}"]`); if(b&&!b.classList.contains('hidden')&&m&&m.title&&!['identity','history','branches'].includes(k)) out.push({g:'go', t:m.title, s:m.sub||'', run:()=>b.click()}); });
   document.querySelectorAll('.settings-tab').forEach(b=>{ if(b.classList.contains('hidden')||b.dataset.tab==='account') return; const t=b.textContent.trim(); out.push({g:'set', t:'Settings → '+t, s:'Settings', run:()=>openSettingsModal(b.dataset.tab)}); });
   [['Employees','identity'],['Mapping','identity'],['Mapping history','identity']].forEach(([t,k])=>{ if(ok(()=>identityAllowed())) out.push({g:'set', t:'Recruiter identity → '+t, s:'Settings', run:()=>goSettings(k,t)}); });
   const recs=new Set(); (weeksData||[]).slice(-12).forEach(w=>Object.keys(w.byRecruiter||{}).forEach(k=>recs.add(k)));
@@ -20336,7 +20532,9 @@ const DIALOGS='#dpPanel.on,#srch.on,#wnModal.on,#idSheet.on,#fabSheet.on,.ct-who
 function syncFab(){ const f=document.getElementById('fab'); if(!f) return; const anyOpen=Date.now()<fabHoldUntil||!!document.querySelector(DIALOGS)||document.body.classList.contains('ios-menu-open');
   const show=ok(()=>!!Server.user)&&FAB_ACTIONS().length&&!anyOpen; f.classList.toggle('hide',!show); }
 
-function start(){ buildBar(); buildFold(); buildFab(); syncBar(); syncFab(); }
+let ntStarted=false;
+function start(){ buildBar(); buildFold(); buildFab(); syncBar(); syncFab(); gate();
+  if(!ntStarted&&ok(()=>!!Server.user)&&(weeksData||[]).length){ ntStarted=true; setTimeout(()=>ntLoad(true),4000); setInterval(()=>ntLoad(true),60000); } }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
 setInterval(()=>{ try{ start(); syncFab(); }catch(e){} },700);
 setInterval(()=>{ try{ syncBar(); }catch(e){} },8000);
