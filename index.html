@@ -4017,6 +4017,137 @@ html body .ct-whoi:hover,html body .ct-whoi:focus{background:#f2f7ff;outline:0}h
 html body .ct-whonone{padding:10px;color:#8e8e93;font-size:13px;margin:0}
 
 html body .ct-whonote .ct-warn{display:block;margin-top:4px;color:#a35200}
+
+/* ---- At a glance ---- */
+html body .gl{margin:0 0 18px}
+html body .gl-lbl{font-size:11.5px;font-weight:700;color:rgba(60,60,67,.6);letter-spacing:.05em;text-transform:uppercase;margin:0 2px 9px}
+html body .gl-lbl span{text-transform:none;letter-spacing:0;font-weight:500}
+html body .gl-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+html body .gl-tile{border:0;border-radius:18px;padding:14px 16px 12px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:3px;min-height:126px;font:inherit;color:#1c1c1e;transition:transform .12s,box-shadow .12s}
+html body .gl-tile:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(17,24,39,.08)}
+html body .gl-tile:focus-visible{outline:2px solid #007aff;outline-offset:2px}
+html body .gl-t{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:#3a3a3c}
+html body .gl-t em{width:26px;height:26px;border-radius:8px;background:rgba(255,255,255,.72);display:grid;place-items:center;font-style:normal;font-size:14px;flex:none}
+html body .gl-tile b{font-size:25px;font-weight:800;letter-spacing:-.02em;margin-top:4px;line-height:1.15}
+html body .gl-tile b small{font-size:13px;color:rgba(60,60,67,.6);font-weight:600}
+html body .gl-c{font-size:12px;color:#636366;line-height:1.35}
+html body .gl-s{margin-top:auto;padding-top:4px;font-size:11.5px;color:rgba(60,60,67,.42);font-weight:600}
+html body .gl1{background:#e8f8ee}html body .gl2{background:#fff1e6}html body .gl3{background:#fdecee}html body .gl4{background:#fff6dc}html body .gl5{background:#e3f6f4}
+html body .gl6{background:#eaf3ff}html body .gl7{background:#fdeaf4}html body .gl8{background:#f1ecfd}html body .gl9{background:#eef0f3}html body .gl10{background:#f3ecff}
+@media (max-width:1250px){ html body .gl-grid{grid-template-columns:repeat(3,minmax(0,1fr))} }
+@media (max-width:700px){ html body .gl-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px} html body .gl-tile{min-height:112px} }
+/* ---- detail panel ---- */
+html body #dpPanel{position:fixed;inset:0;z-index:5000;pointer-events:none}
+html body #dpPanel .dp-scrim{position:absolute;inset:0;background:rgba(0,0,0,.25);opacity:0;transition:opacity .15s}
+html body #dpPanel .dp-card{position:absolute;top:0;right:0;bottom:0;width:min(600px,100vw);background:#fff;box-shadow:-12px 0 32px rgba(17,24,39,.14);display:flex;flex-direction:column;transform:translateX(102%);transition:transform .22s cubic-bezier(.2,.8,.2,1)}
+html body #dpPanel.on{pointer-events:auto}html body #dpPanel.on .dp-scrim{opacity:1}html body #dpPanel.on .dp-card{transform:none}
+html body #dpPanel header{display:flex;align-items:center;gap:10px;padding:18px 20px 10px}
+html body #dpPanel h2{margin:0;font-size:20px;font-weight:800;letter-spacing:-.02em;flex:1}
+html body .dp-x{width:32px;height:32px;border-radius:50%;border:0;background:#e9e9ee;color:#636366;cursor:pointer;font-size:14px}
+html body .dp-tools{display:flex;gap:8px;padding:0 20px 10px}
+html body .dp-q{flex:1;border:0;background:#e9e9ee;border-radius:10px;padding:0 12px;height:36px;font-size:14px}
+html body .dp-b{border:0;background:#e9e9ee;color:#007aff;border-radius:10px;padding:0 13px;height:36px;font-weight:600;cursor:pointer;font:600 13.5px inherit}
+html body .dp-note{margin:0 20px 8px;font-size:12.5px;color:#636366}
+html body .dp-body{overflow:auto;flex:1}
+html body .dp-t{width:100%;border-collapse:collapse}
+html body .dp-t th{position:sticky;top:0;background:#fff;text-align:left;padding:0;border-bottom:1px solid rgba(60,60,67,.18)}
+html body .dp-t th button{border:0;background:none;font:700 11px inherit;letter-spacing:.05em;text-transform:uppercase;color:rgba(60,60,67,.6);padding:9px 20px;cursor:pointer;width:100%;text-align:inherit}
+html body .dp-t th.num,html body .dp-t td.num{text-align:right}
+html body .dp-t td{padding:10px 20px;border-bottom:1px solid rgba(60,60,67,.1);font-size:14px}
+html body .dp-t td.num{font-weight:700;font-variant-numeric:tabular-nums}
+html body .dp-name{border:0;background:none;color:#007aff;font:600 14px inherit;cursor:pointer;padding:0;text-align:left}
+html body .dp-pill{border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700}
+html body .dp-pill.g{background:#e8f8ee;color:#1a7f37}html body .dp-pill.o{background:#fff4e0;color:#b25000}html body .dp-pill.r{background:#fdecec;color:#c4170c}
+html body .dp-up{color:#1a7f37}html body .dp-dn{color:#c4170c}
+html body .dp-empty{padding:20px;color:#8e8e93}
+/* ---- top bar ---- */
+html body #appBar{position:sticky;top:0;z-index:60;display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:9px 24px;background:rgba(249,249,249,.86);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-bottom:1px solid rgba(60,60,67,.12)}
+html body #appBar[hidden]{display:none}
+html body .ab-search{display:flex;align-items:center;gap:8px;width:min(360px,40vw);height:36px;border:0;border-radius:10px;background:#e9e9ee;color:rgba(60,60,67,.6);padding:0 10px 0 12px;cursor:pointer;font:14px inherit;margin-right:auto}
+html body .ab-search svg,html body .sr-in svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;flex:none}
+html body .ab-search kbd,html body .sr-in kbd{margin-left:auto;font:600 11px -apple-system,Inter,sans-serif;background:#fff;border-radius:6px;padding:2px 6px;color:#636366}
+html body .ab-ib{position:relative;width:36px;height:36px;border:0;border-radius:10px;background:#e9e9ee;color:#007aff;display:grid;place-items:center;cursor:pointer}
+html body .ab-ib svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+html body .ab-ib b{position:absolute;top:-4px;right:-5px;background:#ff3b30;color:#fff;font-size:10px;font-weight:700;border-radius:999px;padding:1px 5px;box-shadow:0 0 0 2px #f9f9f9}
+html body .ab-ib b[hidden]{display:none}
+html body .ab-ib.spin svg{animation:abspin .6s linear}@keyframes abspin{to{transform:rotate(360deg)}}
+html body #appBar .wn-pill{padding:9px 13px;font-size:13px}
+/* ---- search ---- */
+html body #srch{position:fixed;inset:0;z-index:5100;background:rgba(0,0,0,.22);display:none;align-items:flex-start;justify-content:center;padding:10vh 16px 16px}
+html body #srch.on{display:flex}
+html body .sr-card{width:min(620px,100%);background:#fff;border-radius:16px;box-shadow:0 24px 60px rgba(17,24,39,.25);display:flex;flex-direction:column;max-height:72vh;overflow:hidden}
+html body .sr-in{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid rgba(60,60,67,.12);color:#8e8e93}
+html body .sr-in input{flex:1;border:0;font:16px inherit;outline:0;background:none;color:#1c1c1e}
+html body .sr-chips{display:flex;gap:6px;padding:10px 14px 4px;flex-wrap:wrap}
+html body .sr-chips button{border:0;background:#f2f2f7;border-radius:999px;padding:5px 11px;font:600 12.5px inherit;color:#3a3a3c;cursor:pointer}
+html body .sr-chips button span{color:#8e8e93;font-weight:500}html body .sr-chips button.on{background:#007aff;color:#fff}html body .sr-chips button.on span{color:rgba(255,255,255,.8)}
+html body .sr-list{overflow:auto;padding:4px 8px 8px}
+html body .sr-h{font-size:11px;font-weight:700;color:#8e8e93;letter-spacing:.05em;text-transform:uppercase;padding:10px 8px 4px}
+html body .sr-i{display:flex;flex-direction:column;align-items:flex-start;width:100%;border:0;background:none;text-align:left;padding:8px 10px;border-radius:10px;cursor:pointer;font:inherit}
+html body .sr-i b{font-size:14.5px;font-weight:600;color:#1c1c1e}html body .sr-i small{font-size:12px;color:#8e8e93}
+html body .sr-i.on,html body .sr-i:hover{background:#eaf3ff}
+html body .sr-none{padding:16px;color:#8e8e93;margin:0}
+html body .sr-foot{font-size:11.5px;color:#8e8e93;padding:8px 16px;border-top:1px solid rgba(60,60,67,.1)}
+/* ---- fold menu ---- */
+html body #app .nav-fold{display:block;border:0;background:none;color:rgba(60,60,67,.6);font:13px inherit;text-align:left;padding:10px 12px;margin-top:auto;cursor:pointer;border-radius:10px}
+html body #app .nav-fold:hover{background:rgba(120,120,128,.1)}
+@media (min-width:901px){
+ html body.nav-folded{--side-w:76px}
+ html body.nav-folded #app .ios-item>span,html body.nav-folded #app .ios-item .ios-chev,html body.nav-folded #app .ios-subs,html body.nav-folded #app .ios-brand span,html body.nav-folded #app .ios-brand b,html body.nav-folded #app .ios-brand small,html body.nav-folded #app .ios-foot .ios-who,html body.nav-folded #app .ios-foot button:not(.ios-out),html body.nav-folded #app .ios-h{display:none!important}
+ html body.nav-folded #app .ios-item{justify-content:center;padding:10px 0}
+ html body.nav-folded #app .nav-fold{text-align:center;font-size:18px}
+ html body.nav-folded #app .ios-foot{flex-direction:column;padding:8px 4px}
+}
+/* ---- phones ---- */
+html body #fab{display:none}
+@media (max-width:900px){
+ html body #iosMenuBtn{display:none!important}
+ html body #viewTitle{font-size:30px!important;font-weight:800!important;letter-spacing:-.02em;cursor:pointer}
+ html body #viewTitle::after{content:'⌄';font-size:18px;color:#007aff;margin-left:8px;vertical-align:4px}
+ html body.ios-menu-open #viewTitle::after{content:'⌃'}
+ html body #appBar{padding:8px 12px}
+ html body .ab-search{width:auto;flex:1}html body .ab-search kbd{display:none}
+ html body #appBar .wn-pill{padding:9px 10px;font-size:12px}
+ html body #fab{display:grid;place-items:center;position:fixed;right:18px;bottom:calc(22px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:50%;border:0;background:#007aff;color:#fff;font-size:30px;line-height:1;box-shadow:0 8px 22px rgba(0,122,255,.4);z-index:650;cursor:pointer;transition:transform .15s,opacity .15s}
+ html body #fab.hide{opacity:0;transform:scale(.6);pointer-events:none}
+ html body #fabSheet{position:fixed;inset:0;z-index:5200;background:rgba(0,0,0,.25);display:none;align-items:flex-end}
+ html body #fabSheet.on{display:flex}
+ html body .fs-card{width:100%;background:#f2f2f7;border-radius:16px 16px 0 0;padding:8px 14px calc(18px + env(safe-area-inset-bottom))}
+ html body .fs-grab{display:block;width:38px;height:5px;border-radius:3px;background:#c7c7cc;margin:0 auto 10px}
+ html body .fs-grp{background:#fff;border-radius:12px;overflow:hidden;margin-bottom:10px}
+ html body .fs-grp button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;padding:14px;font:16px inherit;color:#1c1c1e;border-bottom:1px solid rgba(60,60,67,.12);min-height:50px;text-align:left}
+ html body .fs-grp button:last-child{border-bottom:0}
+ html body .fs-cancel{width:100%;border:0;background:#fff;border-radius:12px;padding:14px;font:600 16px inherit;color:#007aff;min-height:50px}
+ html body #dpPanel .dp-card{width:100vw}
+}
+
+html body #glHost{margin-bottom:16px}
+html body #glHost .gl{margin-bottom:14px}
+html body .gl-row{display:grid;grid-template-columns:1fr 1.5fr;gap:14px}
+html body .gl-card{background:#fff;border-radius:18px;padding:18px 20px 14px}
+html body .gl-card h3{margin:0;font-size:16px;font-weight:700}html body .gl-card>p{margin:2px 0 0;font-size:12.5px;color:rgba(60,60,67,.6)}
+html body .gl-rings{display:flex;justify-content:space-around;gap:8px;margin-top:14px}
+html body .gl-ring{border:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font:inherit;border-radius:14px;padding:6px}
+html body .gl-ring:hover{background:#f6f7f9}html body .gl-ring svg{width:104px;height:104px}
+html body .gl-ring b{font-size:13.5px;margin-top:4px}html body .gl-ring span{font-size:12px;color:#636366;text-align:center}
+html body .gl-bars{display:flex;align-items:flex-end;gap:10px;height:196px;margin-top:10px;border-bottom:1px solid rgba(60,60,67,.18);padding:0 4px}
+html body .gl-bar{flex:1;min-width:0;border:0;background:none;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%;position:relative;padding:0;font:inherit}
+html body .gl-bar i{display:block;width:100%;max-width:120px;border-radius:7px 7px 0 0;background:#007aff;opacity:.88;transition:opacity .12s}
+html body .gl-bar:hover i{opacity:1}
+html body .gl-bar.low i{background:#ff9500}
+html body .gl-bar.fut i{background:#e5e5ea;opacity:1}
+html body .gl-bar.hol i{background:repeating-linear-gradient(135deg,#f3ecff 0 6px,#e7dbff 6px 12px);opacity:1}
+html body .gl-bar u{position:absolute;left:8%;right:8%;border-top:2px dashed rgba(28,28,30,.45);pointer-events:none}
+html body .gl-bv{font-size:11.5px;font-weight:700;color:#3a3a3c}
+html body .gl-bl{font-size:11.5px;color:rgba(60,60,67,.6);white-space:nowrap;height:18px}
+html body .gl-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:rgba(60,60,67,.6);margin-top:10px}
+html body .gl-legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+html body .gl-legend i.gl-gl{border-top:2px dashed rgba(28,28,30,.45);border-radius:0;height:0;width:12px;vertical-align:3px}
+html body .gl-none{color:#8e8e93;font-size:13px}
+@media (max-width:1000px){ html body .gl-row{grid-template-columns:1fr} }
+@media (max-width:900px){ html body .ab-search span{display:none} html body .ab-search{flex:0 0 36px;width:36px;padding:0;justify-content:center;margin-right:auto} }
+html body .gl-bv{position:relative;z-index:1;background:#fff;border-radius:5px;padding:0 4px}
+html body .gl-bar u{z-index:0}
 </style>
 
 </head>
@@ -6451,7 +6582,7 @@ document.getElementById('weeklyDivisionSelect').addEventListener('change', (e)=>
 const VIEW_META = {
   teams:{title:'My Team',sub:'Your assigned team, today’s results and schedule goals'},
   leads:{title:'Team Leads',sub:'Every team lead’s team side by side — who is leading and who needs support'},
-  performance:{title:'Performance Overview', sub:'Interview schedules, shows, and outcomes for the selected week'},
+  performance:{title:'Overview', sub:'Interview schedules, shows, and outcomes for the selected week'},
   recruiters:{title:'Recruiter Scorecards', sub:'Show rates and outcomes by recruiter'},
   branches:{title:'Branch Results', sub:'Show rates and outcomes by branch'},
   candidates:{title:'Candidates', sub:'Who is counted in each category, by week'},
@@ -6469,7 +6600,7 @@ const VIEW_META = {
   uploads:{title:'Uploads', sub:'Manage uploaded weeks and recruiter goals & divisions'},
 };
 const PERFORMANCE_TYPE_META = {
-  weekly:{title:'Performance Overview', sub:'Interview schedules, shows, and outcomes for the selected week'},
+  weekly:{title:'Overview', sub:'Interview schedules, shows, and outcomes for the selected week'},
   monthly:{title:'Monthly Rollup', sub:'Aggregated performance across all weeks in each month'},
   quarterly:{title:'Quarterly Rollup', sub:'Aggregated performance across all weeks in each quarter'},
 };
@@ -7520,6 +7651,7 @@ function renderPerformanceView(){
   ['weekly','monthly','quarterly'].forEach(t=>{
     document.getElementById('view-'+t).classList.toggle('hidden', t!==performancePeriodType);
   });
+  if(performancePeriodType!=='weekly') try{ ovGlanceMount(''); }catch(e){}
   if(performancePeriodType==='weekly') renderWeeklyView();
   else if(performancePeriodType==='monthly') renderMonthlyView();
   else if(performancePeriodType==='quarterly') renderQuarterlyView();
@@ -7997,6 +8129,8 @@ async function renderWeeklyView(){
   const execHtml = (()=>{ const pend=!isMultiWeekMode && weekIsFullyPending(week.weekEndDate);
     const hpr=hiresPerRecruiter(scopedWeeksForSummary);
     return execSummaryHtml({t, goal:teamGoal, prevT:isMultiWeekMode?null:prevT, multi:isMultiWeekMode, label:weekLabel, hpr, pend, byRec:filteredByRecruiter, goals:goalsForWeek, scopeDiv:universalDivision}); })();
+  const glanceHtml = (()=>{ try{ return ovGlance({t, goal:teamGoal, byRec:filteredByRecruiter, goals:goalsForWeek||{}, hpr:hiresPerRecruiter(scopedWeeksForSummary), weeks:scopedWeeksForSummary, label:weekLabel}); }catch(e){ console.warn('glance',e); return ''; } })();
+  try{ ovGlanceMount(glanceHtml); }catch(e){}
   container.innerHTML = `
     ${execHtml}
     <div id="perfDetailWrap" ${perfDetailOpen?'':'hidden'}>
@@ -16371,7 +16505,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&currentVi
 
 
 /* ============================= INIT ============================= */
-const APP_VERSION = '2026.12.23.3';   // not shown anywhere; lets open pages notice a newer file (keep in step with What’s new)
+const APP_VERSION = '2026.12.24.1';   // not shown anywhere; lets open pages notice a newer file (keep in step with What’s new)
 // Everyone gets the latest look: the page checks the published file for a newer version — right after it opens
 // (switches straight over) and every few minutes / when the tab comes back (offers an Update button).
 const AppUpdate=(()=>{
@@ -19728,6 +19862,11 @@ const CandTable=(function(){
 <script>
 // ── What's new: updates named by date (Version YYYY.MM.DD.n), each change under NEW / FIXED / REMOVED
 const WHATS_NEW=[
+ {v:'2026.12.24.1', d:'2026-12-24', items:[
+   ['new','At a glance','The Overview opens with ten tiles — schedules, interviews, shows, no-shows, hires, recruiters behind goal, active on assignment, orders entered, seats that need someone (or recruiters) and the next holiday. Click any tile to open the list behind it, with search, sorting, Copy and Excel; click a name to open their history.'],
+   ['new','New top bar','Search everything (Ctrl K) finds pages, recruiters, people and settings; plus Refresh, What’s new and a bell that counts recruiters behind pace this week.'],
+   ['new','Fold menu','“‹ Fold menu” at the bottom of the menu shrinks it to icons; your choice is remembered.'],
+   ['new','Phones','Tap the page title for the menu, and a round + button for quick actions (upload, add candidate, enter orders, assign a seat, add a holiday). The + hides while a form or pop-up is open.']]},
  {v:'2026.12.23.3', d:'2026-12-23', items:[
    ['fixed','Real-name filter counts own seat and covers','Picking a real name on Candidates shows their own seat and any seat they covered, each for the time they held it, and the note lists the seats with counts. If one person is in Employees under two IDs, both are counted together (with a note), and if no seat of their own is mapped the note says so.']]},
  {v:'2026.12.23.2', d:'2026-12-23', items:[
@@ -19863,6 +20002,263 @@ function renderHolidays(){
   host.querySelector('#holPast')?.addEventListener('click',()=>{ holSt.showPast=!holSt.showPast; renderHolidays(); });
 }
 function workDaysInWeekAfter(d,map){ const ws=weekOfDate(d).weekStart; let n=0; for(let i=1;i<=5;i++){ const x=tgShift(ws,i); if(x===d||map[x]!==undefined) n++; } return 5-n; }
+</script>
+
+<script>
+/* ===================== iOS shell, stage 1: At a glance · detail panel · top bar · search · fold menu · phone + ===================== */
+(function(){
+const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const N=n=>fmtNum(Math.round(n||0));
+const P=(a,b)=>b>0?a/b*100:null;
+const nice=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'});
+const ok=f=>{ try{ return f(); }catch(e){ return false; } };
+
+/* ---------- detail panel: the list behind any number ---------- */
+const DP={};
+DP.open=function(o){
+  // o: {title, cols:[{k,l,num,fmt,cls}], rows:[{…}], note, name:'k of the name column', sort:'k'}
+  let el=document.getElementById('dpPanel');
+  if(!el){ el=document.createElement('div'); el.id='dpPanel'; el.innerHTML=`<div class="dp-scrim"></div><section class="dp-card" role="dialog" aria-modal="true" aria-labelledby="dpTitle"><header><h2 id="dpTitle"></h2><button type="button" class="dp-x" aria-label="Close">✕</button></header>
+    <div class="dp-tools"><input type="search" class="dp-q" aria-label="Search this list"><button type="button" class="dp-b" data-dp-copy>⧉ Copy</button><button type="button" class="dp-b" data-dp-xl>Excel</button></div><p class="dp-note"></p><div class="dp-body"></div></section>`;
+    document.body.appendChild(el);
+    el.querySelector('.dp-scrim').onclick=DP.close; el.querySelector('.dp-x').onclick=DP.close;
+    document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&el.classList.contains('on')) DP.close(); }); }
+  DP.o=o; DP.sortK=o.sort||null; DP.desc=true;
+  el.querySelector('#dpTitle').textContent=o.title+' · '+fmtNum(o.rows.length);
+  el.querySelector('.dp-note').textContent=o.note||''; el.querySelector('.dp-note').hidden=!o.note;
+  const q=el.querySelector('.dp-q'); q.value=''; q.placeholder=`Search these ${fmtNum(o.rows.length)}…`; q.oninput=()=>DP.draw();
+  el.querySelector('[data-dp-copy]').onclick=()=>{ const tb=el.querySelector('table'); if(tb) copyTableToClipboard(tb); };
+  el.querySelector('[data-dp-xl]').onclick=()=>{ const tb=el.querySelector('table'); if(tb) downloadTableAsExcel(tb, o.title.replace(/[^a-z0-9]+/gi,'-').toLowerCase()+'-'+ltToday()+'.xlsx'); };
+  DP.draw(); el.classList.add('on'); setTimeout(()=>q.focus(),30);
+};
+DP.draw=function(){
+  const el=document.getElementById('dpPanel'), o=DP.o; if(!el||!o) return;
+  const q=el.querySelector('.dp-q').value.trim().toLowerCase();
+  let rows=o.rows.filter(r=>!q||o.cols.some(c=>String(r[c.k]==null?'':r[c.k]).toLowerCase().includes(q)));
+  if(DP.sortK){ const c=o.cols.find(x=>x.k===DP.sortK)||{}; rows=rows.slice().sort((a,b)=>{ const x=a[DP.sortK], y=b[DP.sortK]; const d=c.num?((x??-1e9)-(y??-1e9)):String(x||'').localeCompare(String(y||'')); return DP.desc?-d:d; }); }
+  el.querySelector('.dp-body').innerHTML=rows.length?`<table class="dp-t"><thead><tr>${o.cols.map(c=>`<th class="${c.num?'num':''}"><button type="button" data-dp-sort="${c.k}">${E(c.l)}${DP.sortK===c.k?(DP.desc?' ↓':' ↑'):''}</button></th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${o.cols.map(c=>{ const v=r[c.k]; const txt=c.fmt?c.fmt(v,r):(c.num?(v==null?'–':fmtNum(v)):E(v==null?'':v));
+      return `<td class="${c.num?'num':''} ${c.cls?c.cls(v,r):''}">${c.k===o.name&&o.open?`<button type="button" class="dp-name" data-dp-open="${E(v)}">${E(v)}</button>`:txt}</td>`; }).join('')}</tr>`).join('')}</tbody></table>`:'<p class="dp-empty">Nothing to show.</p>';
+  el.querySelectorAll('[data-dp-sort]').forEach(b=>b.onclick=()=>{ if(DP.sortK===b.dataset.dpSort) DP.desc=!DP.desc; else { DP.sortK=b.dataset.dpSort; DP.desc=true; } DP.draw(); });
+  el.querySelectorAll('[data-dp-open]').forEach(b=>b.onclick=()=>{ const n=b.dataset.dpOpen; DP.close(); o.open(n); });
+};
+DP.close=function(){ const el=document.getElementById('dpPanel'); if(el) el.classList.remove('on'); };
+window.DetailPanel=DP;
+
+/* ---------- Overview: At a glance ---------- */
+const pill=(v,lo,hi)=>v==null?'–':`<span class="dp-pill ${v>=hi?'g':v>=lo?'o':'r'}">${v.toFixed(1)}%</span>`;
+const openRec=n=>{ try{ openHistoryPage('recruiters', n); }catch(e){} };
+let G=null;   // what the tiles were drawn from
+window.ovGlance=function(c){
+  G=c; const t=c.t, rec=Object.values(c.byRec||{}).filter(r=>r.schedules||r.scheduledDateOf||r.placed);
+  const reach=P(t.schedules,c.goal), sr=P(t.shows,t.scheduledDateOf), nsr=P(t.noShows,t.scheduledDateOf);
+  const behind=rec.filter(r=>{ const g=c.goals[r.name]; return g>0&&r.schedules/g<.7; });
+  const aoa=(()=>{ const v=KV.get('aoaCounts'); return Array.isArray(v)?v.filter(x=>x&&x.date).sort((a,b)=>a.date.localeCompare(b.date)):[]; })();
+  const al=aoa[aoa.length-1], ap=aoa[aoa.length-2];
+  const hol=Object.keys(holidayMap()).filter(d=>d>=ltToday()&&isWeekday(d)).sort()[0];
+  const ident=ok(()=>identityAllowed());
+  const tile=(k,cls,ic,lbl,big,sub)=>`<button type="button" class="gl-tile ${cls}" data-gl="${k}"><span class="gl-t"><em>${ic}</em>${lbl}</span><b>${big}</b><span class="gl-c">${sub}</span><span class="gl-s">See all →</span></button>`;
+  return `<div class="gl"><div class="gl-lbl">At a glance <span>· ${E(c.label)}</span></div><div class="gl-grid">
+    ${tile('sch','gl6','📅','Schedules',`${N(t.schedules)}${c.goal?` <small>/ ${N(c.goal)}</small>`:''}`, reach!=null?`${reach.toFixed(1)}% of goal`:'no goal set')}
+    ${tile('int','gl1','🗣️','Interviews',N(t.scheduledDateOf),'scheduled for these dates')}
+    ${tile('shw','gl5','✅','Shows',N(t.shows), sr!=null?`${sr.toFixed(1)}% show rate`:'–')}
+    ${tile('nsh','gl3','🚫','No-shows',N(t.noShows), nsr!=null?`${nsr.toFixed(1)}% no-show rate`:'–')}
+    ${tile('hir','gl2','🤝','Hires',N(t.placed), c.hpr&&c.hpr.value!=null?`${c.hpr.value.toFixed(1)} per recruiter · target 15`:'')}
+    ${tile('beh','gl4','⚠️','Behind goal',N(behind.length), `recruiters under 70% of goal`)}
+    ${tile('aoa','gl8','👷','Active on assignment', al?N(al.count):'–', al?`${ap?(al.count-ap.count>=0?'▲ ':'▼ ')+N(Math.abs(al.count-ap.count))+' since '+nice(ap.date):'as of '+nice(al.date)}`:'not entered yet')}
+    ${tile('oe','gl7','🧾','Orders entered','<span data-gl-oe>…</span>','<span data-gl-oe-sub>loading</span>')}
+    ${ident?tile('seat','gl9','🪑','Seats need someone','<span data-gl-seat>…</span>','<span data-gl-seat-sub>loading</span>'):tile('rcs','gl9','👥','Recruiters',N(rec.length),'with activity on these dates')}
+    ${tile('hol','gl10','🗓️','Next holiday', hol?nice(hol):'None', hol?`${E(holidayName(hol))} · goals ${DEFAULT_WEEKLY_GOAL} → ${Math.round(DEFAULT_WEEKLY_GOAL*workDaysInWeek(weekOfDate(hol).weekEnd)/5)}`:'set one in Settings → Holidays')}
+  </div></div>`;
+};
+window.ovGlanceMount=function(html){
+  let h=document.getElementById('glHost');
+  if(!h){ const aoa=document.getElementById('aoaPanel'), wk=document.getElementById('view-weekly'); const ref=aoa||wk; if(!ref) return; h=document.createElement('div'); h.id='glHost'; ref.parentNode.insertBefore(h, ref); }
+  h.innerHTML=html? html+glanceCharts() : ''; h.hidden=!html;
+  const g=h.querySelector('.gl-grid'); if(g){ g.dataset.filled='1'; fillAsync(g); }
+};
+function dayStats(){
+  const c=G; if(!c) return []; const ws=c.weeks||[]; if(!ws.length) return [];
+  const pr=ok(()=>activeRange()); const a=pr?pr.from:weekOfDate(ws[0].weekEndDate).weekStart, b=pr?pr.to:ws[ws.length-1].weekEndDate;
+  const days=tgDays(a,b).filter(isWeekday); if(days.length>31) return [];
+  const t=ltToday(), by={}; days.forEach(d=>by[d]={d, n:0, g:0, rec:{}});
+  Object.values(c.byRec||{}).forEach(r=>{ (r.schedulesList||[]).forEach(x=>{ const d=String(x.date||'').slice(0,10); if(by[d]){ by[d].n++; by[d].rec[r.name]=(by[d].rec[r.name]||0)+1; } });
+    days.forEach(d=>{ by[d].g+=ok(()=>ltDailyGoal(r.name,d))||0; }); });
+  return days.map(d=>({...by[d], hol:isHoliday(d), fut:d>t}));
+}
+function ring(pctv,color,label,sub,k){ const v=pctv==null?0:Math.max(0,Math.min(100,pctv));
+  return `<button type="button" class="gl-ring" data-gl="${k}"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.5" fill="none" stroke="#e5e5ea" stroke-width="4"/><circle cx="18" cy="18" r="15.5" fill="none" stroke="${color}" stroke-width="4" stroke-dasharray="${v} 100" pathLength="100" transform="rotate(-90 18 18)" stroke-linecap="round"/><text x="18" y="20.4" text-anchor="middle" font-size="7.2" font-weight="800" fill="#1c1c1e">${pctv==null?'–':Math.round(pctv)+'%'}</text></svg><b>${label}</b><span>${sub}</span></button>`; }
+function glanceCharts(){
+  const c=G; if(!c) return ''; const t=c.t;
+  const reach=P(t.schedules,c.goal), sr=P(t.shows,t.scheduledDateOf), hv=c.hpr&&c.hpr.value!=null?c.hpr.value/15*100:null;
+  const days=dayStats(), mx=Math.max(1,...days.map(d=>Math.max(d.n,d.g)));
+  const bars=days.map((d,i)=>{ const h=Math.round(d.n/mx*150), gh=Math.round(d.g/mx*150), wd=new Date(d.d+'T12:00:00Z').toLocaleDateString('en-US',{weekday:'short',timeZone:'UTC'});
+    const cls=d.hol?'hol':d.fut&&!d.n?'fut':(d.g&&d.n/d.g<.7?'low':'');
+    return `<button type="button" class="gl-bar ${cls}" data-gl-day="${d.d}" title="${E(wd+' '+nice(d.d))}: ${fmtNum(d.n)} schedules${d.hol?' · holiday, goal 0':d.g?` · goal ${fmtNum(Math.round(d.g))}`:''}">
+      <span class="gl-bv">${d.fut&&!d.n?'':fmtNum(d.n)}</span><i style="height:${d.hol||(d.fut&&!d.n)?Math.max(gh,40):Math.max(h,3)}px"></i>${d.g&&!d.hol?`<u style="bottom:${gh+22}px"></u>`:''}<span class="gl-bl">${days.length>7?+d.d.slice(8):wd}${d.hol?' · Holiday':''}</span></button>`; }).join('');
+  return `<div class="gl-row">
+    <section class="gl-card"><h3>So far</h3><p>Click a ring to see the people behind it</p><div class="gl-rings">
+      ${ring(reach,'#007aff','Goal reach',`${fmtNum(t.schedules)} of ${fmtNum(c.goal||0)}`,'sch')}
+      ${ring(sr,'#34c759','Show rate',`${fmtNum(t.shows)} shows`,'shw')}
+      ${ring(hv,'#ff9500','Hires vs target',c.hpr&&c.hpr.value!=null?`${c.hpr.value.toFixed(1)} per recruiter of 15`:'–','hir')}</div></section>
+    <section class="gl-card"><h3>Schedules by day vs goal</h3><p>Click a bar to open that day</p>
+      ${days.length?`<div class="gl-bars">${bars}</div><div class="gl-legend"><span><i style="background:#007aff"></i>Schedules</span><span><i style="background:#ff9500"></i>Under 70% of the day’s goal</span><span><i class="gl-gl"></i>Day’s goal</span><span><i style="background:#e5e5ea"></i>To come</span>${days.some(d=>d.hol)?'<span><i style="background:#e7dbff"></i>Holiday — goal 0</span>':''}</div>`:'<p class="gl-none">Pick up to a month to see each day.</p>'}</section></div>`;
+}
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-gl-day]'); if(!b) return; const d=b.dataset.glDay, st=dayStats().find(x=>x.d===d); if(!st) return;
+  const rec=Object.values(G.byRec||{}); const rows=rec.map(r=>{ const g=ok(()=>ltDailyGoal(r.name,d))||0, n=st.rec[r.name]||0; return {name:r.name, div:ok(()=>getEffectiveRecruiterDivision(r.name,d))||'Unassigned', n, g:g?Math.round(g*10)/10:null, reach:g?n/g*100:null}; }).filter(r=>r.n||r.g);
+  DP.open({title:`Schedules on ${new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'})}`, note:st.hol?`${holidayName(d)} — a holiday, so the goal is 0.`:'', sort:'n', name:'name', open:n=>openRec(n), rows,
+    cols:[{k:'name',l:'Recruiter'},{k:'div',l:'Division'},{k:'n',l:'Schedules',num:1},{k:'g',l:'Day’s goal',num:1,fmt:v=>v==null?'–':fmtNum(v)},{k:'reach',l:'Reach',num:1,fmt:v=>pill(v,70,100)}]}); });
+// tiles that need a server call fill in after the page is drawn
+async function fillAsync(root){
+  if(!G) return; const ws=G.weeks||[]; if(!ws.length) return;
+  const pr=ok(()=>activeRange());
+  const a=pr?pr.from:weekOfDate(ws[0].weekEndDate).weekStart, b=pr?pr.to:ws[ws.length-1].weekEndDate;
+  const oe=root.querySelector('[data-gl-oe]');
+  if(oe){ try{ const rows=(await Server.rpc('dash_oe_list',{p_from:a,p_to:b}))||[]; const by={}; let tot=0;
+      rows.forEach(r=>{ const n=(+r.rc||0)+(+r.crm||0); tot+=n; const k=r.agent||'?'; by[k]=by[k]||{agent:k,rc:0,crm:0,days:new Set()}; by[k].rc+=+r.rc||0; by[k].crm+=+r.crm||0; by[k].days.add(String(r.day).slice(0,10)); });
+      G.oe={rows:Object.values(by).map(x=>({agent:x.agent, rc:x.rc, crm:x.crm, total:x.rc+x.crm, days:x.days.size})), a, b};
+      oe.textContent=N(tot); root.querySelector('[data-gl-oe-sub]').textContent=`${Object.keys(by).length} agent${Object.keys(by).length===1?'':'s'} · ${nice(a)} – ${nice(b)}`; }
+    catch(e){ oe.textContent='–'; root.querySelector('[data-gl-oe-sub]').textContent='no access'; G.oe=null; } }
+  const st=root.querySelector('[data-gl-seat]');
+  if(st){ try{ const d=await Server.rpc('dash_emp_list')||{}; const now=etNowIso(), A=(d.assignments||[]).filter(x=>!x.voided);
+      const seats=new Set(); (weeksData||[]).slice(-8).forEach(w=>Object.keys(w.byRecruiter||{}).forEach(k=>{ if(!excludedRecruitersSet.has(k)) seats.add(k); })); A.forEach(x=>seats.add(x.pseudonym));
+      const cur=p=>{ const L=A.filter(x=>x.pseudonym===p&&x.kind!=='backup'&&x.start_at<=now&&(!x.end_at||x.end_at>=now)).sort((x,y)=>String(x.start_at).localeCompare(String(y.start_at))); return L[L.length-1]; };
+      const open=[...seats].filter(p=>{ const c=cur(p); return !c||!c.emp_id||c.kind==='unassigned'; }).sort();
+      const busy=new Set(A.filter(x=>x.emp_id&&x.kind!=='unassigned'&&x.start_at<=now&&(!x.end_at||x.end_at>=now)).map(x=>x.emp_id));
+      const wait=(d.employees||[]).filter(e=>e.status==='active'&&!busy.has(e.emp_id));
+      G.seats={open, wait, total:seats.size};
+      st.textContent=N(open.length); root.querySelector('[data-gl-seat-sub]').textContent=`of ${N(seats.size)} seats · ${N(wait.length)} people waiting`; }
+    catch(e){ st.textContent='–'; root.querySelector('[data-gl-seat-sub]').textContent='couldn’t load'; } }
+}
+function goSettings(tab, sub){ try{ openSettingsModal(tab); if(sub) setTimeout(()=>{ const b=[...document.querySelectorAll('#iosNav [data-ios-tab]')].find(x=>x.innerText.trim()===sub); if(b) b.click(); },250); }catch(e){} }
+function tileClick(k){
+  const c=G; if(!c) return; const rec=Object.values(c.byRec||{}).filter(r=>r.schedules||r.scheduledDateOf||r.placed);
+  const base=r=>({name:r.name, div:ok(()=>getEffectiveRecruiterDivision(r.name,(c.weeks.at(-1)||{}).weekEndDate))||'Unassigned'});
+  const nameCols=[{k:'name',l:'Recruiter'},{k:'div',l:'Division'}];
+  const sr=r=>P(r.shows,r.scheduledDateOf);
+  const cfg={
+    sch:()=>({title:'Schedules', sort:'sch', rows:rec.map(r=>({...base(r), sch:r.schedules, goal:c.goals[r.name]||null, reach:c.goals[r.name]?r.schedules/c.goals[r.name]*100:null})),
+      cols:[...nameCols,{k:'sch',l:'Schedules',num:1},{k:'goal',l:'Goal',num:1},{k:'reach',l:'Reach',num:1,fmt:v=>pill(v,70,100)}]}),
+    int:()=>({title:'Interviews', sort:'int', rows:rec.map(r=>({...base(r), int:r.scheduledDateOf, shw:r.shows, nsh:r.noShows})), cols:[...nameCols,{k:'int',l:'Interviews',num:1},{k:'shw',l:'Shows',num:1},{k:'nsh',l:'No-shows',num:1}]}),
+    shw:()=>({title:'Shows', sort:'shw', rows:rec.map(r=>({...base(r), shw:r.shows, int:r.scheduledDateOf, rate:sr(r)})), cols:[...nameCols,{k:'shw',l:'Shows',num:1},{k:'int',l:'Interviews',num:1},{k:'rate',l:'Show rate',num:1,fmt:v=>pill(v,50,70)}]}),
+    nsh:()=>({title:'No-shows', sort:'nsh', rows:rec.map(r=>({...base(r), nsh:r.noShows, int:r.scheduledDateOf, rate:P(r.noShows,r.scheduledDateOf)})), cols:[...nameCols,{k:'nsh',l:'No-shows',num:1},{k:'int',l:'Interviews',num:1},{k:'rate',l:'No-show rate',num:1,fmt:v=>v==null?'–':`<span class="dp-pill ${v<=20?'g':v<=30?'o':'r'}">${v.toFixed(1)}%</span>`}]}),
+    hir:()=>({title:'Hires', sort:'hir', rows:rec.map(r=>({...base(r), hir:r.placed, shw:r.shows})), cols:[...nameCols,{k:'hir',l:'Hires',num:1},{k:'shw',l:'Shows',num:1}]}),
+    beh:()=>({title:'Behind goal', sort:'reach', note:'Recruiters under 70% of their goal for these dates, lowest first.', rows:rec.filter(r=>{ const g=c.goals[r.name]; return g>0&&r.schedules/g<.7; }).map(r=>({...base(r), sch:r.schedules, goal:c.goals[r.name], reach:r.schedules/c.goals[r.name]*100})),
+      cols:[...nameCols,{k:'sch',l:'Schedules',num:1},{k:'goal',l:'Goal',num:1},{k:'reach',l:'Reach',num:1,fmt:v=>pill(v,70,100)}], asc:true}),
+    rcs:()=>({title:'Recruiters', sort:'sch', rows:rec.map(r=>({...base(r), sch:r.schedules, shw:r.shows, hir:r.placed})), cols:[...nameCols,{k:'sch',l:'Schedules',num:1},{k:'shw',l:'Shows',num:1},{k:'hir',l:'Hires',num:1}]}),
+    aoa:()=>{ const v=KV.get('aoaCounts'); const L=(Array.isArray(v)?v:[]).filter(x=>x&&x.date).sort((a,b)=>b.date.localeCompare(a.date)); return {title:'Active on assignment', sort:null, rows:L.map((x,i)=>({date:fmtDate(x.date), count:+x.count, ch:L[i+1]?x.count-L[i+1].count:null, by:x.by||x.updated_by||''})),
+      cols:[{k:'date',l:'Date'},{k:'count',l:'Active',num:1},{k:'ch',l:'Change',num:1,fmt:v=>v==null?'–':`<span class="${v>=0?'dp-up':'dp-dn'}">${v>=0?'▲':'▼'} ${fmtNum(Math.abs(v))}</span>`},{k:'by',l:'Entered by'}]}; },
+    oe:()=>c.oe?{title:`Orders entered`, sort:'total', note:`${nice(c.oe.a)} – ${nice(c.oe.b)}`, rows:c.oe.rows, cols:[{k:'agent',l:'Agent'},{k:'rc',l:'RC',num:1},{k:'crm',l:'CRM',num:1},{k:'total',l:'Total',num:1},{k:'days',l:'Days entered',num:1}]}:null,
+  };
+  if(k==='seat'){ if(c.seats) DP.open({title:'Seats need someone', note:`${fmtNum(c.seats.wait.length)} active employees are waiting for a seat. Assign them in Settings → Recruiter identity → Mapping.`, rows:c.seats.open.map(p=>({seat:p})), cols:[{k:'seat',l:'Seat (pseudonym)'}], name:'seat', open:()=>goSettings('identity','Mapping')}); else goSettings('identity','Mapping'); return; }
+  if(k==='hol'){ goSettings('holidays'); return; }
+  if(k==='oe'&&!c.oe){ try{ document.querySelector('#navList button[data-view="orderentry"]')?.click(); }catch(e){} return; }
+  const o=cfg[k]&&cfg[k](); if(!o) return;
+  if(o.cols[0].k==='name'){ o.name='name'; o.open=openRec; }
+  DP.open(o); if(o.asc){ DP.desc=false; DP.draw(); }
+}
+document.addEventListener('click',e=>{ const t=e.target.closest('[data-gl]'); if(t) tileClick(t.dataset.gl); });
+// fill the server-backed tiles whenever the glance grid appears
+
+
+/* ---------- top bar: search · refresh · What's new · bell ---------- */
+function bellCount(){ try{ const we=(weeksData.at(-1)||{}).weekEndDate; if(!we) return 0; const r=alertsGoalRows(we).rows||[]; return r.filter(x=>x.pace!=null&&x.pace<70).length; }catch(e){ return 0; } }
+function buildBar(){
+  if(document.getElementById('appBar')) return;
+  const top=document.querySelector('.topbar'); if(!top) return;
+  const bar=document.createElement('div'); bar.id='appBar';
+  bar.innerHTML=`<button type="button" class="ab-search" id="abSearch" aria-label="Search everything (Ctrl K)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>Search everything…</span><kbd>Ctrl K</kbd></button>
+    <button type="button" class="ab-ib" id="abRefresh" aria-label="Refresh" title="Refresh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg></button>
+    <span id="abWn"></span>
+    <button type="button" class="ab-ib" id="abBell" aria-label="Needs attention" title="Needs attention"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><b hidden></b></button>`;
+  top.parentNode.insertBefore(bar, top.parentNode.firstChild);
+  const wn=document.getElementById('wnPill'); if(wn) bar.querySelector('#abWn').replaceWith(wn); else bar.querySelector('#abWn').remove();
+  if(wn) wn.textContent='✦ What’s new', wn.appendChild(Object.assign(document.createElement('i'),{className:'wn-dot',hidden:true}));
+  try{ window.WhatsNew&&WhatsNew.open; const s=localStorage.getItem('bb.wnSeen'); const d=wn&&wn.querySelector('.wn-dot'); if(d) d.hidden=(s===WHATS_NEW[0].v); }catch(e){}
+  bar.querySelector('#abSearch').onclick=()=>Search.open();
+  bar.querySelector('#abRefresh').onclick=async e=>{ const b=e.currentTarget; b.classList.add('spin'); try{ await reloadAllFromStorage(); showToast('Up to date'); }catch(x){ showToast('Couldn’t refresh'); } setTimeout(()=>b.classList.remove('spin'),500); };
+  bar.querySelector('#abBell').onclick=()=>{ try{ document.querySelector('#navList button[data-view="alerts"]')?.click(); }catch(e){} };
+}
+function syncBar(){ const bar=document.getElementById('appBar'); if(!bar) return; const on=ok(()=>!!Server.user); bar.hidden=!on;
+  const n=on?bellCount():0, b=bar.querySelector('#abBell b'); b.hidden=!n; b.textContent=n>99?'99+':n; }
+
+/* ---------- search everything (Ctrl K) ---------- */
+const Search={chip:'all', sel:0, items:[]};
+function sources(){
+  const out=[];
+  Object.entries(VIEW_META||{}).forEach(([k,m])=>{ const b=document.querySelector(`#navList button[data-view="${k}"]`); if(b&&!b.classList.contains('hidden')&&m&&m.title&&k!=='identity'&&k!=='history') out.push({g:'go', t:m.title, s:m.sub||'', run:()=>b.click()}); });
+  document.querySelectorAll('.settings-tab').forEach(b=>{ if(b.classList.contains('hidden')||b.dataset.tab==='account') return; const t=b.textContent.trim(); out.push({g:'set', t:'Settings → '+t, s:'Settings', run:()=>openSettingsModal(b.dataset.tab)}); });
+  [['Employees','identity'],['Mapping','identity'],['Mapping history','identity']].forEach(([t,k])=>{ if(ok(()=>identityAllowed())) out.push({g:'set', t:'Recruiter identity → '+t, s:'Settings', run:()=>goSettings(k,t)}); });
+  const recs=new Set(); (weeksData||[]).slice(-12).forEach(w=>Object.keys(w.byRecruiter||{}).forEach(k=>recs.add(k)));
+  [...recs].sort().forEach(n=>out.push({g:'rec', t:n, s:'Recruiter · open history', run:()=>openRec(n)}));
+  ok(()=>RealNames.people()).forEach&&ok(()=>RealNames.people()).forEach(p=>out.push({g:'ppl', t:p.n, s:'Employee · '+[...p.seats].join(', '), run:()=>{ document.querySelector('#navList button[data-view="candtable"]')?.click(); }}));
+  Object.keys(holidayMap()).sort().filter(d=>d>=ltToday()).forEach(d=>out.push({g:'set', t:holidayName(d)+' · '+fmtDate(d), s:'Holiday', run:()=>openSettingsModal('holidays')}));
+  return out;
+}
+const GROUPS=[['go','Go to'],['rec','Recruiters'],['ppl','People'],['set','Settings']];
+Search.open=function(){
+  let m=document.getElementById('srch');
+  if(!m){ m=document.createElement('div'); m.id='srch'; m.innerHTML=`<div class="sr-card" role="dialog" aria-modal="true" aria-label="Search everything"><div class="sr-in"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input type="search" placeholder="Search pages, recruiters, people, settings…" aria-label="Search"><kbd>Esc</kbd></div><div class="sr-chips"></div><div class="sr-list" role="listbox"></div><div class="sr-foot">↑ ↓ to move · Enter to open · Esc to close</div></div>`;
+    document.body.appendChild(m); m.addEventListener('mousedown',e=>{ if(e.target===m) Search.close(); });
+    const inp=m.querySelector('input'); inp.oninput=()=>{ Search.sel=0; Search.draw(); };
+    inp.onkeydown=e=>{ if(e.key==='ArrowDown'){ e.preventDefault(); Search.sel=Math.min(Search.items.length-1,Search.sel+1); Search.draw(); } else if(e.key==='ArrowUp'){ e.preventDefault(); Search.sel=Math.max(0,Search.sel-1); Search.draw(); } else if(e.key==='Enter'){ e.preventDefault(); const it=Search.items[Search.sel]; if(it){ Search.close(); it.run(); } } else if(e.key==='Escape'){ Search.close(); } }; }
+  Search.all=sources(); Search.chip='all'; Search.sel=0; m.querySelector('input').value=''; m.classList.add('on'); Search.draw(); setTimeout(()=>m.querySelector('input').focus(),20);
+};
+Search.draw=function(){
+  const m=document.getElementById('srch'); const q=m.querySelector('input').value.trim().toLowerCase();
+  const hit=it=>!q||q.split(/\s+/).every(w=>(it.t+' '+it.s).toLowerCase().includes(w));
+  const pool=Search.all.filter(hit), counts=Object.fromEntries(GROUPS.map(([g])=>[g,pool.filter(x=>x.g===g).length]));
+  m.querySelector('.sr-chips').innerHTML=[['all','All',pool.length],...GROUPS.map(([g,l])=>[g,l,counts[g]])].filter(x=>x[0]==='all'||x[2]).map(([g,l,n])=>`<button type="button" class="${Search.chip===g?'on':''}" data-sr-chip="${g}">${l} <span>${n}</span></button>`).join('');
+  m.querySelectorAll('[data-sr-chip]').forEach(b=>b.onclick=()=>{ Search.chip=b.dataset.srChip; Search.sel=0; Search.draw(); m.querySelector('input').focus(); });
+  const list=pool.filter(x=>Search.chip==='all'||x.g===Search.chip);
+  const groups=GROUPS.map(([g,l])=>[l,list.filter(x=>x.g===g).slice(0,q?40:8)]).filter(x=>x[1].length);
+  Search.items=groups.flatMap(x=>x[1]); if(Search.sel>=Search.items.length) Search.sel=0;
+  let i=-1; m.querySelector('.sr-list').innerHTML=groups.map(([l,its])=>`<div class="sr-h">${l}</div>${its.map(it=>{ i++; return `<button type="button" role="option" class="sr-i${i===Search.sel?' on':''}" data-sr="${i}" aria-selected="${i===Search.sel}"><b>${E(it.t)}</b><small>${E(it.s)}</small></button>`; }).join('')}`).join('')||'<p class="sr-none">No matches.</p>';
+  m.querySelectorAll('[data-sr]').forEach(b=>b.onclick=()=>{ const it=Search.items[+b.dataset.sr]; Search.close(); it&&it.run(); });
+  m.querySelector('.sr-i.on')?.scrollIntoView({block:'nearest'});
+};
+Search.close=function(){ document.getElementById('srch')?.classList.remove('on'); };
+window.Search=Search;
+document.addEventListener('keydown',e=>{ if((e.ctrlKey||e.metaKey)&&(e.key==='k'||e.key==='K')&&ok(()=>!!Server.user)){ e.preventDefault(); const m=document.getElementById('srch'); m&&m.classList.contains('on')?Search.close():Search.open(); } });
+
+/* ---------- fold menu (desktop) ---------- */
+function buildFold(){
+  const nav=document.getElementById('iosNav'); if(!nav||document.getElementById('navFold')) return;
+  const foot=nav.querySelector('.ios-foot'); if(!foot) return;
+  const b=document.createElement('button'); b.type='button'; b.id='navFold'; b.className='nav-fold';
+  const set=on=>{ document.body.classList.toggle('nav-folded',on); b.innerHTML=on?'›':'‹ Fold menu'; b.setAttribute('aria-label',on?'Unfold menu':'Fold menu'); b.title=on?'Unfold menu':''; try{ localStorage.setItem('bb.navFold',on?'1':'0'); }catch(e){} };
+  b.onclick=()=>set(!document.body.classList.contains('nav-folded'));
+  nav.insertBefore(b, foot); let on=false; try{ on=localStorage.getItem('bb.navFold')==='1'; }catch(e){} set(on);
+}
+
+/* ---------- phones: tap the title for the menu · floating + ---------- */
+const FAB_ACTIONS=()=>[
+  {ic:'📤',t:'Upload this week',ok:()=>Server.isAdmin()||Server.can('upload'),run:()=>openSettingsModal('sync')},
+  {ic:'➕',t:'Add candidate',ok:()=>true,run:()=>{ document.querySelector('#navList button[data-view="candtable"]')?.click(); setTimeout(()=>document.getElementById('ctAddBtn')?.click(),700); }},
+  {ic:'🧾',t:'Enter orders',ok:()=>!!document.querySelector('#navList button[data-view="orderentry"]:not(.hidden)'),run:()=>document.querySelector('#navList button[data-view="orderentry"]')?.click()},
+  {ic:'🪑',t:'Assign a seat',ok:()=>identityManage(),run:()=>goSettings('identity','Mapping')},
+  {ic:'🗓️',t:'Add a holiday',ok:()=>Server.isAdmin()||Server.can('settings')||Server.can('upload'),run:()=>openSettingsModal('holidays')}
+].filter(a=>ok(a.ok));
+let fabHoldUntil=0;
+function buildFab(){
+  if(document.getElementById('fab')) return;
+  const f=document.createElement('button'); f.type='button'; f.id='fab'; f.setAttribute('aria-label','Quick actions'); f.textContent='+'; document.body.appendChild(f);
+  f.onclick=()=>{ let s=document.getElementById('fabSheet'); if(!s){ s=document.createElement('div'); s.id='fabSheet'; document.body.appendChild(s); s.addEventListener('click',e=>{ if(e.target===s) s.classList.remove('on'); }); }
+    s.innerHTML=`<div class="fs-card" role="dialog" aria-label="Quick actions"><i class="fs-grab"></i><div class="fs-grp">${FAB_ACTIONS().map((a,i)=>`<button type="button" data-fab="${i}"><span>${a.ic}</span>${E(a.t)}</button>`).join('')}</div><button type="button" class="fs-cancel">Cancel</button></div>`;
+    s.querySelector('.fs-cancel').onclick=()=>s.classList.remove('on');
+    s.querySelectorAll('[data-fab]').forEach(b=>b.onclick=()=>{ const a=FAB_ACTIONS()[+b.dataset.fab]; s.classList.remove('on'); fabHoldUntil=Date.now()+1500; syncFab(); a.run(); });
+    s.classList.add('on'); };
+  const title=document.getElementById('viewTitle');
+  if(title&&!title.dataset.menuTap){ title.dataset.menuTap='1'; title.addEventListener('click',()=>{ if(matchMedia('(max-width:900px)').matches) document.body.classList.toggle('ios-menu-open'); }); }
+}
+const DIALOGS='#dpPanel.on,#srch.on,#wnModal.on,#idSheet.on,#fabSheet.on,.ct-whopop,.dp-pop,body.ios-menu-open,dialog[open],.ios-sheet.on,.modal.open,.modal-overlay.open,[role="dialog"][aria-modal="true"]:not(.dp-card):not(.sr-card):not(.fs-card)';
+function syncFab(){ const f=document.getElementById('fab'); if(!f) return; const anyOpen=Date.now()<fabHoldUntil||!!document.querySelector(DIALOGS)||document.body.classList.contains('ios-menu-open');
+  const show=ok(()=>!!Server.user)&&FAB_ACTIONS().length&&!anyOpen; f.classList.toggle('hide',!show); }
+
+function start(){ buildBar(); buildFold(); buildFab(); syncBar(); syncFab(); }
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
+setInterval(()=>{ try{ start(); syncFab(); }catch(e){} },700);
+setInterval(()=>{ try{ syncBar(); }catch(e){} },8000);
+})();
 </script>
 </body>
 </html>
