@@ -14,7 +14,7 @@
 <!-- fonts load without holding up the page (the system font shows for a moment) -->
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap"></noscript>
-<link rel="preconnect" href="https://qgfahlyimoglwhinnbhw.supabase.co" crossorigin>
+<link rel="preconnect" href="https://qppdzbiqkmfgaggvcbrr.supabase.co" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
@@ -12123,10 +12123,10 @@ async function saveExcludedBranches(){
 //    The key must be the PUBLISHABLE / anon key — never the secret / service_role key.
 //    Without a password nobody can read anything: every table is private and every call
 //    is checked against a signed-in session on the server.
-const SUPABASE_URL = 'https://qgfahlyimoglwhinnbhw.supabase.co';
-const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFnZmFobHlpbW9nbHdoaW5uYmh3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTczNTk3ODgsImV4cCI6MjExMjkzNTc4OH0.NqdevhKUKwpRLqnTTqQ_OBvqrBWih5u3qX6yLax2sI8';
+const SUPABASE_URL = 'https://qppdzbiqkmfgaggvcbrr.supabase.co';
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFwcGR6Ymlxa21mZ2FnZ3ZjYnJyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgxMzQ5MTEsImV4cCI6MjExMzcxMDkxMX0.j0xohkDn2XjEQnNdGTKXRSRp85Yzei8ymB-Ab4uyrpQ';
 // backup: the legacy anon key, used automatically only if the publishable key is rejected
-const SUPABASE_FALLBACK_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFnZmFobHlpbW9nbHdoaW5uYmh3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTczNTk3ODgsImV4cCI6MjExMjkzNTc4OH0.NqdevhKUKwpRLqnTTqQ_OBvqrBWih5u3qX6yLax2sI8';
+const SUPABASE_FALLBACK_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFwcGR6Ymlxa21mZ2FnZ3ZjYnJyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgxMzQ5MTEsImV4cCI6MjExMzcxMDkxMX0.j0xohkDn2XjEQnNdGTKXRSRp85Yzei8ymB-Ab4uyrpQ';
 
 const CONN_LS_KEY = 'ipd_conn_v4';
 const TOKEN_LS_KEY = 'ipd_session_v4';
@@ -17158,7 +17158,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&currentVi
 
 
 /* ============================= INIT ============================= */
-const APP_VERSION = '2026.12.24.14';   // not shown anywhere; lets open pages notice a newer file (keep in step with What’s new)
+const APP_VERSION = '2026.12.24.15';   // not shown anywhere; lets open pages notice a newer file (keep in step with What’s new)
 // Everyone gets the latest look: the page checks the published file for a newer version — right after it opens
 // (switches straight over) and every few minutes / when the tab comes back (offers an Update button).
 const AppUpdate=(()=>{
@@ -20609,6 +20609,8 @@ const CandTable=(function(){
 <script>
 // ── What's new: updates named by date (Version YYYY.MM.DD.n), each change under NEW / FIXED / REMOVED
 const WHATS_NEW=[
+ {v:'2026.12.24.15', d:'2026-12-24', items:[
+   ['new','New database','The dashboard now uses a new Supabase project. Everyone needs to sign in again.']]},
  {v:'2026.12.24.14', d:'2026-12-24', items:[
    ['new','Locked backups','Settings → Data → Backup & restore now downloads one Excel file locked with the backup passcode — Excel asks for it when the file is opened. Restoring asks for the same passcode first; a wrong passcode can’t open or upload the file.'],
    ['new','Everything in the backup','The backup now also has the activity log, recruiter identity (employees, seat mapping, credits and history), notifications, alerts, upload history and the division report, besides users and sign-ins, settings, weekly results, candidate rows, teams, onboarding and order entry. Needs the new supabase_setup.sql.']]},
