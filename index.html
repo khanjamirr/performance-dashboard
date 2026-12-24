@@ -4463,6 +4463,81 @@ html body .oe-ag .oe-num input:not(:disabled){background:#fff!important}
 html body .onb-navbar .how-btn{margin-left:0;margin-right:4px}
 
 @media (max-width:700px){ html body .onb-navbar .onb-gorep,html body .onb-navbar .onb-updated{display:none!important} html body .onb-navbar{gap:8px;flex-wrap:wrap} html body .how-strip .how-tail{flex-basis:100%} }
+
+/* ---------- Team Leads scorecard, iOS style ---------- */
+html body .ta .lt-section-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+html body .ta .lt-section-head h3{font-size:19px;font-weight:700;letter-spacing:-.01em;margin:0}
+html body .tl-sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+html body .tl-m.big{background:#f5f5f7;border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+html body .tl-m.big .tl-ml{font-size:13px;font-weight:600;color:#3a3a3c}
+html body .tl-m.big b{font-size:30px;letter-spacing:-.02em;line-height:1.1}
+html body .tl-m.big small{font-size:12px;color:#8e8e93}
+html body .tl-sumcap{font-size:12.5px;color:#8e8e93;margin:8px 2px 18px}
+html body .tl-bar{display:block;height:5px;border-radius:3px;background:#e5e5ea;overflow:hidden;margin:4px 0 2px}
+html body .tl-bar i{display:block;height:100%;border-radius:3px;background:#c7c7cc;transition:width .3s}
+html body .tl-g b{color:#1a7f37}html body .tl-g .tl-bar i{background:#34c759}
+html body .tl-a b{color:#b25000}html body .tl-a .tl-bar i{background:#ff9f0a}
+html body .tl-r b{color:#d70015}html body .tl-r .tl-bar i{background:#ff3b30}
+html body .tl-n b{color:#8e8e93}
+html body .tl-list{border-radius:16px;background:#fff;box-shadow:0 0 0 1px rgba(60,60,67,.1);overflow:hidden}
+html body .tl-hrow,html body .tl-row{display:grid;grid-template-columns:44px minmax(200px,1.6fr) repeat(4,minmax(110px,1fr)) 24px;gap:16px;align-items:center;padding:0 18px}
+html body .tl-hrow{padding-top:10px;padding-bottom:10px;background:#fafafa;border-bottom:1px solid rgba(60,60,67,.1)}
+html body .tl-hrow span{font-size:12px;font-weight:700;color:#3a3a3c}html body .tl-hrow small{display:block;font-size:11px;font-weight:500;color:#8e8e93}
+html body .tl-row{min-height:72px;cursor:pointer;border-bottom:1px solid rgba(60,60,67,.08);transition:background .12s}
+html body .tl-row:last-child{border-bottom:0}
+html body .tl-row:hover{background:#f7f9fc}
+html body .tl-row:focus-visible{outline:3px solid rgba(0,122,255,.35);outline-offset:-3px}
+html body .tl-row.mine{background:#f2f8ff}
+html body .tl-rank{width:28px;height:28px;border-radius:50%;background:#f2f2f7;color:#636366;display:grid;place-items:center;font-size:13px;font-weight:700}
+html body .tl-rank.r1{background:#ffe9a8;color:#8a5a00}html body .tl-rank.r2{background:#e5e5ea;color:#3a3a3c}html body .tl-rank.r3{background:#f6dcc4;color:#7a4313}
+html body .tl-who{display:flex;align-items:center;gap:12px;min-width:0}
+html body .tl-av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}
+html body .tl-who b{display:block;font-size:15px;color:#1c1c1e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .tl-who b em{font-style:normal;font-size:11px;font-weight:700;color:#007aff;background:rgba(0,122,255,.1);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+html body .tl-who small{display:block;font-size:12.5px;color:#8e8e93;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .tl-row .tl-m b{font-size:18px;font-weight:700}
+html body .tl-row .tl-m small{font-size:11.5px;color:#8e8e93}
+html body .tl-chev{color:#c7c7cc;font-size:22px;justify-self:end}
+html body .tl-legend{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:12px;color:#8e8e93;margin:12px 2px 0}
+html body .tl-legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:1px}
+html body .tl-legend i.g{background:#34c759}html body .tl-legend i.a{background:#ff9f0a}html body .tl-legend i.r{background:#ff3b30}
+html body .tl-lh{margin-left:auto}
+@media (max-width:1000px){
+ html body .tl-sum{grid-template-columns:repeat(2,minmax(0,1fr))}
+ html body .tl-hrow{display:none}
+ html body .tl-row{grid-template-columns:32px 1fr 1fr;row-gap:8px;padding:12px 14px}
+ html body .tl-row .tl-who{grid-column:2/-1}
+ html body .tl-row .tl-m{grid-column:auto}
+ html body .tl-row .tl-m:nth-of-type(odd){grid-column:2}
+ html body .tl-chev{display:none}
+}
+
+html body .tl-row .tl-ml{display:none}
+@media (max-width:1000px){ html body .tl-row .tl-ml{display:block;font-size:11.5px;color:#8e8e93} }
+
+/* Activity-style rings */
+html body .tl-top{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:stretch}
+html body .tl-top .tl-sum{grid-template-columns:repeat(2,minmax(0,1fr))}
+html body .tl-ringcard{display:flex;align-items:center;gap:18px;background:#1c1c1e;color:#fff;border-radius:18px;padding:16px 22px 16px 16px}
+html body .tl-ringcard .tl-ml{font-size:13px;font-weight:600;color:rgba(255,255,255,.7);display:block}
+html body .tl-ringcard b{display:block;font-size:30px;letter-spacing:-.02em;line-height:1.1}
+html body .tl-ringcard small{font-size:12.5px;color:rgba(255,255,255,.6)}
+html body .tl-rkey{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:3px}
+html body .tl-rkey li{font-size:12px;color:rgba(255,255,255,.85);display:flex;align-items:center;gap:7px;white-space:nowrap}
+html body .tl-rkey i{width:9px;height:9px;border-radius:50%}
+html body .tl-ringwrap{position:relative;width:58px;height:58px;flex:none;display:grid;place-items:center}
+html body .tl-ringwrap svg{position:absolute;inset:0}
+html body .tl-ini{position:relative;font-size:12px;font-weight:800}
+html body .tl-rings circle{transition:stroke-dashoffset .6s cubic-bezier(.2,.8,.2,1)}
+html body .tl-met{display:inline-block;margin-top:4px;font-size:11.5px;font-weight:600;border-radius:999px;padding:2px 8px;background:#f2f2f7;color:#636366}
+html body .tl-met.m4{background:#e8f8ed;color:#1a7f37}html body .tl-met.m3{background:#eef8e6;color:#3f7d1a}html body .tl-met.m2{background:#fff4e5;color:#b25000}html body .tl-met.m1,html body .tl-met.m0{background:#ffeceb;color:#c4161c}
+html body .tl-hrow,html body .tl-row{grid-template-columns:44px minmax(240px,1.7fr) repeat(4,minmax(105px,1fr)) 24px}
+html body .tl-row{min-height:84px}
+@media (max-width:1250px){ html body .tl-top{grid-template-columns:1fr} }
+@media (max-width:1000px){ html body .tl-hrow,html body .tl-row{grid-template-columns:32px 1fr 1fr} }
+
+html body .tl-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+html body .tl-ringcard .tl-dot{display:none}
 </style>
 
 </head>
@@ -16591,13 +16666,44 @@ function ltLeadsHtmlBuild(p,cutoff,mode,today,division){
  const sorted=rows.slice().sort((a,b)=>(b.goal??-1)-(a.goal??-1));
  const clashes=ltAllConflicts(ltLeads.teams).filter(c=>c.from<=p.to&&ltEnd(c.to)>=p.from);
  return `<section class="panel ta" data-section="team.leads">${head}${clashes.length?`<div class="warn-note la-conflicts" role="alert"><strong>${clashes.length} recruiter${clashes.length===1?' is':'s are'} on more than one team in this period</strong> — their numbers count twice. Fix in Settings → Users → Team assignments.<ul>${clashes.map(c=>`<li><b>${escapeHtml(c.name)}</b>: ${escapeHtml(c.lead)} and ${escapeHtml(c.other)} · ${escapeHtml(ltRangeText(c.from,c.to))}</li>`).join('')}</ul></div>`:''}
- <div class="hp-table-wrap"><table class="ep-table ta-matrix ta-simple" id="ltLeadsTable"><thead><tr><th>#</th><th>Team lead</th><th>Recruiters</th><th>Schedules vs goal<small>target 90%+${soFar?' of the goal so far':''}</small></th><th>Show rate<small>target 70%+</small></th><th>No-show rate<small>target under 20%</small></th><th>Hires per recruiter<small>${soFar&&hprScale<1?`target ${tN(hprT)}+ so far (15 a week)`:'target 15+ a week'}</small></th></tr></thead>
- <tbody>${sorted.map((r,i)=>`<tr${r.tm.id===String(ltState.viewingId||Server.user.id)?' class="lt-mine"':''}><td>${i+1}</td><td>${lead(r)}</td><td data-tip="${escapeHtml(r.members.map(m=>m.label).sort().join(' · '))}">${r.people}</td>${cell('goal',r.goal,subOf('goal',r.T,r.pace),tipOf('goal',r.T,r.pace))}${cell('show',r.show,subOf('show',r.T),tipOf('show',r.T))}${cell('noshow',r.noshow,subOf('noshow',r.T),tipOf('noshow',r.T))}${cell('hpr',r.hpr,subOf('hpr',r.T),tipOf('hpr',r.T,0,r.hprDen))}</tr>`).join('')}</tbody>
- ${rows.length>1?(()=>{ const den=rows.reduce((a,r)=>a+(r.hprDen||0),0), g=rate(all.schedules,all.pace), sh=rate(all.shows,all.scheduledDateOf,3), ns=rate(all.noShows,all.scheduledDateOf,3), h=den?all.i9/den:null;
+ ${(()=>{
+   // iOS look: a summary of every team on top, then one row per team lead
+   const tgt={goal:90, show:70, noshow:20, hpr:hprT};
+   const RCx={goal:'#ff2d55', show:'#34c759', noshow:'#ff9f0a', hpr:'#5e5ce6'};
+   const fill=(k,v)=>v==null?0:k==='noshow'?Math.max(4,Math.min(100,100-(v-0)*2.5)):Math.max(4,Math.min(100,v/(k==='hpr'?tgt.hpr:100)*100));
+   const val=(k,v)=>v==null?'–':k==='hpr'?v.toFixed(1):v.toFixed(0)+'%';
+   const lbl={goal:'Schedules vs goal', show:'Show rate', noshow:'No-show rate', hpr:'Hires / recruiter'};
+   const tl={goal:`target 90%+${soFar?' so far':''}`, show:'target 70%+', noshow:'target under 20%', hpr:soFar&&hprScale<1?`target ${tN(hprT)}+ so far`:'target 15+ a week'};
+   const metric=(k,v,T,pace,den,big)=>{ const b=band[k](v)||'n';
+     return `<div class="tl-m tl-${b}${big?' big':''}" data-tip="${escapeHtml(tipOf(k,T,pace,den))}"><span class="tl-ml"><i class="tl-dot" style="background:${RCx[k]}"></i>${lbl[k]}</span><b>${val(k,v)}</b><span class="tl-bar"><i style="width:${fill(k,v)}%"></i></span><small>${big?tl[k]:subOf(k,T,pace)}</small></div>`; };
+   const den=rows.reduce((a,r)=>a+(r.hprDen||0),0);
    const allT={schedules:all.schedules,scheduledDateOf:all.scheduledDateOf,shows:all.shows,noShows:all.noShows,i9:all.i9};
-   return `<tfoot><tr><td></td><td>All teams</td><td>${rows.reduce((a,r)=>a+r.people,0)}</td>${cell('goal',g,subOf('goal',allT,all.pace),tipOf('goal',allT,all.pace))}${cell('show',sh,subOf('show',allT),tipOf('show',allT))}${cell('noshow',ns,subOf('noshow',allT),tipOf('noshow',allT))}${cell('hpr',h,subOf('hpr',allT),tipOf('hpr',allT,0,den))}</tr></tfoot>`; })():''}
- </table></div>
- <p class="hint">Green meets the target, amber is close, red is below it. Click a team lead to open their team on My Team.</p></section>`;
+   const A={goal:rate(all.schedules,all.pace), show:rate(all.shows,all.scheduledDateOf,3), noshow:rate(all.noShows,all.scheduledDateOf,3), hpr:den?all.i9/den:null};
+   const ini=n=>String(n||'?').trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
+   const hue=n=>{ let h=0; for(const c of String(n)) h=(h*31+c.charCodeAt(0))%360; return h; };
+   const me=String(ltState.viewingId||Server.user.id);
+   // Activity-style rings: each ring fills up as the team gets to the target (full ring = goal met)
+   const RC={goal:'#ff2d55', show:'#34c759', noshow:'#ff9f0a', hpr:'#5e5ce6'};
+   const prog=(k,v)=>v==null?0:k==='goal'?v/90:k==='show'?v/70:k==='noshow'?(v<=20?1:Math.max(0,(40-v)/20)):v/(hprT||15);
+   const rings=(V,size)=>{ const w=size>80?10:6, gap=size>80?3:2, c=size/2; let r=c-w/2;
+     return `<svg class="tl-rings" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true">${['goal','show','noshow','hpr'].map(k=>{ const rr=r; r-=w+gap; const C=2*Math.PI*rr, pv=Math.max(0,Math.min(1,prog(k,V[k])));
+       return `<circle cx="${c}" cy="${c}" r="${rr}" fill="none" stroke="${RC[k]}" stroke-opacity=".18" stroke-width="${w}"/>${pv>0?`<circle cx="${c}" cy="${c}" r="${rr}" fill="none" stroke="${RC[k]}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${C.toFixed(2)}" stroke-dashoffset="${(C*(1-pv)).toFixed(2)}" transform="rotate(-90 ${c} ${c})"/>`:''}`; }).join('')}</svg>`; };
+   const met=V=>['goal','show','noshow','hpr'].filter(k=>band[k](V[k])==='g').length;
+   const metChip=V=>{ const n=met(V); return `<span class="tl-met m${n}">🎯 ${n} of 4 goals met</span>`; };
+   const ringTip=V=>['goal','show','noshow','hpr'].map(k=>`${lbl[k]}: ${val(k,V[k])} (${tl[k]})`).join(' · ');
+   return `<div class="tl-top"><div class="tl-ringcard" data-tip="${escapeHtml(ringTip(A))}">${rings(A,124)}<div><span class="tl-ml">All teams</span><b>${met(A)} of 4</b><small>goals met</small>
+     <ul class="tl-rkey">${['goal','show','noshow','hpr'].map(k=>`<li><i style="background:${RC[k]}"></i>${lbl[k]}</li>`).join('')}</ul></div></div>
+    <div class="tl-sum">${['goal','show','noshow','hpr'].map(k=>metric(k,A[k],allT,all.pace,den,true)).join('')}</div>
+   </div><div class="tl-sumcap">All teams · ${fmtNum(rows.reduce((a,r)=>a+r.people,0))} recruiters on ${rows.length} team${rows.length===1?'':'s'}</div>
+   <div class="tl-list" id="ltLeadsTable" role="list">
+    <div class="tl-hrow" aria-hidden="true"><span></span><span>Team lead</span>${['goal','show','noshow','hpr'].map(k=>`<span><i class="tl-dot" style="background:${RCx[k]}"></i>${lbl[k]}<small>${tl[k]}</small></span>`).join('')}<span></span></div>
+    ${sorted.map((r,i)=>`<div class="tl-row${r.tm.id===me?' mine':''}" role="listitem" tabindex="0" data-lt-lead="${escapeHtml(r.tm.id)}" aria-label="Open ${escapeHtml(r.tm.lead)}’s team">
+      <span class="tl-rank r${i+1}">${i+1}</span>
+      <span class="tl-who"><span class="tl-ringwrap" data-tip="${escapeHtml(ringTip(r))}">${rings(r,58)}</span><span><b>${escapeHtml(r.tm.lead)}${r.tm.id===me?' <em>You</em>':''}</b><small data-tip="${escapeHtml(r.members.map(m=>m.label).sort().join(' · '))}">${escapeHtml(r.tm.a.team_name||'')} · ${r.people} recruiter${r.people===1?'':'s'}</small>${metChip(r)}</span></span>
+      ${metric('goal',r.goal,r.T,r.pace)}${metric('show',r.show,r.T)}${metric('noshow',r.noshow,r.T)}${metric('hpr',r.hpr,r.T,0,r.hprDen)}
+      <span class="tl-chev" aria-hidden="true">›</span></div>`).join('')}
+   </div>`; })()}
+ <p class="tl-legend"><span><i class="g"></i>Meets the target</span><span><i class="a"></i>Close</span><span><i class="r"></i>Below</span><span class="tl-lh">Tap a team lead to open their team on My Team · point at a number to see the counts</span></p></section>`;
 }
 const leadsState={mode:null,anchor:null,division:'',basis:'week'};
 function renderLeadsView(){
@@ -16630,6 +16736,7 @@ function renderLeadsView(){
  host.querySelectorAll('[data-ld-brk-img]').forEach(b=>b.onclick=e=>{ e.preventDefault(); e.stopPropagation(); const x=ltLeadsBreak[b.dataset.ldBrkImg]; if(x) ltCopyBreakImage(x.lists,{team:x.team, dayLabel:x.lists.dayLabel, day:x.lists.day}); });
  host.querySelectorAll('[data-ldf]').forEach(b=>b.onclick=()=>{ const k=b.dataset.ldf; host.querySelectorAll('[data-ldf]').forEach(x=>x.classList.toggle('on',x===b)); host.querySelectorAll('#ldBrkTable tbody tr').forEach(tr=>tr.hidden=k!=='all'&&tr.dataset.st!==k); });
  host.querySelector('#ldBrkAll')?.addEventListener('click',()=>{ ltLeadsBreak.__open=!ltLeadsBreak.__open; host.querySelectorAll('details.ld-brk').forEach(d=>d.open=ltLeadsBreak.__open); host.querySelector('#ldBrkAll').textContent=ltLeadsBreak.__open?'Collapse all':'Expand all'; });
+ host.querySelectorAll('.tl-row[data-lt-lead]').forEach(b=>b.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); b.click(); } }));
  host.querySelectorAll('[data-lt-lead]').forEach(b=>b.onclick=()=>{
   Object.assign(ltState,{owner:String(Server.user.id),viewingId:b.dataset.ltLead,assignment:null,loaded:false,loading:false,error:'',division:leadsState.division,rangeMode:null,anchor:null,from:null,to:null,mFrom:null,mTo:null,mMode:'week',mAnchor:null});ltState.requestSeq++;   // a team always opens on its whole current week
   currentView='teams'; document.querySelectorAll('#navList button').forEach(x=>x.classList.toggle('active',x.dataset.view==='teams')); refreshUI(); window.scrollTo(0,0);
@@ -16868,7 +16975,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&currentVi
 
 
 /* ============================= INIT ============================= */
-const APP_VERSION = '2026.12.24.10';   // not shown anywhere; lets open pages notice a newer file (keep in step with What’s new)
+const APP_VERSION = '2026.12.24.11';   // not shown anywhere; lets open pages notice a newer file (keep in step with What’s new)
 // Everyone gets the latest look: the page checks the published file for a newer version — right after it opens
 // (switches straight over) and every few minutes / when the tab comes back (offers an Update button).
 const AppUpdate=(()=>{
@@ -20319,6 +20426,8 @@ const CandTable=(function(){
 <script>
 // ── What's new: updates named by date (Version YYYY.MM.DD.n), each change under NEW / FIXED / REMOVED
 const WHATS_NEW=[
+ {v:'2026.12.24.11', d:'2026-12-24', items:[
+   ['new','Team Leads, iOS style','The Team scorecard is now a clean list: each team lead has Activity-style rings (schedules vs goal, show rate, no-show rate, hires per recruiter — a full ring means the goal is met) and a “2 of 4 goals met” badge. A dark ring card and four tiles at the top show all teams together. Point at a ring or number to see the details; tap a lead to open their team.']]},
  {v:'2026.12.24.10', d:'2026-12-24', items:[
    ['new','Easier Onboarding','Logging a call is now 3 steps: type the EID (it shows who they are and earlier calls), tap what happened from plain-English choices, then Save. Below, “Who needs a call” shows each person’s progress, the next step (like “Call again · try 2 of 3”) and a Log call button. Filter with the cards: Needs a follow-up, No answer, Never responded, All done.'],
    ['new','Easier Order Entry','One row per agent with large number boxes, the total added up for you, Working / Absent / Holiday buttons and a “2 of 4 agents entered” bar. The last two weeks show as day tiles — green when everyone entered, orange when someone is missing.'],
