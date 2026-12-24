@@ -4254,6 +4254,215 @@ html body .aoa-act{white-space:nowrap}
 html body .aoa-btn{border:0;background:#f2f2f7;color:#007aff;font:inherit;font-size:13px;font-weight:600;border-radius:8px;padding:6px 11px;margin-left:6px;cursor:pointer}
 html body .aoa-btn.pri{background:#007aff;color:#fff}html body .aoa-btn.del{color:#d70015}html body .aoa-btn.del.sure{background:#d70015;color:#fff}
 html body .aoa-err{color:#d70015;font-size:12.5px}
+
+/* ---------- compact page header: controls live in the top bar (wide screens) ---------- */
+@media (min-width:901px){
+ html body #appBar{gap:10px}
+ html body #appBar .ab-search{flex:0 1 300px;width:auto;margin-right:0}
+ html body #abCtl{display:flex;align-items:center;gap:10px;margin-left:auto;min-width:0}
+ html body #abCtl:empty{display:none}
+ html body #abCtl+*{margin-left:6px}
+ html body #abCtl #topbarCenter{flex:0 0 auto!important;flex-wrap:nowrap!important;gap:6px!important;justify-content:flex-end!important;flex-basis:auto!important}
+ html body #abCtl #topbarCenter.hidden{display:none!important}
+ html body #abCtl #topbarCenter .lbl{display:none!important}
+ html body #abCtl .period-picker{gap:4px!important;margin:0!important}
+ html body #abCtl .period-picker .btn{height:34px!important;min-height:34px!important;width:34px;padding:0!important;border-radius:10px!important}
+ html body #abCtl .period-picker-btn{height:34px!important;min-height:34px!important;padding:0 12px!important;border-radius:10px!important;font-size:13px!important;white-space:nowrap}
+ html body #abCtl .rn-switch{height:34px;padding:0 10px;border-radius:10px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.05);gap:6px;font-size:12.5px;white-space:nowrap}
+ html body #abCtl .rn-switch.hidden{display:none!important}
+ html body.ab-ctl .main>.topbar{padding:12px 36px!important;min-height:0!important;display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:16px!important}
+ html body.ab-ctl .main>.topbar>div:first-child{flex:0 1 auto;min-width:0;display:flex;align-items:baseline;gap:12px}
+ html body.ab-ctl .main>.topbar #viewTitle{font-size:22px!important;white-space:nowrap}
+ html body.ab-ctl .main>.topbar #viewSub{margin:0!important;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:38vw}
+ html body.ab-ctl #topbarExtra{flex:1 1 auto!important;display:flex!important;flex-wrap:nowrap!important;justify-content:flex-end!important;align-items:center!important;gap:6px!important;margin:0!important;min-width:0;overflow-x:auto;scrollbar-width:none;padding:2px 0}
+ html body.ab-ctl #topbarExtra:empty{display:none!important}
+ html body.ab-ctl #topbarExtra .division-chip{flex:0 0 auto;display:inline-flex!important;flex-direction:row!important;align-items:center;gap:6px;height:32px!important;min-height:32px!important;padding:0 12px!important;border-radius:999px!important;min-width:0!important;width:auto!important}
+ html body.ab-ctl #topbarExtra .division-chip span{font-size:12.5px!important;font-weight:600!important;text-transform:none!important;letter-spacing:0!important;margin:0!important}
+ html body.ab-ctl #topbarExtra .division-chip strong{font-size:12.5px!important;font-weight:700!important;opacity:.7;margin:0!important;line-height:1!important}
+ html body.ab-ctl #topbarExtra .header-search{flex:0 1 220px!important;order:-1;margin:0 6px 0 0!important;height:32px}
+ html body.ab-ctl #topbarExtra .header-search input{height:32px!important;min-height:32px!important}
+ /* My Team and Team Leads: one slim row */
+ html body.ab-ctl .lt-sticky{padding:8px 0!important;margin-bottom:12px!important}
+ html body.ab-ctl .lt-toolbar{flex-wrap:nowrap!important;align-items:center!important;gap:10px!important}
+ html body.ab-ctl .lt-title{display:flex;align-items:baseline;gap:10px;min-width:0;flex:0 1 auto}
+ html body.ab-ctl .lt-title h2{font-size:20px!important;margin:0!important;white-space:nowrap}
+ html body.ab-ctl .lt-title>span{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ html body.ab-ctl .lt-scope{display:none!important}
+ html body.ab-ctl .lt-field{flex-direction:row!important;align-items:center;gap:6px;font-size:12px}
+}
+
+@media (min-width:901px){
+ html body #abCtl .ovx-date{margin:0!important;flex:0 0 auto}
+ html body #abCtl .ovx-date .ovx-dbtn{height:34px!important;padding:0 12px!important;font-size:13px!important}
+ html body #abCtl .ovx-date .ovx-dbtn small,html body #abCtl .ovx-date .ovx-dbtn em{display:none!important}
+ html body #abCtl .ovx-date .ovx-dstep{height:34px!important;width:30px!important}
+ html body.ab-ctl #ovModeBar.ab-empty{display:none!important}
+ html body.ab-ctl #view-leads .lt-title{display:none!important}
+ html body.ab-ctl #view-leads .lt-toolbar{justify-content:flex-end}
+ html body.ab-ctl #topbarExtra .division-chip,html body.ab-ctl #topbarExtra .division-chip *{max-width:none!important;overflow:visible!important;white-space:nowrap!important;text-overflow:clip!important}
+ html body.ab-ctl #topbarExtra .division-chip span{width:auto!important;display:inline!important}
+}
+
+@media (min-width:901px){
+ html body.ab-ctl #topbarExtra .division-chip{flex:0 0 auto!important}
+ html body #abCtl .ovx-date{height:36px!important;padding:0 2px!important;border-radius:11px!important;box-shadow:0 1px 2px rgba(0,0,0,.05)!important;gap:0!important}
+ html body #abCtl .ovx-date .ovx-dbtn{gap:8px!important}
+ html body #abCtl .ovx-date .ovx-dbtn svg{width:16px!important;height:16px!important;padding:0!important;background:none!important}
+ html body #abCtl .ovx-date .ovx-dbtn b{font-size:13px!important}
+ html body #abCtl .lt-field{display:flex!important;flex-direction:row!important;align-items:center;gap:6px;font-size:12px;color:#8e8e93;margin:0!important}
+ html body #abCtl .lt-field select{height:34px!important;min-height:34px!important;border-radius:10px!important;font-size:13px!important;padding:0 28px 0 10px!important;width:auto!important}
+ html body.ab-ctl #view-leads .lt-sticky.ab-empty{display:none!important}
+}
+
+@media (min-width:901px){
+ html body.ab-ctl .main #topbarExtra .division-chip.division-chip{flex:0 0 auto!important;width:auto!important;min-width:0!important;max-width:none!important;height:32px!important;padding:0 12px!important;flex-direction:row!important;gap:6px!important}
+ html body.ab-ctl .main #topbarExtra .division-chip.division-chip>*{display:inline!important;width:auto!important;overflow:visible!important;text-overflow:clip!important;white-space:nowrap!important;line-height:1!important}
+ html body.ab-ctl .main #topbarExtra .division-chip.division-chip>span:first-child{font-size:12.5px!important;letter-spacing:0!important;text-transform:none!important;font-weight:600!important}
+ html body.ab-ctl .main #topbarExtra .division-chip.division-chip>strong{font-size:12.5px!important}
+ html body #appBar .ab-search{flex:0 1 240px!important}
+ html body #abCtl{flex:0 1 auto;min-width:0}
+ html body #abCtl .ovx-date .ovx-dbtn b{max-width:clamp(150px,22vw,330px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+}
+
+@media (min-width:901px){
+ html body #appBar .ab-search{min-width:170px}
+ html body #appBar .ab-search span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ html body #abCtl .ovx-date{flex:0 1 auto!important;min-width:0!important}
+ html body #abCtl .ovx-date .ovx-dbtn{min-width:0!important;flex:0 1 auto!important}
+ html body #abCtl .ovx-date .ovx-dbtn>span{min-width:0!important;overflow:hidden!important}
+ html body #tbSlot{display:flex;align-items:center;gap:10px;margin-left:auto;flex:0 0 auto}
+ html body #tbSlot:empty{display:none}
+ html body #tbSlot .lt-field{display:flex!important;flex-direction:row!important;align-items:center;gap:6px;font-size:12px;color:#8e8e93;margin:0!important}
+ html body #tbSlot .lt-field select{height:32px!important;min-height:32px!important;border-radius:10px!important;font-size:13px!important;padding:0 28px 0 10px!important;width:auto!important;background-color:#fff}
+}
+@media (max-width:900px){ html body #tbSlot{display:none} }
+
+/* Settings menu: plain grouped list */
+html body #iosNav .set-menu{border-left:0!important;margin:2px 0 6px 0!important;padding:0 0 0 8px!important}
+html body #iosNav .set-menu::before{display:none!important}
+html body #iosNav .set-cap{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#8e8e93;padding:10px 12px 4px}
+html body #iosNav .set-menu>.ios-sub{display:block;width:100%;text-align:left;font-size:14px;padding:7px 12px!important;border-radius:9px;margin:1px 0;color:#1c1c1e}
+html body #iosNav .set-menu>.ios-sub.on{background:rgba(0,122,255,.1)!important;color:#007aff!important;font-weight:600}
+html body #iosNav .set-menu .ios-subs{border-left:0!important;margin:0 0 4px 12px!important;padding:0!important}
+html body #iosNav .set-menu .ios-subs::before{display:none!important}
+html body #iosNav .set-menu .ios-subs .ios-sub{font-size:13px;padding:5px 12px!important;color:#636366;border-radius:8px}
+html body #iosNav .set-menu .ios-subs .ios-sub.on{color:#007aff!important;background:none!important;font-weight:600}
+
+/* ---------- How it works strip ---------- */
+html body .how-strip{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;background:#eef5ff;border-radius:14px;padding:11px 16px;margin:0 0 14px;font-size:13.5px;color:#1c1c1e}
+html body .how-st{display:inline-flex;align-items:center;gap:8px}html body .how-st b{color:#0062cc}
+html body .how-n{width:22px;height:22px;border-radius:50%;background:#007aff;color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;flex:none}
+html body .how-ar{color:#8e8e93}html body .how-tail{color:#636366;font-size:13px}html body .how-tail b{color:#0062cc}
+html body .how-x{margin-left:auto;border:0;background:none;color:#8e8e93;font:inherit;font-size:12.5px;cursor:pointer}
+html body .how-btn{font-size:13px;font-weight:600;margin-left:auto}
+html body .how-btn+.btn{margin-left:8px}
+/* ---------- Onboarding: log a call ---------- */
+html body .onb-form2{padding:20px 22px!important}
+html body .onb-form2 .onb-form-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px}
+html body .onb-form2 h3{margin:0 0 2px;font-size:17px}
+html body .onb-whowhen summary{list-style:none;cursor:pointer;color:#8e8e93;font-size:13px}html body .onb-whowhen summary::-webkit-details-marker{display:none}
+html body .onb-whowhen summary b{color:#007aff;font-weight:600;margin-left:4px}
+html body .onb-ww{display:flex;gap:12px;margin-top:8px}html body .onb-ww label{display:grid;gap:4px;font-size:12px;color:#8e8e93}
+html body .onb-ww select,html body .onb-ww input{height:36px;border-radius:10px;border:1px solid rgba(60,60,67,.18);padding:0 10px;font:14px inherit;color:#1c1c1e;background:#fff}
+html body .onb-steps{display:grid;grid-template-columns:minmax(240px,320px) 1fr;gap:24px;margin-top:12px}
+html body .onb-step{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px}html body .onb-step b{font-size:14px;display:block}html body .onb-step small{color:#8e8e93;font-size:12px}
+html body .onb-sn{width:24px;height:24px;border-radius:50%;background:#1c1c1e;color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;flex:none}
+html body .onb-eid{width:100%;font:600 22px Inter,-apple-system,sans-serif!important;letter-spacing:.04em;padding:11px 14px!important;height:auto!important;border-radius:12px!important;border:2px solid rgba(0,122,255,.55)!important;background:#fff!important}
+html body .onb-eid:focus{border-color:#007aff!important;box-shadow:0 0 0 4px rgba(0,122,255,.15)!important;outline:none}
+html body .onb-found{margin-top:10px;font-size:13px;line-height:1.5;display:flex;flex-direction:column;gap:6px}
+html body .onb-found .onb-link{display:block;border-radius:12px;padding:10px 12px;white-space:normal}
+html body .onb-found .onb-link.ok{background:#f2f9f4}html body .onb-found .onb-link.prev{background:#f5f5f7}html body .onb-found .onb-link.no{background:#fff7ea}
+html body .onb-grp{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#8e8e93;margin:4px 0 6px}
+html body .onb-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
+html body .onb-opt{display:flex;gap:10px;align-items:center;text-align:left;border:1.5px solid rgba(60,60,67,.14);border-radius:12px;padding:10px 12px;background:#fff;font:inherit;font-size:13.5px;color:#1c1c1e;cursor:pointer;transition:border-color .12s,background .12s}
+html body .onb-opt:hover{border-color:rgba(0,122,255,.45)}
+html body .onb-opt i{width:10px;height:10px;border-radius:50%;flex:none}
+html body .onb-opt small{display:block;color:#8e8e93;font-size:11.5px;margin-top:1px}
+html body .onb-opt.on{border-color:#007aff;background:#f0f6ff;box-shadow:0 0 0 3px rgba(0,122,255,.12)}
+html body .onb-opt:focus-visible,html body .onb-seg button:focus-visible{outline:3px solid rgba(0,122,255,.4);outline-offset:2px}
+html body .onb-s3{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-top:6px}
+html body .onb-f{display:grid;gap:4px;font-size:12px;color:#8e8e93}
+html body .onb-f input{height:36px;border-radius:10px;border:1px solid rgba(60,60,67,.18);padding:0 10px;font:14px inherit;color:#1c1c1e}
+html body .onb-dur input{width:80px}html body .onb-nt{flex:1;min-width:200px}html body .onb-nt input{width:100%}
+html body .onb-seg{display:inline-flex;flex-wrap:wrap;background:#eeeef0;border-radius:10px;padding:3px;gap:2px}
+html body .onb-seg button{border:0;background:none;border-radius:8px;padding:6px 12px;font:inherit;font-size:13px;font-weight:600;color:#3a3a3c;cursor:pointer}
+html body .onb-seg button.on{background:#fff;color:#1c1c1e;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+html body .onb-seg.sm button{padding:5px 10px;font-size:12.5px}
+html body .onb-form2 .onb-form-foot{display:flex;align-items:center;gap:12px;justify-content:flex-end;margin-top:14px;border:0;padding:0}
+html body .onb-save{padding:11px 24px!important;font-size:15px!important;border-radius:12px!important;height:auto!important}
+@media (max-width:900px){ html body .onb-steps{grid-template-columns:1fr} }
+/* ---------- Onboarding: who needs a call ---------- */
+html body .onb-list{padding:18px 20px!important}
+html body .onb-lhead{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+html body .onb-lhead h3{margin:0 0 2px;font-size:17px}html body .onb-lright{display:flex;gap:8px;align-items:center}
+html body .onb-list .onb-tools{margin:12px 0 0!important;padding:0!important;background:none!important;box-shadow:none!important}
+html body .onb-cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:12px 0 14px}
+html body .onb-card{text-align:left;border:1.5px solid transparent;border-radius:14px;padding:11px 14px;background:#f5f5f7;font:inherit;cursor:pointer;color:#1c1c1e}
+html body .onb-card span{font-size:13px;font-weight:600;display:block}html body .onb-card b{font-size:22px;display:block;margin:2px 0}html body .onb-card small{color:#8e8e93;font-size:11.5px;display:block}
+html body .onb-card.on{background:#fff;border-color:#007aff;box-shadow:0 0 0 3px rgba(0,122,255,.1)}
+@media (max-width:1100px){ html body .onb-cards{grid-template-columns:repeat(3,minmax(0,1fr))} }
+html body .onb-prog{display:flex;align-items:center;gap:3px;white-space:nowrap}
+html body .onb-prog i{width:28px;height:6px;border-radius:3px;background:#e5e5ea}
+html body .onb-prog i.d{background:#34c759}html body .onb-prog i.w{background:#ff9f0a}html body .onb-prog i.r{background:#ff3b30}html body .onb-prog i.o{background:#af52de}
+html body .onb-prog span{margin-left:8px;font-size:13px;color:#1c1c1e}
+html body .onb-people td{vertical-align:middle}
+html body .onb-rmk{display:block;color:#8e8e93;font-size:12px;max-width:260px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .onb-next{font-size:13px}html body .nx-hot{color:#c93400}html body .nx-none{color:#8e8e93}
+html body .onb-lk .onb-link{font-size:12px}
+html body .onb-act{white-space:nowrap}html body .onb-logbtn{margin-right:8px}
+/* ---------- Order Entry ---------- */
+html body .oe-entry2{padding:18px 20px!important}
+html body .oe-dayhead{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+html body .oe-day{display:flex;align-items:center;gap:4px;background:#f2f2f7;border-radius:12px;padding:4px}
+html body .oe-day>button{border:0;background:#fff;border-radius:9px;width:32px;height:32px;font-size:17px;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+html body .oe-day>button:disabled{opacity:.35;cursor:default}
+html body .oe-dlbl{position:relative;padding:0 12px;cursor:pointer}html body .oe-dlbl b{font-size:15px;white-space:nowrap}
+html body .oe-dlbl input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+html body .oe-pbar{flex:1;max-width:280px;min-width:160px}html body .oe-pbar small{font-size:12.5px;color:#3a3a3c}
+html body .oe-pbar div{height:8px;border-radius:4px;background:#e5e5ea;overflow:hidden;margin-top:4px}html body .oe-pbar i{display:block;height:100%;width:0;background:#34c759;transition:width .25s}
+html body .oe-teamhol{margin-left:auto}
+html body .oe-agents{display:grid;gap:10px;margin-top:16px}
+html body .oe-ag{display:grid;grid-template-columns:minmax(170px,1.2fr) 140px 140px 80px auto minmax(130px,1fr);gap:14px;align-items:center;border:1px solid rgba(60,60,67,.1);border-radius:14px;padding:12px 16px;background:#fff}
+html body .oe-ag.oe-me{border-color:rgba(0,122,255,.35)}
+html body .oe-ag.oe-offrow{background:#fafafa}
+html body .oe-nm{display:flex;align-items:center;gap:10px;min-width:0}html body .oe-nm b{font-size:14.5px}html body .oe-nm small{margin-left:6px}
+html body .oe-av{width:34px;height:34px;border-radius:50%;background:#e8f0fe;color:#0062cc;display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+html body .oe-num{display:grid;gap:3px;font-size:11.5px;color:#8e8e93}
+html body .oe-num input{font:700 19px Inter,-apple-system,sans-serif!important;width:100%;height:42px!important;padding:0 10px!important;border-radius:10px!important;border:1.5px solid rgba(60,60,67,.18)!important;text-align:right;background:#fff}
+html body .oe-num input:focus{border-color:#007aff!important;box-shadow:0 0 0 3px rgba(0,122,255,.14)!important;outline:none}
+html body .oe-num input:disabled{background:#f2f2f7!important;color:#aeaeb2}
+html body .oe-tot{font-size:11.5px;color:#8e8e93}html body .oe-tot b{display:block;font-size:20px;color:#1c1c1e}
+html body .oe-ag .oe-st{display:inline-flex;background:#eeeef0;border-radius:10px;padding:3px;gap:2px}
+html body .oe-ag .oe-st button{border:0!important;background:none!important;border-radius:8px!important;padding:6px 10px!important;font:inherit;font-size:12.5px!important;font-weight:600;color:#3a3a3c!important;cursor:pointer;box-shadow:none!important}
+html body .oe-ag .oe-st button.on{background:#fff!important;color:#1c1c1e!important;box-shadow:0 1px 3px rgba(0,0,0,.12)!important}
+html body .oe-ag .oe-st button.on.absent{color:#b25000!important}html body .oe-ag .oe-st button.on.holiday{color:#7c3aed!important}
+html body .oe-end{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+html body .oe-chip{font-size:12px;font-weight:600;border-radius:999px;padding:4px 10px;white-space:nowrap}
+html body .oe-chip.ok{background:#e8f8ed;color:#1a7f37}html body .oe-chip.no{background:#fff4e5;color:#b25000}html body .oe-chip.off{background:#f2f2f7;color:#636366}html body .oe-chip.edit{background:#e8f0fe;color:#0062cc}
+html body .oe-end .oe-note{width:100%;max-width:200px;height:30px;border-radius:8px;border:1px solid transparent;background:#f5f5f7;padding:0 9px;font:13px inherit;text-align:right}
+html body .oe-end .oe-note:focus{border-color:#007aff;background:#fff;text-align:left;outline:none}
+html body .oe-foot{display:flex;align-items:center;gap:12px;margin-top:14px;border:0!important;padding:0!important}
+html body .oe-teamtot{margin-right:auto;font-size:13.5px;color:#3a3a3c}html body .oe-teamtot b{font-size:16px;color:#1c1c1e}html body .oe-teamtot small{color:#8e8e93}
+html body .oe-dirty{font-size:12.5px;color:#8e8e93;order:3}html body .oe-dirty.on{color:#0062cc;font-weight:600}
+html body .oe-foot #oeErr{order:2}html body .oe-foot #oeUndo{order:4}html body .oe-foot #oeSave{order:5}
+html body .oe-savebtn{padding:11px 22px!important;font-size:15px!important;border-radius:12px!important;height:auto!important}
+html body .oe-cal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:10px}
+html body .oe-cd{text-align:left;border:1.5px solid transparent;border-radius:12px;background:#f7f7f9;padding:10px 12px;font:inherit;cursor:pointer;color:#1c1c1e}
+html body .oe-cd span{font-size:12.5px;color:#3a3a3c}html body .oe-cd b{display:block;font-size:18px;margin:2px 0}html body .oe-cd small{display:flex;align-items:center;gap:6px;color:#6e6e73;font-size:11.5px}
+html body .oe-cd.cur{border-color:#007aff;background:#fff}
+html body .oe-cd.hol{background:repeating-linear-gradient(135deg,#f6f1ff 0 6px,#efe6ff 6px 12px)}
+html body .oe-dot{display:inline-block;width:8px;height:8px;border-radius:50%;vertical-align:middle;margin:0 4px 0 2px}
+html body .oe-dot.ok{background:#34c759}html body .oe-dot.part{background:#ff9f0a}html body .oe-dot.none{background:#ff3b30}html body .oe-dot.hol{background:#af52de}html body .oe-dot.fut{background:#d1d1d6}
+@media (max-width:1100px){ html body .oe-ag{grid-template-columns:1fr 1fr 1fr;row-gap:10px} html body .oe-nm{grid-column:1/-1} html body .oe-end{align-items:flex-start} html body .oe-cal{grid-template-columns:repeat(3,minmax(0,1fr))} }
+
+html body .onb-list .onb-tools{display:flex!important;flex-wrap:wrap;gap:10px!important;align-items:flex-end}
+html body .onb-list .onb-tools .cand-field select{min-width:160px;width:auto}
+html body .onb-list .onb-q{flex:1;min-width:220px}html body .onb-list .onb-q input{width:100%}
+
+html body .oe-ag .oe-num input:not(:disabled){background:#fff!important}
+html body .onb-navbar .how-btn{margin-left:0;margin-right:4px}
+
+@media (max-width:700px){ html body .onb-navbar .onb-gorep,html body .onb-navbar .onb-updated{display:none!important} html body .onb-navbar{gap:8px;flex-wrap:wrap} html body .how-strip .how-tail{flex-basis:100%} }
 </style>
 
 </head>
@@ -6698,8 +6907,8 @@ const VIEW_META = {
   candtable:{title:'Candidates', sub:'Every candidate record — click a cell to edit it'},
   identity:{title:'Recruiter Identity', sub:'Who really did the work — employees, pseudonym mapping and assignment history'},
   divreport:{title:'Division Report', sub:'Pipeline by client and location, per division'},
-  onboarding:{title:'Onboarding', sub:'Onboarder call log — each EID linked to its schedule and interview'},
-  orderentry:{title:'Order Entry', sub:'Orders entered each day in Recruitment Cloud and CRM — daily, weekly, monthly and quarterly'},
+  onboarding:{title:'Onboarding', sub:'Log every call to a new hire — people are found by their Employee ID (EID)'},
+  orderentry:{title:'Order Entry', sub:'Each day, record how many orders each agent entered in Recruitment Cloud and CRM'},
   history:{title:'History', sub:'Every week on record'},
   master:{title:'Candidate Hub', sub:'Every candidate row from every import, in one sheet — filter any column, exclude or include candidates'},
   settings:{title:'Settings', sub:'Uploads, saved weeks, divisions, users and your account'},
@@ -7657,6 +7866,8 @@ const RealNames=(()=>{
     sw=sw||document.getElementById('rnSwitch'); if(!sw) return;
     const tb=document.querySelector('.topbar'), c=document.getElementById('topbarCenter');
     let host=null, before=null;
+    const ab=document.getElementById('abCtl');
+    if(ab&&innerWidth>900){ host=ab; before=c&&c.parentElement===ab?c:null; sw.classList.remove('rn-inpage'); if(sw.parentElement!==host||(before&&sw.nextSibling!==before)) host.insertBefore(sw,before); return; }
     if((currentView==='teams'||currentView==='leads')){ const v=document.getElementById('view-'+currentView), h=v&&v.querySelector('h2'); if(h){ host=h.parentElement; } }
     if(!host&&tb&&c){ host=tb; before=c; }
     if(!host) return;
@@ -16657,7 +16868,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&currentVi
 
 
 /* ============================= INIT ============================= */
-const APP_VERSION = '2026.12.24.7';   // not shown anywhere; lets open pages notice a newer file (keep in step with What’s new)
+const APP_VERSION = '2026.12.24.10';   // not shown anywhere; lets open pages notice a newer file (keep in step with What’s new)
 // Everyone gets the latest look: the page checks the published file for a newer version — right after it opens
 // (switches straight over) and every few minutes / when the tab comes back (offers an Update button).
 const AppUpdate=(()=>{
@@ -17442,6 +17653,15 @@ const DivReport=(()=>{
    Onboarders log each call: Date, EID, Call Type, Duration, Status. EID links the call to the
    candidate's schedule / interview from the uploaded data. Stored in dash_onboarding (onboarding.sql);
    until that SQL is run the page works in demo mode, saved in this browser only. */
+// a short 1-2-3 guide at the top of a page; hidden for good with ✕, shown again with "How it works"
+function howStrip(key, steps, tail){
+  let hid=false; try{ hid=localStorage.getItem('bb.how.'+key)==='0'; }catch(e){}
+  if(hid) return '';
+  return `<div class="how-strip" data-how="${key}">${steps.map((t,i)=>`${i?'<span class="how-ar" aria-hidden="true">→</span>':''}<span class="how-st"><span class="how-n">${i+1}</span>${t}</span>`).join('')}${tail?`<span class="how-tail">${tail}</span>`:''}<button type="button" class="how-x" data-how-hide="${key}" aria-label="Hide this guide">Hide ✕</button></div>`;
+}
+function howToggle(key, on){ try{ localStorage.setItem('bb.how.'+key, on?'1':'0'); }catch(e){} }
+document.addEventListener('click',e=>{ const h=e.target.closest('[data-how-hide]'); if(h){ howToggle(h.dataset.howHide,false); h.closest('.how-strip')?.remove(); return; }
+  const s=e.target.closest('[data-how-show]'); if(s){ howToggle(s.dataset.howShow,true); try{ (s.dataset.howShow==='onb'?Onboarding:OrderEntry).render(); }catch(x){} } });
 const Onboarding=(()=>{
  // ---- dropdowns: admins add / rename / delete / reorder them (stored as "onbLists"); each status has a report category ----
  const CATS=[['finalized','Finalized'],['complete','Onboarding complete'],['i9','Between I9 stages (counts as In between stages)'],['in_process','In between stages'],['lvm','LVM / No answer'],['no_response','Never responded'],['other','Other']];
@@ -17494,7 +17714,7 @@ const Onboarding=(()=>{
    const r=d.rows[o]||(d.rows[o]={}); r[k]=(r[k]||0)+1; });
   return autoCache=out;
  }
- const catMatch=(cat,f)=>!f||(f==='pending'?!isDone(cat):cat===f);
+ const catMatch=(cat,f)=>!f||(f==='pending'?!isDone(cat):f==='done'?isDone(cat):cat===f);
  // first-call rows for one stage only (latest status) — typed numbers can't be split by stage, so only the call log counts
  function autoRowsFor(day, f){ const a=autoAssign()[day]; if(!a) return {}; if(!f) return a.rows; const rows={};
   a.list.forEach(x=>{ if(!catMatch(x.cat,f)) return; const r=rows[x.o]||(rows[x.o]={}); r[x.k]=(r[x.k]||0)+1; }); return rows; }
@@ -17695,28 +17915,64 @@ const Onboarding=(()=>{
  // ---- UI ----
  const sel=(id,opts,val,ph)=>`<select id="${id}" required><option value="">${ph||'Choose…'}</option>${opts.map(c=>`<option ${val===c?'selected':''}>${escapeHtml(c)}</option>`).join('')}${val&&!opts.includes(val)?`<option selected>${escapeHtml(val)}</option>`:''}</select>`;
  function formHtml(){
-  const e=st.editing||{}, adm=ADM();
-  return `<form class="panel onb-form" id="onbForm" autocomplete="off">
-   <div class="onb-form-head"><h3>${e.id?'Edit call':'Log a call'}</h3><div>${e.id?'<button type="button" class="link-btn" id="onbCancel">Cancel edit</button>':''}</div></div>
-   <div class="onb-grid">
-    <label>Onboarder${adm?(()=>{ const r=roster(), cur=e.onboarder||linkedName(Server.user.id)||Server.user.name; const opts=[...new Set([cur,...r])]; return `<select id="onbWho">${opts.map(o=>`<option ${o===cur?'selected':''}>${escapeHtml(o)}</option>`).join('')}</select>`; })():`<input id="onbWho" value="${escapeHtml(e.onboarder||myName())}" readonly>`}</label>
-    <label>Date *<input type="date" id="onbDate" value="${escapeHtml(e.call_date||today())}" max="${today()}"></label>
-    <label>EID *<input id="onbEid" value="${escapeHtml(e.eid||'')}" placeholder="Employee Number" inputmode="numeric" required></label>
-    <label>Call type *${sel('onbType',callTypes(),e.call_type)}</label>
-    <label>Duration (min)<input type="number" id="onbDur" min="0" step="0.5" value="${e.duration_min??''}" placeholder="e.g. 12"></label>
-    <label>Status *${sel('onbStatus',statuses(),e.status)}</label>
-    <label class="onb-remark">Remarks<textarea id="onbNote" rows="2" maxlength="500" placeholder="What happened on this call, next step…">${escapeHtml(e.note||'')}</textarea></label>
+  const e=st.editing||{}, adm=ADM(), sts=statuses(), types=callTypes();
+  const who=e.onboarder||(adm?(linkedName(Server.user.id)||Server.user.name):myName()), day=e.call_date||today();
+  const seen=new Map(); sts.forEach(l=>{ const f=friendly(l); seen.set(f,(seen.get(f)||0)+1); });
+  const opt=l=>{ const c=catOf(l), f=seen.get(friendly(l))>1?l:friendly(l);
+   return `<button type="button" class="onb-opt${e.status===l?' on':''}" data-onb-st="${escapeHtml(l)}" aria-pressed="${e.status===l}"><i style="background:${DOT[c]||DOT.other}"></i><span>${escapeHtml(f)}${f!==l?`<small>${escapeHtml(l)}</small>`:''}</span></button>`; };
+  const reach=sts.filter(l=>!['lvm','no_response'].includes(catOf(l))), miss=sts.filter(l=>['lvm','no_response'].includes(catOf(l)));
+  if(e.status&&!sts.includes(e.status)) reach.push(e.status);
+  return `<form class="panel onb-form onb-form2" id="onbForm" autocomplete="off">
+   <div class="onb-form-head"><div><h3>${e.id?'Edit call':'Log a call'}</h3>
+     <details class="onb-whowhen"><summary><span id="onbWhoTxt">${escapeHtml(who)}</span> · <span id="onbDayTxt">${day===today()?'today':escapeHtml(fmtDate(day))}</span> <b>change</b></summary>
+      <div class="onb-ww"><label>Onboarder${adm?(()=>{ const r=roster(); const opts=[...new Set([who,...r])]; return `<select id="onbWho">${opts.map(o=>`<option ${o===who?'selected':''}>${escapeHtml(o)}</option>`).join('')}</select>`; })():`<input id="onbWho" value="${escapeHtml(who)}" readonly>`}</label>
+      <label>Date of the call<input type="date" id="onbDate" value="${escapeHtml(day)}" max="${today()}"></label></div></details></div>
+     <div>${e.id?'<button type="button" class="link-btn" id="onbCancel">Cancel edit</button>':''}</div></div>
+   <div class="onb-steps">
+    <div class="onb-s1"><div class="onb-step"><span class="onb-sn">1</span><div><b>Who did you call?</b><small>Their Employee ID (EID)</small></div></div>
+     <input id="onbEid" class="onb-eid" value="${escapeHtml(e.eid||'')}" placeholder="e.g. 10826" inputmode="numeric" required aria-label="Employee ID">
+     <div id="onbMatch" class="onb-found"></div><div id="onbLock"></div></div>
+    <div class="onb-s2"><div class="onb-step"><span class="onb-sn">2</span><div><b>What happened?</b><small>Pick the one that fits best</small></div></div>
+     <input type="hidden" id="onbStatus" value="${escapeHtml(e.status||'')}">
+     ${reach.length?`<div class="onb-grp">Reached them</div><div class="onb-opts">${reach.map(opt).join('')}</div>`:''}
+     ${miss.length?`<div class="onb-grp">Couldn’t reach them</div><div class="onb-opts">${miss.map(opt).join('')}</div>`:''}
+     <div class="onb-s3">
+      <div class="onb-f">Call type<input type="hidden" id="onbType" value="${escapeHtml(e.call_type||'')}"><div class="onb-seg" role="radiogroup" aria-label="Call type">${[...new Set([...types,...(e.call_type&&!types.includes(e.call_type)?[e.call_type]:[])])].map(t=>`<button type="button" data-onb-ct="${escapeHtml(t)}" class="${e.call_type===t?'on':''}" aria-pressed="${e.call_type===t}">${escapeHtml(t)}</button>`).join('')}</div></div>
+      <label class="onb-f onb-dur">Minutes<input type="number" id="onbDur" min="0" step="0.5" value="${e.duration_min??''}" placeholder="12"></label>
+      <label class="onb-f onb-nt">Note (optional)<input id="onbNote" maxlength="500" value="${escapeHtml(e.note||'')}" placeholder="What happened, next step…"></label>
+     </div>
+     <div class="onb-form-foot"><span class="onb-err" id="onbErr" role="alert"></span><button type="submit" class="btn btn-primary onb-save" ${st.busy?'disabled':''}>${e.id?'Save changes':'Save call'}</button></div>
+    </div>
    </div>
-   <div id="onbLock"></div><div class="onb-form-foot"><span id="onbMatch"></span><span class="onb-err" id="onbErr" role="alert"></span><button type="submit" class="btn btn-primary" ${st.busy?'disabled':''}>${e.id?'Save changes':'＋ Add call'}</button></div>
   </form>`;
  }
  function matchHtml(eid){
-  if(!eid) return '<span class="hint">Type the EID to see the matching schedule / interview and earlier calls.</span>';
+  if(!eid) return '<span class="hint">Type the EID — we’ll show who they are and any earlier calls.</span>';
   const prev=(st.rows||[]).filter(r=>(normEid(r.eid)||r.eid)===(normEid(eid)||eid)&&(!st.editing||String(r.id)!==String(st.editing.id))).sort(order);
   const last=prev[prev.length-1];
   return linkHtml(linkOf(eid))+(prev.length?` <span class="onb-link prev">${prev.length} earlier call${prev.length===1?'':'s'} · last: <b>${escapeHtml(last.status)}</b> on ${fmtDate(last.call_date)} by ${escapeHtml(last.onboarder)}</span>`:(canReport()||canAssign()?' <span class="onb-link no">First call for this EID</span>':''));
  }
  const catPill=c=>`<span class="onb-cat ${CAT_CLS[c]}">${CAT_LBL[c]}</span>`;
+ // plain words for each status (the system label stays underneath)
+ function friendly(label){ const c=catOf(label), k=String(label||'').toLowerCase();
+  if(c==='in_process') return 'Still working on it';
+  if(c==='i9') return /pending/.test(k)?'EB done · I-9 part 1 pending':/complete/.test(k)?'EB done · I-9 part 1 done':String(label);
+  if(c==='finalized') return 'All done ✓'; if(c==='complete') return 'Onboarding complete ✓';
+  if(c==='lvm') return 'Left a voicemail / no answer'; if(c==='no_response') return 'Never responded';
+  return String(label||''); }
+ const DOT={in_process:'#8e8e93',i9:'#5ac8fa',finalized:'#34c759',complete:'#34c759',lvm:'#ff9f0a',no_response:'#ff3b30',other:'#af52de'};
+ function stage(c){ if(isDone(c.cat)) return {n:4,k:'d',t:friendly(c.status).includes('✓')?friendly(c.status):'All done ✓'};
+  if(c.i9){ const k=String(c.status||'').toLowerCase(); return {n:/section-?1 complete|part 1 done/.test(k)?3:2,k:'d',t:friendly(c.status)}; }
+  if(c.cat==='in_process') return {n:1,k:'d',t:'Still working on it'};
+  if(c.cat==='lvm') return {n:1,k:'w',t:'Left a voicemail'+(c.lvmDays>1?` · ${c.lvmDays} days`:'')};
+  if(c.cat==='no_response') return {n:1,k:'r',t:c.lvmDays>=NR_LVM_DAYS?`Never responded · ${c.lvmDays} voicemails`:'Never responded'};
+  return {n:1,k:'o',t:friendly(c.status)}; }
+ function nextStep(c){ if(isDone(c.cat)) return '<span class="nx-none">Nothing to do</span>';
+  if(c.cat==='lvm') return `<b class="nx-hot">Call again</b> · try ${Math.min(NR_LVM_DAYS,(c.lvmDays||1)+1)} of ${NR_LVM_DAYS}`;
+  if(c.cat==='no_response') return '<span class="nx-none">No reply after several tries</span>';
+  if(c.i9){ const k=String(c.status||'').toLowerCase(); return /section-?1 complete/.test(k)?'Finish the I-9':'Finish I-9 part 1'; }
+  return 'Follow up'; }
+ const candMatch=(c,f)=>!f||(f==='pending'?!isDone(c.cat):f==='done'?isDone(c.cat):c.cat===f);
  // the status as logged; when the call type changes where it counts (e.g. an LVM call logged "In Process") a small tag says so
  const stPill=(s,ct)=>{ const base=catOf(s), real=ct?catOf(s,ct):base;
   return `<span class="onb-st ${CAT_CLS[real]}" title="Counts as ${escapeHtml(CAT_LBL[real])}">${escapeHtml(s)}</span>${real!==base?`<small class="onb-counts ${CAT_CLS[real]}" title="Logged as ${escapeHtml(s)} with call type ${escapeHtml(ct)} — counted as ${escapeHtml(CAT_LBL[real])}">→ ${escapeHtml(CAT_LBL[real])}</small>`:''}`; };
@@ -17749,8 +18005,8 @@ const Onboarding=(()=>{
     ${st.embed&&st.page==='report'?'':`<div class="onb-range"><div class="dpr-field">${dateRangeBtn('onbFrom','onbTo',st.from,st.to)}</div></div>`}
     ${adm?`<label class="cand-field"><span>Onboarder</span><select id="onbFOnb"><option value="">Everyone</option>${onbs.map(o=>`<option ${st.fOnb===o?'selected':''}>${escapeHtml(o)}</option>`).join('')}</select></label>`:''}
     <label class="cand-field"><span>Call type</span><select id="onbFType"><option value="">All</option>${callTypes().map(c=>`<option ${st.fType===c?'selected':''}>${escapeHtml(c)}</option>`).join('')}</select></label>
-    ${withCat?`<label class="cand-field"><span>Latest status</span><select id="onbFCat"><option value="">All</option><option value="pending" ${st.fCat==='pending'?'selected':''}>Pending (not complete yet)</option>${VIEW_CATS.map(([k,l])=>`<option value="${k}" ${st.fCat===k?'selected':''}>${l}</option>`).join('')}</select></label>
-    <label class="cand-field onb-q"><span>Search</span><input type="search" id="onbQ" value="${escapeHtml(st.q)}" placeholder="EID, onboarder, recruiter or remark"></label>`:''}
+    ${withCat&&st.page!=='log'?`<label class="cand-field"><span>Latest status</span><select id="onbFCat"><option value="">All</option><option value="pending" ${st.fCat==='pending'?'selected':''}>Pending (not complete yet)</option>${VIEW_CATS.map(([k,l])=>`<option value="${k}" ${st.fCat===k?'selected':''}>${l}</option>`).join('')}</select></label>
+    `:''}${withCat?`<label class="cand-field onb-q"><span>Search</span><input type="search" id="onbQ" value="${escapeHtml(st.q)}" placeholder="EID, onboarder, recruiter or note"></label>`:''}
    </div>`;
  }
  function render(){
@@ -17767,24 +18023,23 @@ const Onboarding=(()=>{
   const assign=mergedAssign().map(d=>st.fOnb?{...d, data:{...d.data, rows:Object.fromEntries(Object.entries((d.data&&d.data.rows)||{}).filter(([n])=>n===st.fOnb))}}:d);
   let cands=candidates(rows);
   const allCands=cands;   // before the status filter — used for the quick-filter counts
-  if(st.fCat) cands=cands.filter(c=>st.fCat==='pending'?!isDone(c.cat):c.cat===st.fCat);
+  if(st.fCat) cands=cands.filter(c=>candMatch(c,st.fCat));
   if(q) cands=cands.filter(c=>String(c.eid).toLowerCase().includes(q)||c.onboarders.some(o=>o.toLowerCase().includes(q))||String((linkOf(c.eid)||{}).recruiter||'').toLowerCase().includes(q)||c.calls.some(x=>String(x.note||'').toLowerCase().includes(q)));
   const shownCalls=cands.flatMap(c=>c.calls).sort((a,b)=>order(b,a));
   const onbs=[...new Set([...all.map(r=>r.onboarder), ...(st.assign||[]).flatMap(d=>Object.keys((d.data&&d.data.rows)||{}))])].filter(Boolean).sort();
   const nav0=pages.length<2?'':`<div class="onb-nav" role="tablist">${pages.map(([k,l])=>`<button type="button" data-onb-page="${k}" class="${st.page===k?'on':''}">${l}</button>`).join('')}</div>`;
-  const nav=`<div class="onb-navbar">${embed?'<span></span>':nav0||(repOnOv?'<button type="button" class="link-btn onb-gorep" data-ovgo-rep="onboarding">📊 Report is on Overview → Onboarding</button>':'<span></span>')}<span class="onb-updated">${st.loadedAt?'Updated '+st.loadedAt.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'}):''}</span><button type="button" class="btn btn-secondary btn-sm onb-refresh" id="onbRefresh" ${st.refreshing?'disabled':''} title="Get the latest calls, assignments and settings without reloading the page">${st.refreshing?'Refreshing…':'↻ Refresh'}</button></div>`;
-  const top=`${LST()&&!embed?`<div class="onb-admin"><span><strong>${Server.isAdmin()?'Admin':'Manage'}</strong> · onboarder names, call types, statuses and assignment types</span><button type="button" class="btn btn-primary btn-sm" id="onbLists2">⚙ Manage dropdowns</button></div>`:''}${st.demo?'<div class="onb-demo"><strong>Demo mode</strong> — entries are saved in this browser only. Run <code>onboarding.sql</code> in Supabase to share them with everyone.</div>':''}${st.err?`<div class="onb-demo bad">Could not load: ${escapeHtml(st.err)}</div>`:''}${nav}`;
+  const nav=`<div class="onb-navbar">${embed?'<span></span>':nav0||(repOnOv?'<button type="button" class="link-btn onb-gorep" data-ovgo-rep="onboarding">📊 Report is on Overview → Onboarding</button>':'<span></span>')}${!embed&&st.page==='log'?`<button type="button" class="link-btn how-btn" data-how-show="onb">How it works</button>${LST()?'<button type="button" class="btn btn-secondary btn-sm" id="onbLists2" title="Onboarder names, call types, statuses and assignment types">⚙ Lists</button>':''}`:''}<span class="onb-updated">${st.loadedAt?'Updated '+st.loadedAt.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'}):''}</span><button type="button" class="btn btn-secondary btn-sm onb-refresh" id="onbRefresh" ${st.refreshing?'disabled':''} title="Get the latest calls, assignments and settings without reloading the page">${st.refreshing?'Refreshing…':'↻ Refresh'}</button></div>`;
+  const top=`${LST()&&!embed&&st.page!=='log'?`<div class="onb-admin"><span><strong>${Server.isAdmin()?'Admin':'Manage'}</strong> · onboarder names, call types, statuses and assignment types</span><button type="button" class="btn btn-primary btn-sm" id="onbLists2">⚙ Manage dropdowns</button></div>`:''}${st.demo?'<div class="onb-demo"><strong>Demo mode</strong> — entries are saved in this browser only. Run <code>onboarding.sql</code> in Supabase to share them with everyone.</div>':''}${st.err?`<div class="onb-demo bad">Could not load: ${escapeHtml(st.err)}</div>`:''}${nav}`;
   let body='';
   if(st.page==='assign') body=assignHtml();
-  else if(st.page==='log') body=`${requestsHtml()}${formHtml()}${filters(adm,onbs,true)}
-   ${(()=>{ const cnt=k=>k===''?allCands.length:k==='pending'?allCands.filter(c=>!isDone(c.cat)).length:allCands.filter(c=>c.cat===k).length;
-     const ever=allCands.filter(c=>c.calls.some(x=>catOf(x.status,x.call_type)==='lvm')).length;
-     const nrAuto=allCands.filter(c=>c.cat==='no_response'&&c.lvmDays>=NR_LVM_DAYS).length;
-     const chips=[['','All'],['pending','Pending'],['finalized','Finalized'],['complete','Onboarding complete'],['in_process','In between stages'],['lvm','LVM / No answer'],['no_response','Never responded']];
-     return `<div class="onb-quick" role="tablist" aria-label="Show candidates">${chips.map(([k,l])=>`<button type="button" data-onb-q="${k}" class="${(st.fCat||'')===k?'on':''} ${k?CAT_CLS[k]||'q-pending':''}" aria-pressed="${(st.fCat||'')===k}" ${k==='lvm'?`title="${ever} candidate${ever===1?'':'s'} had an LVM / no answer at some point; ${fmtNum(cnt(k))} still ${cnt(k)===1?'is':'are'} at LVM on their latest call"`:''}><span>${l}</span><b>${fmtNum(cnt(k))}</b>${k==='lvm'&&ever>cnt(k)?`<small class="q-ever">${fmtNum(ever)} ever</small>`:''}${k==='no_response'&&nrAuto?`<small class="q-ever" title="${nrAuto} with LVM / no answer on ${NR_LVM_DAYS}+ days in a row">${nrAuto} from LVM</small>`:''}</button>`).join('')}</div>`; })()}
-   <section class="panel"><div class="panel-head"><div><div class="ua-filter onb-tabs" role="tablist"><button type="button" data-onb-tab="cand" class="${st.tab==='cand'?'on':''}">Candidates · ${fmtNum(cands.length)}</button><button type="button" data-onb-tab="calls" class="${st.tab==='calls'?'on':''}">All calls · ${fmtNum(shownCalls.length)}</button></div>
-     <span class="hint">${st.tab==='cand'?'One row per EID — all calls combined, the latest status counts. Click “calls” to see every call and remark.':(adm?'Everyone’s calls, newest first.':'Your calls, newest first.')}</span></div>${(st.tab==='cand'?cands.length:shownCalls.length)?copyBtnHtml('onbTable')+(Server.can('export')?downloadBtnHtml('onbTable',st.tab==='cand'?'onboarding-candidates.xlsx':'onboarding-calls.xlsx'):''):''}</div>
-    ${st.tab==='cand'?candTable(cands):callTable(shownCalls)}</section>`;
+  else if(st.page==='log') body=`${howStrip('onb',['Type the <b>EID</b>','Pick <b>what happened</b>','<b>Save</b>'],'The list below shows who still needs a call.')}${requestsHtml()}${formHtml()}
+   ${(()=>{ const cnt=k=>allCands.filter(c=>candMatch(c,k)).length;
+     const cards=[['pending','Needs a follow-up','Not finished yet — call them next'],['lvm','No answer','Left a voicemail — try again'],['no_response','Never responded','No reply after several tries'],['done','All done','EB and I-9 complete'],['','Everyone','Every person in these dates']];
+     return `<section class="panel onb-list"><div class="onb-lhead"><div><h3>Who needs a call</h3><span class="hint">One row per person · the latest call decides where they are</span></div>
+       <div class="onb-lright"><div class="onb-seg sm" role="tablist"><button type="button" data-onb-tab="cand" class="${st.tab==='cand'?'on':''}">People · ${fmtNum(cands.length)}</button><button type="button" data-onb-tab="calls" class="${st.tab==='calls'?'on':''}">Every call · ${fmtNum(shownCalls.length)}</button></div>${(st.tab==='cand'?cands.length:shownCalls.length)?copyBtnHtml('onbTable')+(Server.can('export')?downloadBtnHtml('onbTable',st.tab==='cand'?'onboarding-candidates.xlsx':'onboarding-calls.xlsx'):''):''}</div></div>
+       ${filters(adm,onbs,true)}
+       <div class="onb-cards" role="tablist" aria-label="Show">${cards.map(([k,l,h])=>`<button type="button" data-onb-q="${k}" class="onb-card${(st.fCat||'')===k?' on':''}" aria-pressed="${(st.fCat||'')===k}"><span>${l}</span><b>${fmtNum(cnt(k))}</b><small>${h}</small></button>`).join('')}</div>
+       ${st.tab==='cand'?candTable(cands):callTable(shownCalls)}</section>`; })()}`;
   else body=reportHtml(adm, onbs, rows, cands, shownCalls, assign);
   host.innerHTML=top+body;
   if(embed){ const v=document.getElementById('view-onboarding'); if(v) v.innerHTML=''; } else { const o=document.getElementById('view-ovx'); if(o) o.innerHTML=''; }
@@ -17800,7 +18055,7 @@ const Onboarding=(()=>{
   const box=st.prevC={key, n, S:null, done:false};
   fetchRange(pF,pT).then(({rows})=>{ if(st.prevC!==box) return;
    const r=rows.filter(x=>(!st.fOnb||x.onboarder===st.fOnb)&&(!st.fType||x.call_type===st.fType));
-   let c=candidates(r); if(st.fCat) c=c.filter(x=>st.fCat==='pending'?!isDone(x.cat):x.cat===st.fCat);
+   let c=candidates(r); if(st.fCat) c=c.filter(x=>candMatch(x,st.fCat));
    box.S=summary(c, c.flatMap(x=>x.calls)); box.done=true;
    if(st.page==='report'&&document.activeElement?.id!=='onbQ') render(); }).catch(()=>{ box.done=true; });
   return box;
@@ -17848,7 +18103,7 @@ const Onboarding=(()=>{
    if(S.avgDays!=null) notes.push(S.avgDays<.5?`Finalized / completed candidates mostly finished <b>the same day</b> as their first call; ${fmt1(S.avgCalls)} calls per candidate on average.`:`Finalized / completed candidates took <b>${fmt1(S.avgDays)} days</b> on average from their first call; ${fmt1(S.avgCalls)} calls per candidate.`);
   }
   const hero=`<section class="mr-hero">
-    <div class="mr-top"><div class="mr-title"><span class="mr-eyebrow">${escapeHtml(label)}${st.fOnb?' · '+escapeHtml(st.fOnb):''}${st.fType?' · '+escapeHtml(st.fType):''}${st.fCat?' · '+escapeHtml(st.fCat==='pending'?'Pending':CAT_LBL[st.fCat]):''}</span><h3 class="mr-headline">${headline}</h3><p class="mr-sub">${sub}</p></div></div>
+    <div class="mr-top"><div class="mr-title"><span class="mr-eyebrow">${escapeHtml(label)}${st.fOnb?' · '+escapeHtml(st.fOnb):''}${st.fType?' · '+escapeHtml(st.fType):''}${st.fCat?' · '+escapeHtml(st.fCat==='pending'?'Pending':st.fCat==='done'?'All done':CAT_LBL[st.fCat]):''}</span><h3 class="mr-headline">${headline}</h3><p class="mr-sub">${sub}</p></div></div>
     ${funnel}
     <div class="mr-kpis onb-k">
      ${tile('Finalized',fmtNum(S.by.finalized),pct(S.by.finalized,S.n)+' · EB / I9 complete','fin','finalized',chip(S.by.finalized,P&&P.by.finalized))}
@@ -17969,11 +18224,15 @@ const Onboarding=(()=>{
  const actions=r=>canEditRow(r)?`<button class="link-btn" data-onb-edit="${r.id}">Edit</button><button class="link-btn danger" data-onb-del="${r.id}">Delete</button>`:'';
  const durTxt=r=>r.duration_min!=null&&r.duration_min!==''?Number(r.duration_min)+' min':'–';
  function candTable(cands){
-  if(!cands.length) return `<p class="hint" style="margin:0">${(st.rows||[]).length?'No candidates match these filters.':'No calls logged in these dates yet — use “Log a call” above.'}</p>`;
-  return `<div class="onb-scroll"><table class="users-table onb-table" id="onbTable"><thead><tr><th>EID</th><th>Latest status</th><th>Result</th><th class="num">Calls</th><th>First call</th><th>Last call</th><th>Onboarder</th><th>Latest remark</th><th>Schedule / interview (by EID)</th><th></th></tr></thead><tbody>
-   ${cands.map(c=>{ const open=st.open.has(c.eid);
-    return `<tr class="onb-cand"><td><strong>${escapeHtml(c.eid)}</strong></td><td>${stPill(c.status)}</td><td>${catPill(c.cat)}${c.lvmDays>=NR_LVM_DAYS?`<small class="onb-nr-note" title="LVM / no answer on ${c.lvmDays} different days in a row">LVM ${c.lvmDays} days</small>`:c.cat==='lvm'&&c.lvmDays?`<small class="onb-nr-note lvm" title="Becomes Never responded after ${NR_LVM_DAYS} days of LVM">day ${c.lvmDays} of ${NR_LVM_DAYS}</small>`:''}</td><td class="num">${c.calls.length}</td><td>${fmtDate(c.first.call_date)}</td><td>${fmtDate(c.last.call_date)}</td><td>${escapeHtml(c.onboarder)}${c.onboarders.length>1?` <small class="hint">+${c.onboarders.length-1}</small>`:''}</td><td class="onb-note">${escapeHtml(c.remark||'')}</td><td>${linkHtml(linkOf(c.eid))}</td><td class="onb-act"><button class="link-btn" data-onb-open="${escapeHtml(c.eid)}">${open?'Hide':'Calls ('+c.calls.length+')'}</button><button class="link-btn" data-onb-new="${escapeHtml(c.eid)}" title="Log another call for this EID">＋ Call</button></td></tr>
-    ${open?[...c.calls].reverse().map(r=>`<tr class="onb-sub"><td></td><td colspan="2">${stPill(r.status,r.call_type)}</td><td class="num">${escapeHtml(r.call_type)}</td><td>${fmtDate(r.call_date)}</td><td>${durTxt(r)}</td><td>${escapeHtml(r.onboarder)}</td><td class="onb-note" colspan="2">${escapeHtml(r.note||'')}</td><td class="onb-act">${actions(r)}</td></tr>`).join(''):''}`; }).join('')}
+  if(!cands.length) return `<p class="hint" style="margin:0">${(st.rows||[]).length?'Nobody matches — try another card above.':'No calls logged in these dates yet — use “Log a call” above.'}</p>`;
+  return `<div class="onb-scroll"><table class="users-table onb-table onb-people" id="onbTable"><thead><tr><th>EID</th><th>Where they are</th><th>Last call</th><th>Next step</th><th>Recruiting match</th><th></th></tr></thead><tbody>
+   ${cands.map(c=>{ const open=st.open.has(c.eid), g=stage(c);
+    return `<tr class="onb-cand"><td><strong>${escapeHtml(c.eid)}</strong></td>
+     <td><div class="onb-prog" title="${escapeHtml(c.status)}">${[1,2,3,4].map(i=>`<i class="${i<=g.n?g.k:''}"></i>`).join('')}<span>${escapeHtml(g.t)}</span></div></td>
+     <td>${fmtDate(c.last.call_date)} · ${escapeHtml(c.onboarder)}${c.onboarders.length>1?` <small class="hint">+${c.onboarders.length-1}</small>`:''}${c.remark?`<small class="onb-rmk">${escapeHtml(c.remark)}</small>`:''}</td>
+     <td class="onb-next">${nextStep(c)}</td><td class="onb-lk">${linkHtml(linkOf(c.eid))}</td>
+     <td class="onb-act">${isDone(c.cat)?'':`<button class="btn btn-secondary btn-sm onb-logbtn" data-onb-new="${escapeHtml(c.eid)}">Log call</button>`}<button class="link-btn" data-onb-open="${escapeHtml(c.eid)}">${open?'Hide calls':c.calls.length===1?'1 call':c.calls.length+' calls'}</button></td></tr>
+    ${open?[...c.calls].reverse().map(r=>`<tr class="onb-sub"><td></td><td>${stPill(r.status,r.call_type)}</td><td>${fmtDate(r.call_date)} · ${escapeHtml(r.onboarder)} · ${escapeHtml(r.call_type)}${r.duration_min!=null&&r.duration_min!==''?' · '+durTxt(r):''}</td><td class="onb-note" colspan="2">${escapeHtml(r.note||'')}</td><td class="onb-act">${actions(r)}</td></tr>`).join(''):''}`; }).join('')}
    </tbody></table></div>`;
  }
  function callTable(calls){
@@ -18012,6 +18271,10 @@ const Onboarding=(()=>{
    box.querySelector('[data-onb-req]')?.addEventListener('click',async ()=>{ const note=prompt('Add a short note for '+l.owner+' (optional):','')??null; if(note===null) return;
     try{ await requestAccess(eid, note); showToast('Request sent to '+l.owner+'.'); await loadRequests(); showLock(); }catch(e){ showToast('Could not send: '+cleanErr(e)); } }); };
   let eidT;
+  host.querySelectorAll('[data-onb-st]').forEach(b=>b.onclick=()=>{ $('#onbStatus').value=b.dataset.onbSt; host.querySelectorAll('[data-onb-st]').forEach(x=>{ const on=x===b; x.classList.toggle('on',on); x.setAttribute('aria-pressed',on); }); $('#onbErr').textContent=''; });
+  host.querySelectorAll('[data-onb-ct]').forEach(b=>b.onclick=()=>{ $('#onbType').value=b.dataset.onbCt; host.querySelectorAll('[data-onb-ct]').forEach(x=>{ const on=x===b; x.classList.toggle('on',on); x.setAttribute('aria-pressed',on); }); $('#onbErr').textContent=''; });
+  $('#onbWho')?.addEventListener('change',e=>{ const t=$('#onbWhoTxt'); if(t) t.textContent=e.target.value; });
+  $('#onbDate')?.addEventListener('change',e=>{ const t=$('#onbDayTxt'); if(t) t.textContent=e.target.value===today()?'today':fmtDate(e.target.value); });
   const eidIn=$('#onbEid'), upd=()=>{ $('#onbMatch').innerHTML=matchHtml(eidIn.value.trim()); clearTimeout(lockT); lockT=setTimeout(showLock,300);
    clearTimeout(eidT); const v=eidIn.value.trim(); if(v.length>=3) eidT=setTimeout(async()=>{ await lookupEid(v); if(eidIn.isConnected&&eidIn.value.trim()===v){ const m=$('#onbMatch'); if(m) m.innerHTML=matchHtml(v); } },350); };
   eidIn.addEventListener('input',upd); upd();
@@ -18020,7 +18283,7 @@ const Onboarding=(()=>{
   $('#onbForm').addEventListener('submit',async ev=>{ ev.preventDefault();
    const err=t=>{ $('#onbErr').textContent=t; };
    const row={id:st.editing&&st.editing.id||undefined, call_date:$('#onbDate').value, eid:normEid(eidIn.value)||eidIn.value.trim(), call_type:$('#onbType').value, duration_min:$('#onbDur').value===''?'':String(Number($('#onbDur').value)), status:$('#onbStatus').value, onboarder:$('#onbWho').value.trim(), note:$('#onbNote').value.trim()};
-   if(!row.call_date) return err('Pick the date.'); if(!row.eid) return err('Enter the EID.'); if(!row.call_type) return err('Choose the call type.'); if(!row.status) return err('Choose the status.');
+   if(!row.call_date) return err('Pick the date.'); if(!row.eid){ eidIn.focus(); return err('Type the EID first (step 1).'); } if(!row.status) return err('Pick what happened (step 2).'); if(!row.call_type) return err('Pick the call type.');
    if(row.duration_min!==''&&!(Number(row.duration_min)>=0)) return err('Duration must be 0 or more minutes.');
    st.busy=true;
    try{ await save(row); showToast(row.id?'Call updated.':'Call logged for EID '+row.eid+'.'); st.editing=null; if(row.call_date<st.from) st.from=row.call_date; if(row.call_date>st.to) st.to=row.call_date; await load(); }
@@ -18030,7 +18293,7 @@ const Onboarding=(()=>{
   host.querySelectorAll('[data-onb-tab]').forEach(b=>b.onclick=()=>{ st.tab=b.dataset.onbTab; render(); });
   host.querySelectorAll('[data-onb-q]').forEach(b=>b.onclick=()=>{ st.fCat=b.dataset.onbQ; st.tab='cand'; render(); });
   host.querySelectorAll('[data-onb-open]').forEach(b=>b.onclick=()=>{ const k=b.dataset.onbOpen; st.open.has(k)?st.open.delete(k):st.open.add(k); render(); });
-  host.querySelectorAll('[data-onb-new]').forEach(b=>b.onclick=()=>{ st.editing=null; render(); const i=document.getElementById('onbEid'); i.value=b.dataset.onbNew; i.dispatchEvent(new Event('input')); window.scrollTo({top:0,behavior:'smooth'}); document.getElementById('onbType')?.focus(); });
+  host.querySelectorAll('[data-onb-new]').forEach(b=>b.onclick=()=>{ st.editing=null; render(); const i=document.getElementById('onbEid'); i.value=b.dataset.onbNew; i.dispatchEvent(new Event('input')); window.scrollTo({top:0,behavior:'smooth'}); setTimeout(()=>document.querySelector('[data-onb-st]')?.focus(),300); });
   host.querySelectorAll('[data-onb-edit]').forEach(b=>b.onclick=()=>{ st.editing=(st.rows||[]).find(r=>String(r.id)===b.dataset.onbEdit)||null; render(); window.scrollTo({top:0,behavior:'smooth'}); });
   host.querySelectorAll('[data-onb-del]').forEach(b=>b.onclick=async()=>{ const r=(st.rows||[]).find(x=>String(x.id)===b.dataset.onbDel); if(!r||!confirm('Delete the '+r.call_type+' call for EID '+r.eid+' on '+fmtDate(r.call_date)+'?')) return;
    try{ await del(r.id); showToast('Call deleted.'); await load(); render(); }catch(e){ showToast('Could not delete: '+cleanErr(e)); } });
@@ -18180,7 +18443,7 @@ const Onboarding=(()=>{
   catch(e){ if(!(missing(e)||!Server.token)) throw e; demo=true; const me=Server.user&&Server.user.id; rows=demoRows().filter(r=>r.call_date>=a&&r.call_date<=b&&(ADM()||r.onboarder_id===me)); }
   rows=rows.map(r=>({...r, call_date:String(r.call_date).slice(0,10)})); rows.forEach(r=>{ const ln=linkedName(r.onboarder_id); if(ln) r.onboarder=ln; });
   return {rows, demo}; }
- return {show, showReport, reload:async()=>{ await load(); render(); }, candidates, catOf, fetchRange, summary, perOnboarder, CAT_LBL, CAT_CLS};
+ return {show, showReport, render, reload:async()=>{ await load(); render(); }, candidates, catOf, fetchRange, summary, perOnboarder, CAT_LBL, CAT_CLS};
 })();
 /* ============================= ORDER ENTRY ============================= */
 // The order entry team types in, each day, how many orders each agent entered in Recruitment Cloud (RC)
@@ -18300,8 +18563,8 @@ const OrderEntry=(()=>{
   if(embed&&st.embedMode==='bulk') st.page='bulk';
   let pages=embed?(st.embedMode==='bulk'?[['bulk','Upload past orders']]:[['report','📊 Report']]):[['entry','✏️ Daily entry'],...(repOnOv?[]:[['report','📊 Report']])].filter(([k])=>k==='bulk'||canSeeSection('oe.'+k)); if(!pages.length) pages=[['entry','✏️ Daily entry']];
   if(!pages.some(([k])=>k===st.page)) st.page=pages[0][0];
-  const nav=`<div class="onb-navbar">${embed?'<span></span>':''}<div class="onb-nav" role="tablist" ${embed?'style="display:none"':''}>${pages.map(([k,l])=>`<button type="button" role="tab" data-oe-page="${k}" class="${st.page===k?'on':''}" aria-selected="${st.page===k}">${l}</button>`).join('')}</div><span class="onb-updated">${st.loadedAt?'Updated '+st.loadedAt.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'}):''}</span><button type="button" class="btn btn-secondary btn-sm onb-refresh" id="oeRefresh" ${st.refreshing?'disabled':''} title="Get the latest numbers and agent names without reloading the page">${st.refreshing?'Refreshing…':'↻ Refresh'}</button></div>`;
-  const top=`${adm&&!embed?`<div class="onb-admin"><span><strong>${Server.isAdmin()?'Admin':'Manage'}</strong> · order entry agent names</span><button type="button" class="btn btn-primary btn-sm" id="oeAgents">⚙ Manage agents</button></div>`:''}${st.demo?'<div class="onb-demo"><strong>Demo mode</strong> — numbers are saved in this browser only. Run <code>order_entry.sql</code> in Supabase to share them with everyone.</div>':''}${st.err?`<div class="onb-demo bad">Could not load: ${escapeHtml(st.err)}</div>`:''}${nav}`;
+  const nav=`<div class="onb-navbar">${embed?'<span></span>':''}<div class="onb-nav" role="tablist" ${embed||pages.length<2?'style="display:none"':''}>${pages.map(([k,l])=>`<button type="button" role="tab" data-oe-page="${k}" class="${st.page===k?'on':''}" aria-selected="${st.page===k}">${l}</button>`).join('')}</div>${!embed&&st.page==='entry'?`<button type="button" class="link-btn how-btn" data-how-show="oe">How it works</button>${adm?'<button type="button" class="btn btn-secondary btn-sm" id="oeAgents" title="Order entry agent names">⚙ Agents</button>':''}`:''}<span class="onb-updated">${st.loadedAt?'Updated '+st.loadedAt.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'}):''}</span><button type="button" class="btn btn-secondary btn-sm onb-refresh" id="oeRefresh" ${st.refreshing?'disabled':''} title="Get the latest numbers and agent names without reloading the page">${st.refreshing?'Refreshing…':'↻ Refresh'}</button></div>`;
+  const top=`${adm&&!embed&&st.page!=='entry'?`<div class="onb-admin"><span><strong>${Server.isAdmin()?'Admin':'Manage'}</strong> · order entry agent names</span><button type="button" class="btn btn-primary btn-sm" id="oeAgents">⚙ Manage agents</button></div>`:''}${st.demo?'<div class="onb-demo"><strong>Demo mode</strong> — numbers are saved in this browser only. Run <code>order_entry.sql</code> in Supabase to share them with everyone.</div>':''}${st.err?`<div class="onb-demo bad">Could not load: ${escapeHtml(st.err)}</div>`:''}${nav}`;
   host.innerHTML=top+(st.page==='report'?reportHtml():st.page==='bulk'?bulkHtml():entryHtml())+(!embed&&repOnOv?'<p class="onb-gorep-foot"><button type="button" class="link-btn" data-ovgo-rep="orderentry">📊 The daily, weekly, monthly and quarterly report is on Overview → Order Entry</button></p>':'');
   if(embed){ const v=document.getElementById('view-orderentry'); if(v) v.innerHTML=''; } else { const o=document.getElementById('view-ovx'); if(o) o.innerHTML=''; }
   wire(host);
@@ -18321,30 +18584,35 @@ const OrderEntry=(()=>{
  const dirtyList=d=>{ const names=new Set([...Object.keys(d.vals), ...d.saved.keys()]); const l=[...names].filter(a=>{ const v=d.vals[a]||{rc:'',crm:'',note:''}, s=d.saved.get(a);
    return num(v.rc)!==(s?s.rc:null)||num(v.crm)!==(s?s.crm:null)||String(v.note||'').trim()!==String((s&&s.note)||'').trim()||(v.off||'')!==((d.offSaved||{})[a]||''); }); if(!!d.team!==!!d.teamSaved) l.push('*'); return l; };
  function entryHtml(){
-  const d=draftFor(st.day), mine=me();
+  const d=draftFor(st.day), mine=me(), t0=today();
   const names=[...new Set([...roster(), ...d.saved.keys()])].sort((a,b)=>(b===mine)-(a===mine)||a.localeCompare(b));
-  const rows=names.map(a=>{ const v=d.vals[a]||{rc:'',crm:'',note:''}, s=d.saved.get(a), t=(num(v.rc)||0)+(num(v.crm)||0), off=!roster().includes(a), ok=d.team?'holiday':(v.off||''), dis=ok?'disabled':'';
-   return `<tr class="${a===mine?'oe-me':''} ${ok?'oe-offrow':''}" data-agent="${escapeHtml(a)}"><td>${escapeHtml(a)}${a===mine?' <span class="oe-you">You</span>':''}${off?' <span class="oe-off" title="Not on the agent list any more">removed</span>':''}</td>
-    <td><div class="oe-st" role="radiogroup" aria-label="${escapeHtml(a)} — status">${[['','Working'],['absent','Absent'],['holiday','Holiday']].map(([k,l])=>`<button type="button" data-oe-off="${k}" class="${ok===k?'on':''} ${k}" aria-pressed="${ok===k}" ${d.team?'disabled':''}>${l}</button>`).join('')}</div></td>
-    <td class="num"><input type="number" class="oe-in" data-k="rc" min="0" max="100000" step="1" inputmode="numeric" value="${escapeHtml(v.rc)}" ${dis} aria-label="${escapeHtml(a)} — Recruitment Cloud"></td>
-    <td class="num"><input type="number" class="oe-in" data-k="crm" min="0" max="100000" step="1" inputmode="numeric" value="${escapeHtml(v.crm)}" ${dis} aria-label="${escapeHtml(a)} — CRM"></td>
-    <td class="num"><strong data-tot>${ok?`<span class="oe-offtag ${ok}">${OFFL[ok]}</span>`:v.rc===''&&v.crm===''?'–':fmtNum(t)}</strong></td>
-    <td><input class="oe-note" data-k="note" maxlength="500" value="${escapeHtml(v.note||'')}" placeholder="Optional" aria-label="${escapeHtml(a)} — note"></td>
-    <td class="oe-by">${s&&s.updated_by?escapeHtml(s.updated_by)+(s.updated_at?' · '+new Date(s.updated_at).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):''):'<span class="hint">Not entered</span>'}</td></tr>`; }).join('');
-  const recent=[]; for(let i=0;i<14;i++){ const dd=add(st.day,-i); const w=parse(dd).getDay(); const m=dayRows(dd); if((!w||w===6)&&!m.size) continue; recent.push([dd,m]); }
-  return `<section class="panel oe-entry"><div class="panel-head"><div><h3>Daily entry</h3><span class="hint">Type how many orders each agent entered today in Recruitment Cloud and in CRM — the total adds itself up. Mark an agent Absent or on Holiday when they didn’t work, so they aren’t counted as missing.</span></div>
-    <div class="oe-daypick"><button type="button" class="btn btn-secondary btn-sm" data-oe-step="-1" aria-label="Previous day">◀</button><input type="date" id="oeDay" value="${st.day}" max="${today()}" aria-label="Entry date"><button type="button" class="btn btn-secondary btn-sm" data-oe-step="1" ${st.day>=today()?'disabled':''} aria-label="Next day">▶</button>${st.day!==today()?'<button type="button" class="link-btn" data-oe-today>Today</button>':''}<label class="rtl-chk oe-teamhol" title="Nobody works this day — no one is counted as missing"><button type="button" class="switch" role="switch" id="oeTeamHol" aria-checked="${!!d.team}"><i></i></button>Holiday for everyone</label></div></div>
-   ${d.team?`<p class="oe-holnote">🏖 <b>${escapeHtml(dayName(st.day))}</b> is marked as a holiday for the whole team. Turn it off to enter numbers.</p>`:''}
-   ${names.length?`<div class="onb-scroll"><table class="users-table onb-table oe-table" id="oeEntry"><thead><tr><th>Agent</th><th>Status</th><th class="num">Recruitment Cloud</th><th class="num">CRM</th><th class="num">Total</th><th>Note</th><th>Last saved</th></tr></thead><tbody>${rows}</tbody>
-    <tfoot><tr class="onb-total"><td><strong>All agents</strong></td><td></td><td class="num" data-sum="rc"></td><td class="num" data-sum="crm"></td><td class="num" data-sum="t"></td><td colspan="2" class="hint" data-sum="n"></td></tr></tfoot></table></div>
-    <div class="onb-form-foot oe-foot"><span class="oe-dirty" id="oeDirty"></span><span class="onb-err" id="oeErr" role="alert"></span><button type="button" class="btn btn-secondary" id="oeUndo">Undo changes</button><button type="button" class="btn btn-primary" id="oeSave" ${st.busy?'disabled':''}>Save ${escapeHtml(dayName(st.day))}</button></div>`
-    :`<p class="hint">No order entry agents yet. ${canAgents()?'Add them with <b>⚙ Manage agents</b> above.':'Ask an admin to add the agent names.'}</p>`}
+  const ini=n=>String(n||'?').trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
+  const rel=st.day===t0?' · Today':st.day===add(t0,-1)?' · Yesterday':'';
+  const rows=names.map(a=>{ const v=d.vals[a]||{rc:'',crm:'',note:''}, s=d.saved.get(a), t=(num(v.rc)||0)+(num(v.crm)||0), gone=!roster().includes(a), ok=d.team?'holiday':(v.off||''), dis=ok?'disabled':'';
+   const chip=ok?`<span class="oe-chip off">${OFFL[ok]}</span>`:s?`<span class="oe-chip ok" title="${escapeHtml((s.updated_by||'')+(s.updated_at?' · '+new Date(s.updated_at).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):''))}">✓ Saved</span>`:'<span class="oe-chip no">Not entered</span>';
+   return `<div class="oe-ag${a===mine?' oe-me':''}${ok?' oe-offrow':''}" data-agent="${escapeHtml(a)}">
+    <div class="oe-nm"><span class="oe-av">${escapeHtml(ini(a))}</span><span><b>${escapeHtml(a)}</b>${a===mine?'<small class="oe-you">You</small>':''}${gone?'<small class="oe-off" title="Not on the agent list any more">removed</small>':''}</span></div>
+    <label class="oe-num">Recruitment Cloud<input type="number" class="oe-in" data-k="rc" min="0" max="100000" step="1" inputmode="numeric" value="${escapeHtml(v.rc)}" placeholder="0" ${dis} aria-label="${escapeHtml(a)} — Recruitment Cloud"></label>
+    <label class="oe-num">CRM<input type="number" class="oe-in" data-k="crm" min="0" max="100000" step="1" inputmode="numeric" value="${escapeHtml(v.crm)}" placeholder="0" ${dis} aria-label="${escapeHtml(a)} — CRM"></label>
+    <div class="oe-tot">Total<b data-tot>${ok?'–':v.rc===''&&v.crm===''?'–':fmtNum(t)}</b></div>
+    <div class="oe-st" role="radiogroup" aria-label="${escapeHtml(a)} — working today?">${[['','Working'],['absent','Absent'],['holiday','Holiday']].map(([k,l])=>`<button type="button" data-oe-off="${k}" class="${ok===k?'on':''} ${k}" aria-pressed="${ok===k}" ${d.team?'disabled':''}>${l}</button>`).join('')}</div>
+    <div class="oe-end">${chip}<input class="oe-note" data-k="note" maxlength="500" value="${escapeHtml(v.note||'')}" placeholder="＋ note" aria-label="${escapeHtml(a)} — note"></div></div>`; }).join('');
+  const recent=[]; for(let i=13;i>=0;i--){ const dd=add(st.day,-i); const w=parse(dd).getDay(); const m=dayRows(dd); if((!w||w===6)&&!m.size) continue; recent.push([dd,m]); }
+  return `${howStrip('oe',['Pick the <b>day</b>','Type each agent’s <b>orders</b>','<b>Save</b>'],'Mark anyone off as <b>Absent</b> so they don’t count as missing.')}
+  <section class="panel oe-entry oe-entry2"><div class="oe-dayhead">
+    <div class="oe-day"><button type="button" data-oe-step="-1" aria-label="Previous day">‹</button><label class="oe-dlbl"><b>${escapeHtml(parse(st.day).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}))}${rel}</b><input type="date" id="oeDay" value="${st.day}" max="${t0}" aria-label="Pick the day"></label><button type="button" data-oe-step="1" ${st.day>=t0?'disabled':''} aria-label="Next day">›</button></div>
+    ${st.day!==t0?'<button type="button" class="link-btn" data-oe-today>Today</button>':''}
+    ${names.length?`<div class="oe-pbar"><small data-sum="n"></small><div><i data-sum="bar"></i></div></div>`:''}
+    <label class="rtl-chk oe-teamhol" title="Nobody works this day — no one is counted as missing"><button type="button" class="switch" role="switch" id="oeTeamHol" aria-checked="${!!d.team}"><i></i></button>Whole team off (holiday)</label></div>
+   ${d.team?`<p class="oe-holnote">🏖 <b>${escapeHtml(dayName(st.day))}</b> is a holiday for the whole team — nobody is counted as missing. Turn it off to enter numbers.</p>`:''}
+   ${names.length?`<div class="oe-agents" id="oeEntry">${rows}</div>
+    <div class="onb-form-foot oe-foot"><span class="oe-dirty" id="oeDirty"></span><span class="oe-teamtot">Team total: <b data-sum="t"></b> <small>· RC <span data-sum="rc"></span> · CRM <span data-sum="crm"></span></small></span><span class="onb-err" id="oeErr" role="alert"></span><button type="button" class="btn btn-secondary" id="oeUndo">Undo</button><button type="button" class="btn btn-primary oe-savebtn" id="oeSave" ${st.busy?'disabled':''}>Save</button></div>`
+    :`<p class="hint">No order entry agents yet. ${canAgents()?'Add them with <b>⚙ Agents</b> above.':'Ask an admin to add the agent names.'}</p>`}
   </section>
-  <section class="panel"><div class="panel-head"><div><h3>Last two weeks</h3><span class="hint">What has been saved for the days before ${escapeHtml(short(st.day))}. Click a day to open it.</span></div>${copyBtnHtml('oeRecent')}</div>
-   <div class="onb-scroll"><table class="users-table onb-table" id="oeRecent"><thead><tr><th>Day</th><th class="num">Recruitment Cloud</th><th class="num">CRM</th><th class="num">Total</th><th class="num">Agents entered</th><th>Not entered yet</th><th>Absent / holiday</th></tr></thead><tbody>
-   ${recent.map(([dd,m])=>{ const v=[...m.values()], rc=v.reduce((a,r)=>a+(r.rc||0),0), crm=v.reduce((a,r)=>a+(r.crm||0),0), offs=roster().filter(a=>!m.has(a)&&offOf(dd,a)), miss=roster().filter(a=>!m.has(a)&&!offOf(dd,a)), exp=roster().length-offs.length;
-     return `<tr class="${dd===st.day?'oe-cur':''} ${teamOff(dd)?'oe-holrow':''}"><td><button type="button" class="link-btn" data-oe-go="${dd}">${escapeHtml(dayName(dd))}</button></td><td class="num">${m.size?fmtNum(rc):'–'}</td><td class="num">${m.size?fmtNum(crm):'–'}</td><td class="num"><strong>${m.size?fmtNum(rc+crm):'–'}</strong></td><td class="num">${teamOff(dd)&&!m.size?'–':m.size+' of '+exp}</td><td class="oe-miss">${miss.length?escapeHtml(miss.join(', ')):'<span class="hint">'+(teamOff(dd)?'–':'Everyone')+'</span>'}</td><td>${teamOff(dd)?'<span class="oe-offtag holiday">Holiday — whole team</span>':offs.length?offs.map(a=>`${escapeHtml(a)} <span class="oe-offtag ${offOf(dd,a)}">${OFFL[offOf(dd,a)]}</span>`).join(', '):'<span class="hint">–</span>'}</td></tr>`; }).join('')||'<tr><td colspan="7" class="hint">Nothing saved yet.</td></tr>'}
-   </tbody></table></div></section>`;
+  <section class="panel"><div class="panel-head"><div><h3>Last two weeks</h3><span class="hint">Click a day to open it · <i class="oe-dot ok"></i>everyone entered · <i class="oe-dot part"></i>someone missing · <i class="oe-dot none"></i>nothing entered</span></div></div>
+   <div class="oe-cal">${recent.map(([dd,m])=>{ const v=[...m.values()], tt=v.reduce((a,r)=>a+(r.rc||0)+(r.crm||0),0), offs=roster().filter(a=>!m.has(a)&&offOf(dd,a)), miss=roster().filter(a=>!m.has(a)&&!offOf(dd,a)), hol=teamOff(dd), fut=dd>t0;
+     const [cls,txt]=hol?['hol','Holiday']:fut?['fut','Not yet']:!m.size?['none',roster().length?'Nothing entered':'–']:miss.length?['part',miss.length===1?'1 missing':miss.length+' missing']:['ok',`All ${m.size} entered`];
+     return `<button type="button" class="oe-cd ${cls}${dd===st.day?' cur':''}" data-oe-go="${dd}" title="${escapeHtml(miss.length&&!hol?'Not entered: '+miss.join(', '):'')}${offs.length?' · off: '+escapeHtml(offs.join(', ')):''}"><span>${escapeHtml(parse(dd).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}))}</span><b>${m.size?fmtNum(tt):'–'}</b><small><i class="oe-dot ${cls}"></i>${txt}</small></button>`; }).join('')||'<p class="hint">Nothing saved yet.</p>'}</div></section>`;
  }
  // the same number of days just before the picked dates — used for "vs before" on the summary
  function prevRange(){ const n=Math.round((parse(st.to)-parse(st.from))/864e5)+1; return [add(st.from,-n), add(st.from,-1), n]; }
@@ -18454,8 +18722,10 @@ const OrderEntry=(()=>{
   const d=st.draft; if(!d) return; let rc=0, crm=0, n=0;
   let off=0; Object.entries(d.vals).forEach(([a,v])=>{ if(v.off&&roster().includes(a)) off++; if(v.rc!==''||v.crm!==''){ n++; rc+=num(v.rc)||0; crm+=num(v.crm)||0; } }); if(d.team) off=roster().length;
   const set=(k,t)=>{ const el=host.querySelector(`[data-sum="${k}"]`); if(el) el.innerHTML=t; };
-  set('rc',fmtNum(rc)); set('crm',fmtNum(crm)); set('t','<strong>'+fmtNum(rc+crm)+'</strong>'); set('n',d.team?'Holiday for everyone':`${n} of ${roster().length-off} agents entered${off?` · ${off} absent / holiday`:''}`);
+  set('rc',fmtNum(rc)); set('crm',fmtNum(crm)); set('t',fmtNum(rc+crm)); set('n',d.team?'Holiday for everyone':`<b>${n} of ${roster().length-off}</b> agents entered${off?` · ${off} off`:''}`);
+  const bar=host.querySelector('[data-sum="bar"]'); if(bar){ const den=roster().length-off; bar.style.width=(d.team?100:den?Math.min(100,Math.round(n/den*100)):0)+'%'; }
   const dl=dirtyList(d), el=host.querySelector('#oeDirty'); if(el) el.textContent=dl.length?`${dl.length} unsaved change${dl.length===1?'':'s'}`:'All saved';
+  const sb=host.querySelector('#oeSave'); if(sb&&!st.busy) sb.textContent=dl.length?`Save ${dl.length} change${dl.length===1?'':'s'}`:'Saved ✓';
   el&&el.classList.toggle('on',!!dl.length);
  }
  const leaveOk=()=>!st.draft||!dirtyList(st.draft).length||confirm('You have unsaved numbers for '+dayName(st.draft.day)+'. Leave without saving?');
@@ -18467,14 +18737,15 @@ const OrderEntry=(()=>{
   $('#oeAgents')?.addEventListener('click',openAgentsDialog);
   wireBulk(host);
   // entry
-  host.querySelectorAll('#oeEntry tbody tr').forEach(tr=>{ const a=tr.dataset.agent;
+  host.querySelectorAll('#oeEntry [data-agent]').forEach(tr=>{ const a=tr.dataset.agent;
    tr.querySelectorAll('[data-k]').forEach(inp=>inp.addEventListener('input',()=>{ const v=st.draft.vals[a]||(st.draft.vals[a]={rc:'',crm:'',note:''}); v[inp.dataset.k]=inp.value;
      if(inp.dataset.k!=='note'){ const t=tr.querySelector('[data-tot]'); t.textContent=v.rc===''&&v.crm===''?'–':fmtNum((num(v.rc)||0)+(num(v.crm)||0)); }
+     const ch=tr.querySelector('.oe-chip'); if(ch&&!ch.classList.contains('off')){ ch.className='oe-chip edit'; ch.textContent='Unsaved'; }
      $('#oeErr').textContent=''; sums(host); }));
    // Enter moves down the column, like a spreadsheet
    tr.querySelectorAll('.oe-in').forEach(inp=>inp.addEventListener('keydown',e=>{ if(e.key!=='Enter') return; e.preventDefault(); const k=inp.dataset.k, nx=tr.nextElementSibling&&tr.nextElementSibling.querySelector(`[data-k="${k}"]`); if(nx){ nx.focus(); nx.select(); } else $('#oeSave')?.focus(); }));
   });
-  host.querySelectorAll('#oeEntry tbody tr [data-oe-off]').forEach(b=>b.onclick=()=>{ const tr=b.closest('tr'), a=tr.dataset.agent, v=st.draft.vals[a]||(st.draft.vals[a]={rc:'',crm:'',note:''}), k=b.dataset.oeOff;
+  host.querySelectorAll('#oeEntry [data-agent] [data-oe-off]').forEach(b=>b.onclick=()=>{ const tr=b.closest('[data-agent]'), a=tr.dataset.agent, v=st.draft.vals[a]||(st.draft.vals[a]={rc:'',crm:'',note:''}), k=b.dataset.oeOff;
    if(k&&(v.rc!==''||v.crm!=='')&&!confirm(a+' has numbers for this day. Mark '+OFFL[k]+' and clear them?')) return;
    v.off=k; if(k){ v.rc=''; v.crm=''; } render(); });
   $('#oeTeamHol')?.addEventListener('click',()=>{ const d=st.draft; if(!d.team){ const has=Object.values(d.vals).some(v=>v.rc!==''||v.crm!==''); if(has&&!confirm('Some agents have numbers for '+dayName(d.day)+'. Mark it as a holiday for everyone anyway? Their numbers are kept.')) return; } d.team=!d.team; render(); });
@@ -18789,7 +19060,7 @@ const OrderEntry=(()=>{
   if(!canBulk()){ el.innerHTML='<div class="panel"><p class="hint" style="margin:0">Uploading past orders needs the “Bulk upload past days” right (Settings → Users & roles → Order Entry).</p></div>'; return; }
   if(st.rows==null){ el.innerHTML='<div class="panel"><p class="hint" style="margin:0">Loading…</p></div>'; try{ await load(); }catch(e){} }
   if(st.embed!==el||!el.isConnected) return; render(); }
- return {show, showReport, showBulk, _st:st, fetchRange, roster};
+ return {show, showReport, showBulk, render, _st:st, fetchRange, roster};
 })();
 /* ============================= OVERVIEW: ONBOARDING + ORDER ENTRY ============================= */
 // The Overview page has a switch: Recruiting (the weekly dashboard) · Onboarding · Order Entry.
@@ -19470,7 +19741,18 @@ document.addEventListener('click',e=>{
         const on=v==='settings', open=openGroups.has('settings');
         let badge=''; const ab=document.querySelector('#settingsNavBtn .alert-badge'); if(ab&&ab.textContent.trim()) badge=`<span class="ios-badge">${esc(ab.textContent.trim())}</span>`;
         items.push(`<div class="ios-sec">More</div><button type="button" class="ios-item${on?' on':''}${open?' open':''}" data-ios-group="settings">${IC[m.icon]}<span>${m.label}</span>${badge}${IC.chev}</button>`);
-        if(open) items.push(`<div class="ios-subs">${tabs.map(t=>`<button type="button" class="ios-sub${on&&t.on?' on':''}" data-ios-set="${esc(t.tab)}">${esc(t.label)}</button>${tabHtml('settings:'+t.tab, tabsOf('settings:'+t.tab), on&&t.on)}`).join('')}</div>`);
+        if(open){
+          // grouped, flat and plain: Data · Targets · People & access
+          const has=k=>tabs.find(t=>t.tab===k), act=(tabs.find(t=>t.on)||{}).tab, ds=(document.getElementById('settingsPane-sync')||{}).dataset?.dsub||'upload';
+          const G=[['Data',[['sync','Upload numbers','upload'],['sync','Saved weeks','weeks'],['sync','Backup & restore','backup'],['oebulk','Past orders']]],
+                   ['Targets',[['goals','Goals'],['holidays','Holidays']]],
+                   ['People & access',[['recruiters','Recruiters & branches'],['identity','Recruiter identity'],['users','Users & roles'],['activity','Activity log']]]];
+          const known=new Set(G.flatMap(g=>g[1].map(x=>x[0])));
+          tabs.filter(t=>!known.has(t.tab)).forEach(t=>G[2][1].push([t.tab,t.label]));
+          items.push(`<div class="ios-subs set-menu">${G.map(([gl,list])=>{ const L=list.filter(([k])=>has(k)); if(!L.length) return '';
+            return `<div class="set-cap">${esc(gl)}</div>`+L.map(([k,l,d])=>{ const sel=on&&act===k&&(!d||ds===d);
+              return `<button type="button" class="ios-sub${sel?' on':''}" data-ios-set="${esc(k)}"${d?` data-ios-dsub="${d}"`:''}>${esc(l)}</button>${k==='sync'?'':tabHtml('settings:'+k, tabsOf('settings:'+k), sel)}`; }).join(''); }).join('')}</div>`);
+        }
         continue;
       }
       if(m.subs){
@@ -19565,7 +19847,9 @@ document.addEventListener('click',e=>{
     if(b.dataset.iosView && b.classList.contains('ios-item') && cur()===b.dataset.iosView){ const k=groupOf(b.dataset.iosView); openKey=openKey===k?'':k; last=''; render(); return; }   // tap the open page again: fold / unfold its sub-menu
     if(b.dataset.iosView){ const v=b.dataset.iosView; if(cur()==='settings'&&v!=='settings'){ try{ closeSettingsModal(); }catch(x){} } closeMenu(); if(cur()!==v) go(v,()=>navBtn(v)?.click()); else schedule(); return; }
     if(b.dataset.iosSet==='account'){ openAccountSheet(); return; }
-    if(b.dataset.iosSet){ const t=b.dataset.iosSet; b.classList.add('ios-press'); closeMenu(); go(null,()=>{ if(currentView==='settings'){ try{ switchSettingsTab(t); }catch(x){ openSettingsModal(t); } } else openSettingsModal(t); }); return; }
+    if(b.dataset.iosSet){ const t=b.dataset.iosSet, d=b.dataset.iosDsub; b.classList.add('ios-press'); closeMenu();
+      const setD=()=>{ if(!d) return; const sp=document.getElementById('settingsPane-sync'); if(!sp) return; sp.dataset.dsub=d; if(sp.parentElement) sp.parentElement.dataset.dsub=d; document.querySelectorAll('#dataSeg [data-dsub]').forEach(x=>x.classList.toggle('on',x.dataset.dsub===d)); last=''; schedule(); };
+      go(null,()=>{ if(currentView==='settings'){ try{ switchSettingsTab(t); }catch(x){ openSettingsModal(t); } } else openSettingsModal(t); setD(); setTimeout(setD,80); }); return; }
     if(b.dataset.iosTab){ const sel=TABS[b.dataset.iosTab]; let all=[...document.querySelectorAll(sel)].filter(x=>!x.closest('#iosNav')); const rows=[...new Set(all.map(x=>x.parentElement))]; if(rows.length>1){ const live=rows.find(r=>!r.closest('.hidden')&&!r.closest('#ovModeBar'))||rows[0]; all=all.filter(x=>x.parentElement===live); } const btn=all[+b.dataset.i]; b.classList.add('ios-press'); host.querySelectorAll('[data-ios-tab]').forEach(x=>{ if(x!==b&&x.dataset.iosTab===b.dataset.iosTab) x.classList.remove('on'); }); b.classList.add('on'); closeMenu(); requestAnimationFrame(()=>setTimeout(()=>{ if(btn) btn.click(); schedule(300); },0)); return; }
   }
   let t=null, firstAsk=0;
@@ -20035,6 +20319,15 @@ const CandTable=(function(){
 <script>
 // ── What's new: updates named by date (Version YYYY.MM.DD.n), each change under NEW / FIXED / REMOVED
 const WHATS_NEW=[
+ {v:'2026.12.24.10', d:'2026-12-24', items:[
+   ['new','Easier Onboarding','Logging a call is now 3 steps: type the EID (it shows who they are and earlier calls), tap what happened from plain-English choices, then Save. Below, “Who needs a call” shows each person’s progress, the next step (like “Call again · try 2 of 3”) and a Log call button. Filter with the cards: Needs a follow-up, No answer, Never responded, All done.'],
+   ['new','Easier Order Entry','One row per agent with large number boxes, the total added up for you, Working / Absent / Holiday buttons and a “2 of 4 agents entered” bar. The last two weeks show as day tiles — green when everyone entered, orange when someone is missing.'],
+   ['new','How it works','A short 1-2-3 guide at the top of Onboarding and Order Entry. Hide it with ✕; bring it back with “How it works”.']]},
+ {v:'2026.12.24.9', d:'2026-12-24', items:[
+   ['new','More room for tables','The dates, Seats / Real names switch and Team Leads division filter moved up into the top bar, and page headers are one slim line, so tables start much higher on the screen.'],
+   ['new','Simpler Settings menu','Settings is now one plain list in three groups: Data (Upload numbers, Saved weeks, Backup & restore, Past orders), Targets (Goals, Holidays) and People & access (Recruiters & branches, Recruiter identity, Users & roles, Activity log).']]},
+ {v:'2026.12.24.8', d:'2026-12-24', items:[
+   ['fixed','Schedules by day showing 0','The Overview day bars now count from each day’s totals, so they fill in even when an upload has no candidate list, and they always use the same days as the numbers on the cards (they used to look at days with no upload yet).']]},
  {v:'2026.12.24.7', d:'2026-12-24', items:[
    ['new','Simpler menu','Recruiters and Daily Tracker are now their own menu items, and so are Needs Attention and Performance Trends (Action Center is split in two). My Team has its own item too.'],
    ['new','Change Active on assignment from the Overview','Click the Active on assignment card to add a day, or edit or delete any number, right in the pop-up (admins).'],
@@ -20259,8 +20552,13 @@ window.DetailPanel=DP;
 const pill=(v,lo,hi)=>v==null?'–':`<span class="dp-pill ${v>=hi?'g':v>=lo?'o':'r'}">${v.toFixed(1)}%</span>`;
 const openRec=n=>{ try{ openHistoryPage('recruiters', n); }catch(e){} };
 let G=null;   // what the tiles were drawn from
-function ovRange(){ const c=G||{}, ws=c.weeks||[]; const or=ok(()=>OverviewX.range()); if(or&&or.from) return {a:or.from,b:or.to}; const pr=ok(()=>activeRange()); if(pr) return {a:pr.from,b:pr.to};
-  if(ws.length) return {a:weekOfDate(ws[0].weekEndDate).weekStart, b:ws[ws.length-1].weekEndDate}; const t=ltToday(); return {a:weekOfDate(t).weekStart, b:t}; }
+function ovRange(){ const c=G||{}, ws=(c.weeks||[]).filter(w=>w&&w.weekEndDate); const or=ok(()=>OverviewX.range()), pr=ok(()=>activeRange());
+  const pick=or&&or.from?{a:or.from,b:or.to}:pr&&pr.from?{a:pr.from,b:pr.to}:null;
+  // the cards must use the same days as the recruiting numbers they show: the weeks those came from, trimmed to the picked dates
+  if(ws.length){ const sorted=ws.map(w=>w.weekEndDate).sort(), wa=weekOfDate(sorted[0]).weekStart, wb=sorted[sorted.length-1];
+    if(pick&&pick.a<=wb&&pick.b>=wa) return {a:pick.a>wa?pick.a:wa, b:pick.b<wb?pick.b:wb};
+    const t=ltToday(); return {a:wa, b:wb<t?wb:t}; }
+  if(pick) return pick; const t=ltToday(); return {a:weekOfDate(t).weekStart, b:t}; }
 window.ovGlance=function(c){
   G=c; const t=c.t, rec=Object.values(c.byRec||{}).filter(r=>r.schedules||r.scheduledDateOf||r.placed);
   const reach=P(t.schedules,c.goal), sr=P(t.shows,t.scheduledDateOf);
@@ -20306,7 +20604,16 @@ function dayStats(){
   if(c._ds&&c._dsK===R.a+'|'+R.b) return c._ds;
   const days=tgDays(R.a,R.b).filter(isWeekday); if(!days.length) return [];
   const t=ltToday(), by={}; days.forEach(d=>by[d]={d, n:0, g:0, rec:{}, rg:{}});
-  Object.values(c.byRec||{}).forEach(r=>{ (r.schedulesList||[]).forEach(x=>{ const d=String(x.date||'').slice(0,10); if(by[d]){ by[d].n++; by[d].rec[r.name]=(by[d].rec[r.name]||0)+1; } });
+  // per-day counts: the recruiter's daily totals when the upload has them (the candidate list can be missing or held back), else count the list
+  const addN=(r,d,n)=>{ if(by[d]&&n){ by[d].n+=n; by[d].rec[r.name]=(by[d].rec[r.name]||0)+n; } };
+  // read the weeks themselves (the summed rows lose the daily totals)
+  const names=new Set(Object.keys(c.byRec||{}));
+  (c.weeks&&c.weeks.length?c.weeks:[{byRecruiter:c.byRec}]).forEach(w=>Object.entries(w.byRecruiter||{}).forEach(([nm,r])=>{ if(!r||!names.has(nm)) return; const R={name:nm};
+    let dl=r.daily&&Object.keys(r.daily).length?r.daily:null; const L=r.schedulesList||[];
+    if(dl){ const sum=Object.values(dl).reduce((a,x)=>a+(+((x&&x.schedules)||0)),0); if(sum!==(r.schedules||0)&&L.length>sum) dl=null; }   // daily totals that don't add up: use the list
+    if(dl) Object.entries(dl).forEach(([d,x])=>addN(R,String(d).slice(0,10),+((x&&x.schedules)||0)));
+    else L.forEach(x=>addN(R,String(x.date||'').slice(0,10),1)); }));
+  Object.values(c.byRec||{}).forEach(r=>{
     days.forEach(d=>{ const g=ok(()=>ltDailyGoal(r.name,d))||0; if(g){ by[d].g+=g; by[d].rg[r.name]=g; } }); });
   c._dsK=R.a+'|'+R.b; c._ds=bucket(days.map(d=>({...by[d], hol:isHoliday(d), fut:d>t})));
   return c._ds;
@@ -20570,6 +20877,8 @@ function buildBar(){
     <span id="abWn"></span>
     <button type="button" class="ab-ib" id="abBell" aria-label="Needs attention" title="Needs attention"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><b hidden></b></button>`;
   top.parentNode.insertBefore(bar, top.parentNode.firstChild);
+  bar.querySelector('#abSearch').insertAdjacentHTML('afterend','<div id="abCtl" aria-label="Page controls"></div>');
+  addEventListener('resize',()=>moveCtl());
   const wn=document.getElementById('wnPill'); if(wn) bar.querySelector('#abWn').replaceWith(wn); else bar.querySelector('#abWn').remove();
   if(wn) wn.textContent='✦ What’s new', wn.appendChild(Object.assign(document.createElement('i'),{className:'wn-dot',hidden:true}));
   try{ window.WhatsNew&&WhatsNew.open; const s=localStorage.getItem('bb.wnSeen'); const d=wn&&wn.querySelector('.wn-dot'); if(d) d.hidden=(s===WHATS_NEW[0].v); }catch(e){}
@@ -20578,7 +20887,28 @@ function buildBar(){
   bar.querySelector('#abBell').onclick=()=>openBell();
   bar.querySelector('#abBell').setAttribute('aria-label','Notifications'); bar.querySelector('#abBell').title='Notifications';
 }
-function syncBar(){ const bar=document.getElementById('appBar'); if(!bar) return; const on=ok(()=>!!Server.user); bar.hidden=!on;
+// on wide screens the page's period picker and Seats / Real names switch sit in the top bar, freeing the page header
+function moveCtl(){ const ab=document.getElementById('abCtl'), c=document.getElementById('topbarCenter'), top=document.querySelector('.topbar'); if(!ab||!c||!top) return;
+  const wide=innerWidth>900;
+  if(wide&&c.parentElement!==ab) ab.appendChild(c);
+  if(!wide&&c.parentElement===ab){ const ex=document.getElementById('topbarExtra'); top.insertBefore(c, ex&&ex.parentElement===top?ex:null); }
+  const sw=document.getElementById('rnSwitch'); if(sw){ if(wide&&sw.parentElement!==ab) ab.insertBefore(sw,c.parentElement===ab?c:null); }
+  document.body.classList.toggle('ab-ctl', wide); movePickers(ab, wide); }
+window.moveCtl=moveCtl;
+// a page's own date picker (Overview, My Team, Team Leads) also moves up into the top bar
+const PICK_SEL='#ovModeBar .ovx-date, #view-leads .lt-toolbar .ovx-date, #view-leads .lt-toolbar > .lt-field, #view-teams .lt-toolbar .ovx-date';
+const TB_SEL='.lt-field';   // filters go to the right of the page title; date pickers to the top bar
+function movePickers(ab, wide){
+  const view=ok(()=>currentView)||'';
+  const cand=wide?[...document.querySelectorAll(PICK_SEL)].filter(el=>!ab.contains(el)&&!el.closest('.hidden')):[];
+  const top=document.querySelector('.topbar'); let slot=document.getElementById('tbSlot'); if(!slot&&top){ slot=document.createElement('div'); slot.id='tbSlot'; top.appendChild(slot); }
+  [...ab.querySelectorAll(':scope > .ab-moved'), ...(slot?slot.querySelectorAll(':scope > .ab-moved'):[])].forEach(el=>{ if(!wide||el._from!==view||cand.length){ if(!wide&&el._home&&el._home.isConnected) el._home.insertBefore(el, el._next&&el._next.parentNode===el._home?el._next:null); else el.remove(); } });
+  cand.forEach(el=>{ el._from=view; el._home=el.parentNode; el._next=el.nextSibling; el.classList.add('ab-moved'); (slot&&el.matches(TB_SEL)?slot:ab).appendChild(el); });
+  const bar=document.getElementById('ovModeBar'); if(bar){ const empty=wide&&!bar.textContent.trim(); if(bar.classList.contains('ab-empty')!==empty) bar.classList.toggle('ab-empty',empty); }
+  const lt=document.querySelector('#view-leads .lt-sticky'); if(lt){ const tb=lt.querySelector('.lt-toolbar'); const empty=wide&&!!tb&&![...tb.children].some(c=>!c.classList.contains('lt-title')); if(lt.classList.contains('ab-empty')!==empty) lt.classList.toggle('ab-empty',empty); }
+}
+let pickRaf=0; new MutationObserver(()=>{ if(pickRaf) return; pickRaf=requestAnimationFrame(()=>{ pickRaf=0; try{ moveCtl(); }catch(e){} }); }).observe(document.querySelector('.main')||document.body,{childList:true,subtree:true});
+function syncBar(){ const bar=document.getElementById('appBar'); if(!bar) return; const on=ok(()=>!!Server.user); bar.hidden=!on; moveCtl();
   const n=on?bellCount():0, b=bar.querySelector('#abBell b'); b.hidden=!n; b.textContent=n>99?'99+':n; }
 
 /* ---------- search everything (Ctrl K) ---------- */
