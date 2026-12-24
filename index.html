@@ -4599,6 +4599,17 @@ html body .ovt-grid label{display:grid;gap:4px;font-size:12.5px;font-weight:600;
 html body .ovt-grid label span{display:flex;align-items:center;gap:6px;font-size:15px}html body .ovt-grid input{width:100px;height:34px;border-radius:9px;border:1px solid rgba(60,60,67,.18);padding:0 10px;font:600 15px inherit}
 html body .ovt-grid small{color:#8e8e93;font-weight:500}
 html body .ovt-foot{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin-top:12px}html body .ovt-msg{font-size:12.5px;color:#8e8e93}
+
+/* backup passcode prompt */
+html body .bkp-wrap{position:fixed;inset:0;z-index:10060;background:rgba(0,0,0,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;padding:16px}
+html body .bkp-card{width:min(400px,100%);background:#fff;border-radius:20px;padding:24px 22px 18px;box-shadow:0 20px 60px rgba(0,0,0,.25);text-align:center}
+html body .bkp-ic{font-size:30px;margin-bottom:4px}html body .bkp-card h3{margin:0 0 6px;font-size:18px}html body .bkp-card p{margin:0 0 14px;color:#6e6e73;font-size:13.5px;line-height:1.45}
+html body .bkp-f{position:relative;display:block}
+html body .bkp-f input{width:100%;height:46px;border-radius:12px;border:1.5px solid rgba(60,60,67,.2);padding:0 70px 0 14px;font:16px inherit;letter-spacing:.04em}
+html body .bkp-f input:focus{outline:none;border-color:#007aff;box-shadow:0 0 0 4px rgba(0,122,255,.15)}
+html body .bkp-eye{position:absolute;right:8px;top:8px;height:30px;border:0;background:#f2f2f7;border-radius:8px;padding:0 10px;font:600 12.5px inherit;color:#007aff;cursor:pointer}
+html body .bkp-err{min-height:18px;margin:8px 0 6px!important;color:#d70015!important;font-size:13px!important}
+html body .bkp-btns{display:flex;gap:10px;justify-content:flex-end}html body .bkp-btns .btn{flex:1;height:42px;border-radius:12px;justify-content:center;text-align:center}
 </style>
 
 </head>
@@ -13074,7 +13085,11 @@ async function encryptSavedNames(mode){
 // Uploading it replaces what's in the file and leaves everything else alone. Only the super admin can do either.
 const BK_TABLES=[['dash_onboarding','Onboarding calls'],['dash_onb_links','Onboarder links'],['dash_onb_requests','Onboarding requests'],['dash_onb_assign','Daily assignments'],
  ['dash_order_entry','Order entry'],['dash_oe_off','Order entry off days'],['dash_user_grants','User rights'],['dash_granted_kv','Shared settings'],['dash_remark_reviews','Remark reviews'],
- ['dash_team_assignments','Teams'],['dash_branch_merges','Branch merges'],['dash_remarks','Remarks']];
+ ['dash_team_assignments','Teams'],['dash_branch_merges','Branch merges'],['dash_remarks','Remarks'],
+ // recruiter identity (employees first: seat mapping points at them), logs and history
+ ['dash_employees','Employees'],['dash_rec_assign','Seat mapping'],['dash_cand_attr_weeks','Credited weeks'],['dash_cand_attr','Candidate credits'],['dash_identity_audit','Identity history'],
+ ['dash_activity_log','Activity log'],['dash_notices','Notifications'],['dash_alerts_log','Alerts'],['dash_uploads','Upload history'],['dash_week_removals','Removed weeks'],
+ ['dash_divreport_weeks','Division report weeks'],['dash_divreport_rows','Division report rows'],['dash_name_keys','Name key']];
 const BK_ROWCOLS=[['s','In Created On file'],['sw','Created On week'],['so','Created On order'],['v','In Date Of file'],['vw','Date Of week'],['vo','Date Of order'],['excluded','Excluded']];
 let bkState=null;
 function renderServerDownload(){
@@ -13082,9 +13097,9 @@ function renderServerDownload(){
   if(!(Server.user&&Server.isSuperAdmin())){ host.innerHTML=''; return; }
   const plain=KV.get('namesPhase')==='plain', b=bkState;
   host.innerHTML=`<div class="panel set-card bk-card"><h3 class="set-title">Backup &amp; restore</h3>
-    <div class="set-row"><div><strong>Download everything as one Excel file</strong><span>Everything needed to rebuild the dashboard: users with their sign-in, roles, rights and default pages, teams, candidate rows, every setting (goals, divisions, branches, attendance, adjustments, dropdowns, AOA…), onboarding, order entry, remarks and branch merges. Keep the file somewhere safe — it can be used to sign in as your users.</span></div>
+    <div class="set-row"><div><strong>Download everything as one Excel file</strong><span>Everything needed to rebuild the dashboard: users with their sign-in, roles, rights and default pages, teams, candidate rows, every setting (goals, divisions, branches, attendance, adjustments, dropdowns, AOA…), onboarding, order entry, remarks and branch merges. It also has the activity log, recruiter identity (employees and seat mapping), notifications and upload history. The file is <b>locked with the backup passcode</b> — you need it to open the file in Excel and to restore it here. Keep it somewhere safe.</span></div>
      <button type="button" class="btn btn-primary btn-sm" id="bkDl" ${b&&b.busy?'disabled':''}>Download backup</button></div>
-    <div class="set-row"><div><strong>Restore from a backup file</strong><span>Upload a backup made here. People missing from this database are created with their sign-in from the file; people already here keep their current password. Then teams, roles and rights are linked back to them, and everything else in the file <b>replaces</b> the same records. Anything not in the file stays as it is.</span></div>
+    <div class="set-row"><div><strong>Restore from a backup file</strong><span>Upload a backup made here — you’ll be asked for the backup passcode first. People missing from this database are created with their sign-in from the file; people already here keep their current password. Then teams, roles and rights are linked back to them, and everything else in the file <b>replaces</b> the same records. Anything not in the file stays as it is.</span></div>
      <label class="btn btn-secondary btn-sm" style="cursor:pointer">Choose backup file<input type="file" id="bkFile" accept=".xlsx" hidden></label></div>
     ${b&&b.preview?bkPreviewHtml(b.preview):''}
     ${b&&b.log?`<div class="pc-log ${b.error?'bad':''}" role="status" aria-live="polite">${b.result?`<strong>${escapeHtml(b.result)}</strong>`:''}<ul>${b.log.slice(-10).map(l=>`<li class="${l.bad?'bad':''}">${escapeHtml(l.t)}</li>`).join('')}</ul></div>`:''}</div>`;
@@ -13092,6 +13107,87 @@ function renderServerDownload(){
   host.querySelector('#bkFile').onchange=e=>{ const f=e.target.files[0]; e.target.value=''; if(f) readBackupXlsx(f); };
   host.querySelector('#bkGo')?.addEventListener('click',()=>{ const parts=[...host.querySelectorAll('[data-bkp]:checked')].map(i=>i.dataset.bkp); restoreBackup(parts); });
   host.querySelector('#bkCancel')?.addEventListener('click',()=>{ bkState=null; renderServerDownload(); });
+}
+
+// ===== Password-protected Excel files (the same "Encrypt with password" Excel uses: ECMA-376 Agile, AES-256 + SHA-512) =====
+const OfficeCrypto=(()=>{
+  const SUB=crypto.subtle, enc=new TextEncoder();
+  const cat=(...a)=>{ const n=a.reduce((x,b)=>x+b.length,0), o=new Uint8Array(n); let i=0; a.forEach(b=>{ o.set(b,i); i+=b.length; }); return o; };
+  const u32=n=>{ const b=new Uint8Array(4); new DataView(b.buffer).setUint32(0,n,true); return b; };
+  const rnd=n=>crypto.getRandomValues(new Uint8Array(n));
+  const b64=u=>{ let s=''; for(let i=0;i<u.length;i+=0x8000) s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000)); return btoa(s); };
+  const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+  const utf16=s=>{ const o=new Uint8Array(s.length*2); for(let i=0;i<s.length;i++){ const c=s.charCodeAt(i); o[2*i]=c&255; o[2*i+1]=c>>8; } return o; };
+  const HN={SHA512:'SHA-512',SHA384:'SHA-384',SHA256:'SHA-256',SHA1:'SHA-1'};
+  const hash=async(alg,d)=>new Uint8Array(await SUB.digest(alg,d));
+  const BK={vIn:[0xfe,0xa7,0xd2,0x76,0x3b,0x4b,0x9e,0x79], vVal:[0xd7,0xaa,0x0f,0x6d,0x30,0x61,0x34,0x4e], key:[0x14,0x6e,0x0b,0xe7,0xab,0xac,0xd0,0xd6], hKey:[0x5f,0xb2,0xad,0x01,0x0c,0xb9,0xe1,0xf6], hVal:[0xa0,0x67,0x7f,0x02,0xb2,0x2c,0x84,0x33]};
+  const fit=(h,n,pad)=>{ if(h.length>=n) return h.slice(0,n); const o=new Uint8Array(n).fill(pad); o.set(h); return o; };
+  const aesKey=raw=>SUB.importKey('raw',raw,'AES-CBC',false,['encrypt','decrypt']);
+  async function aesEnc(raw,iv,data){ const k=await aesKey(raw); const pad=data.length%16?cat(data,new Uint8Array(16-data.length%16)):data; return new Uint8Array(await SUB.encrypt({name:'AES-CBC',iv},k,pad)).slice(0,pad.length); }
+  async function aesDec(raw,iv,data){ const k=await aesKey(raw); const last=data.slice(data.length-16); const extra=new Uint8Array(await SUB.encrypt({name:'AES-CBC',iv:last},k,new Uint8Array(0)));
+    return new Uint8Array(await SUB.decrypt({name:'AES-CBC',iv},k,cat(data,extra))); }
+  // password → key: salted hash, then hashed again many times (spin count), then once more per purpose
+  async function pwHash(alg,salt,pw,spin,onStep){ let h=await hash(alg,cat(salt,utf16(pw))); for(let i=0;i<spin;i++){ h=await hash(alg,cat(u32(i),h)); if(onStep&&i%10000===0) onStep(i/spin); } return h; }
+  const keyFor=async(alg,h,block,bytes)=>fit(await hash(alg,cat(h,new Uint8Array(block))),bytes,0x36);
+  const isEncrypted=b=>b&&b.length>8&&b[0]===0xd0&&b[1]===0xcf&&b[2]===0x11&&b[3]===0xe0;
+  async function encrypt(pkg,pw,onStep){
+    const alg='SHA-512', spin=100000, kSalt=rnd(16), pSalt=rnd(16), pkgKey=rnd(32), vIn=rnd(16), hKey=rnd(64);
+    const segs=[]; for(let i=0,n=0;i<pkg.length;i+=4096,n++){ const iv=(await hash(alg,cat(kSalt,u32(n)))).slice(0,16); segs.push(await aesEnc(pkgKey,iv,pkg.subarray(i,Math.min(i+4096,pkg.length)))); }
+    const size=new Uint8Array(8); new DataView(size.buffer).setUint32(0,pkg.length%4294967296,true); new DataView(size.buffer).setUint32(4,Math.floor(pkg.length/4294967296),true);
+    const encPkg=cat(size,...segs);
+    const hk=await SUB.importKey('raw',hKey,{name:'HMAC',hash:alg},false,['sign']); const hv=new Uint8Array(await SUB.sign('HMAC',hk,encPkg));
+    const encHKey=await aesEnc(pkgKey,(await hash(alg,cat(kSalt,new Uint8Array(BK.hKey)))).slice(0,16),hKey);
+    const encHVal=await aesEnc(pkgKey,(await hash(alg,cat(kSalt,new Uint8Array(BK.hVal)))).slice(0,16),hv);
+    const h=await pwHash(alg,pSalt,pw,spin,onStep);
+    const eVIn=await aesEnc(await keyFor(alg,h,BK.vIn,32),pSalt,vIn);
+    const eVVal=await aesEnc(await keyFor(alg,h,BK.vVal,32),pSalt,await hash(alg,vIn));
+    const eKey=await aesEnc(await keyFor(alg,h,BK.key,32),pSalt,pkgKey);
+    const xml=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n<encryption xmlns="http://schemas.microsoft.com/office/2006/encryption" xmlns:p="http://schemas.microsoft.com/office/2006/keyEncryptor/password" xmlns:c="http://schemas.microsoft.com/office/2006/keyEncryptor/certificate"><keyData saltSize="16" blockSize="16" keyBits="256" hashSize="64" cipherAlgorithm="AES" cipherChaining="ChainingModeCBC" hashAlgorithm="SHA512" saltValue="${b64(kSalt)}"/><dataIntegrity encryptedHmacKey="${b64(encHKey)}" encryptedHmacValue="${b64(encHVal)}"/><keyEncryptors><keyEncryptor uri="http://schemas.microsoft.com/office/2006/keyEncryptor/password"><p:encryptedKey spinCount="${spin}" saltSize="16" blockSize="16" keyBits="256" hashSize="64" cipherAlgorithm="AES" cipherChaining="ChainingModeCBC" hashAlgorithm="SHA512" saltValue="${b64(pSalt)}" encryptedVerifierHashInput="${b64(eVIn)}" encryptedVerifierHashValue="${b64(eVVal)}" encryptedKeyValue="${b64(eKey)}"/></keyEncryptor></keyEncryptors></encryption>`;
+    const info=cat(new Uint8Array([4,0,4,0,0x40,0,0,0]),enc.encode(xml));
+    const C=XLSX.CFB, cfb=C.utils.cfb_new(); C.utils.cfb_add(cfb,'EncryptionInfo',info); C.utils.cfb_add(cfb,'EncryptedPackage',encPkg); try{ C.utils.cfb_del(cfb,'\u0001Sh33tJ5'); }catch(e){}
+    return new Uint8Array(C.write(cfb,{type:'array'}));
+  }
+  async function decrypt(file,pw,onStep){
+    const C=XLSX.CFB, cfb=C.read(file,{type:'array'}), f=n=>{ const e=C.find(cfb,n); return e&&e.content?new Uint8Array(e.content):null; };
+    const info=f('EncryptionInfo'), pkg=f('EncryptedPackage'); if(!info||!pkg) throw new Error('This file isn’t a password-protected Excel file.');
+    if(!(info[0]===4&&info[2]===4)) throw new Error('This Excel file uses an older kind of password protection that can’t be opened here.');
+    const doc=new DOMParser().parseFromString(new TextDecoder().decode(info.subarray(8)),'application/xml');
+    const kd=doc.getElementsByTagName('keyData')[0], ek=doc.getElementsByTagNameNS('http://schemas.microsoft.com/office/2006/keyEncryptor/password','encryptedKey')[0];
+    if(!kd||!ek) throw new Error('This file’s password protection can’t be read.');
+    const A=(el,a)=>el.getAttribute(a), alg=HN[A(ek,'hashAlgorithm')]||'SHA-512', kAlg=HN[A(kd,'hashAlgorithm')]||'SHA-512', kb=(+A(ek,'keyBits')||256)/8;
+    const pSalt=unb64(A(ek,'saltValue')), h=await pwHash(alg,pSalt,pw,+A(ek,'spinCount')||100000,onStep);
+    const vIn=(await aesDec(await keyFor(alg,h,BK.vIn,kb),pSalt,unb64(A(ek,'encryptedVerifierHashInput')))).slice(0,+A(ek,'saltSize')||16);
+    const vVal=await aesDec(await keyFor(alg,h,BK.vVal,kb),pSalt,unb64(A(ek,'encryptedVerifierHashValue')));
+    const want=await hash(alg,vIn); if(!want.every((x,i)=>x===vVal[i])) { const e=new Error('WRONG_PASSCODE'); e.wrong=true; throw e; }
+    const pkgKey=(await aesDec(await keyFor(alg,h,BK.key,kb),pSalt,unb64(A(ek,'encryptedKeyValue')))).slice(0,(+A(kd,'keyBits')||256)/8);
+    const kSalt=unb64(A(kd,'saltValue')), dv=new DataView(pkg.buffer,pkg.byteOffset,8), size=dv.getUint32(0,true)+dv.getUint32(4,true)*4294967296;
+    const out=new Uint8Array(size); let o=0;
+    for(let i=8,n=0;i<pkg.length&&o<size;i+=4096,n++){ const iv=(await hash(kAlg,cat(kSalt,u32(n)))).slice(0,16); const part=await aesDec(pkgKey,iv,pkg.subarray(i,Math.min(i+4096,pkg.length))); const take=Math.min(part.length,size-o); out.set(part.subarray(0,take),o); o+=take; }
+    return out;
+  }
+  return {encrypt, decrypt, isEncrypted};
+})();
+window.OfficeCrypto=OfficeCrypto;
+// the backup passcode: only its fingerprint (SHA-256) is kept here, never the passcode itself
+const BK_PASS_SHA='7bc2cb7e531f63054b28d38e29ed303c6afdc37776a8541e75e3bf6ce8a3c0bb';
+async function bkPassOk(pw){ const h=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(pw))); return [...h].map(x=>x.toString(16).padStart(2,'0')).join('')===BK_PASS_SHA; }
+// asks for the backup passcode; resolves with it once it matches (null if cancelled)
+function askBackupPass(title, text, action){
+  return new Promise(done=>{
+    const w=document.createElement('div'); w.className='bkp-wrap'; w.innerHTML=`<form class="bkp-card" role="dialog" aria-modal="true" aria-labelledby="bkpT"><div class="bkp-ic" aria-hidden="true">🔒</div><h3 id="bkpT">${escapeHtml(title)}</h3><p>${text}</p>
+      <label class="bkp-f"><span class="ct-sr">Backup passcode</span><input type="password" id="bkpIn" autocomplete="off" placeholder="Backup passcode" required><button type="button" class="bkp-eye" aria-label="Show passcode">Show</button></label>
+      <p class="bkp-err" id="bkpErr" role="alert"></p><div class="bkp-btns"><button type="button" class="btn btn-secondary" data-bkp-x>Cancel</button><button type="submit" class="btn btn-primary">${escapeHtml(action)}</button></div></form>`;
+    document.body.appendChild(w); const inp=w.querySelector('#bkpIn'), err=w.querySelector('#bkpErr'); setTimeout(()=>inp.focus(),30);
+    const close=v=>{ w.remove(); done(v); };
+    w.querySelector('.bkp-eye').onclick=e=>{ const sh=inp.type==='password'; inp.type=sh?'text':'password'; e.target.textContent=sh?'Hide':'Show'; inp.focus(); };
+    w.querySelector('[data-bkp-x]').onclick=()=>close(null);
+    w.addEventListener('keydown',e=>{ if(e.key==='Escape'){ e.stopPropagation(); close(null); } });
+    let tries=0;
+    w.querySelector('form').onsubmit=async e=>{ e.preventDefault(); const v=inp.value; if(!v) return;
+      if(await bkPassOk(v)) return close(v);
+      tries++; err.textContent=tries>=5?'Wrong passcode. Too many tries — wait a moment and try again.':'That passcode isn’t right.'; inp.select();
+      if(tries>=5){ inp.disabled=true; setTimeout(()=>{ inp.disabled=false; tries=0; err.textContent=''; inp.focus(); },30000); } };
+  });
 }
 function bkLog(t,bad){ if(!bkState) bkState={}; (bkState.log||(bkState.log=[])).push({t,bad:!!bad}); renderServerDownload(); }
 // cells: objects as JSON; anything longer than an Excel cell goes to the "Long values" sheet
@@ -13140,10 +13236,17 @@ async function downloadBackupXlsx(readable){
   if(!Server.isSuperAdmin()){ showToast('Only the super admin can download a backup.'); return; }
   if(typeof XLSX==='undefined'){ showToast('The Excel tools are still loading — try again in a moment.'); return; }
   if(readable&&!(await NamePolicy.getKey(true))){ showToast('Names can’t be decrypted: '+(NamePolicy.keyErr||'the key isn’t available.')); return; }
+  const pass=await askBackupPass('Download a locked backup','The backup file is locked with the backup passcode. Type it to continue — you’ll need the same passcode to open the file in Excel or to restore it here.','Download');
+  if(!pass) return;
   bkState={busy:true}; renderServerDownload();
   try{ const {wb,counts}=await buildBackupXlsx(readable,t=>setLoading(t)); setLoading('Writing the file…');
-    XLSX.writeFile(wb,'bay-board-backup-'+(readable?'readable-names-':'')+ltToday()+'.xlsx');
-    bkState={log:[{t:`Backup downloaded — ${fmtNum(counts.rows)} candidate rows, ${fmtNum(counts.settings)} settings, ${counts.users} users${readable?', names readable':''}.`}]}; }
+    const raw=new Uint8Array(XLSX.write(wb,{type:'array',bookType:'xlsx',compression:true}));
+    setLoading('Locking the file with the passcode…');
+    const locked=await OfficeCrypto.encrypt(raw,pass,f=>setLoading('Locking the file with the passcode… '+Math.round(f*100)+'%'));
+    const name='bay-board-backup-'+(readable?'readable-names-':'')+ltToday()+'.xlsx', url=URL.createObjectURL(new Blob([locked],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
+    const a=document.createElement('a'); a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),60000);
+    try{ await Server.rpc('dash_backup_note',{p_action:'backup downloaded',p_detail:name}); }catch(e){}
+    bkState={log:[{t:`Locked backup downloaded — ${fmtNum(counts.rows)} candidate rows, ${fmtNum(counts.settings)} settings, ${counts.users} users, ${BK_TABLES.filter(([t])=>counts[t]!=null).length} other tables${readable?', names readable':''}. It opens only with the backup passcode.`}]}; }
   catch(e){ bkState={log:[{t:'Backup failed: '+cleanErr(e),bad:true}],error:true}; }
   finally{ setLoading(null); renderServerDownload(); }
 }
@@ -13167,7 +13270,14 @@ function bkRead(wb){
 }
 async function readBackupXlsx(file){
   if(typeof XLSX==='undefined'){ showToast('The Excel tools are still loading — try again in a moment.'); return; }
-  try{ setLoading('Reading the backup…'); const wb=XLSX.read(new Uint8Array(await file.arrayBuffer()),{type:'array'}); bkState={preview:{...bkRead(wb), file:file.name}}; }
+  if(!Server.isSuperAdmin()){ showToast('Only the super admin can restore a backup.'); return; }
+  const pass=await askBackupPass('Open the backup','Type the backup passcode to open <b>'+escapeHtml(file.name)+'</b>. Nothing is changed until you choose what to restore.','Open backup');
+  if(!pass) return;
+  try{ setLoading('Reading the backup…'); let bytes=new Uint8Array(await file.arrayBuffer());
+    if(OfficeCrypto.isEncrypted(bytes)){ setLoading('Unlocking the backup…');
+      try{ bytes=await OfficeCrypto.decrypt(bytes,pass,f=>setLoading('Unlocking the backup… '+Math.round(f*100)+'%')); }
+      catch(e){ throw new Error(e&&e.wrong?'The passcode doesn’t open this file — it was locked with a different passcode.':cleanErr(e)); } }
+    const wb=XLSX.read(bytes,{type:'array'}); bkState={preview:{...bkRead(wb), file:file.name}}; }
   catch(e){ bkState={log:[{t:'Couldn’t read '+file.name+': '+cleanErr(e),bad:true}],error:true}; }
   finally{ setLoading(null); renderServerDownload(); }
 }
@@ -13212,7 +13322,11 @@ async function restoreBackup(parts){
     const BK_USERCOLS={dash_user_grants:['user_id'],dash_team_assignments:['owner_id'],dash_onb_links:['user_id'],dash_onb_requests:['owner_id']};
     Object.entries(BK_USERCOLS).forEach(([t,cols])=>{ if(P.parts[t]) P.parts[t]=P.parts[t].map(r=>{ const o={...r}; cols.forEach(c=>{ if(c in o) o[c]=mapId(o[c]); }); return o; }); });
     // 3. the dashboard's own tables
-    for(const [t,l] of BK_TABLES){ if(!parts.includes(t)||!P.parts[t]) continue; const rows=P.parts[t]; let done=0;
+    let keyMsg='';
+    if(parts.includes('dash_name_keys')&&(P.parts.dash_name_keys||[]).length){ const kh=String(P.parts.dash_name_keys[0].key_hex||'');
+      try{ const r=await Server.rpc('dash_restore_name_key',{p_key_hex:kh}); keyMsg=r==='set'?'Name key restored — reload the page after the restore so candidate names can be read.':r==='same'?'Name key: already the same.':'Name key kept: this database already has candidate rows with its own key, so the key in the file wasn’t used.'; bkLog(keyMsg, r==='kept'); }
+      catch(e){ bkLog('Name key: '+cleanErr(e),true); } }
+    for(const [t,l] of BK_TABLES){ if(t==='dash_name_keys') continue; if(!parts.includes(t)||!P.parts[t]) continue; const rows=P.parts[t]; let done=0;
       try{ for(let i=0;i<rows.length;i+=500){ done+=Number(await Server.rpc('dash_restore_rows',{p_table:t,p_rows:rows.slice(i,i+500)}))||0; say(l+'… '+fmtNum(Math.min(i+500,rows.length))+' / '+fmtNum(rows.length)); } bkLog(`${l}: ${fmtNum(done)} restored.`); }
       catch(e){ failed.push(l); bkLog(l+': '+cleanErr(e),true); } }
     // 4. candidate rows — each week replaced, names saved the way the database is set
@@ -13243,6 +13357,7 @@ async function restoreBackup(parts){
     // weekly results for weeks that have no candidate rows in the file
     let wn=0; for(const x of weekly){ const we=x.key.slice(7,17); if(touched.has(we)) continue; try{ await Server.rpc('dash_kv_set',{p_key:x.key,p_value:x.value}); wn++; }catch(e){ failed.push(x.key); } }
     if(wn) bkLog(`Weekly results: ${wn} restored as saved in the file.`);
+    try{ await Server.rpc('dash_backup_note',{p_action:'backup restored',p_detail:P.file+' · '+parts.length+' parts'+(failed.length?' · problems: '+failed.slice(0,5).join(', '):'')}); }catch(e){}
     bkState.result=failed.length?`Restored with problems: ${failed.slice(0,8).join(', ')}${failed.length>8?' …':''}. Run the restore again to retry.`:'Restore finished — reloading the dashboard…'; bkState.error=failed.length>0;
   }catch(e){ bkState.result='Restore stopped: '+cleanErr(e); bkState.error=true; }
   finally{ bkState.busy=false; setLoading(null); renderServerDownload(); }
@@ -17043,7 +17158,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&currentVi
 
 
 /* ============================= INIT ============================= */
-const APP_VERSION = '2026.12.24.13';   // not shown anywhere; lets open pages notice a newer file (keep in step with What’s new)
+const APP_VERSION = '2026.12.24.14';   // not shown anywhere; lets open pages notice a newer file (keep in step with What’s new)
 // Everyone gets the latest look: the page checks the published file for a newer version — right after it opens
 // (switches straight over) and every few minutes / when the tab comes back (offers an Update button).
 const AppUpdate=(()=>{
@@ -20494,6 +20609,9 @@ const CandTable=(function(){
 <script>
 // ── What's new: updates named by date (Version YYYY.MM.DD.n), each change under NEW / FIXED / REMOVED
 const WHATS_NEW=[
+ {v:'2026.12.24.14', d:'2026-12-24', items:[
+   ['new','Locked backups','Settings → Data → Backup & restore now downloads one Excel file locked with the backup passcode — Excel asks for it when the file is opened. Restoring asks for the same passcode first; a wrong passcode can’t open or upload the file.'],
+   ['new','Everything in the backup','The backup now also has the activity log, recruiter identity (employees, seat mapping, credits and history), notifications, alerts, upload history and the division report, besides users and sign-ins, settings, weekly results, candidate rows, teams, onboarding and order entry. Needs the new supabase_setup.sql.']]},
  {v:'2026.12.24.13', d:'2026-12-24', items:[
    ['new','Rings on the Overview — three layouts','“At a glance” now uses rings, in three layouts: Rings (a ring on each card), Activity (one big Activity card for everything) and By area (rings for Recruiting, Onboarding and Order Entry, each with a “goals met” badge). Switch with the buttons beside “At a glance”; the blue dot marks the default.'],
    ['new','Admins pick the default and the targets','Settings → Goals → Overview rings: choose the layout everyone sees first, and set the Onboarding targets (reached %, completed %) and the Order Entry target (orders per day) that fill the rings.']]},
