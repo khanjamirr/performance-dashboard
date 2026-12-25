@@ -4719,6 +4719,43 @@ html body .tr-pp{width:100%;display:flex;align-items:center;gap:10px;padding:7px
 html body .tr-pp:hover{background:#f7f9fc}html body .tr-pp>i{width:10px;height:10px;border-radius:50%;flex:none}html body .tr-pp b{flex:1;font-weight:600}html body .tr-pp em{font-style:normal;font-weight:700}html body .tr-pp small{color:#8e8e93;font-size:11.5px;min-width:62px;text-align:right}
 @media (max-width:1100px){ html body .tr-top{grid-template-columns:1fr} html body .tr-hd{display:none} html body .tr-r{grid-template-columns:1fr auto;row-gap:8px} html body .tr-r .tr-pb{grid-column:1/-1;order:3} html body .tr-r .tr-mini{order:4} html body .tr-r .tr-chg{order:5} html body .tr-r .tr-rm{order:6} }
 @media (max-width:700px){ html body .tr-stars{grid-template-columns:1fr} html body .tr-tiles{gap:6px} html body .tr-tile{padding:10px} html body .tr-tile small,html body .tr-tile em{display:none} html body .tr-n{font-size:26px} html body .tr-tl{font-size:12px} html body .tr-bar .tr-seg{overflow-x:auto;max-width:100%} }
+
+/* Performance Review: below 50% */
+html body .tr-below{background:#fff;border-radius:18px;padding:16px 18px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+html body .tr-bh{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap;margin-bottom:12px}
+html body .tr-bh h3{margin:0 0 2px;font-size:16px;display:flex;align-items:center;gap:8px}
+html body .tr-btools{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}
+html body .tr-btools .cand-field{margin:0}
+html body .tr-bgrid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+html body .tr-bp{margin-left:auto;font-size:20px;font-weight:800;color:#d70015;text-align:right;line-height:1.05}html body .tr-bp small{display:block;font-size:11px;font-weight:500;color:#8e8e93}
+html body .tr-brm{display:flex;align-items:flex-start;gap:8px;margin-top:8px;padding-top:8px;border-top:1px solid rgba(60,60,67,.08)}
+html body .tr-brt{flex:1;font-size:12.5px;color:#3a3a3c;line-height:1.4}html body .tr-brn{flex:1;font-size:12.5px;color:#d70015;font-weight:600}
+html body .tr-brm .tr-rm{flex:none}
+
+html body .tr-bh .hint{font-size:12.5px!important;color:#8e8e93!important;line-height:1.4}
+html body .tr-btools .cand-field>span{font-size:11.5px}
+
+/* below 50%: compact */
+html body .tr-below{padding:12px 16px!important}
+html body .tr-bh{display:flex!important;align-items:center!important;gap:10px!important;flex-wrap:wrap;margin-bottom:6px!important}
+html body .tr-bh h3{font-size:15px!important;margin:0!important}
+html body .tr-bhint{font-size:12.5px;color:#8e8e93}
+html body .tr-btools{margin-left:auto;display:flex!important;align-items:center!important;gap:12px!important}
+html body .tr-sw{font-size:12.5px!important;gap:6px!important;white-space:nowrap}
+html body .tr-sw .switch{transform:scale(.8);transform-origin:center}
+html body .tr-bbtn{border:0;border-radius:8px;padding:5px 10px;font:600 12.5px inherit;background:#f2f2f7;color:#007aff;cursor:pointer;white-space:nowrap}
+html body .tr-blist{display:grid;grid-template-columns:repeat(auto-fill,minmax(520px,1fr));gap:0 18px}
+html body .tr-bl{display:grid;grid-template-columns:52px minmax(150px,.9fr) minmax(0,1.6fr) auto;gap:10px;align-items:center;padding:7px 4px;border-top:1px solid rgba(60,60,67,.08);cursor:pointer}
+html body .tr-bl:hover{background:#fafafa}
+html body .tr-blp{font-size:17px;font-weight:800;color:#d70015;text-align:right}
+html body .tr-bln{min-width:0}html body .tr-bln small{display:block;font-size:11.5px;color:#8e8e93;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .tr-blr{min-width:0;display:flex;flex-direction:column;gap:1px}
+html body .tr-blr .tr-brt,html body .tr-blr .tr-brn{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .tr-bpeer{font-size:11.5px;color:#8e8e93;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .tr-bpeer i{display:inline-block;width:7px;height:7px;border-radius:50%;margin:0 3px 0 2px}
+html body .tr-bpeer i.g{background:#34c759}html body .tr-bpeer i.a{background:#ff9f0a}html body .tr-bpeer i.r{background:#ff3b30}
+html body .tr-bl .tr-rm{padding:4px 9px;font-size:12px}
+@media (max-width:700px){ html body .tr-blist{grid-template-columns:1fr} html body .tr-bl{grid-template-columns:44px 1fr auto} html body .tr-blr{grid-column:2/-1;grid-row:2} }
 </style>
 
 </head>
@@ -7158,7 +7195,7 @@ const VIEW_META = {
   branches:{title:'Branch Results', sub:'Show rates and outcomes by branch'},
   candidates:{title:'Candidates', sub:'Who is counted in each category, by week'},
   alerts:{title:'Needs Attention', sub:'Who needs attention this week — below 50% of goal first'},
-  highlights:{title:'Performance Trends', sub:'Who reached their schedule goal, week by week'},
+  highlights:{title:'Performance Review', sub:'Who reached their schedule goal, who is below 50%, and what was said'},
   pivot:{title:'Custom Reports', sub:'Drag fields into Rows, Columns, Values and Filters — the chart builds itself'},
   candtable:{title:'Candidates', sub:'Every candidate record — click a cell to edit it'},
   identity:{title:'Recruiter Identity', sub:'Who really did the work — employees, pseudonym mapping and assignment history'},
@@ -12296,7 +12333,7 @@ async function restoreNav(){
 }
 window.addEventListener('beforeunload',()=>saveNav());
 // Default page: the person's own choice (this browser) → the one an admin set for them → first page they can open.
-const DEFAULT_VIEW_LABELS = {performance:'Performance Overview', teams:'My Team', leads:'Team Leads (admins)', recruiters:'Recruiter Scorecards', branches:'Branch Results', alerts:'Action Center', highlights:'Performance Trends', candidates:'Candidates', master:'Candidates — master sheet', pivot:'Custom Reports', divreport:'Division Report', onboarding:'Onboarding', orderentry:'Order Entry'};
+const DEFAULT_VIEW_LABELS = {performance:'Performance Overview', teams:'My Team', leads:'Team Leads (admins)', recruiters:'Recruiter Scorecards', branches:'Branch Results', alerts:'Action Center', highlights:'Performance Review', candidates:'Candidates', master:'Candidates — master sheet', pivot:'Custom Reports', divreport:'Division Report', onboarding:'Onboarding', orderentry:'Order Entry'};
 function adminDefaultViews(){ return KV.get('userDefaultViews')||{}; }
 function defaultViewOptions(u){ const can=v=>v==='teams'&&(u?u.role!=='user':Server.isAdmin())?false:v==='leads'?(u?(u.role!=='user'||(u.hidden_sections||[]).includes('grant.leads')):canViewLeads()):(!u||u.role!=='user'||v==='teams'||(u.modules||[]).includes(VIEW_MODULE[v])); return Object.keys(DEFAULT_VIEW_LABELS).filter(v=>VIEW_MODULE[v]&&can(v)).map(v=>[v,DEFAULT_VIEW_LABELS[v]]); }
 function myDefaultViewKey(){ return 'ipd_default_view:'+(Server.user?.id||''); }
@@ -14959,6 +14996,18 @@ function alertsGoalRows(weekEnd){
 })();
 // One click: recruiter, week-end, pipelines, goal, schedules, % achieved and remarks — as a formatted
 // table for email/Teams (HTML) and tab-separated text for Excel.
+function downloadRemarksTable(rows, week, band, soFar){
+  if(!rows.length){ showToast('Nobody to download.'); return; }
+  if(typeof XLSX==='undefined'){ showToast('The Excel tools are still loading — try again in a moment.'); return; }
+  const d=new Date(week+'T12:00:00'), we=String(d.getDate()).padStart(2,'0')+'-'+d.toLocaleString('en-US',{month:'short'})+'-'+String(d.getFullYear()).slice(2);
+  const remarkOf=n=>{ const all=Remarks.forWeek(n,week), ap=all.filter(r=>(r.status||'approved')==='approved'); return (ap.length?ap:all).map(r=>r.remark).join(' | '); };
+  const H=['Recruiter Name','Week-End Date','# of Pipelines',soFar?'GOALS of Schedules (so far)':'GOALS of Schedules','# of Schedules','% Achieved vs Goals','Remarks'];
+  const data=rows.map(r=>{ const g=soFar?Math.round(r.expected):r.goal, pct=g?Math.round(r.sched/g*100):null; return [r.name,we,r.interviews||0,g||'NA',r.sched==null?'NA':r.sched,pct==null?'NA':pct+'%',remarkOf(r.name)]; });
+  const ws=XLSX.utils.aoa_to_sheet([H,...data]); ws['!cols']=[{wch:26},{wch:13},{wch:14},{wch:22},{wch:14},{wch:19},{wch:70}];
+  const wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, band==='below'?'Below 50%':'Remarks');
+  XLSX.writeFile(wb, `remarks-${band==='below'?'below-50':band}-wk${weekOfDate(week).number}-${week}.xlsx`);
+  showToast(`Downloaded ${rows.length} recruiter${rows.length===1?'':'s'} with remarks.`);
+}
 async function copyRemarksTable(rows, week, band, soFar){
   if(!rows.length){ showToast('Nobody to copy.'); return; }
   const d=new Date(week+'T12:00:00'), we=String(d.getDate()).padStart(2,'0')+'-'+d.toLocaleString('en-US',{month:'short'})+'-'+String(d.getFullYear()).slice(2);
@@ -15125,8 +15174,62 @@ function trTeamOf(name, day){ for(const t of trTeams()){ if(t.g.memberships.some
 function trRemarkWeek(D){ return trState.period==='this'?(D.cur||D.done[D.done.length-1]):D.done[D.done.length-1]; }
 function trHasRemark(name,we){ try{ return (Remarks.list||[]).some(r=>r.recruiter===name&&r.week_end_date===we&&(r.status||'approved')!=='rejected'); }catch(e){ return false; } }
 
+// Performance Review → "Below 50% of goal": the Needs Attention cards, remarks, Copy and Download, for one week
+function trBelowWeek(D){ return trState.period==='this'&&D.cur?D.cur:D.done[D.done.length-1]; }
+function trBelowData(D, st){
+  const week=trBelowWeek(D); if(!week) return null;
+  const AR=alertsGoalRows(week), inProgress=AR.inProgress, today=st.basis==='today'&&inProgress;
+  AR.rows.forEach(r=>{ r.score=today?(r.pace??0):(r.pct??0); r.target=today?Math.round(r.expected):r.goal; });
+  const q=(st.q||'').trim().toLowerCase(), endDay=week;
+  const ok=r=>(!st.div||r.division===st.div)&&(!st.team||(trTeamOf(r.name,endDay)||{}).id===st.team)&&(!q||r.name.toLowerCase().includes(q)||String(r.branch||'').toLowerCase().includes(q));
+  const below=AR.rows.filter(r=>r.score<50&&ok(r)).sort((a,b)=>a.score-b.score);
+  return {week, rows:AR.rows, below, inProgress, today, elapsed:AR.elapsed, weekDays:AR.weekDays||5};
+}
+function trBelowHtml(D, st){
+  const B=trBelowData(D, st); if(!B) return '';
+  const E=escapeHtml, N=fmtNum, wk=weekOfDate(B.week).number, open=st.belowOpen!==false;
+  const noRemark=B.below.filter(r=>!Remarks.forWeek(r.name,B.week).some(x=>(x.status||'approved')==='approved')).length;
+  // one compact line per recruiter
+  const peersTxt=r=>{ if(!r.branch) return ''; const ps=B.rows.filter(x=>x.name!==r.name&&x.branch===r.branch).sort((a,b)=>b.score-a.score);
+    return ps.length?`<span class="tr-bpeer" title="${E('Same branch this week: '+ps.map(x=>x.name+' '+Math.round(x.score)+'%').join(', '))}">Same branch: ${ps.slice(0,3).map(x=>`<i class="${trCls(x.score)}"></i>${E(x.name.split(' ')[0])} ${Math.round(x.score)}%`).join(' · ')}${ps.length>3?` +${ps.length-3}`:''}</span>`:'<span class="tr-bpeer">Only one at this branch</span>'; };
+  const card=r=>{ const l=Remarks.forWeek(r.name,B.week).filter(x=>(x.status||'approved')!=='rejected'), last=l[l.length-1];
+    return `<div class="tr-bl" data-trb-card="${E(r.name)}" tabindex="0" role="button" aria-label="Open remarks for ${E(r.name)}">
+      <span class="tr-blp">${Math.round(r.score)}%</span>
+      <span class="tr-bln"><button type="button" class="tr-nm" data-trb-open="${E(r.name)}">${E(r.name)}</button><small>${E(r.branch||r.division)} · ${N(r.sched)} of ${N(r.target)}${B.today?' so far':''}</small></span>
+      <span class="tr-blr">${last?`<span class="tr-brt" title="${E(last.remark)}">💬 ${E(last.remark)}</span>`:'<span class="tr-brn">No remark yet</span>'}${st.peers!==false?peersTxt(r):''}</span>
+      <button type="button" class="tr-rm${last?' done':''}" data-trb-add="${E(r.name)}">${last?'✓ Remark':'＋ Remark'}</button></div>`; };
+  const rv=trState.rv||(trState.rv={rvf:'todo',rvOpen:false});
+  return `<section class="tr-below" id="trBelow">
+    <header class="tr-bh"><h3><span class="al-dot bad"></span>Below 50% of goal <span class="al-count">${B.below.length}</span></h3><span class="tr-bhint">Wk ${wk}${B.inProgress?' so far':''} · ${noRemark?noRemark+' without a remark':'all have remarks'}</span>
+     <div class="tr-btools"><label class="rtl-chk tr-sw" title="Show who else works at each recruiter’s branch"><button type="button" class="switch" role="switch" id="trPeersSw" aria-checked="${st.peers!==false}"><i></i></button>Same branch</label>
+      <label class="rtl-chk tr-sw" title="${B.inProgress?'On: compare with the target to date (daily goal × working days so far) · Off: the full weekly goal':'Only for the week in progress — pick This week'}"><button type="button" class="switch" role="switch" id="trBasisSw" aria-checked="${B.today}" ${B.inProgress?'':'disabled'}><i></i></button>Target to date</label>
+      ${B.below.length?`<button type="button" class="tr-bbtn" id="trbCopy" title="Copy a table of these recruiters and their remarks — paste into email, Teams or Excel">📋 Copy</button><button type="button" class="tr-bbtn" id="trbXl" title="Download the same table as an Excel file">⬇ Excel</button>`:''}
+      <button type="button" class="link-btn" id="trbToggle" aria-expanded="${open}">${open?'Hide':'Show'}</button></div></header>
+    ${open?(B.below.length?`<div class="tr-blist">${B.below.map(card).join('')}</div>`:`<p class="hint" style="margin:0">${st.q||st.div||st.team?'No match.':'Nobody is below 50% of goal this week. 🎉'}</p>`):''}
+  </section>
+  ${alertsRemarksSectionHtml({week:B.week, rvf:rv.rvf, rvOpen:rv.rvOpen}, B.rows, (st.q||'').trim().toLowerCase())}`;
+}
+function trWireBelow(host, D, st){
+  const B=trBelowData(D, st); if(!B) return; const rr=()=>renderHighlightsView();
+  host.querySelector('#trPeersSw')?.addEventListener('click',()=>{ st.peers=st.peers===false; lsSet('ipd_al_peers', st.peers?'1':'0'); rr(); });
+  host.querySelector('#trBasisSw')?.addEventListener('click',e=>{ if(e.currentTarget.disabled) return; st.basis=st.basis==='today'?'week':'today'; rr(); });
+  host.querySelector('#trbCopy')?.addEventListener('click',e=>{ e.preventDefault(); copyRemarksTable(B.below, B.week, 'below', B.today); });
+  host.querySelector('#trbXl')?.addEventListener('click',e=>{ e.preventDefault(); downloadRemarksTable(B.below, B.week, 'below', B.today); });
+  host.querySelector('#trbToggle')?.addEventListener('click',()=>{ st.belowOpen=st.belowOpen===false; rr(); });
+  host.querySelectorAll('[data-trb-open]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); openRemarksModal(b.dataset.trbOpen, B.week); });
+  host.querySelectorAll('[data-trb-add]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); const r=B.rows.find(x=>x.name===b.dataset.trbAdd); openRemarksModal(b.dataset.trbAdd, B.week, r?`${r.sched} of ${r.goal} schedules (${Math.round(r.pct)}%)`:''); });
+  host.querySelectorAll('[data-trb-card]').forEach(c=>{ const open=()=>openRemarksModal(c.dataset.trbCard, B.week);
+    c.addEventListener('click',e=>{ if(e.target.closest('button,a,input,select,textarea,.acc-chip')) return; if(String(window.getSelection?.()||'').length) return; open(); });
+    c.addEventListener('keydown',e=>{ if(e.target===c&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); open(); } }); });
+  try{ wireRemarkReviews(host, rr); }catch(e){}
+  const rv=st.rv||(st.rv={rvf:'todo',rvOpen:false});
+  host.querySelectorAll('[data-rvf]').forEach(b=>b.onclick=()=>{ rv.rvf=b.dataset.rvf; rv.rvOpen=true; rr(); });
+  host.querySelector('#alRvOpen')?.addEventListener('click',()=>{ rv.rvOpen=!(rv.rvOpen===true); rr(); });
+  host.querySelectorAll('[data-rv-open]').forEach(b=>b.onclick=()=>openRemarksModal(b.dataset.rvOpen, B.week));
+}
 function renderHighlightsView(){
   const host=document.getElementById('view-highlights'); if(!host) return;
+  if(trState.peers===undefined){ try{ trState.peers=lsGet('ipd_al_peers')!=='0'; }catch(e){ trState.peers=true; } }
   const extra=document.getElementById('topbarExtra'); if(extra&&extra.innerHTML) extra.innerHTML='';   // the page has its own division filter
   if(!(weeksData||[]).length){ host.innerHTML='<div class="panel"><p class="hint" style="margin:0;">No weeks yet — upload data first.</p></div>'; return; }
   try{ if(typeof ltLoadLeads==='function'&&canViewLeads()&&!ltLeads.teams&&!trState.teamsAsked){ trState.teamsAsked=true; Promise.resolve(ltLoadLeads()).then(()=>{ if(currentView==='highlights') renderHighlightsView(); }).catch(()=>{}); } }catch(e){}
@@ -15150,7 +15253,7 @@ function renderHighlightsView(){
   const hiHtml=`<div class="tr-stars">
     <button type="button" class="tr-star" ${best?`data-tr-name="${E(best.name)}"`:'disabled'}><span>⭐ Best ${st.period==='this'?'this week':st.period==='4w'?'last 4 weeks':'last week'}</span><b>${best?E(best.name):'–'}</b><small>${best?`<i class="tr-good">${pct(best.pct)}</i> of goal`:''}</small></button>
     <button type="button" class="tr-star" ${longest&&longest.hitStreak?`data-tr-name="${E(longest.name)}"`:'disabled'}><span>🔥 Longest streak at goal</span><b>${longest&&longest.hitStreak?E(longest.name):'Nobody yet'}</b><small>${longest&&longest.hitStreak?`<i class="tr-good">${longest.hitStreak} week${longest.hitStreak===1?'':'s'}</i> in a row`:''}</small></button>
-    <button type="button" class="tr-star" ${impr&&impr.pct>impr.prev?`data-tr-name="${E(impr.name)}"`:'disabled'}><span>📈 Most improved</span><b>${impr&&impr.pct>impr.prev?E(impr.name):'–'}</b><small>${impr&&impr.pct>impr.prev?`up from <b>${pct(impr.prev)}</b> to <i class="tr-good">${pct(impr.pct)}</i> of goal`:''}</small></button></div>`;
+    <button type="button" class="tr-star" ${impr&&impr.pct>impr.prev?`data-tr-name="${E(impr.name)}"`:'disabled'}><span>📈 Most improved</span><b>${impr&&impr.pct>impr.prev?E(impr.name):'–'}</b><small>${impr&&impr.pct>impr.prev?`up from ${pct(impr.prev)} to <i class="tr-good">${pct(impr.pct)}</i> of goal`:''}</small></button></div>`;
   const tile=(k,lbl,sub,good)=>`<button type="button" class="tr-tile tt-${k}${st.group===k?' on':''}" data-tr-group="${k}" aria-pressed="${st.group===k}" title="Show only: ${lbl}"><b class="tr-n">${N(cnt(k))}</b><span class="tr-tl"><i style="background:${TR_COL[k]}"></i>${lbl}</span><small>${sub}</small>${delta(k,good)}</button>`;
   const behind3=base.filter(x=>trCls(x.pct)==='r'&&x.streak&&x.streak.kind==='miss').length;
   // week-by-week: % of recruiters at goal
@@ -15210,9 +15313,10 @@ function renderHighlightsView(){
   host.innerHTML=`<div class="tr">
     <div class="tr-bar"><p class="tr-q">Who reached their schedule goal — and is it getting better?</p><span class="tr-sp"></span>${per}${seg}</div>
     ${Server.isAdmin()&&layout!==def?`<div class="tr-defnote">Everyone else sees <b>${E((TR_LAYOUTS.find(x=>x[0]===def)||[])[1])}</b> first. <button type="button" class="link-btn" data-tr-default="${layout}">Make ${E((TR_LAYOUTS.find(x=>x[0]===layout)||[])[1])} the default for everyone</button></div>`:''}
-    ${top}${key}${tools}${body}</div>`;
+    ${top}${trBelowHtml(D, st)}${key}${tools}${body}</div>`;
   // wiring
   const rr=()=>renderHighlightsView();
+  trWireBelow(host, D, st);
   host.querySelectorAll('[data-tr-period]').forEach(b=>b.onclick=()=>{ st.period=b.dataset.trPeriod; rr(); });
   host.querySelectorAll('[data-tr-layout]').forEach(b=>b.onclick=()=>{ try{ localStorage.setItem('bb.trLayout:'+(Server.user&&Server.user.id), b.dataset.trLayout); }catch(e){} rr(); });
   host.querySelector('[data-tr-default]')?.addEventListener('click',async e=>{ const l=e.currentTarget.dataset.trDefault; try{ await storageSet('trendsView',{layout:l}); KV.set('trendsView',{layout:l}); showToast('Default view saved for everyone'); rr(); }catch(x){ showToast('Couldn’t save: '+cleanErr(x)); } });
@@ -15249,6 +15353,7 @@ function alPeersHtml(r, rows, soFar){
 }
 async function renderAlertsView(){
   const host = document.getElementById('view-alerts'); if(!host) return;
+  try{ if(Server.can('alerts')&&canSeeSection('alerts.highlights')){ const b=document.querySelector('#navList button[data-view="highlights"]'); if(b){ b.click(); return; } } }catch(e){}
   const st = alertsState;
   const weeks = [...weeksData].map(w=>w.weekEndDate).sort().reverse();
   if(!weeks.length){ host.innerHTML='<div class="panel"><p class="hint" style="margin:0;">No weeks yet — upload data first.</p></div>'; return; }
@@ -17428,7 +17533,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&currentVi
 
 
 /* ============================= INIT ============================= */
-const APP_VERSION = '2026.12.25.3';   // not shown anywhere; lets open pages notice a newer file (keep in step with What’s new)
+const APP_VERSION = '2026.12.25.5';   // not shown anywhere; lets open pages notice a newer file (keep in step with What’s new)
 // Everyone gets the latest look: the page checks the published file for a newer version — right after it opens
 // (switches straight over) and every few minutes / when the tab comes back (offers an Update button).
 const AppUpdate=(()=>{
@@ -20261,7 +20366,7 @@ document.addEventListener('click',e=>{
     {key:'orderentry', label:'Order Entry', icon:'doc', view:'orderentry'},
     {key:'rep', label:'Custom Reports', icon:'chart', subs:[{view:'pivot',label:'Custom Reports'}]},
     {key:'alerts', label:'Needs Attention', icon:'bell', view:'alerts'},
-    {key:'highlights', label:'Performance Trends', icon:'trend', view:'highlights'},
+    {key:'highlights', label:'Performance Review', icon:'trend', view:'highlights'},
     {key:'settings', label:'Settings', icon:'gear', settings:true}
   ];
   const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -20324,6 +20429,7 @@ document.addEventListener('click',e=>{
         continue;
       }
       if(!viewOk(m.view)) continue;
+      if(m.key==='alerts'&&viewOk('highlights')) continue;   // Needs Attention now lives inside Performance Review
       if(m.rtl!=null){ if(m.sec&&!ok2(()=>canSeeSection(m.sec))) continue; const on=from==='recruiters'&&!!ok2(()=>recTl.open)===!!m.rtl;
         items.push(`<button type="button" class="ios-item${on?' on':''}" data-ios-view="recruiters" data-ios-rtl="${m.rtl}">${IC[m.icon]}<span>${esc(m.label)}</span></button>`); continue; }
       const on=m.view===from, tabs=tabsOf(m.view);
@@ -20879,6 +20985,11 @@ const CandTable=(function(){
 <script>
 // ── What's new: updates named by date (Version YYYY.MM.DD.n), each change under NEW / FIXED / REMOVED
 const WHATS_NEW=[
+ {v:'2026.12.25.5', d:'2026-12-25', items:[
+   ['fixed','Smaller “Below 50% of goal”','Each recruiter is now one short line (%, name, branch, schedules, latest remark, same-branch result and a Remark button), two columns side by side, with the switches and Copy / Excel on the heading line.']]},
+ {v:'2026.12.25.4', d:'2026-12-25', items:[
+   ['new','Performance Review','Needs Attention and Performance Trends are now one page, Performance Review. It keeps everything from Performance Trends and adds “Below 50% of goal”: the recruiter cards with their remarks, the Same branch and Target to date switches, Copy remarks (same format as before) and a new Download as Excel — plus Remarks to review with Mark reviewed.'],
+   ['removed','Needs Attention menu item','Its parts are in Performance Review now. Anyone opening the old page is taken there.']]},
  {v:'2026.12.25.3', d:'2026-12-25', items:[
    ['new','Clearer “compared with” column','Performance Trends no longer shows “pts”. Each person now shows “▲ Up from 67%”, “▼ Down from 67%” or “● Same”, and Most improved shows “up from 83% to 145% of goal”.']]},
  {v:'2026.12.25.2', d:'2026-12-25', items:[
