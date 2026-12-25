@@ -4813,6 +4813,18 @@ html body .mw-p{display:inline-block;min-width:52px;text-align:center;border-rad
 html body .mw-p.g{background:#e8f8ed;color:#1a7f37}html body .mw-p.a{background:#fff4e5;color:#b25000}html body .mw-p.r{background:#ffeceb;color:#c4161c}
 html body .mw-sh{color:#c4161c!important}html body .mw-okt{color:#1a7f37;font-weight:600}
 html body .mw-rm{max-width:340px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#3a3a3c}html body .mw-none{color:#b25000;font-weight:600;font-size:12.5px}
+
+/* ---------- bbPick pop-up list ---------- */
+html body .bb-pick{display:inline-flex;align-items:center;gap:8px;height:38px;border:0;border-radius:12px;background:#fff;box-shadow:0 0 0 1px rgba(60,60,67,.14);padding:0 10px 0 14px;font:600 14px inherit;color:#1c1c1e;cursor:pointer;max-width:280px}
+html body .bb-pick span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .bb-pick svg{width:16px;height:16px;flex:none;fill:none;stroke:#8e8e93;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+html body .bb-pick:hover,html body .bb-pick[aria-expanded="true"]{box-shadow:0 0 0 2px rgba(0,122,255,.35)}
+html body .bb-pop{position:fixed;z-index:10050;background:rgba(255,255,255,.98);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.18),0 0 0 1px rgba(60,60,67,.1);padding:6px;max-height:min(360px,60vh);overflow:auto;display:flex;flex-direction:column}
+html body .bb-pop button{display:flex;align-items:center;gap:8px;border:0;background:none;border-radius:9px;padding:9px 12px 9px 6px;font:500 14px inherit;color:#1c1c1e;text-align:left;cursor:pointer;white-space:nowrap}
+html body .bb-pop button i{width:16px;font-style:normal;color:#007aff;font-weight:700;text-align:center}
+html body .bb-pop button small{margin-left:auto;padding-left:14px;color:#8e8e93;font-size:12px}
+html body .bb-pop button:hover,html body .bb-pop button:focus-visible{background:#007aff;color:#fff;outline:none}html body .bb-pop button:hover i,html body .bb-pop button:focus-visible i,html body .bb-pop button:hover small,html body .bb-pop button:focus-visible small{color:#fff}
+html body .bb-pop button[aria-selected="true"]{font-weight:700}
 </style>
 
 </head>
@@ -15312,8 +15324,8 @@ async function renderIncentivesView(){
       <button type="button" class="inc-tile" data-inc-go="risk"><b class="ca">${N(G.risk.length)}</b><span>⚠️ At risk</span><small>${rule.maxMiss} miss so far — one more and they’re out</small></button>
       <button type="button" class="inc-tile" data-inc-go="seats"><b class="cn">${N(C.noName.length)}</b><span>🪑 Seats without a real name</span><small>can’t be judged — map them in Recruiter identity</small></button></div>
     <div class="tr-tools"><label class="tr-search"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input type="search" id="incQ" value="${E(st.q)}" placeholder="Search a person or seat" aria-label="Search a person or seat"></label>
-      <select id="incDiv" aria-label="Division"><option value="">All divisions</option>${divs.map(d=>`<option ${st.div===d?'selected':''}>${E(d)}</option>`).join('')}</select>
-      ${teams.length?`<select id="incTeam" aria-label="Team"><option value="">All teams</option>${teams.map(t=>`<option value="${E(t.id)}" ${st.team===t.id?'selected':''}>${E(t.lead)}’s team</option>`).join('')}</select>`:''}
+      ${bbPickBtn('incDiv', st.div||'All divisions', 'Division')}
+      ${teams.length?bbPickBtn('incTeam', (teams.find(t=>String(t.id)===String(st.team))?teams.find(t=>String(t.id)===String(st.team)).lead+'’s team':'All teams'), 'Team'):''}
       <span class="tr-sp"></span><button type="button" class="tr-bbtn" id="incCopy">📋 Copy</button><button type="button" class="tr-bbtn" id="incXl">⬇ Excel</button></div>
     ${!C.weeks.length?'<section class="inc-card"><p class="tr-empty">No weeks uploaded for this month yet.</p></section>':''}
     ${sec('not','#ff3b30','Not eligible',`missed their weekly goal ${rule.maxMiss+1} or more times in ${E(incMonthLabel(st.month).split(' ')[0])}`)}
@@ -15328,8 +15340,8 @@ async function renderIncentivesView(){
   host.querySelectorAll('[data-inc-tg]').forEach(b=>b.onclick=()=>{ const k=b.dataset.incTg; const open=st.show[k]!==false&&(k!=='ok'||st.show.ok); st.show[k]=!open; rr(); });
   host.querySelectorAll('[data-inc-go]').forEach(b=>b.onclick=()=>{ const k=b.dataset.incGo; if(k!=='seats'){ st.show[k]=true; rr(); } setTimeout(()=>{ const el=k==='seats'?document.getElementById('incSeats'):[...document.querySelectorAll('.inc-card')].find(x=>x.querySelector(`[data-inc-tg="${k}"]`)); el?.scrollIntoView({behavior:'smooth',block:'start'}); },50); });
   const qi=host.querySelector('#incQ'); if(qi){ let t; qi.addEventListener('input',()=>{ clearTimeout(t); t=setTimeout(()=>{ st.q=qi.value; const pos=qi.selectionStart; rr().then(()=>{ const n=document.getElementById('incQ'); if(n){ n.focus(); try{ n.setSelectionRange(pos,pos); }catch(e){} } }); },250); }); }
-  host.querySelector('#incDiv')?.addEventListener('change',e=>{ st.div=e.target.value; rr(); });
-  host.querySelector('#incTeam')?.addEventListener('change',e=>{ st.team=e.target.value; rr(); });
+  bbWirePick(host,'incDiv',[{value:'',label:'All divisions'},...divs.map(d=>({value:d,label:d}))],st.div,v=>{ st.div=v; rr(); });
+  bbWirePick(host,'incTeam',[{value:'',label:'All teams'},...teams.map(t=>({value:t.id,label:t.lead+'’s team'}))],st.team,v=>{ st.team=v; rr(); });
   host.querySelector('#incMap')?.addEventListener('click',()=>{ try{ goSettings('identity'); }catch(e){ openSettingsModal('identity'); } });
   const table=()=>{ const H=['Person','Seats',...C.weeks.map(we=>'Wk '+weekOfDate(we).number+' %'),'Missed','Weeks judged','Status','Override reason'];
     const rows=[...G.not,...G.risk,...G.ok].map(p=>[p.name,p.own.map(x=>x.seat).join(', '),...p.ws.map(w=>w.none?'':!w.done?'so far '+N(w.sched)+'/'+N(Math.round(w.goal)):Math.round(w.pct)+'%'),p.miss,p.judged,p.status==='not'?'Not eligible':p.status==='risk'?'At risk':'Eligible',p.override?p.override.reason||'':'']); return {H,rows}; };
@@ -15420,6 +15432,27 @@ function trWireBelow(host, D, st){
   host.querySelector('#alRvOpen')?.addEventListener('click',()=>{ rv.rvOpen=!(rv.rvOpen===true); rr(); });
   host.querySelectorAll('[data-rv-open]').forEach(b=>b.onclick=()=>openRemarksModal(b.dataset.rvOpen, B.week));
 }
+/* ---- bbPick: a pop-up list that stays open until you pick or click away ---- */
+function bbPickBtn(key, label, aria){ return `<button type="button" class="bb-pick" data-pick="${key}" aria-haspopup="listbox" aria-label="${escapeHtml(aria||label)}"><span>${escapeHtml(label)}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button>`; }
+function bbPick(anchor, items, cur, onPick){
+  document.querySelectorAll('.bb-pop').forEach(x=>x._close&&x._close());
+  const pop=document.createElement('div'); pop.className='bb-pop'; pop.setAttribute('role','listbox');
+  pop.innerHTML=items.map((it,i)=>`<button type="button" role="option" data-i="${i}" aria-selected="${String(it.value)===String(cur)}" ${it.disabled?'disabled':''}><i>${String(it.value)===String(cur)?'✓':''}</i><span>${escapeHtml(it.label)}</span>${it.note?`<small>${escapeHtml(it.note)}</small>`:''}</button>`).join('');
+  document.body.appendChild(pop);
+  const place=()=>{ const a=document.contains(anchor)?anchor:document.querySelector(`.bb-pick[data-pick="${anchor.dataset.pick}"]`); if(!a){ close(); return; } const r=a.getBoundingClientRect(), h=pop.offsetHeight, below=innerHeight-r.bottom>h+12||r.top<h+12;
+    pop.style.left=Math.max(8,Math.min(r.left, innerWidth-pop.offsetWidth-8))+'px'; pop.style.top=(below?r.bottom+6:r.top-h-6)+'px'; pop.style.minWidth=Math.max(r.width,200)+'px'; };
+  const out=e=>{ if(!pop.contains(e.target)&&!e.target.closest('.bb-pick[data-pick="'+anchor.dataset.pick+'"]')) close(); };
+  const key=e=>{ const bs=[...pop.querySelectorAll('button:not([disabled])')], i=bs.indexOf(document.activeElement);
+    if(e.key==='Escape'){ e.preventDefault(); e.stopPropagation(); close(); anchor.focus?.(); }
+    else if(e.key==='ArrowDown'){ e.preventDefault(); (bs[i+1]||bs[0])?.focus(); } else if(e.key==='ArrowUp'){ e.preventDefault(); (bs[i-1]||bs[bs.length-1])?.focus(); } };
+  function close(){ pop.remove(); document.removeEventListener('pointerdown',out,true); document.removeEventListener('keydown',key,true); removeEventListener('scroll',place,true); removeEventListener('resize',close); anchor.setAttribute?.('aria-expanded','false'); }
+  pop._close=close; anchor.setAttribute('aria-expanded','true');
+  pop.querySelectorAll('button').forEach(b=>b.onclick=()=>{ close(); onPick(items[+b.dataset.i].value); });
+  place(); (pop.querySelector('[aria-selected="true"]')||pop.querySelector('button'))?.focus({preventScroll:true}); document.addEventListener('keydown',key,true);
+  setTimeout(()=>{ document.addEventListener('pointerdown',out,true); addEventListener('scroll',place,true); addEventListener('resize',close); },0);
+}
+function bbWirePick(host, key, items, cur, onPick){ const b=host.querySelector(`.bb-pick[data-pick="${key}"]`); if(!b) return; b.onclick=()=>{ if(document.querySelector('.bb-pop')&&b.getAttribute('aria-expanded')==='true'){ document.querySelector('.bb-pop')._close(); return; } bbPick(b, items, cur, onPick); }; }
+
 /* ---- Performance Review = the mid-week check: as of a day (Wednesday by default), who has reached their target till that day ---- */
 const mwState={week:null, day:null, q:'', div:'', team:'', teamInit:false, showOk:false, rv:{rvf:'todo',rvOpen:false}};
 const MW_DAYS=['Monday','Tuesday','Wednesday','Thursday','Friday'];
@@ -15455,7 +15488,8 @@ function renderHighlightsView(){
   const noRem=off.filter(r=>!hasRemark(r)).length;
   const divs=[...new Set(D.rows.map(r=>r.division))].sort();
   const cls=p=>p>=100?'g':p>=80?'a':'r';
-  const dayOpts=MW_DAYS.map((d,i)=>{ const iso=tgShift(D.mon,i); return `<option value="${i}" ${i===st.day?'selected':''}>${d}, ${E(fmtDate(iso))}${iso>ltToday()?' (ahead)':''}</option>`; }).join('');
+  const dayItems=MW_DAYS.map((d,i)=>{ const iso=tgShift(D.mon,i); return {value:i, label:d+', '+fmtDate(iso), note:iso>ltToday()?'ahead':''}; });
+  const divItems=[{value:'',label:'All divisions'},...divs.map(d=>({value:d,label:d}))], teamItems=[{value:'',label:'All teams'},...teams.map(t=>({value:t.id,label:t.lead+'’s team'}))];
   const row=r=>{ const l=Remarks.forWeek(r.name,D.we).filter(x=>(x.status||'approved')!=='rejected'), last=l[l.length-1];
     return `<tr><td class="mw-nm"><i class="mw-d ${cls(r.pct)}"></i><button type="button" class="tr-nm" data-mw-open="${E(r.name)}">${E(r.name)}</button><small>${E(r.branch||'')}${r.branch?' · ':''}${E(r.division)}</small></td>
       <td class="mw-n"><b>${N(r.sched)}</b> of ${N(r.target)}</td><td><span class="mw-p ${cls(r.pct)}">${Math.round(r.pct)}%</span></td>
@@ -15470,7 +15504,7 @@ function renderHighlightsView(){
   const pctAll=tT?Math.round(tS/tT*100):0, okPct=list.length?Math.round(ok.length/list.length*100):0;
   host.innerHTML=`<div class="mw">
     <div class="mw-bar"><div class="inc-mon"><button type="button" data-mw-w="-1" ${wi<=0?'disabled':''} aria-label="Previous week">‹</button><b>Wk ${wk} · ${E(fmtDate(D.ws))} – ${E(fmtDate(D.we))}</b><button type="button" data-mw-w="1" ${wi>=D.weeks.length-1?'disabled':''} aria-label="Next week">›</button></div>
-      <label class="mw-asof">As of <select id="mwDay" aria-label="As of day">${dayOpts}</select></label>
+      <span class="mw-asof">As of ${bbPickBtn('mwDay', dayItems[st.day].label, 'As of day')}</span>
       ${D.future?'<span class="inc-tag">This day hasn’t happened yet — showing up to today</span>':''}</div>
     <div class="inc-rule">🎯 <span><b>Target till ${E(D.dayName)}</b> = each person’s daily goal (weekly goal ÷ 5) × working days from Monday to ${E(D.dayName)}, skipping holidays and days off. <b>On track</b> = schedules have reached that target.</span></div>
     <div class="inc-tiles">
@@ -15479,8 +15513,8 @@ function renderHighlightsView(){
       <button type="button" class="inc-tile" data-mw-go="off"><b class="ca">${N(noRem)}</b><span>💬 Need a remark</span><small>not on track and no remark yet this week</small></button>
       <div class="inc-tile mw-tot"><b class="${pctAll>=100?'cg':pctAll>=80?'ca':'cr'}">${pctAll}%</b><span>📊 Everyone together</span><small>${N(tS)} of ${N(tT)} schedules till ${short}</small></div></div>
     <div class="tr-tools"><label class="tr-search"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input type="search" id="mwQ" value="${E(st.q)}" placeholder="Search a recruiter, real name or branch" aria-label="Search a recruiter, real name or branch"></label>
-      <select id="mwDiv" aria-label="Division"><option value="">All divisions</option>${divs.map(d=>`<option ${st.div===d?'selected':''}>${E(d)}</option>`).join('')}</select>
-      ${teams.length?`<select id="mwTeam" aria-label="Team"><option value="">All teams</option>${teams.map(t=>`<option value="${E(t.id)}" ${st.team===t.id?'selected':''}>${E(t.lead)}’s team</option>`).join('')}</select>`:''}
+      ${bbPickBtn('mwDiv', (divItems.find(x=>x.value===st.div)||divItems[0]).label, 'Division')}
+      ${teams.length?bbPickBtn('mwTeam', (teamItems.find(x=>String(x.value)===String(st.team))||teamItems[0]).label, 'Team'):''}
       <span class="tr-sp"></span><span class="mw-key"><i class="mw-d g"></i>reached <i class="mw-d a"></i>80–99% <i class="mw-d r"></i>under 80%</span></div>
     ${sec('off','#ff3b30','Not on track',`below their target till ${E(D.dayName)} — lowest first`,off,true)}
     ${sec('ok','#34c759','On track',`reached their target till ${E(D.dayName)}`,ok,st.showOk)}
@@ -15488,9 +15522,9 @@ function renderHighlightsView(){
   </div>`;
   const rr=()=>{ st.self=true; renderHighlightsView(); };
   host.querySelectorAll('[data-mw-w]').forEach(b=>b.onclick=()=>{ const w=D.weeks[wi+(+b.dataset.mwW)]; if(w){ st.week=w; st.day=null; rr(); } });
-  host.querySelector('#mwDay')?.addEventListener('change',e=>{ st.day=+e.target.value; rr(); });
-  host.querySelector('#mwDiv')?.addEventListener('change',e=>{ st.div=e.target.value; rr(); });
-  host.querySelector('#mwTeam')?.addEventListener('change',e=>{ st.team=e.target.value; rr(); });
+  bbWirePick(host,'mwDay',dayItems,st.day,v=>{ st.day=+v; rr(); });
+  bbWirePick(host,'mwDiv',divItems,st.div,v=>{ st.div=v; rr(); });
+  bbWirePick(host,'mwTeam',teamItems,st.team,v=>{ st.team=v; rr(); });
   host.querySelector('#mwOkTg')?.addEventListener('click',()=>{ st.showOk=!st.showOk; rr(); });
   host.querySelectorAll('[data-mw-go]').forEach(b=>b.onclick=()=>{ if(b.dataset.mwGo==='ok'&&!st.showOk){ st.showOk=true; rr(); } setTimeout(()=>{ const el=document.querySelector(`[data-mw-copy="${b.dataset.mwGo}"]`)?.closest('.mw-card')||document.querySelector('.mw-card'); el?.scrollIntoView({behavior:'smooth',block:'start'}); },50); });
   const qi=host.querySelector('#mwQ'); if(qi){ let t; qi.addEventListener('input',()=>{ clearTimeout(t); t=setTimeout(()=>{ st.q=qi.value; const pos=qi.selectionStart; rr(); const n=document.getElementById('mwQ'); if(n){ n.focus(); try{ n.setSelectionRange(pos,pos); }catch(e){} } },250); }); }
@@ -17810,7 +17844,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&currentVi
 
 
 /* ============================= INIT ============================= */
-const APP_VERSION = '2026.12.25.8';   // not shown anywhere; lets open pages notice a newer file (keep in step with What’s new)
+const APP_VERSION = '2026.12.25.9';   // not shown anywhere; lets open pages notice a newer file (keep in step with What’s new)
 // Everyone gets the latest look: the page checks the published file for a newer version — right after it opens
 // (switches straight over) and every few minutes / when the tab comes back (offers an Update button).
 const AppUpdate=(()=>{
@@ -21264,6 +21298,8 @@ const CandTable=(function(){
 <script>
 // ── What's new: updates named by date (Version YYYY.MM.DD.n), each change under NEW / FIXED / REMOVED
 const WHATS_NEW=[
+ {v:'2026.12.25.9', d:'2026-12-25', items:[
+   ['fixed','Dropdowns that closed by themselves','The As of, division and team pickers on Performance Review and Qualifiers are now the dashboard’s own pop-up lists. They stay open until you pick something or click away.']]},
  {v:'2026.12.25.8', d:'2026-12-25', items:[
    ['fixed','Dropdowns on Performance Review','The As of, division and team dropdowns no longer close by themselves when someone else adds a remark — the page now waits until you’ve picked.'],
    ['new','Real names on Performance Review','The Seats / Real names switch now works on Performance Review. With it on, names show as the person on the seat that week, search finds real names, and Copy / Excel use the real names.']]},
@@ -21949,7 +21985,7 @@ function movePickers(ab, wide){
 }
 let pickRaf=0; new MutationObserver(()=>{ if(pickRaf) return; pickRaf=requestAnimationFrame(()=>{ pickRaf=0; try{ moveCtl(); }catch(e){} }); }).observe(document.querySelector('.main')||document.body,{childList:true,subtree:true});
 function syncBar(){ const bar=document.getElementById('appBar'); if(!bar) return; const on=ok(()=>!!Server.user); bar.hidden=!on; moveCtl();
-  const n=on?bellCount():0, b=bar.querySelector('#abBell b'); b.hidden=!n; b.textContent=n>99?'99+':n; }
+  const n=on?bellCount():0, b=bar.querySelector('#abBell b'); const t=String(n>99?'99+':n); if(b.hidden!==!n) b.hidden=!n; if(b.textContent!==t) b.textContent=t; }
 
 /* ---------- search everything (Ctrl K) ---------- */
 const Search={chip:'all', sel:0, items:[]};
