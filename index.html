@@ -4756,6 +4756,39 @@ html body .tr-bpeer i{display:inline-block;width:7px;height:7px;border-radius:50
 html body .tr-bpeer i.g{background:#34c759}html body .tr-bpeer i.a{background:#ff9f0a}html body .tr-bpeer i.r{background:#ff3b30}
 html body .tr-bl .tr-rm{padding:4px 9px;font-size:12px}
 @media (max-width:700px){ html body .tr-blist{grid-template-columns:1fr} html body .tr-bl{grid-template-columns:44px 1fr auto} html body .tr-blr{grid-column:2/-1;grid-row:2} }
+
+/* ---------- Incentives ---------- */
+html body .inc{display:grid;gap:12px}
+html body .inc-bar{display:flex;align-items:center;gap:12px}
+html body .inc-mon{display:flex;align-items:center;gap:4px;background:#fff;border-radius:12px;padding:3px;box-shadow:0 0 0 1px rgba(60,60,67,.12)}
+html body .inc-mon button{border:0;background:#f2f2f7;border-radius:9px;width:32px;height:32px;font-size:17px;cursor:pointer}html body .inc-mon button:disabled{opacity:.35;cursor:default}
+html body .inc-mon b{padding:0 14px;font-size:15px;min-width:150px;text-align:center}
+html body .inc-tag{font-size:12.5px;font-weight:600;color:#b25000;background:#fff4e5;border-radius:999px;padding:4px 10px}html body .inc-tag.done{color:#1a7f37;background:#e8f8ed}
+html body .inc-rule{display:flex;align-items:center;gap:12px;background:#eef5ff;border-radius:14px;padding:11px 16px;font-size:13.5px;line-height:1.45}html body .inc-rule b{color:#0062cc}html body .inc-rule .link-btn{margin-left:auto;white-space:nowrap}
+html body .inc-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+html body .inc-tile{text-align:left;border:0;background:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 1px 2px rgba(0,0,0,.04);font:inherit;cursor:pointer;color:#1c1c1e;display:flex;flex-direction:column;gap:2px}
+html body .inc-tile:hover{box-shadow:0 0 0 2px rgba(0,122,255,.25)}
+html body .inc-tile b{font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.05}html body .inc-tile span{font-size:13.5px;font-weight:700}html body .inc-tile small{font-size:12px;color:#8e8e93}
+html body .inc .cg{color:#1a7f37}html body .inc .cr{color:#d70015}html body .inc .ca{color:#b25000}html body .inc .cn{color:#636366}
+html body .inc-card{background:#fff;border-radius:18px;box-shadow:0 1px 2px rgba(0,0,0,.04);overflow:hidden}
+html body .inc-card>header{display:flex;align-items:center;gap:10px;padding:12px 18px;border-bottom:1px solid rgba(60,60,67,.08)}html body .inc-card>header>i{width:10px;height:10px;border-radius:50%}
+html body .inc-card h3{margin:0;font-size:15px}html body .inc-card header small{font-size:12.5px;color:#8e8e93}
+html body .inc-scroll{overflow-x:auto}
+html body .inc-t{width:100%;border-collapse:collapse;font-size:13px}
+html body .inc-t th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:#6e6e73;text-align:left;padding:8px 12px;background:#fafafa;border-bottom:1px solid rgba(60,60,67,.1);white-space:nowrap}
+html body .inc-t td{padding:8px 12px;border-bottom:1px solid rgba(60,60,67,.06);vertical-align:middle}
+html body .inc-nm b{display:block;font-size:14px;color:#1c1c1e}html body .inc-nm small{display:block;font-size:12px;color:#8e8e93;margin-top:2px}
+html body .inc-seat{display:inline-block;font-size:11.5px;background:#f2f2f7;border-radius:6px;padding:1px 7px;margin:2px 2px 0 0;color:#3a3a3c}html body .inc-seat small{color:#8e8e93}
+html body .inc-cv{font-size:11.5px;color:#8e8e93}
+html body .inc-wk{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:62px;height:40px;border-radius:9px;font-weight:700;font-size:12.5px;color:#fff;line-height:1.1}
+html body .inc-wk small{font-size:10px;font-weight:600;opacity:.9}
+html body .inc-wk.g{background:#34c759}html body .inc-wk.r{background:#ff3b30}html body .inc-wk.now{background:repeating-linear-gradient(135deg,#d1d1d6 0 4px,#ececf0 4px 8px);color:#3a3a3c}html body .inc-wk.none{background:#f2f2f7;color:#8e8e93}
+html body .inc-m{font-size:14px}html body .inc-m.not{color:#d70015}html body .inc-m.risk{color:#b25000}html body .inc-m.ok{color:#1a7f37}
+html body .inc-st{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap}html body .inc-st.no{background:#ffeceb;color:#c4161c}html body .inc-st.ok{background:#e8f8ed;color:#1a7f37}html body .inc-st.risk{background:#fff4e5;color:#b25000}
+html body .inc-ovr{display:block;font-size:11.5px;color:#6e6e73;margin-top:3px;max-width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .inc-seats{display:flex;flex-wrap:wrap;gap:6px;padding:12px 18px}
+html body .inc-dlg select{width:100%;height:42px;border-radius:12px;border:1.5px solid rgba(60,60,67,.2);padding:0 12px;font:14px inherit}
+@media (max-width:900px){ html body .inc-tiles{grid-template-columns:repeat(2,minmax(0,1fr))} }
 </style>
 
 </head>
@@ -4793,6 +4826,7 @@ html body .tr-bl .tr-rm{padding:4px 9px;font-size:12px}
       <button type="button" class="nav-parent" data-group="act" aria-expanded="true" title="Action Center — who needs attention, and highlights"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9.5 16.5h-19z"/><path d="M12 10v4M12 17.5v.5"/></svg><span class="nav-full">Action Center</span><svg class="nav-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
       <button data-view="alerts" class="nav-sub" data-group-of="act" title="Who needs attention this week, and remarks"><span class="dot"></span>Needs attention</button>
       <button data-view="highlights" class="nav-sub" data-group-of="act" title="Runs below goal, consistent performers, swings and top this week"><span class="dot"></span>Performance Trends</button>
+      <button data-view="incentives" class="nav-sub" data-group-of="act" title="Who qualifies for this month’s incentive"><span class="dot"></span>Incentives</button>
     </nav>
     <div class="side-label side-label-tools">Tools</div>
     <div class="refresh-stamp" id="refreshStamp" aria-live="polite" hidden></div>
@@ -4877,6 +4911,7 @@ html body .tr-bl .tr-rm{padding:4px 9px;font-size:12px}
         <div id="view-candidates" class="hidden"></div>
         <div id="view-alerts" class="hidden"></div>
         <div id="view-highlights" class="hidden"></div>
+        <div id="view-incentives" class="hidden"></div>
         <div id="view-pivot" class="hidden"></div>
         <div id="view-history" class="hidden"></div>
         <div id="view-divreport" class="hidden"></div>
@@ -7195,6 +7230,7 @@ const VIEW_META = {
   branches:{title:'Branch Results', sub:'Show rates and outcomes by branch'},
   candidates:{title:'Candidates', sub:'Who is counted in each category, by week'},
   alerts:{title:'Needs Attention', sub:'Who needs attention this week — below 50% of goal first'},
+  incentives:{title:'Incentives', sub:'Who qualifies for this month’s incentive — by real name'},
   highlights:{title:'Performance Review', sub:'Who reached their schedule goal, who is below 50%, and what was said'},
   pivot:{title:'Custom Reports', sub:'Drag fields into Rows, Columns, Values and Filters — the chart builds itself'},
   candtable:{title:'Candidates', sub:'Every candidate record — click a cell to edit it'},
@@ -7293,12 +7329,12 @@ async function refreshUI(){ try{ queueMicrotask(()=>{ try{ RealNames.sync(); }ca
   document.getElementById('viewTitle').textContent = meta.title;
   document.getElementById('viewSub').textContent = showDashboardViews ? meta.sub : 'No data uploaded yet';
 
-  ['teams','leads','performance','recruiters','branches','master','candidates','alerts','highlights','pivot','history','divreport','onboarding','orderentry','candtable','identity'].forEach(v=>{
+  ['teams','leads','performance','recruiters','branches','master','candidates','alerts','highlights','incentives','pivot','history','divreport','onboarding','orderentry','candtable','identity'].forEach(v=>{
     document.getElementById('view-'+v).classList.toggle('hidden', v!==currentView);
   });
 
   if(currentView!=='performance'){ if(!renderSubNav()){ document.getElementById('ovModeBar')?.classList.add('hidden'); document.body.classList.remove('ov-bar'); const tb=document.querySelector('.topbar'); if(tb) tb.style.removeProperty('top'); } }
-  document.getElementById('topbarCenter').classList.toggle('hidden', !showDashboardViews || (()=>{ try{ return currentView==='performance'&&(OverviewX.active()||OverviewX.barOn()); }catch(e){ return false; } })() || ['teams','leads','candidates','candtable','identity','alerts','highlights','pivot','history','divreport','onboarding','orderentry'].includes(currentView));
+  document.getElementById('topbarCenter').classList.toggle('hidden', !showDashboardViews || (()=>{ try{ return currentView==='performance'&&(OverviewX.active()||OverviewX.barOn()); }catch(e){ return false; } })() || ['teams','leads','candidates','candtable','identity','alerts','highlights','incentives','pivot','history','divreport','onboarding','orderentry'].includes(currentView));
 
   if(currentView!=='recruiters' && currentView!=='branches' && currentView!=='master' && currentView!=='candidates' && currentView!=='alerts' && currentView!=='highlights' && currentView!=='pivot'){
     const extra = document.getElementById('topbarExtra');
@@ -7308,7 +7344,7 @@ async function refreshUI(){ try{ queueMicrotask(()=>{ try{ RealNames.sync(); }ca
   renderPeriodPickerButton();
   closePeriodPicker();
   syncDedupeControls();
-  document.getElementById('periodPicker')?.classList.toggle('hidden', (()=>{ try{ return currentView==='performance'&&OverviewX.active(); }catch(e){ return false; } })() || currentView==='teams' || currentView==='leads' || currentView==='candidates' || currentView==='candtable' || currentView==='identity' || currentView==='alerts' || currentView==='highlights' || currentView==='pivot' || currentView==='history' || currentView==='divreport' || currentView==='onboarding' || currentView==='orderentry');
+  document.getElementById('periodPicker')?.classList.toggle('hidden', (()=>{ try{ return currentView==='performance'&&OverviewX.active(); }catch(e){ return false; } })() || currentView==='teams' || currentView==='leads' || currentView==='candidates' || currentView==='candtable' || currentView==='identity' || currentView==='alerts' || currentView==='highlights' || currentView==='incentives' || currentView==='pivot' || currentView==='history' || currentView==='divreport' || currentView==='onboarding' || currentView==='orderentry');
   ['weeklyDivisionSelect','weeklyDivisionSelectLbl'].forEach(id=>document.getElementById(id).classList.toggle('hidden',currentView!=='performance'));
   if(currentView==='candtable'){ CandTable.show(); return; }
   if(currentView==='identity'){ currentView='settings'; setTimeout(()=>{ try{ openSettingsModal('identity'); }catch(e){} },0); return; }
@@ -7333,6 +7369,7 @@ async function refreshUI(){ try{ queueMicrotask(()=>{ try{ RealNames.sync(); }ca
   else if(currentView==='candidates') renderCandidatesView();
   else if(currentView==='alerts') renderAlertsView();
   else if(currentView==='highlights') renderHighlightsView();
+  else if(currentView==='incentives') renderIncentivesView();
   else if(currentView==='pivot') renderPivotView();
   else if(currentView==='history') renderHistoryView();
 }
@@ -12294,7 +12331,7 @@ const MODULES = [
   {key:'settings',    label:'Settings', hint:'Divisions, branch divisions, show/hide recruiters, saved weeks'},
   {key:'export',      label:'Download & share', hint:'Excel, PDF, Word, master sheet download, snapshots'},
 ];
-const VIEW_MODULE = {candtable:'candidate_hub', teams:'teams',leads:'teams',performance:'performance', recruiters:'recruiters', branches:'branches', master:'master', candidates:'candidate_hub', alerts:'alerts', highlights:'alerts', pivot:'pivot', divreport:'divreport', onboarding:'onboarding', orderentry:'orderentry'};
+const VIEW_MODULE = {incentives:'alerts', candtable:'candidate_hub', teams:'teams',leads:'teams',performance:'performance', recruiters:'recruiters', branches:'branches', master:'master', candidates:'candidate_hub', alerts:'alerts', highlights:'alerts', pivot:'pivot', divreport:'divreport', onboarding:'onboarding', orderentry:'orderentry'};
 
 function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
 // ---------- Reload keeps you on the same page (this tab) ----------
@@ -15174,6 +15211,131 @@ function trTeamOf(name, day){ for(const t of trTeams()){ if(t.g.memberships.some
 function trRemarkWeek(D){ return trState.period==='this'?(D.cur||D.done[D.done.length-1]):D.done[D.done.length-1]; }
 function trHasRemark(name,we){ try{ return (Remarks.list||[]).some(r=>r.recruiter===name&&r.week_end_date===we&&(r.status||'approved')!=='rejected'); }catch(e){ return false; } }
 
+/* ---- Incentives: one miss a month is allowed; two or more and the person isn't eligible that month (by real name) ---- */
+const incState={month:null, q:'', div:'', team:'', show:{not:true, risk:true, ok:false}};
+function incRule(){ const v=KV.get('incentiveRule')||{}; return {maxMiss:Number.isFinite(+v.maxMiss)?+v.maxMiss:1, pct:+v.pct||100}; }
+// a week belongs to the month holding most of its working days (Mon–Fri); a tie goes to the month it ends in
+function incWeekMonth(we){ const st=weekOfDate(we).weekStart, c={}; for(let i=0;i<7;i++){ const d=tgShift(st,i), w=new Date(d+'T12:00:00Z').getUTCDay(); if(w===0||w===6) continue; const m=d.slice(0,7); c[m]=(c[m]||0)+1; }
+  const ks=Object.keys(c).sort((a,b)=>c[b]-c[a]||(b===we.slice(0,7)?1:-1)); return ks[0]||we.slice(0,7); }
+// schedules a seat made on each day of a week (daily totals when they add up, else the candidate list)
+function incSeatDays(rec){ const out={}; const dl=rec&&rec.daily&&Object.keys(rec.daily).length?rec.daily:null, L=(rec&&rec.schedulesList)||[];
+  let use=dl; if(dl){ const sum=Object.values(dl).reduce((a,x)=>a+(+((x&&x.schedules)||0)),0); if(sum!==(rec.schedules||0)&&L.length>sum) use=null; }
+  if(use) Object.entries(use).forEach(([d,x])=>{ const n=+((x&&x.schedules)||0); if(n) out[String(d).slice(0,10)]=(out[String(d).slice(0,10)]||0)+n; });
+  else L.forEach(x=>{ const d=String(x.date||'').slice(0,10); if(d) out[d]=(out[d]||0)+1; });
+  return out; }
+function incCompute(month, rnd){
+  const only=rnd&&rnd.scope==='team'?new Set(rnd.team||[]):null;   // team leads: their team's seats only
+  const rule=incRule(), today=ltToday(), curStart=weekOfDate(today).weekStart;
+  const weeks=[...new Set((weeksData||[]).map(w=>w.weekEndDate))].sort().filter(we=>incWeekMonth(we)===month);
+  const P=new Map(), noName=new Map();
+  weeks.forEach(we=>{ const W=(weeksData||[]).find(w=>w.weekEndDate===we); if(!W) return; const st=weekOfDate(we).weekStart, done=we<curStart;
+    Object.entries(W.byRecruiter||{}).forEach(([seat,rec])=>{ if(seat==='Unassigned'||excludedRecruitersSet.has(seat)||(only&&!only.has(seat))) return; const days=incSeatDays(rec);
+      for(let i=0;i<7;i++){ const d=tgShift(st,i); if(d>today) break; const wd=new Date(d+'T12:00:00Z').getUTCDay(), g=(wd===0||wd===6)?0:+(ltDailyGoal(seat,d)||0), n=days[d]||0; if(!g&&!n) continue;
+        const who=RealNames.whoAt(seat,d+'T12:00');
+        if(!who){ const x=noName.get(seat)||{seat, days:0, sched:0}; x.days++; x.sched+=n; noName.set(seat,x); continue; }
+        const key=RealNames.nkey(who.n); if(!P.has(key)) P.set(key,{key, name:who.n, seats:new Map(), weeks:{}, division:rec.division||'', branch:rec.branch||''});
+        const p=P.get(key); const wk=p.weeks[we]||(p.weeks[we]={sched:0, goal:0, done, seats:new Set()}); wk.sched+=n; wk.goal+=g; wk.seats.add(seat);
+        const sm=p.seats.get(seat)||{seat, days:0, from:d, to:d}; sm.days++; if(d<sm.from) sm.from=d; if(d>sm.to) sm.to=d; p.seats.set(seat,sm); } }); });
+  const monthDone=today.slice(0,7)>month&&weeks.every(we=>we<curStart);
+  const ov=((KV.get('incentiveOverrides')||{})[month])||{};
+  const people=[...P.values()].map(p=>{ const ws=weeks.map(we=>{ const w=p.weeks[we]; if(!w||!w.goal) return {we, none:true}; const pct=w.sched/w.goal*100; return {we, ...w, pct, miss:w.done&&pct<rule.pct}; });
+    const judged=ws.filter(w=>!w.none&&w.done), miss=judged.filter(w=>w.miss).length;
+    const own=[...p.seats.values()].sort((a,b)=>b.days-a.days);
+    let status=miss>rule.maxMiss?'not':(!monthDone&&miss===rule.maxMiss&&ws.some(w=>!w.done))?'risk':'ok';
+    const o=ov[p.key]; const auto=status; if(o) status=o.status==='eligible'?'ok':'not';
+    return {...p, ws, judged:judged.length, miss, own, status, auto, override:o||null}; });
+  return {month, weeks, people, noName:[...noName.values()].sort((a,b)=>b.days-a.days), rule, monthDone, curStart};
+}
+function incMonthLabel(m){ return new Date(m+'-15T12:00:00Z').toLocaleDateString('en-US',{month:'long',year:'numeric',timeZone:'UTC'}); }
+async function renderIncentivesView(){
+  const host=document.getElementById('view-incentives'); if(!host) return;
+  const st=incState, E=escapeHtml, N=fmtNum, adm=Server.isAdmin();
+  if(!(weeksData||[]).length){ host.innerHTML='<div class="panel"><p class="hint" style="margin:0;">No weeks yet — upload data first.</p></div>'; return; }
+  if(!st.month) st.month=incWeekMonth(defaultWeekEnd()||[...weeksData].map(w=>w.weekEndDate).sort().pop());
+  const rnd=await RealNames.load(); if(currentView!=='incentives') return;
+  if(!rnd||rnd.scope==='none'){ host.innerHTML='<div class="panel"><p class="hint" style="margin:0;">Incentives are worked out by real name, and you don’t have access to real names. Ask an admin for the Recruiter identity right.</p></div>'; return; }
+  try{ if(typeof ltLoadLeads==='function'&&canViewLeads()&&!ltLeads.teams&&!st.teamsAsked){ st.teamsAsked=true; Promise.resolve(ltLoadLeads()).then(()=>{ if(currentView==='incentives') renderIncentivesView(); }).catch(()=>{}); } }catch(e){}
+  const months=[...new Set((weeksData||[]).map(w=>incWeekMonth(w.weekEndDate)))].sort();
+  const C=incCompute(st.month, rnd), rule=C.rule, teams=trTeams();
+  const q=st.q.trim().toLowerCase(), endDay=C.weeks[C.weeks.length-1]||ltToday();
+  const inTeam=p=>!st.team||[...p.seats.keys()].some(seat=>(trTeamOf(seat,endDay)||{}).id===st.team);
+  const list=C.people.filter(p=>(!st.div||p.division===st.div)&&inTeam(p)&&(!q||p.name.toLowerCase().includes(q)||[...p.seats.keys()].some(x=>x.toLowerCase().includes(q))));
+  const grp=k=>list.filter(p=>p.status===k).sort((a,b)=>b.miss-a.miss||a.name.localeCompare(b.name));
+  const G={not:grp('not'), risk:grp('risk'), ok:grp('ok')};
+  const divs=[...new Set(C.people.map(p=>p.division).filter(Boolean))].sort();
+  const mi=months.indexOf(st.month);
+  const seatTxt=p=>{ const main=p.own[0]; return p.own.map((x,i)=>`${i?'<span class="inc-cv">+ covered</span>':''}<span class="inc-seat" title="${E(x.seat+' · '+x.days+' working day'+(x.days===1?'':'s')+' this month')}">${E(x.seat)}</span>${i?` <span class="inc-cv">(${E(fmtDate(x.from))}${x.from!==x.to?'–'+E(fmtDate(x.to)):''})</span>`:''}`).join(' '); };
+  const cell=w=>w.none?'<span class="inc-wk none" title="No goal this week">–</span>':!w.done?`<span class="inc-wk now" title="${E('Week '+weekOfDate(w.we).number+' so far: '+N(w.sched)+' of '+N(Math.round(w.goal))+' — not judged until the week ends')}">so far<small>${N(w.sched)}/${N(Math.round(w.goal))}</small></span>`:`<span class="inc-wk ${w.miss?'r':'g'}" title="${E('Week '+weekOfDate(w.we).number+': '+N(w.sched)+' of '+N(Math.round(w.goal))+' schedules ('+Math.round(w.pct)+'%)'+(w.miss?' — missed goal':' — goal met')+(w.seats.size>1?' · seats: '+[...w.seats].join(', '):''))}">${Math.round(w.pct)}%<small>${N(w.sched)}/${N(Math.round(w.goal))}</small></span>`;
+  const badge=p=>p.status==='not'?'<span class="inc-st no">⛔ Not eligible</span>':p.status==='risk'?'<span class="inc-st risk">⚠️ At risk</span>':'<span class="inc-st ok">✅ Eligible</span>';
+  const row=p=>`<tr><td class="inc-nm"><b>${E(p.name)}</b><small>${seatTxt(p)}</small></td>${p.ws.map(w=>`<td>${cell(w)}</td>`).join('')}<td><b class="inc-m ${p.status}">${p.miss} of ${p.judged}</b></td>
+    <td>${badge(p)}${p.override?`<small class="inc-ovr" title="${E((p.override.reason||'')+' — '+(p.override.by||'')+', '+(p.override.at?new Date(p.override.at).toLocaleDateString():''))}">changed by ${E(p.override.by||'admin')}: ${E(p.override.reason||'')}</small>`:''}</td>
+    <td>${adm?`<button type="button" class="link-btn" data-inc-ov="${E(p.key)}">${p.override?'Edit override':'Override…'}</button>`:''}</td></tr>`;
+  const head=`<thead><tr><th>Person</th>${C.weeks.map(we=>`<th>Wk ${weekOfDate(we).number}</th>`).join('')}<th>Missed</th><th>Status</th><th></th></tr></thead>`;
+  const sec=(k,dot,title,sub)=>{ const L=G[k], open=st.show[k]!==false&&(k!=='ok'||st.show.ok);
+    return `<section class="inc-card"><header><i style="background:${dot}"></i><h3>${title} · ${L.length}</h3><small>${sub}</small><span class="tr-sp"></span><button type="button" class="link-btn" data-inc-tg="${k}">${open?'Hide':'Show'}</button></header>
+      ${open?(L.length?`<div class="inc-scroll"><table class="inc-t">${head}<tbody>${L.map(row).join('')}</tbody></table></div>`:'<p class="tr-empty">Nobody here.</p>'):''}</section>`; };
+  const ruleTxt=`<b>The rule:</b> anyone who misses their weekly schedule goal${rule.pct!==100?` (under ${rule.pct}%)`:''} <b>more than ${rule.maxMiss===0?'zero times':rule.maxMiss===1?'once':rule.maxMiss+' times'}</b> in the month isn’t eligible. A week counts in the month that has most of its working days${C.weeks.length?` (${E(incMonthLabel(st.month).split(' ')[0])}: Wk ${weekOfDate(C.weeks[0]).number}–${weekOfDate(C.weeks[C.weeks.length-1]).number})`:''}. Days someone covered another seat count toward that person.`;
+  host.innerHTML=`<div class="inc">
+    <div class="inc-bar"><div class="inc-mon"><button type="button" data-inc-m="-1" ${mi<=0?'disabled':''} aria-label="Previous month">‹</button><b>${E(incMonthLabel(st.month))}</b><button type="button" data-inc-m="1" ${mi>=months.length-1?'disabled':''} aria-label="Next month">›</button></div>
+      ${C.monthDone?'<span class="inc-tag done">Month finished</span>':'<span class="inc-tag">Month in progress — results can still change</span>'}</div>
+    <div class="inc-rule">🎯 <span>${ruleTxt}</span>${adm?'<button type="button" class="link-btn" id="incRuleBtn">Change rule</button>':''}</div>
+    <div class="inc-tiles">
+      <button type="button" class="inc-tile" data-inc-go="ok"><b class="cg">${N(G.ok.length)}</b><span>✅ Eligible</span><small>missed goal ${rule.maxMiss===0?'never':rule.maxMiss===1?'0 or 1 time':'up to '+rule.maxMiss+' times'}</small></button>
+      <button type="button" class="inc-tile" data-inc-go="not"><b class="cr">${N(G.not.length)}</b><span>⛔ Not eligible</span><small>missed goal ${rule.maxMiss+1}+ times this month</small></button>
+      <button type="button" class="inc-tile" data-inc-go="risk"><b class="ca">${N(G.risk.length)}</b><span>⚠️ At risk</span><small>${rule.maxMiss} miss so far — one more and they’re out</small></button>
+      <button type="button" class="inc-tile" data-inc-go="seats"><b class="cn">${N(C.noName.length)}</b><span>🪑 Seats without a real name</span><small>can’t be judged — map them in Recruiter identity</small></button></div>
+    <div class="tr-tools"><label class="tr-search"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input type="search" id="incQ" value="${E(st.q)}" placeholder="Search a person or seat" aria-label="Search a person or seat"></label>
+      <select id="incDiv" aria-label="Division"><option value="">All divisions</option>${divs.map(d=>`<option ${st.div===d?'selected':''}>${E(d)}</option>`).join('')}</select>
+      ${teams.length?`<select id="incTeam" aria-label="Team"><option value="">All teams</option>${teams.map(t=>`<option value="${E(t.id)}" ${st.team===t.id?'selected':''}>${E(t.lead)}’s team</option>`).join('')}</select>`:''}
+      <span class="tr-sp"></span><button type="button" class="tr-bbtn" id="incCopy">📋 Copy</button><button type="button" class="tr-bbtn" id="incXl">⬇ Excel</button></div>
+    ${!C.weeks.length?'<section class="inc-card"><p class="tr-empty">No weeks uploaded for this month yet.</p></section>':''}
+    ${sec('not','#ff3b30','Not eligible',`missed their weekly goal ${rule.maxMiss+1} or more times in ${E(incMonthLabel(st.month).split(' ')[0])}`)}
+    ${sec('risk','#ff9f0a','At risk',`${rule.maxMiss} miss so far — the month isn’t over`)}
+    ${sec('ok','#34c759','Eligible',`missed goal at most ${rule.maxMiss===1?'once':rule.maxMiss+' times'}`)}
+    ${C.noName.length?`<section class="inc-card" id="incSeats"><header><i style="background:#8e8e93"></i><h3>Seats without a real name · ${C.noName.length}</h3><small>these days can’t count toward anyone</small><span class="tr-sp"></span>${Server.isAdmin()||(typeof identityAllowed==='function'&&identityAllowed())?'<button type="button" class="link-btn" id="incMap">Open Recruiter identity →</button>':''}</header>
+      <div class="inc-seats">${C.noName.map(x=>`<span class="inc-seat">${E(x.seat)} <small>${x.days} day${x.days===1?'':'s'} · ${N(x.sched)} schedules</small></span>`).join('')}</div></section>`:''}
+  </div>`;
+  // wiring
+  const rr=()=>renderIncentivesView();
+  host.querySelectorAll('[data-inc-m]').forEach(b=>b.onclick=()=>{ const i=months.indexOf(st.month)+(+b.dataset.incM); if(months[i]){ st.month=months[i]; rr(); } });
+  host.querySelectorAll('[data-inc-tg]').forEach(b=>b.onclick=()=>{ const k=b.dataset.incTg; const open=st.show[k]!==false&&(k!=='ok'||st.show.ok); st.show[k]=!open; rr(); });
+  host.querySelectorAll('[data-inc-go]').forEach(b=>b.onclick=()=>{ const k=b.dataset.incGo; if(k!=='seats'){ st.show[k]=true; rr(); } setTimeout(()=>{ const el=k==='seats'?document.getElementById('incSeats'):[...document.querySelectorAll('.inc-card')].find(x=>x.querySelector(`[data-inc-tg="${k}"]`)); el?.scrollIntoView({behavior:'smooth',block:'start'}); },50); });
+  const qi=host.querySelector('#incQ'); if(qi){ let t; qi.addEventListener('input',()=>{ clearTimeout(t); t=setTimeout(()=>{ st.q=qi.value; const pos=qi.selectionStart; rr().then(()=>{ const n=document.getElementById('incQ'); if(n){ n.focus(); try{ n.setSelectionRange(pos,pos); }catch(e){} } }); },250); }); }
+  host.querySelector('#incDiv')?.addEventListener('change',e=>{ st.div=e.target.value; rr(); });
+  host.querySelector('#incTeam')?.addEventListener('change',e=>{ st.team=e.target.value; rr(); });
+  host.querySelector('#incMap')?.addEventListener('click',()=>{ try{ goSettings('identity'); }catch(e){ openSettingsModal('identity'); } });
+  const table=()=>{ const H=['Person','Seats',...C.weeks.map(we=>'Wk '+weekOfDate(we).number+' %'),'Missed','Weeks judged','Status','Override reason'];
+    const rows=[...G.not,...G.risk,...G.ok].map(p=>[p.name,p.own.map(x=>x.seat).join(', '),...p.ws.map(w=>w.none?'':!w.done?'so far '+N(w.sched)+'/'+N(Math.round(w.goal)):Math.round(w.pct)+'%'),p.miss,p.judged,p.status==='not'?'Not eligible':p.status==='risk'?'At risk':'Eligible',p.override?p.override.reason||'':'']); return {H,rows}; };
+  host.querySelector('#incCopy')?.addEventListener('click',async()=>{ const {H,rows}=table(); const tsv=[H,...rows].map(r=>r.map(v=>String(v).replace(/[\t\r\n]+/g,' ')).join('\t')).join('\n'); try{ await navigator.clipboard.writeText(tsv); showToast('Copied '+rows.length+' people — paste into email or Excel.'); }catch(e){ showToast('Your browser blocked copying.'); } });
+  host.querySelector('#incXl')?.addEventListener('click',()=>{ if(typeof XLSX==='undefined'){ showToast('The Excel tools are still loading — try again in a moment.'); return; } const {H,rows}=table(); const ws=XLSX.utils.aoa_to_sheet([H,...rows]); ws['!cols']=H.map((h,i)=>({wch:i===0?24:i===1?34:i===H.length-1?40:12})); const wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,ws,'Incentives'); XLSX.writeFile(wb,'incentives-'+st.month+'.xlsx'); });
+  host.querySelector('#incRuleBtn')?.addEventListener('click',()=>incRuleDialog());
+  host.querySelectorAll('[data-inc-ov]').forEach(b=>b.onclick=()=>{ const p=C.people.find(x=>x.key===b.dataset.incOv); if(p) incOverrideDialog(st.month,p); });
+}
+function incDialog(html, onSave){
+  const w=document.createElement('div'); w.className='bkp-wrap'; w.innerHTML=`<form class="bkp-card bkp-ch inc-dlg" role="dialog" aria-modal="true">${html}<p class="bkp-err" id="incErr" role="alert"></p><div class="bkp-btns"><button type="button" class="btn btn-secondary" data-x>Cancel</button><button type="submit" class="btn btn-primary">Save</button></div></form>`;
+  document.body.appendChild(w); const close=()=>w.remove(); w.querySelector('[data-x]').onclick=close; w.addEventListener('keydown',e=>{ if(e.key==='Escape'){ e.stopPropagation(); close(); } });
+  setTimeout(()=>w.querySelector('input,textarea,select')?.focus(),30);
+  w.querySelector('form').onsubmit=async e=>{ e.preventDefault(); const err=w.querySelector('#incErr'); err.textContent=''; try{ const m=await onSave(w); if(m){ err.textContent=m; return; } close(); renderIncentivesView(); }catch(x){ err.textContent=cleanErr(x); } };
+  return w;
+}
+function incRuleDialog(){ const r=incRule();
+  incDialog(`<div class="bkp-ic">🎯</div><h3>Incentive rule</h3>
+    <label class="bkp-f"><span>Misses allowed in a month</span><input type="number" id="irMiss" min="0" max="4" value="${r.maxMiss}"></label>
+    <label class="bkp-f"><span>A week counts as missed below this % of goal</span><input type="number" id="irPct" min="1" max="200" value="${r.pct}"></label>
+    <p class="hint" style="text-align:left">Default: 1 miss allowed, missed = under 100% of the weekly schedule goal.</p>`,
+  async w=>{ const m=+w.querySelector('#irMiss').value, pc=+w.querySelector('#irPct').value; if(!(m>=0&&m<=4)) return 'Misses allowed must be 0–4.'; if(!(pc>=1&&pc<=200)) return 'The % must be 1–200.';
+    await storageSet('incentiveRule',{maxMiss:Math.round(m), pct:Math.round(pc)}); KV.set('incentiveRule',{maxMiss:Math.round(m), pct:Math.round(pc)}); showToast('Incentive rule saved'); }); }
+function incOverrideDialog(month, p){
+  const cur=p.override, auto=p.auto==='not'?'Not eligible':p.auto==='risk'?'At risk':'Eligible';
+  incDialog(`<div class="bkp-ic">✏️</div><h3>${escapeHtml(p.name)} · ${escapeHtml(incMonthLabel(month))}</h3>
+    <p>By the rule: <b>${auto}</b> (missed ${p.miss} of ${p.judged} weeks). Change it only for a real reason, such as approved leave.</p>
+    <label class="bkp-f"><span>Mark as</span><select id="ioSt"><option value="eligible" ${cur&&cur.status==='eligible'?'selected':''}>✅ Eligible</option><option value="not" ${cur&&cur.status==='not'?'selected':''}>⛔ Not eligible</option>${cur?'<option value="">↩ Back to the rule</option>':''}</select></label>
+    <label class="bkp-f"><span>Reason (required)</span><textarea id="ioWhy" rows="3" maxlength="300" style="width:100%;border-radius:12px;border:1.5px solid rgba(60,60,67,.2);padding:10px 12px;font:14px inherit">${escapeHtml(cur?cur.reason||'':'')}</textarea></label>`,
+  async w=>{ const v=w.querySelector('#ioSt').value, why=w.querySelector('#ioWhy').value.trim(); if(v&&why.length<3) return 'Please give a reason.';
+    const all=JSON.parse(JSON.stringify(KV.get('incentiveOverrides')||{})); all[month]=all[month]||{};
+    if(!v) delete all[month][p.key]; else all[month][p.key]={status:v, reason:why, by:Server.user.name, at:new Date().toISOString(), name:p.name};
+    await storageSet('incentiveOverrides', all); KV.set('incentiveOverrides', all); showToast(v?'Override saved':'Back to the rule'); }); }
+
 // Performance Review → "Below 50% of goal": the Needs Attention cards, remarks, Copy and Download, for one week
 function trBelowWeek(D){ return trState.period==='this'&&D.cur?D.cur:D.done[D.done.length-1]; }
 function trBelowData(D, st){
@@ -15202,7 +15364,7 @@ function trBelowHtml(D, st){
   return `<section class="tr-below" id="trBelow">
     <header class="tr-bh"><h3><span class="al-dot bad"></span>Below 50% of goal <span class="al-count">${B.below.length}</span></h3><span class="tr-bhint">Wk ${wk}${B.inProgress?' so far':''} · ${noRemark?noRemark+' without a remark':'all have remarks'}</span>
      <div class="tr-btools"><label class="rtl-chk tr-sw" title="Show who else works at each recruiter’s branch"><button type="button" class="switch" role="switch" id="trPeersSw" aria-checked="${st.peers!==false}"><i></i></button>Same branch</label>
-      <label class="rtl-chk tr-sw" title="${B.inProgress?'On: compare with the target to date (daily goal × working days so far) · Off: the full weekly goal':'Only for the week in progress — pick This week'}"><button type="button" class="switch" role="switch" id="trBasisSw" aria-checked="${B.today}" ${B.inProgress?'':'disabled'}><i></i></button>Target to date</label>
+      <label class="rtl-chk tr-sw" title="${B.inProgress?'On: compare with the target to date (daily goal × working days so far) · Off: the full weekly goal':'Only for the week in progress — pick This week'}"><button type="button" class="switch" role="switch" id="trBasisSw" aria-checked="${B.today}"><i></i></button>Target to date</label>
       ${B.below.length?`<button type="button" class="tr-bbtn" id="trbCopy" title="Copy a table of these recruiters and their remarks — paste into email, Teams or Excel">📋 Copy</button><button type="button" class="tr-bbtn" id="trbXl" title="Download the same table as an Excel file">⬇ Excel</button>`:''}
       <button type="button" class="link-btn" id="trbToggle" aria-expanded="${open}">${open?'Hide':'Show'}</button></div></header>
     ${open?(B.below.length?`<div class="tr-blist">${B.below.map(card).join('')}</div>`:`<p class="hint" style="margin:0">${st.q||st.div||st.team?'No match.':'Nobody is below 50% of goal this week. 🎉'}</p>`):''}
@@ -15212,7 +15374,11 @@ function trBelowHtml(D, st){
 function trWireBelow(host, D, st){
   const B=trBelowData(D, st); if(!B) return; const rr=()=>renderHighlightsView();
   host.querySelector('#trPeersSw')?.addEventListener('click',()=>{ st.peers=st.peers===false; lsSet('ipd_al_peers', st.peers?'1':'0'); rr(); });
-  host.querySelector('#trBasisSw')?.addEventListener('click',e=>{ if(e.currentTarget.disabled) return; st.basis=st.basis==='today'?'week':'today'; rr(); });
+  host.querySelector('#trBasisSw')?.addEventListener('click',()=>{
+    if(B.inProgress){ st.basis=st.basis==='today'?'week':'today'; rr(); return; }
+    // target to date only means something for the week in progress: move there and switch it on
+    if(D.cur){ st.period='this'; st.basis='today'; showToast('Showing this week — compared with the goal so far'); rr(); }
+    else showToast('Target to date works on the week in progress, and nothing is uploaded for this week yet.'); });
   host.querySelector('#trbCopy')?.addEventListener('click',e=>{ e.preventDefault(); copyRemarksTable(B.below, B.week, 'below', B.today); });
   host.querySelector('#trbXl')?.addEventListener('click',e=>{ e.preventDefault(); downloadRemarksTable(B.below, B.week, 'below', B.today); });
   host.querySelector('#trbToggle')?.addEventListener('click',()=>{ st.belowOpen=st.belowOpen===false; rr(); });
@@ -17533,7 +17699,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&currentVi
 
 
 /* ============================= INIT ============================= */
-const APP_VERSION = '2026.12.25.5';   // not shown anywhere; lets open pages notice a newer file (keep in step with What’s new)
+const APP_VERSION = '2026.12.25.6';   // not shown anywhere; lets open pages notice a newer file (keep in step with What’s new)
 // Everyone gets the latest look: the page checks the published file for a newer version — right after it opens
 // (switches straight over) and every few minutes / when the tab comes back (offers an Update button).
 const AppUpdate=(()=>{
@@ -20326,6 +20492,7 @@ document.addEventListener('click',e=>{
 (function(){
   const S='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
   const IC={
+    gift:S+'<rect x="3.5" y="8.5" width="17" height="12" rx="2"/><path d="M3.5 12.5h17M12 8.5v12M12 8.5c-1.5-3-5.5-4-5.5-1.5S9.5 8.5 12 8.5zM12 8.5c1.5-3 5.5-4 5.5-1.5S14.5 8.5 12 8.5z"/></svg>',
     table:S+'<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 9.5v10"/></svg>',
     cal:S+'<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2"/></svg>',
     trend:S+'<path d="M3.5 17l5.5-5.5 4 4 7.5-7.5"/><path d="M15 8h5.5v5.5"/></svg>',
@@ -20367,6 +20534,7 @@ document.addEventListener('click',e=>{
     {key:'rep', label:'Custom Reports', icon:'chart', subs:[{view:'pivot',label:'Custom Reports'}]},
     {key:'alerts', label:'Needs Attention', icon:'bell', view:'alerts'},
     {key:'highlights', label:'Performance Review', icon:'trend', view:'highlights'},
+    {key:'incentives', label:'Incentives', icon:'gift', view:'incentives'},
     {key:'settings', label:'Settings', icon:'gear', settings:true}
   ];
   const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -20985,6 +21153,9 @@ const CandTable=(function(){
 <script>
 // ── What's new: updates named by date (Version YYYY.MM.DD.n), each change under NEW / FIXED / REMOVED
 const WHATS_NEW=[
+ {v:'2026.12.25.6', d:'2026-12-25', items:[
+   ['new','Incentives','A new page (menu → Incentives) shows who qualifies for each month’s incentive, by real name. Anyone who misses their weekly schedule goal more than once in the month is marked Not eligible; one miss with weeks still to go is At risk. A week counts in the month that has most of its working days, and days someone covers another seat count toward that person. Admins can override with a reason and change the rule. Copy or download as Excel.'],
+   ['fixed','Target to date switch','On Performance Review it now always responds: if you’re looking at last week, it moves to this week and compares with the goal so far.']]},
  {v:'2026.12.25.5', d:'2026-12-25', items:[
    ['fixed','Smaller “Below 50% of goal”','Each recruiter is now one short line (%, name, branch, schedules, latest remark, same-branch result and a Remark button), two columns side by side, with the switches and Copy / Excel on the heading line.']]},
  {v:'2026.12.25.4', d:'2026-12-25', items:[
