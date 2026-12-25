@@ -4610,6 +4610,23 @@ html body .bkp-f input:focus{outline:none;border-color:#007aff;box-shadow:0 0 0 
 html body .bkp-eye{position:absolute;right:8px;top:8px;height:30px;border:0;background:#f2f2f7;border-radius:8px;padding:0 10px;font:600 12.5px inherit;color:#007aff;cursor:pointer}
 html body .bkp-err{min-height:18px;margin:8px 0 6px!important;color:#d70015!important;font-size:13px!important}
 html body .bkp-btns{display:flex;gap:10px;justify-content:flex-end}html body .bkp-btns .btn{flex:1;height:42px;border-radius:12px;justify-content:center;text-align:center}
+
+/* backup passcodes */
+html body .bkpc{background:#fff;border-radius:16px;padding:18px 20px;margin-top:14px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+html body .bkpc h3{margin:0 0 4px;font-size:16px}
+html body .bkpc-row{display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid rgba(60,60,67,.1)}
+html body .bkpc-row:first-of-type{margin-top:10px}
+html body .bkpc-ic{width:36px;height:36px;border-radius:10px;background:#f2f2f7;display:grid;place-items:center;font-size:17px;flex:none}
+html body .bkpc-row>div{flex:1;min-width:0}html body .bkpc-row b{display:block;font-size:14px}html body .bkpc-row small{display:block;color:#6e6e73;font-size:12.5px}
+html body .bkpc-row em{display:block;font-style:normal;font-size:12px;color:#8e8e93;margin-top:2px}
+html body .bkpc-note{margin:6px 0 0!important}
+html body .bkp-ch{text-align:left}html body .bkp-ch .bkp-ic,html body .bkp-ch h3{text-align:center}
+html body .bkp-ch .bkp-f{margin-bottom:10px}html body .bkp-ch .bkp-f>span{display:block;font-size:12.5px;font-weight:600;color:#3a3a3c;margin-bottom:4px}html body .bkp-ch .bkp-f small{font-weight:500;color:#8e8e93}
+html body .bkp-ch .bkp-f input{padding:0 14px}
+html body .bkp-both{display:flex;align-items:center;gap:8px;font-size:13px;color:#3a3a3c;margin:4px 0}
+
+html body .bkpc .hint{font-size:13px!important;color:#6e6e73!important;margin:0}
+html body .bkpc h3{color:#1c1c1e!important}
 </style>
 
 </head>
@@ -13092,14 +13109,14 @@ const BK_TABLES=[['dash_onboarding','Onboarding calls'],['dash_onb_links','Onboa
  ['dash_divreport_weeks','Division report weeks'],['dash_divreport_rows','Division report rows'],['dash_name_keys','Name key']];
 const BK_ROWCOLS=[['s','In Created On file'],['sw','Created On week'],['so','Created On order'],['v','In Date Of file'],['vw','Date Of week'],['vo','Date Of order'],['excluded','Excluded']];
 let bkState=null;
-function renderServerDownload(){
+function renderServerDownload(){ setTimeout(()=>{ try{ if(!document.getElementById('bkPassPanel')) renderBackupPasscodes(); }catch(e){} },0);
   const host=document.getElementById('serverDownload'); if(!host) return;
   if(!(Server.user&&Server.isSuperAdmin())){ host.innerHTML=''; return; }
   const plain=KV.get('namesPhase')==='plain', b=bkState;
   host.innerHTML=`<div class="panel set-card bk-card"><h3 class="set-title">Backup &amp; restore</h3>
-    <div class="set-row"><div><strong>Download everything as one Excel file</strong><span>Everything needed to rebuild the dashboard: users with their sign-in, roles, rights and default pages, teams, candidate rows, every setting (goals, divisions, branches, attendance, adjustments, dropdowns, AOA…), onboarding, order entry, remarks and branch merges. It also has the activity log, recruiter identity (employees and seat mapping), notifications and upload history. The file is <b>locked with the backup passcode</b> — you need it to open the file in Excel and to restore it here. Keep it somewhere safe.</span></div>
+    <div class="set-row"><div><strong>Download everything as one Excel file</strong><span>Everything needed to rebuild the dashboard: users with their sign-in, roles, rights and default pages, teams, candidate rows, every setting (goals, divisions, branches, attendance, adjustments, dropdowns, AOA…), onboarding, order entry, remarks and branch merges. It also has the activity log, recruiter identity (employees and seat mapping), notifications and upload history. The file is <b>locked with the download passcode</b> — Excel asks for it when the file is opened. Keep it somewhere safe.</span></div>
      <button type="button" class="btn btn-primary btn-sm" id="bkDl" ${b&&b.busy?'disabled':''}>Download backup</button></div>
-    <div class="set-row"><div><strong>Restore from a backup file</strong><span>Upload a backup made here — you’ll be asked for the backup passcode first. People missing from this database are created with their sign-in from the file; people already here keep their current password. Then teams, roles and rights are linked back to them, and everything else in the file <b>replaces</b> the same records. Anything not in the file stays as it is.</span></div>
+    <div class="set-row"><div><strong>Restore from a backup file</strong><span>Upload a backup made here — you’ll be asked for the restore passcode first (and the file’s own passcode if it was locked with a different one). People missing from this database are created with their sign-in from the file; people already here keep their current password. Then teams, roles and rights are linked back to them, and everything else in the file <b>replaces</b> the same records. Anything not in the file stays as it is.</span></div>
      <label class="btn btn-secondary btn-sm" style="cursor:pointer">Choose backup file<input type="file" id="bkFile" accept=".xlsx" hidden></label></div>
     ${b&&b.preview?bkPreviewHtml(b.preview):''}
     ${b&&b.log?`<div class="pc-log ${b.error?'bad':''}" role="status" aria-live="polite">${b.result?`<strong>${escapeHtml(b.result)}</strong>`:''}<ul>${b.log.slice(-10).map(l=>`<li class="${l.bad?'bad':''}">${escapeHtml(l.t)}</li>`).join('')}</ul></div>`:''}</div>`;
@@ -13168,11 +13185,11 @@ const OfficeCrypto=(()=>{
   return {encrypt, decrypt, isEncrypted};
 })();
 window.OfficeCrypto=OfficeCrypto;
-// the backup passcode: only its fingerprint (SHA-256) is kept here, never the passcode itself
-const BK_PASS_SHA='7bc2cb7e531f63054b28d38e29ed303c6afdc37776a8541e75e3bf6ce8a3c0bb';
-async function bkPassOk(pw){ const h=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(pw))); return [...h].map(x=>x.toString(16).padStart(2,'0')).join('')===BK_PASS_SHA; }
-// asks for the backup passcode; resolves with it once it matches (null if cancelled)
-function askBackupPass(title, text, action){
+// backup passcodes live on the server (scrambled), never in this page:
+//   'download' locks new backup files · 'upload' must be typed before a restore · kind null = just ask (no check)
+async function bkPassOk(pw, kind){ if(!kind) return true; try{ return !!(await Server.rpc('dash_backup_pass_check',{p_kind:kind, p_pass:pw})); }catch(e){ throw new Error(cleanErr(e)); } }
+// asks for a passcode; resolves with it once it matches (null if cancelled)
+function askBackupPass(title, text, action, kind, check){
   return new Promise(done=>{
     const w=document.createElement('div'); w.className='bkp-wrap'; w.innerHTML=`<form class="bkp-card" role="dialog" aria-modal="true" aria-labelledby="bkpT"><div class="bkp-ic" aria-hidden="true">🔒</div><h3 id="bkpT">${escapeHtml(title)}</h3><p>${text}</p>
       <label class="bkp-f"><span class="ct-sr">Backup passcode</span><input type="password" id="bkpIn" autocomplete="off" placeholder="Backup passcode" required><button type="button" class="bkp-eye" aria-label="Show passcode">Show</button></label>
@@ -13183,11 +13200,46 @@ function askBackupPass(title, text, action){
     w.querySelector('[data-bkp-x]').onclick=()=>close(null);
     w.addEventListener('keydown',e=>{ if(e.key==='Escape'){ e.stopPropagation(); close(null); } });
     let tries=0;
-    w.querySelector('form').onsubmit=async e=>{ e.preventDefault(); const v=inp.value; if(!v) return;
-      if(await bkPassOk(v)) return close(v);
+    w.querySelector('form').onsubmit=async e=>{ e.preventDefault(); const v=inp.value; if(!v) return; const sb=w.querySelector('button[type=submit]'); sb.disabled=true; err.textContent='';
+      let good=false; try{ good=check?await check(v):await bkPassOk(v, kind); }catch(x){ sb.disabled=false; err.textContent=cleanErr(x); return; } sb.disabled=false;
+      if(good) return close(v);
       tries++; err.textContent=tries>=5?'Wrong passcode. Too many tries — wait a moment and try again.':'That passcode isn’t right.'; inp.select();
       if(tries>=5){ inp.disabled=true; setTimeout(()=>{ inp.disabled=false; tries=0; err.textContent=''; inp.focus(); },30000); } };
   });
+}
+// Settings → Backup & restore: change the download and restore passcodes (super admin)
+async function renderBackupPasscodes(){
+  const box=document.getElementById('serverDownload'); if(!box||!Server.isSuperAdmin()) return;
+  let host=document.getElementById('bkPassPanel'); if(!host){ host=document.createElement('section'); host.id='bkPassPanel'; host.className='bkpc'; box.after(host); }
+  let info={}; try{ info=await Server.rpc('dash_backup_pass_info',{})||{}; }catch(e){}
+  const when=(a,b)=>a?`Changed ${new Date(a).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})}${b?' by '+escapeHtml(b):''}`:'Still the starting passcode — change it';
+  host.innerHTML=`<h3>Backup passcodes</h3><p class="hint">Kept on the server in scrambled form — nobody can read them back, only change them. You need the current passcode to set a new one.</p>
+   <div class="bkpc-row"><span class="bkpc-ic">⬇️</span><div><b>Download passcode</b><small>Locks every new backup file. Excel asks for it to open the file.</small><em>${when(info.download_at,info.download_by)}</em></div><button type="button" class="btn btn-secondary btn-sm" data-bkpc="download">Change</button></div>
+   <div class="bkpc-row"><span class="bkpc-ic">⬆️</span><div><b>Restore passcode</b><small>Must be typed before a backup can be uploaded and restored.</small><em>${when(info.upload_at,info.upload_by)}</em></div><button type="button" class="btn btn-secondary btn-sm" data-bkpc="upload">Change</button></div>
+   <p class="hint bkpc-note">Changing the download passcode doesn’t change files you already downloaded — they still open with the passcode they were locked with.</p>`;
+  host.querySelectorAll('[data-bkpc]').forEach(b=>b.onclick=()=>changeBackupPass(b.dataset.bkpc));
+}
+function changeBackupPass(kind){
+  const L={download:'download passcode', upload:'restore passcode'}, other=kind==='download'?'upload':'download';
+  const w=document.createElement('div'); w.className='bkp-wrap'; w.innerHTML=`<form class="bkp-card bkp-ch" role="dialog" aria-modal="true" aria-labelledby="bkcT" autocomplete="off"><div class="bkp-ic" aria-hidden="true">🔑</div><h3 id="bkcT">Change the ${L[kind]}</h3>
+    <label class="bkp-f"><span>Current ${L[kind]}</span><input type="password" id="bkcCur" required autocomplete="off"></label>
+    <label class="bkp-f"><span>New passcode <small>at least 8 characters</small></span><input type="password" id="bkcNew" required minlength="8" autocomplete="new-password"></label>
+    <label class="bkp-f"><span>Type the new passcode again</span><input type="password" id="bkcNew2" required autocomplete="new-password"></label>
+    <label class="bkp-both"><input type="checkbox" id="bkcBoth"> Use it as the ${L[other]} too</label>
+    <label class="bkp-both"><input type="checkbox" id="bkcShow"> Show passcodes</label>
+    <p class="bkp-err" id="bkcErr" role="alert"></p><div class="bkp-btns"><button type="button" class="btn btn-secondary" data-bkp-x>Cancel</button><button type="submit" class="btn btn-primary">Change passcode</button></div></form>`;
+  document.body.appendChild(w); const $=q=>w.querySelector(q), err=$('#bkcErr'); setTimeout(()=>$('#bkcCur').focus(),30);
+  const close=()=>w.remove(); $('[data-bkp-x]').onclick=close; w.addEventListener('keydown',e=>{ if(e.key==='Escape'){ e.stopPropagation(); close(); } });
+  $('#bkcShow').onchange=e=>w.querySelectorAll('input[type=password],input[data-pw]').forEach(i=>{ i.dataset.pw='1'; i.type=e.target.checked?'text':'password'; });
+  $('form').onsubmit=async e=>{ e.preventDefault(); err.textContent='';
+    const cur=$('#bkcCur').value, n1=$('#bkcNew').value, n2=$('#bkcNew2').value;
+    if(n1.length<8) return err.textContent='The new passcode needs at least 8 characters.';
+    if(n1!==n2) return err.textContent='The two new passcodes don’t match.';
+    if(n1===cur) return err.textContent='The new passcode is the same as the current one.';
+    const sb=$('button[type=submit]'); sb.disabled=true; sb.textContent='Changing…';
+    try{ await Server.rpc('dash_backup_pass_set',{p_kinds:$('#bkcBoth').checked?[kind,other]:[kind], p_current:cur, p_new:n1});
+      close(); showToast(($('#bkcBoth').checked?'Download and restore passcodes':L[kind][0].toUpperCase()+L[kind].slice(1))+' changed'); renderBackupPasscodes(); }
+    catch(x){ sb.disabled=false; sb.textContent='Change passcode'; const m=cleanErr(x); err.textContent=m.charAt(0).toUpperCase()+m.slice(1); } };
 }
 function bkLog(t,bad){ if(!bkState) bkState={}; (bkState.log||(bkState.log=[])).push({t,bad:!!bad}); renderServerDownload(); }
 // cells: objects as JSON; anything longer than an Excel cell goes to the "Long values" sheet
@@ -13236,7 +13288,7 @@ async function downloadBackupXlsx(readable){
   if(!Server.isSuperAdmin()){ showToast('Only the super admin can download a backup.'); return; }
   if(typeof XLSX==='undefined'){ showToast('The Excel tools are still loading — try again in a moment.'); return; }
   if(readable&&!(await NamePolicy.getKey(true))){ showToast('Names can’t be decrypted: '+(NamePolicy.keyErr||'the key isn’t available.')); return; }
-  const pass=await askBackupPass('Download a locked backup','The backup file is locked with the backup passcode. Type it to continue — you’ll need the same passcode to open the file in Excel or to restore it here.','Download');
+  const pass=await askBackupPass('Download a locked backup','The file is locked with the <b>download passcode</b>. Type it to continue — the same passcode opens the file in Excel and unlocks it when restoring.','Download','download');
   if(!pass) return;
   bkState={busy:true}; renderServerDownload();
   try{ const {wb,counts}=await buildBackupXlsx(readable,t=>setLoading(t)); setLoading('Writing the file…');
@@ -13271,12 +13323,17 @@ function bkRead(wb){
 async function readBackupXlsx(file){
   if(typeof XLSX==='undefined'){ showToast('The Excel tools are still loading — try again in a moment.'); return; }
   if(!Server.isSuperAdmin()){ showToast('Only the super admin can restore a backup.'); return; }
-  const pass=await askBackupPass('Open the backup','Type the backup passcode to open <b>'+escapeHtml(file.name)+'</b>. Nothing is changed until you choose what to restore.','Open backup');
+  const pass=await askBackupPass('Restore passcode','Type the <b>restore passcode</b> to open <b>'+escapeHtml(file.name)+'</b>. Nothing is changed until you choose what to restore.','Continue','upload');
   if(!pass) return;
   try{ setLoading('Reading the backup…'); let bytes=new Uint8Array(await file.arrayBuffer());
     if(OfficeCrypto.isEncrypted(bytes)){ setLoading('Unlocking the backup…');
-      try{ bytes=await OfficeCrypto.decrypt(bytes,pass,f=>setLoading('Unlocking the backup… '+Math.round(f*100)+'%')); }
-      catch(e){ throw new Error(e&&e.wrong?'The passcode doesn’t open this file — it was locked with a different passcode.':cleanErr(e)); } }
+      // try the restore passcode first; if the file was locked with another one (an older download passcode, say), ask for that
+      const tryOpen=async pw=>{ try{ return await OfficeCrypto.decrypt(bytes,pw,f=>setLoading('Unlocking the backup… '+Math.round(f*100)+'%')); }catch(e){ if(e&&e.wrong) return null; throw e; } };
+      let out=await tryOpen(pass);
+      if(!out){ setLoading(''); let opened=null;
+        const fp=await askBackupPass('File passcode','This file was locked with a different passcode — usually the download passcode in use when it was made. Type that passcode to open it.','Open file',null,async v=>{ setLoading('Unlocking the backup…'); opened=await tryOpen(v); setLoading(''); if(!opened) throw new Error('That passcode doesn’t open this file.'); return true; });
+        if(!fp||!opened){ bkState={}; renderServerDownload(); return; } out=opened; }
+      bytes=out; }
     const wb=XLSX.read(bytes,{type:'array'}); bkState={preview:{...bkRead(wb), file:file.name}}; }
   catch(e){ bkState={log:[{t:'Couldn’t read '+file.name+': '+cleanErr(e),bad:true}],error:true}; }
   finally{ setLoading(null); renderServerDownload(); }
@@ -17158,7 +17215,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&currentVi
 
 
 /* ============================= INIT ============================= */
-const APP_VERSION = '2026.12.24.15';   // not shown anywhere; lets open pages notice a newer file (keep in step with What’s new)
+const APP_VERSION = '2026.12.25.1';   // not shown anywhere; lets open pages notice a newer file (keep in step with What’s new)
 // Everyone gets the latest look: the page checks the published file for a newer version — right after it opens
 // (switches straight over) and every few minutes / when the tab comes back (offers an Update button).
 const AppUpdate=(()=>{
@@ -20609,6 +20666,9 @@ const CandTable=(function(){
 <script>
 // ── What's new: updates named by date (Version YYYY.MM.DD.n), each change under NEW / FIXED / REMOVED
 const WHATS_NEW=[
+ {v:'2026.12.25.1', d:'2026-12-25', items:[
+   ['new','Change the backup passcodes','Settings → Data → Backup & restore → Backup passcodes: the super admin can change the download passcode (locks new backup files) and the restore passcode (needed before a restore), separately or both at once. The current passcode is needed to set a new one. Needs the new supabase_setup.sql.'],
+   ['new','Older backups still open','If a backup was locked with an earlier passcode, the restore asks for that file’s passcode after the restore passcode.']]},
  {v:'2026.12.24.15', d:'2026-12-24', items:[
    ['new','New database','The dashboard now uses a new Supabase project. Everyone needs to sign in again.']]},
  {v:'2026.12.24.14', d:'2026-12-24', items:[
