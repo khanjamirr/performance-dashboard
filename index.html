@@ -4825,6 +4825,13 @@ html body .bb-pop button i{width:16px;font-style:normal;color:#007aff;font-weigh
 html body .bb-pop button small{margin-left:auto;padding-left:14px;color:#8e8e93;font-size:12px}
 html body .bb-pop button:hover,html body .bb-pop button:focus-visible{background:#007aff;color:#fff;outline:none}html body .bb-pop button:hover i,html body .bb-pop button:focus-visible i,html body .bb-pop button:hover small,html body .bb-pop button:focus-visible small{color:#fff}
 html body .bb-pop button[aria-selected="true"]{font-weight:700}
+
+/* ---------- Team Leads: teams that lost their team lead ---------- */
+html body .lt-fix{background:#fff8eb;border-radius:14px;padding:12px 16px;margin:4px 0 12px;display:grid;gap:8px;box-shadow:0 0 0 1px rgba(255,159,10,.3)}
+html body .lt-fix-empty{background:#f2f2f7;box-shadow:none}
+html body .lt-fix-h b,html body .lt-fix>b{display:block;font-size:14.5px}html body .lt-fix-h span,html body .lt-fix>span{font-size:13px;color:#6e6e73;line-height:1.45}
+html body .lt-fix-r{display:flex;align-items:center;gap:10px;background:#fff;border-radius:12px;padding:8px 12px}
+html body .lt-fix-r>div{flex:1;min-width:0}html body .lt-fix-r>div b{display:block;font-size:14px}html body .lt-fix-r>div small{display:block;font-size:12px;color:#8e8e93;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
 
 </head>
@@ -13478,6 +13485,7 @@ async function buildBackupXlsx(readable, say){
   for(const [t,label] of BK_TABLES){ const all=[]; let off=0, missing=false;
     for(;;){ const page=await Server.rpc('dash_backup_table',{p_table:t,p_offset:off,p_limit:5000}); if(page==null){ missing=true; break; } all.push(...page); if(page.length<5000) break; off+=5000; say(label+'… '+fmtNum(all.length)); }
     if(missing) continue; say(label+'… '+fmtNum(all.length));
+    if(t==='dash_team_assignments'){ const byId=new Map((users||[]).map(u=>[String(u.id),u.name])); all.forEach(r=>{ r.lead_name=byId.get(String(r.owner_id))||r.lead_name||''; }); }
     const cols=[...new Set(all.flatMap(r=>Object.keys(r)))], js=new Set(cols.filter(c=>all.some(r=>r[c]!=null&&typeof r[c]==='object')));
     add(label.slice(0,31),[[...cols.map(c=>js.has(c)?c+' {json}':c)],...all.map(r=>cols.map(c=>js.has(c)?C.cell(r[c]==null?null:JSON.stringify(r[c])):C.cell(r[c])))]);
     counts[t]=all.length; }
@@ -13581,6 +13589,17 @@ async function restoreBackup(parts){
     // tables that point at people: re-link them to this database's ids
     const BK_USERCOLS={dash_user_grants:['user_id'],dash_team_assignments:['owner_id'],dash_onb_links:['user_id'],dash_onb_requests:['owner_id']};
     Object.entries(BK_USERCOLS).forEach(([t,cols])=>{ if(P.parts[t]) P.parts[t]=P.parts[t].map(r=>{ const o={...r}; cols.forEach(c=>{ if(c in o) o[c]=mapId(o[c]); }); return o; }); });
+    if(parts.includes('dash_team_assignments')&&(P.parts.dash_team_assignments||[]).length){
+      try{ const cur=(await Server.rpc('dash_users_list'))||[], ids=new Set(cur.map(u=>String(u.id))), byName=new Map(cur.map(u=>[String(u.name).trim().toLowerCase(),String(u.id)]));
+        // people in the file by id → their names (older backups without lead_name)
+        const fileNames=new Map((P.parts.users||[]).map(u=>[String(u.id),u.name]));
+        let fixed=0, lost=[];
+        P.parts.dash_team_assignments=P.parts.dash_team_assignments.map(r=>{ if(ids.has(String(r.owner_id))) return r;
+          const nm=String(r.lead_name||fileNames.get(String(r.owner_id))||'').trim().toLowerCase(), id=nm&&byName.get(nm);
+          if(id){ fixed++; return {...r, owner_id:id}; } lost.push(r.team_name||r.recruiter_name||('login '+r.owner_id)); return r; });
+        if(fixed) bkLog(`Teams: ${fixed} linked to their team lead by name.`);
+        if(lost.length) bkLog(`Teams without a matching login (link them on the Team Leads page): ${lost.join(', ')}.`, true);
+      }catch(e){} }
     // 3. the dashboard's own tables
     let keyMsg='';
     if(parts.includes('dash_name_keys')&&(P.parts.dash_name_keys||[]).length){ const kh=String(P.parts.dash_name_keys[0].key_hex||'');
@@ -17472,11 +17491,34 @@ function ltLeadsBreakHtml(p,cutoff,mode,today,division){
   ${rows.map(r=>`<tr data-st="${r.st}"><td><b>${escapeHtml(r.x.name)}</b></td><td>${escapeHtml(r.lead)}</td><td class="num">${r.st==='wait'?'–':tgNumber(r.x.cum)}</td><td class="num">${r.st==='wait'?'–':tgNumber(r.x.required)}</td><td>${stCell(r)}</td></tr>`).join('')}
   </tbody></table></div></section>`;
 }
+// teams whose team lead's login is gone (e.g. after a move to a new database): list them and let an admin link each one
+const ltFix={at:0,data:null,busy:false};
+async function ltFixFill(force){
+  const host=document.getElementById('ltFixHost'); if(!host||!Server.isAdmin()) return;
+  if(force||!ltFix.data||Date.now()-ltFix.at>120e3){ if(ltFix.busy) return; ltFix.busy=true;
+    try{ ltFix.data=await Server.rpc('dash_teams_unlinked'); ltFix.at=Date.now(); }catch(e){ ltFix.data={err:cleanErr(e)}; } finally{ ltFix.busy=false; } }
+  const h=document.getElementById('ltFixHost'); if(!h) return; const D=ltFix.data||{}, E=escapeHtml;
+  if(D.err){ h.innerHTML=/function|does not exist|schema cache/i.test(D.err)?'<p class="hint">Run the latest supabase_setup.sql to check for teams that lost their team lead.</p>':''; return; }
+  const L=D.unlinked||[];
+  if(!L.length){ h.innerHTML=(ltLeads.teams&&!ltLeads.teams.length&&!D.total)?`<div class="lt-fix lt-fix-empty"><b>There are no teams in this database.</b><span>Add teams in Settings → People &amp; access → Team leads. If you moved from another Supabase project, restore the <b>Teams</b> part from a backup (Settings → Data → Backup &amp; restore).</span></div>`:''; return; }
+  let users=ltState.users; if(!users){ try{ users=ltState.users=(await Server.rpc('dash_users_list'))||[]; }catch(e){ users=[]; } }
+  const leading=new Set((ltLeads.teams||[]).map(t=>String(t.id))), choices=users.filter(u=>u.active!==false&&!leading.has(String(u.id))).sort((a,b)=>a.name.localeCompare(b.name));
+  const pickFor={};
+  h.innerHTML=`<div class="lt-fix"><div class="lt-fix-h"><b>⚠️ ${L.length} team${L.length===1?'':'s'} lost their team lead</b><span>These teams are saved, but the login they belonged to isn’t in this database (this happens after moving to a new project or restoring without the users). Pick who leads each one.</span></div>
+    ${L.map((t,i)=>`<div class="lt-fix-r"><div><b>${E(t.team_name||t.recruiter_name||'Team')}</b><small>${t.members} member${t.members===1?'':'s'}${t.names&&t.names.length?': '+E(t.names.slice(0,6).join(', '))+(t.names.length>6?' +'+(t.names.length-6):''):''}</small></div>
+      ${bbPickBtn('ltfix'+i, 'Choose team lead…', 'Team lead for '+(t.team_name||'team'))}<button type="button" class="btn btn-primary btn-sm" data-ltfix-go="${i}" disabled>Link</button></div>`).join('')}</div>`;
+  L.forEach((t,i)=>{ bbWirePick(h,'ltfix'+i,choices.map(u=>({value:u.id,label:u.name,note:u.role==='user'?'':u.role.replace('_',' ')})),null,v=>{ pickFor[i]=v; const b=h.querySelector(`.bb-pick[data-pick="ltfix${i}"] span`); if(b) b.textContent=(users.find(u=>String(u.id)===String(v))||{}).name||'?'; h.querySelector(`[data-ltfix-go="${i}"]`).disabled=false; }); });
+  h.querySelectorAll('[data-ltfix-go]').forEach(b=>b.onclick=async()=>{ const i=+b.dataset.ltfixGo, t=L[i], uid=pickFor[i]; if(!uid) return; b.disabled=true; b.textContent='Linking…';
+    try{ await Server.rpc('dash_team_relink',{p_old_owner:String(t.owner_id), p_user_id:Number(uid)}); showToast('Team linked to '+((users.find(u=>String(u.id)===String(uid))||{}).name||'the team lead'));
+      try{ localStorage.removeItem(LEADS_LS()); }catch(e){} ltLeads.at=0; ltFix.data=null; try{ ltLeadsMemo.key=''; }catch(e){} await ltLoadLeads(true); if(currentView==='leads') renderLeadsView(); setTimeout(()=>ltFixFill(true),50); }
+    catch(e){ showToast(cleanErr(e)); b.disabled=false; b.textContent='Link'; } });
+}
 function ltLeadsHtmlBuild(p,cutoff,mode,today,division){
  if(!canViewLeads()) return '';
  const head=`<div class="lt-section-head"><h3>Team scorecard</h3><span class="hint">Every lead’s team for the same ${mode} and division, against the targets</span><label class="rtl-chk basis-sw" style="margin-left:auto" title="${p.to>=today&&p.from<=today?'On: the goal for the working days up to and including today (Eastern Time); the hires target scales the same way · Off: the goal for the whole '+mode:'Only while the '+mode+' is still going'}"><button type="button" class="switch" role="switch" id="ltBasisSw" aria-checked="${leadsState.basis==='today'&&p.to>=today&&p.from<=today}" ${p.to>=today&&p.from<=today?'':'disabled'}><i></i></button>Target to date</label><button class="btn btn-secondary btn-sm" id="ltLeadsRefresh">↻ Refresh</button></div>`;
  if(ltLeads.owner!==String(Server.user.id)||!ltLeads.teams){ setTimeout(()=>ltLoadLeads(),0); return `<section class="panel ta" data-section="team.leads">${head}<p class="hint">${ltLeads.error?'Could not load teams: '+escapeHtml(ltLeads.error):'Loading every team…'}</p></section>`; }
- if(!ltLeads.teams.length) return `<section class="panel ta" data-section="team.leads">${head}<p class="hint">No teams have been assigned yet.</p></section>`;
+ setTimeout(()=>ltFixFill(),0);
+ if(!ltLeads.teams.length) return `<section class="panel ta" data-section="team.leads">${head}<div id="ltFixHost"><p class="hint">No teams have been assigned yet.</p></div></section>`;
  // goal: the whole period's goal (default) or only the working days so far
  const soFar=leadsState.basis==='today'&&p.to>=today&&p.from<=today, gEnd=soFar?cutoff:p.to;
  // "Goal so far" (on): the goal of every working day up to and including today (Eastern Time) — Monday: Monday's goal; Tuesday: Monday + Tuesday …
@@ -17503,7 +17545,7 @@ function ltLeadsHtmlBuild(p,cutoff,mode,today,division){
    behind:r.members.filter(x=>{const pc=work.filter(d=>tgActive(g,x.label,d)).reduce((s2,d)=>s2+dg(x.label,d),0);return pc>0&&(x.schedules||0)<pc*.5;}).length};
  };
  const rows=ltLeads.teams.map(tm=>{const x=stat({...ltGroup(tm.a),division});return x?{...x,tm}:null;}).filter(Boolean);
- if(!rows.length) return `<section class="panel ta" data-section="team.leads">${head}<p class="hint">No team members active in this period${division?' and division':''}.</p></section>`;
+ if(!rows.length) return `<section class="panel ta" data-section="team.leads">${head}<div id="ltFixHost"></div><p class="hint">No team members active in this period${division?' and division':''}.</p></section>`;
  const all=rows.reduce((o,r)=>{for(const k of ['schedules','scheduledDateOf','shows','noShows','i9','placed'])o[k]+=r.T[k]||0;o.pace+=r.pace;return o;},{schedules:0,scheduledDateOf:0,shows:0,noShows:0,i9:0,placed:0,pace:0});
  const avg={hire:rate(all.i9,all.shows,3)};
  const band={goal:v=>v==null?'':v>=90?'g':v>=50?'a':'r',show:v=>v==null?'':v>=70?'g':v>=60?'a':'r',noshow:v=>v==null?'':v<20?'g':v<30?'a':'r',
@@ -17534,7 +17576,7 @@ function ltLeadsHtmlBuild(p,cutoff,mode,today,division){
  const cell=(k,v,sub,tip)=>`<td class="ta-cell ta-${band[k](v)||'n'}"${tip&&!sub?` data-tip="${escapeHtml(tip)}"`:''}${tip&&sub?` aria-label="${escapeHtml(tip)}"`:''}>${k==='hpr'?(v==null?'–':v.toFixed(1)):pc(v)}${sub?`<small>${sub}</small>`:''}</td>`;
  const sorted=rows.slice().sort((a,b)=>(b.goal??-1)-(a.goal??-1));
  const clashes=ltAllConflicts(ltLeads.teams).filter(c=>c.from<=p.to&&ltEnd(c.to)>=p.from);
- return `<section class="panel ta" data-section="team.leads">${head}${clashes.length?`<div class="warn-note la-conflicts" role="alert"><strong>${clashes.length} recruiter${clashes.length===1?' is':'s are'} on more than one team in this period</strong> — their numbers count twice. Fix in Settings → Users → Team assignments.<ul>${clashes.map(c=>`<li><b>${escapeHtml(c.name)}</b>: ${escapeHtml(c.lead)} and ${escapeHtml(c.other)} · ${escapeHtml(ltRangeText(c.from,c.to))}</li>`).join('')}</ul></div>`:''}
+ return `<section class="panel ta" data-section="team.leads">${head}<div id="ltFixHost"></div>${clashes.length?`<div class="warn-note la-conflicts" role="alert"><strong>${clashes.length} recruiter${clashes.length===1?' is':'s are'} on more than one team in this period</strong> — their numbers count twice. Fix in Settings → Users → Team assignments.<ul>${clashes.map(c=>`<li><b>${escapeHtml(c.name)}</b>: ${escapeHtml(c.lead)} and ${escapeHtml(c.other)} · ${escapeHtml(ltRangeText(c.from,c.to))}</li>`).join('')}</ul></div>`:''}
  ${(()=>{
    // iOS look: a summary of every team on top, then one row per team lead
    const tgt={goal:90, show:70, noshow:20, hpr:hprT};
@@ -17844,7 +17886,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&currentVi
 
 
 /* ============================= INIT ============================= */
-const APP_VERSION = '2026.12.25.9';   // not shown anywhere; lets open pages notice a newer file (keep in step with What’s new)
+const APP_VERSION = '2026.12.25.10';   // not shown anywhere; lets open pages notice a newer file (keep in step with What’s new)
 // Everyone gets the latest look: the page checks the published file for a newer version — right after it opens
 // (switches straight over) and every few minutes / when the tab comes back (offers an Update button).
 const AppUpdate=(()=>{
@@ -21298,6 +21340,8 @@ const CandTable=(function(){
 <script>
 // ── What's new: updates named by date (Version YYYY.MM.DD.n), each change under NEW / FIXED / REMOVED
 const WHATS_NEW=[
+ {v:'2026.12.25.10', d:'2026-12-25', items:[
+   ['fixed','Teams after moving to a new database','Team Leads now finds teams that are saved but lost their team lead (their login wasn’t carried over) and lets an admin pick who leads each one. Backups now also keep each team lead’s name, and a restore links teams to their lead by name when the login ids differ.']]},
  {v:'2026.12.25.9', d:'2026-12-25', items:[
    ['fixed','Dropdowns that closed by themselves','The As of, division and team pickers on Performance Review and Qualifiers are now the dashboard’s own pop-up lists. They stay open until you pick something or click away.']]},
  {v:'2026.12.25.8', d:'2026-12-25', items:[
