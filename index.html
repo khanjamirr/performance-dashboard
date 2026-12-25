@@ -4686,7 +4686,7 @@ html body .tr-pct{font-size:19px;font-weight:800;text-align:right}html body .tr-
 html body .tr-pct.g,html body .tr-pp em.g,html body .tr-ring b.g{color:#1a7f37}html body .tr-pct.a,html body .tr-pp em.a,html body .tr-ring b.a{color:#b25000}html body .tr-pct.r,html body .tr-pp em.r,html body .tr-ring b.r{color:#d70015}
 html body .tr-mini{display:flex;align-items:flex-end;gap:3px;height:36px;position:relative}html body .tr-mini i{width:15px;border-radius:3px 3px 1px 1px;display:block}
 html body .tr-mini u{position:absolute;left:0;right:0;border-top:1.5px dashed #aeaeb2;pointer-events:none}
-html body .tr-chg{font-size:13px;font-weight:700}html body .tr-chg.up{color:#1a7f37}html body .tr-chg.dn{color:#d70015}html body .tr-chg.n{color:#8e8e93}
+html body .tr-chg{font-size:13px;font-weight:700;line-height:1.25}html body .tr-chg small{display:block;font-size:12px;font-weight:500;color:#6e6e73}html body .tr-chg.up{color:#1a7f37}html body .tr-chg.dn{color:#d70015}html body .tr-chg.n{color:#8e8e93}
 html body .tr-rm{justify-self:end;border:0;border-radius:9px;padding:6px 11px;font:600 12.5px inherit;background:#f2f2f7;color:#007aff;cursor:pointer;white-space:nowrap}
 html body .tr-rm.done{color:#1a7f37}
 html body .tr-empty{margin:0;padding:22px 20px;color:#8e8e93;font-size:13.5px}
@@ -15150,7 +15150,7 @@ function renderHighlightsView(){
   const hiHtml=`<div class="tr-stars">
     <button type="button" class="tr-star" ${best?`data-tr-name="${E(best.name)}"`:'disabled'}><span>⭐ Best ${st.period==='this'?'this week':st.period==='4w'?'last 4 weeks':'last week'}</span><b>${best?E(best.name):'–'}</b><small>${best?`<i class="tr-good">${pct(best.pct)}</i> of goal`:''}</small></button>
     <button type="button" class="tr-star" ${longest&&longest.hitStreak?`data-tr-name="${E(longest.name)}"`:'disabled'}><span>🔥 Longest streak at goal</span><b>${longest&&longest.hitStreak?E(longest.name):'Nobody yet'}</b><small>${longest&&longest.hitStreak?`<i class="tr-good">${longest.hitStreak} week${longest.hitStreak===1?'':'s'}</i> in a row`:''}</small></button>
-    <button type="button" class="tr-star" ${impr&&impr.pct>impr.prev?`data-tr-name="${E(impr.name)}"`:'disabled'}><span>📈 Most improved</span><b>${impr&&impr.pct>impr.prev?E(impr.name):'–'}</b><small>${impr&&impr.pct>impr.prev?`<i class="tr-good">+${Math.round(impr.pct-impr.prev)} pts</i> vs ${E(P.prevWord)}`:''}</small></button></div>`;
+    <button type="button" class="tr-star" ${impr&&impr.pct>impr.prev?`data-tr-name="${E(impr.name)}"`:'disabled'}><span>📈 Most improved</span><b>${impr&&impr.pct>impr.prev?E(impr.name):'–'}</b><small>${impr&&impr.pct>impr.prev?`up from <b>${pct(impr.prev)}</b> to <i class="tr-good">${pct(impr.pct)}</i> of goal`:''}</small></button></div>`;
   const tile=(k,lbl,sub,good)=>`<button type="button" class="tr-tile tt-${k}${st.group===k?' on':''}" data-tr-group="${k}" aria-pressed="${st.group===k}" title="Show only: ${lbl}"><b class="tr-n">${N(cnt(k))}</b><span class="tr-tl"><i style="background:${TR_COL[k]}"></i>${lbl}</span><small>${sub}</small>${delta(k,good)}</button>`;
   const behind3=base.filter(x=>trCls(x.pct)==='r'&&x.streak&&x.streak.kind==='miss').length;
   // week-by-week: % of recruiters at goal
@@ -15174,14 +15174,15 @@ function renderHighlightsView(){
   const cntTxt=x=>`${N(x.sched)} of ${N(Math.round(x.goal))}`;
   const ttl=x=>`${x.name}: ${pct(x.pct)} of goal${st.period==='this'?' on pace':''} (${cntTxt(x)} schedules) — ${TR_WORD[trCls(x.pct)]}`;
   const mini=x=>`<div class="tr-mini">${x.hist.map(h=>{ const c=h.now?'now':trCls(h.pct); return `<i class="${c}" style="height:${h.pct==null?2:Math.max(3,Math.round(Math.min(h.pct,150)/150*34))}px" title="${E((h.now?'This week so far':'Week '+weekOfDate(h.we).number)+': '+(h.pct==null?'no goal':pct(h.pct)+' of goal ('+N(h.sched)+' of '+N(Math.round(h.goal))+')')+(h.now?' — not judged yet':' — '+TR_WORD[trCls(h.pct)]))}"></i>`; }).join('')}<u style="bottom:${Math.round(100/150*34)}px"></u></div>`;
-  const chg=x=>x.prev==null?'<span class="tr-chg n">–</span>':(()=>{ const d=Math.round(x.pct-x.prev); return `<span class="tr-chg ${d>0?'up':d<0?'dn':'n'}" title="${E('Was '+pct(x.prev)+' of goal in '+P.prevWord)}">${d>0?'▲':d<0?'▼':'●'} ${Math.abs(d)} pts</span>`; })();
+  const chg=x=>x.prev==null?'<span class="tr-chg n" title="Nothing to compare with">–</span>':(()=>{ const a=Math.round(x.prev), b=Math.round(x.pct), d=b-a;
+    return `<span class="tr-chg ${d>0?'up':d<0?'dn':'n'}" title="${E(pct(x.prev)+' of goal in '+P.prevWord+' → '+pct(x.pct)+' now')}">${d>0?'▲ Up':d<0?'▼ Down':'● Same'}<small>${d?'from '+a+'%':'as '+E(P.prevWord)}</small></span>`; })();
   const groups=['r','a','g'].map(k=>({k, list:shown.filter(x=>trCls(x.pct)===k).sort((a,b)=>a.pct-b.pct)})).filter(gq=>gq.list.length);
   const gh=gq=>`<div class="tr-gh"><i style="background:${TR_COL[gq.k]}"></i>${TR_WORD[gq.k]} · ${gq.list.length}${gq.k==='r'?' <small>lowest first</small>':''}</div>`;
   const empty=`<p class="tr-empty">${missing?'Nothing uploaded for this week yet.':people.length?'Nobody matches these filters.':'No goals for these weeks yet.'}</p>`;
   let body='';
   if(layout==='list'){
     const scale=x=>Math.max(110,x.pct);
-    body=`<section class="tr-list" id="trTable"><div class="tr-hd"><span>Recruiter</span><span>${st.period==='this'?'This week vs goal (on pace)':st.period==='4w'?'Last 4 weeks vs goal':'Last week vs goal'}</span><span class="r">% of goal</span><span>Last ${D.last8.length} weeks</span><span>vs ${E(P.prevWord)}</span><span></span></div>
+    body=`<section class="tr-list" id="trTable"><div class="tr-hd"><span>Recruiter</span><span>${st.period==='this'?'This week vs goal (on pace)':st.period==='4w'?'Last 4 weeks vs goal':'Last week vs goal'}</span><span class="r">% of goal</span><span>Last ${D.last8.length} weeks</span><span>Compared with ${E(P.prevWord)}</span><span></span></div>
       ${groups.length?groups.map(gq=>gh(gq)+gq.list.map(x=>`<div class="tr-r"><div class="tr-who"><button type="button" class="tr-nm" data-tr-name="${E(x.name)}">${E(x.name)}</button><small>${E(x.branch||x.division)}</small>${tag(x)}</div>
         <div class="tr-pb" title="${E(ttl(x))}"><i class="${trCls(x.pct)}" style="width:${Math.min(100,x.pct/scale(x)*100)}%"></i><u style="left:${100/scale(x)*100}%"></u></div>
         <div class="tr-pct ${trCls(x.pct)}">${pct(x.pct)}<small>${cntTxt(x)}</small></div>${mini(x)}${chg(x)}${remarkBtn(x)}</div>`).join('')).join(''):empty}</section>`;
@@ -17427,7 +17428,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&currentVi
 
 
 /* ============================= INIT ============================= */
-const APP_VERSION = '2026.12.25.2';   // not shown anywhere; lets open pages notice a newer file (keep in step with What’s new)
+const APP_VERSION = '2026.12.25.3';   // not shown anywhere; lets open pages notice a newer file (keep in step with What’s new)
 // Everyone gets the latest look: the page checks the published file for a newer version — right after it opens
 // (switches straight over) and every few minutes / when the tab comes back (offers an Update button).
 const AppUpdate=(()=>{
@@ -20878,6 +20879,8 @@ const CandTable=(function(){
 <script>
 // ── What's new: updates named by date (Version YYYY.MM.DD.n), each change under NEW / FIXED / REMOVED
 const WHATS_NEW=[
+ {v:'2026.12.25.3', d:'2026-12-25', items:[
+   ['new','Clearer “compared with” column','Performance Trends no longer shows “pts”. Each person now shows “▲ Up from 67%”, “▼ Down from 67%” or “● Same”, and Most improved shows “up from 83% to 145% of goal”.']]},
  {v:'2026.12.25.2', d:'2026-12-25', items:[
    ['new','Performance Trends, made simple','The page now judges everyone on one thing — did they reach their schedule goal? Green = reached (100%+), orange = close (80–99%), red = below goal (under 80%). Pick This week, Last week or Last 4 weeks; the boxes at the top count each colour (click one to show only that group), with the best, longest streak at goal and most improved, and a chart of how many reached goal each week.'],
    ['new','Four ways to see it','List (bars with the goal marked, the last 8 weeks, change from before and a Remark button), Heat map (every recruiter, every week), Rings (a ring per recruiter) and By team (one card per team lead). Each person’s choice is remembered; admins can make one the default for everyone.'],
