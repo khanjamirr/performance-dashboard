@@ -4789,6 +4789,30 @@ html body .inc-ovr{display:block;font-size:11.5px;color:#6e6e73;margin-top:3px;m
 html body .inc-seats{display:flex;flex-wrap:wrap;gap:6px;padding:12px 18px}
 html body .inc-dlg select{width:100%;height:42px;border-radius:12px;border:1.5px solid rgba(60,60,67,.2);padding:0 12px;font:14px inherit}
 @media (max-width:900px){ html body .inc-tiles{grid-template-columns:repeat(2,minmax(0,1fr))} }
+
+/* ---------- Performance Review (mid-week check) ---------- */
+html body .mw{display:grid;gap:12px}
+html body .mw-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+html body .mw-asof{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:#3a3a3c}
+html body .mw-asof select{height:38px;border-radius:12px;border:0;box-shadow:0 0 0 1px rgba(60,60,67,.14);background:#fff;padding:0 12px;font:600 14px inherit}
+html body .mw .inc-tile b em{font-size:15px;font-style:normal;color:#8e8e93;font-weight:600}
+html body .mw-tot{cursor:default}html body .mw-tot:hover{box-shadow:0 1px 2px rgba(0,0,0,.04)}
+html body .mw .cg{color:#1a7f37}html body .mw .cr{color:#d70015}html body .mw .ca{color:#b25000}
+html body .mw-key{font-size:12px;color:#6e6e73;display:flex;align-items:center;gap:5px}
+html body .mw-d{display:inline-block;width:9px;height:9px;border-radius:50%;flex:none}html body .mw-d.g{background:#34c759}html body .mw-d.a{background:#ff9f0a}html body .mw-d.r{background:#ff3b30}
+html body .mw-card{background:#fff;border-radius:18px;box-shadow:0 1px 2px rgba(0,0,0,.04);overflow:hidden}
+html body .mw-card>header{display:flex;align-items:center;gap:10px;padding:12px 18px;border-bottom:1px solid rgba(60,60,67,.08)}html body .mw-card>header>i{width:10px;height:10px;border-radius:50%}
+html body .mw-card h3{margin:0;font-size:15px}html body .mw-card header small{font-size:12.5px;color:#8e8e93}
+html body .mw-scroll{overflow-x:auto}
+html body .mw-t{width:100%;border-collapse:collapse;font-size:13.5px}
+html body .mw-t th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:#6e6e73;text-align:left;padding:8px 14px;background:#fafafa;border-bottom:1px solid rgba(60,60,67,.1);white-space:nowrap}
+html body .mw-t td{padding:9px 14px;border-bottom:1px solid rgba(60,60,67,.06);vertical-align:middle}
+html body .mw-nm{white-space:nowrap}html body .mw-nm .mw-d{margin-right:8px}html body .mw-nm .tr-nm{font-weight:700;font-size:14px}html body .mw-nm small{display:block;margin-left:17px;font-size:12px;color:#8e8e93}
+html body .mw-n{white-space:nowrap;color:#6e6e73}html body .mw-n b{color:#1c1c1e;font-size:14px}
+html body .mw-p{display:inline-block;min-width:52px;text-align:center;border-radius:8px;padding:3px 8px;font-weight:800;font-size:13px}
+html body .mw-p.g{background:#e8f8ed;color:#1a7f37}html body .mw-p.a{background:#fff4e5;color:#b25000}html body .mw-p.r{background:#ffeceb;color:#c4161c}
+html body .mw-sh{color:#c4161c!important}html body .mw-okt{color:#1a7f37;font-weight:600}
+html body .mw-rm{max-width:340px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#3a3a3c}html body .mw-none{color:#b25000;font-weight:600;font-size:12.5px}
 </style>
 
 </head>
@@ -4826,7 +4850,7 @@ html body .inc-dlg select{width:100%;height:42px;border-radius:12px;border:1.5px
       <button type="button" class="nav-parent" data-group="act" aria-expanded="true" title="Action Center — who needs attention, and highlights"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9.5 16.5h-19z"/><path d="M12 10v4M12 17.5v.5"/></svg><span class="nav-full">Action Center</span><svg class="nav-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
       <button data-view="alerts" class="nav-sub" data-group-of="act" title="Who needs attention this week, and remarks"><span class="dot"></span>Needs attention</button>
       <button data-view="highlights" class="nav-sub" data-group-of="act" title="Runs below goal, consistent performers, swings and top this week"><span class="dot"></span>Performance Trends</button>
-      <button data-view="incentives" class="nav-sub" data-group-of="act" title="Who qualifies for this month’s incentive"><span class="dot"></span>Incentives</button>
+      <button data-view="incentives" class="nav-sub" data-group-of="act" title="Who qualifies for this month’s incentive"><span class="dot"></span>Qualifiers</button>
     </nav>
     <div class="side-label side-label-tools">Tools</div>
     <div class="refresh-stamp" id="refreshStamp" aria-live="polite" hidden></div>
@@ -7230,8 +7254,8 @@ const VIEW_META = {
   branches:{title:'Branch Results', sub:'Show rates and outcomes by branch'},
   candidates:{title:'Candidates', sub:'Who is counted in each category, by week'},
   alerts:{title:'Needs Attention', sub:'Who needs attention this week — below 50% of goal first'},
-  incentives:{title:'Incentives', sub:'Who qualifies for this month’s incentive — by real name'},
-  highlights:{title:'Performance Review', sub:'Who reached their schedule goal, who is below 50%, and what was said'},
+  incentives:{title:'Qualifiers', sub:'Who qualifies for this month’s incentive — by real name'},
+  highlights:{title:'Performance Review', sub:'Mid-week check — who has reached their target so far, and who hasn’t'},
   pivot:{title:'Custom Reports', sub:'Drag fields into Rows, Columns, Values and Filters — the chart builds itself'},
   candtable:{title:'Candidates', sub:'Every candidate record — click a cell to edit it'},
   identity:{title:'Recruiter Identity', sub:'Who really did the work — employees, pseudonym mapping and assignment history'},
@@ -15033,23 +15057,23 @@ function alertsGoalRows(weekEnd){
 })();
 // One click: recruiter, week-end, pipelines, goal, schedules, % achieved and remarks — as a formatted
 // table for email/Teams (HTML) and tab-separated text for Excel.
-function downloadRemarksTable(rows, week, band, soFar){
+function downloadRemarksTable(rows, week, band, soFar, opt={}){
   if(!rows.length){ showToast('Nobody to download.'); return; }
   if(typeof XLSX==='undefined'){ showToast('The Excel tools are still loading — try again in a moment.'); return; }
   const d=new Date(week+'T12:00:00'), we=String(d.getDate()).padStart(2,'0')+'-'+d.toLocaleString('en-US',{month:'short'})+'-'+String(d.getFullYear()).slice(2);
   const remarkOf=n=>{ const all=Remarks.forWeek(n,week), ap=all.filter(r=>(r.status||'approved')==='approved'); return (ap.length?ap:all).map(r=>r.remark).join(' | '); };
-  const H=['Recruiter Name','Week-End Date','# of Pipelines',soFar?'GOALS of Schedules (so far)':'GOALS of Schedules','# of Schedules','% Achieved vs Goals','Remarks'];
+  const H=['Recruiter Name','Week-End Date','# of Pipelines',opt.goalLabel||(soFar?'GOALS of Schedules (so far)':'GOALS of Schedules'),'# of Schedules','% Achieved vs Goals','Remarks'];
   const data=rows.map(r=>{ const g=soFar?Math.round(r.expected):r.goal, pct=g?Math.round(r.sched/g*100):null; return [r.name,we,r.interviews||0,g||'NA',r.sched==null?'NA':r.sched,pct==null?'NA':pct+'%',remarkOf(r.name)]; });
   const ws=XLSX.utils.aoa_to_sheet([H,...data]); ws['!cols']=[{wch:26},{wch:13},{wch:14},{wch:22},{wch:14},{wch:19},{wch:70}];
-  const wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, band==='below'?'Below 50%':'Remarks');
-  XLSX.writeFile(wb, `remarks-${band==='below'?'below-50':band}-wk${weekOfDate(week).number}-${week}.xlsx`);
+  const wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, opt.sheet||(band==='below'?'Below 50%':'Remarks'));
+  XLSX.writeFile(wb, opt.file||`remarks-${band==='below'?'below-50':band}-wk${weekOfDate(week).number}-${week}.xlsx`);
   showToast(`Downloaded ${rows.length} recruiter${rows.length===1?'':'s'} with remarks.`);
 }
-async function copyRemarksTable(rows, week, band, soFar){
+async function copyRemarksTable(rows, week, band, soFar, opt={}){
   if(!rows.length){ showToast('Nobody to copy.'); return; }
   const d=new Date(week+'T12:00:00'), we=String(d.getDate()).padStart(2,'0')+'-'+d.toLocaleString('en-US',{month:'short'})+'-'+String(d.getFullYear()).slice(2);
   const remarkOf=n=>{ const all=Remarks.forWeek(n,week), ap=all.filter(r=>(r.status||'approved')==='approved'); return (ap.length?ap:all).map(r=>r.remark).join(' | '); };
-  const H=['Recruiter Name','Week-End Date','# of Pipelines',soFar?'GOALS of Schedules (so far)':'GOALS of Schedules','# of Schedules','% Achieved vs Goals','Remarks'];
+  const H=['Recruiter Name','Week-End Date','# of Pipelines',opt.goalLabel||(soFar?'GOALS of Schedules (so far)':'GOALS of Schedules'),'# of Schedules','% Achieved vs Goals','Remarks'];
   const data=rows.map(r=>{ const g=soFar?Math.round(r.expected):r.goal, pct=g?Math.round(r.sched/g*100):null; return [r.name,we,r.interviews||0,g||'NA',r.sched==null?'NA':r.sched,pct==null?'NA':pct+'%',remarkOf(r.name)]; });
   const th='background:#1f5f8b;color:#ffffff;font-weight:700;text-transform:none;letter-spacing:0;font-family:Calibri,Arial,sans-serif;font-size:11pt;border:1px solid #000;padding:4px 8px;text-align:left;vertical-align:middle';
   const td='font-family:Calibri,Arial,sans-serif;font-size:11pt;border:1px solid #000;padding:3px 8px;vertical-align:top';
@@ -15253,7 +15277,7 @@ async function renderIncentivesView(){
   if(!(weeksData||[]).length){ host.innerHTML='<div class="panel"><p class="hint" style="margin:0;">No weeks yet — upload data first.</p></div>'; return; }
   if(!st.month) st.month=incWeekMonth(defaultWeekEnd()||[...weeksData].map(w=>w.weekEndDate).sort().pop());
   const rnd=await RealNames.load(); if(currentView!=='incentives') return;
-  if(!rnd||rnd.scope==='none'){ host.innerHTML='<div class="panel"><p class="hint" style="margin:0;">Incentives are worked out by real name, and you don’t have access to real names. Ask an admin for the Recruiter identity right.</p></div>'; return; }
+  if(!rnd||rnd.scope==='none'){ host.innerHTML='<div class="panel"><p class="hint" style="margin:0;">Qualifiers are worked out by real name, and you don’t have access to real names. Ask an admin for the Recruiter identity right.</p></div>'; return; }
   try{ if(typeof ltLoadLeads==='function'&&canViewLeads()&&!ltLeads.teams&&!st.teamsAsked){ st.teamsAsked=true; Promise.resolve(ltLoadLeads()).then(()=>{ if(currentView==='incentives') renderIncentivesView(); }).catch(()=>{}); } }catch(e){}
   const months=[...new Set((weeksData||[]).map(w=>incWeekMonth(w.weekEndDate)))].sort();
   const C=incCompute(st.month, rnd), rule=C.rule, teams=trTeams();
@@ -15307,7 +15331,7 @@ async function renderIncentivesView(){
   const table=()=>{ const H=['Person','Seats',...C.weeks.map(we=>'Wk '+weekOfDate(we).number+' %'),'Missed','Weeks judged','Status','Override reason'];
     const rows=[...G.not,...G.risk,...G.ok].map(p=>[p.name,p.own.map(x=>x.seat).join(', '),...p.ws.map(w=>w.none?'':!w.done?'so far '+N(w.sched)+'/'+N(Math.round(w.goal)):Math.round(w.pct)+'%'),p.miss,p.judged,p.status==='not'?'Not eligible':p.status==='risk'?'At risk':'Eligible',p.override?p.override.reason||'':'']); return {H,rows}; };
   host.querySelector('#incCopy')?.addEventListener('click',async()=>{ const {H,rows}=table(); const tsv=[H,...rows].map(r=>r.map(v=>String(v).replace(/[\t\r\n]+/g,' ')).join('\t')).join('\n'); try{ await navigator.clipboard.writeText(tsv); showToast('Copied '+rows.length+' people — paste into email or Excel.'); }catch(e){ showToast('Your browser blocked copying.'); } });
-  host.querySelector('#incXl')?.addEventListener('click',()=>{ if(typeof XLSX==='undefined'){ showToast('The Excel tools are still loading — try again in a moment.'); return; } const {H,rows}=table(); const ws=XLSX.utils.aoa_to_sheet([H,...rows]); ws['!cols']=H.map((h,i)=>({wch:i===0?24:i===1?34:i===H.length-1?40:12})); const wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,ws,'Incentives'); XLSX.writeFile(wb,'incentives-'+st.month+'.xlsx'); });
+  host.querySelector('#incXl')?.addEventListener('click',()=>{ if(typeof XLSX==='undefined'){ showToast('The Excel tools are still loading — try again in a moment.'); return; } const {H,rows}=table(); const ws=XLSX.utils.aoa_to_sheet([H,...rows]); ws['!cols']=H.map((h,i)=>({wch:i===0?24:i===1?34:i===H.length-1?40:12})); const wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,ws,'Qualifiers'); XLSX.writeFile(wb,'qualifiers-'+st.month+'.xlsx'); });
   host.querySelector('#incRuleBtn')?.addEventListener('click',()=>incRuleDialog());
   host.querySelectorAll('[data-inc-ov]').forEach(b=>b.onclick=()=>{ const p=C.people.find(x=>x.key===b.dataset.incOv); if(p) incOverrideDialog(st.month,p); });
 }
@@ -15319,12 +15343,12 @@ function incDialog(html, onSave){
   return w;
 }
 function incRuleDialog(){ const r=incRule();
-  incDialog(`<div class="bkp-ic">🎯</div><h3>Incentive rule</h3>
+  incDialog(`<div class="bkp-ic">🎯</div><h3>Qualifier rule</h3>
     <label class="bkp-f"><span>Misses allowed in a month</span><input type="number" id="irMiss" min="0" max="4" value="${r.maxMiss}"></label>
     <label class="bkp-f"><span>A week counts as missed below this % of goal</span><input type="number" id="irPct" min="1" max="200" value="${r.pct}"></label>
     <p class="hint" style="text-align:left">Default: 1 miss allowed, missed = under 100% of the weekly schedule goal.</p>`,
   async w=>{ const m=+w.querySelector('#irMiss').value, pc=+w.querySelector('#irPct').value; if(!(m>=0&&m<=4)) return 'Misses allowed must be 0–4.'; if(!(pc>=1&&pc<=200)) return 'The % must be 1–200.';
-    await storageSet('incentiveRule',{maxMiss:Math.round(m), pct:Math.round(pc)}); KV.set('incentiveRule',{maxMiss:Math.round(m), pct:Math.round(pc)}); showToast('Incentive rule saved'); }); }
+    await storageSet('incentiveRule',{maxMiss:Math.round(m), pct:Math.round(pc)}); KV.set('incentiveRule',{maxMiss:Math.round(m), pct:Math.round(pc)}); showToast('Qualifier rule saved'); }); }
 function incOverrideDialog(month, p){
   const cur=p.override, auto=p.auto==='not'?'Not eligible':p.auto==='risk'?'At risk':'Eligible';
   incDialog(`<div class="bkp-ic">✏️</div><h3>${escapeHtml(p.name)} · ${escapeHtml(incMonthLabel(month))}</h3>
@@ -15393,7 +15417,88 @@ function trWireBelow(host, D, st){
   host.querySelector('#alRvOpen')?.addEventListener('click',()=>{ rv.rvOpen=!(rv.rvOpen===true); rr(); });
   host.querySelectorAll('[data-rv-open]').forEach(b=>b.onclick=()=>openRemarksModal(b.dataset.rvOpen, B.week));
 }
+/* ---- Performance Review = the mid-week check: as of a day (Wednesday by default), who has reached their target till that day ---- */
+const mwState={week:null, day:null, q:'', div:'', team:'', teamInit:false, showOk:false, rv:{rvf:'todo',rvOpen:false}};
+const MW_DAYS=['Monday','Tuesday','Wednesday','Thursday','Friday'];
+function mwData(){
+  const st=mwState, weeks=[...new Set((weeksData||[]).map(w=>w.weekEndDate))].sort(), today=ltToday();
+  if(!st.week||!weeks.includes(st.week)){ const cur=weekOfDate(today).weekEnd; st.week=weeks.includes(cur)?cur:weeks[weeks.length-1]; st.day=null; }
+  const we=st.week, ws=weekOfDate(we).weekStart, mon=tgShift(ws,1);
+  if(st.day==null){ st.day=2; const lastOk=today<we?today:we; while(st.day>0&&tgShift(mon,st.day)>lastOk) st.day--; }   // Wednesday, or the latest day so far this week
+  const asOf=tgShift(mon,st.day), cut=asOf>today?today:asOf;
+  const AR=alertsGoalRows(we);
+  const rep=AR.rows.length&&cut>=ws?ltReport({memberships:AR.rows.map(r=>({name:r.name,from:ws,to:we}))},ws,cut):{members:[]};
+  const M=new Map((rep.members||[]).map(m=>[m.label,m]));
+  const rows=AR.rows.map(r=>{ const m=M.get(r.name)||{}; const target=Math.round(m.goal||0), sched=m.schedules||0;
+    return {...r, sched, target, expected:target, interviews:m.scheduledDateOf||0, pct:target>0?sched/target*100:null, short:Math.max(0,target-sched)}; }).filter(r=>r.target>0);
+  return {weeks, we, ws, mon, asOf, future:asOf>today, rows, dayName:MW_DAYS[st.day]};
+}
 function renderHighlightsView(){
+  const host=document.getElementById('view-highlights'); if(!host) return;
+  const extra=document.getElementById('topbarExtra'); if(extra&&extra.innerHTML) extra.innerHTML='';
+  if(!(weeksData||[]).length){ host.innerHTML='<div class="panel"><p class="hint" style="margin:0;">No weeks yet — upload data first.</p></div>'; return; }
+  try{ if(typeof ltLoadLeads==='function'&&canViewLeads()&&!ltLeads.teams&&!mwState.teamsAsked){ mwState.teamsAsked=true; Promise.resolve(ltLoadLeads()).then(()=>{ if(currentView==='highlights') renderHighlightsView(); }).catch(()=>{}); } }catch(e){}
+  const st=mwState, E=escapeHtml, N=fmtNum, D=mwData(), teams=trTeams();
+  if(!st.teamInit&&teams.length){ st.teamInit=true; const mine=teams.find(t=>String(t.id)===String(Server.user&&Server.user.id)); if(mine&&!Server.isAdmin()) st.team=mine.id; }
+  const q=st.q.trim().toLowerCase();
+  const list=D.rows.filter(r=>(!st.div||r.division===st.div)&&(!st.team||(trTeamOf(r.name,D.asOf)||{}).id===st.team)&&(!q||r.name.toLowerCase().includes(q)||String(r.branch||'').toLowerCase().includes(q)));
+  const ok=list.filter(r=>r.pct>=100).sort((a,b)=>b.pct-a.pct), off=list.filter(r=>r.pct<100).sort((a,b)=>a.pct-b.pct);
+  const tS=list.reduce((a,r)=>a+r.sched,0), tT=list.reduce((a,r)=>a+r.target,0);
+  const short=D.dayName.slice(0,3), wk=weekOfDate(D.we).number, wi=D.weeks.indexOf(D.we);
+  const hasRemark=r=>Remarks.forWeek(r.name,D.we).some(x=>(x.status||'approved')!=='rejected');
+  const noRem=off.filter(r=>!hasRemark(r)).length;
+  const divs=[...new Set(D.rows.map(r=>r.division))].sort();
+  const cls=p=>p>=100?'g':p>=80?'a':'r';
+  const dayOpts=MW_DAYS.map((d,i)=>{ const iso=tgShift(D.mon,i); return `<option value="${i}" ${i===st.day?'selected':''}>${d}, ${E(fmtDate(iso))}${iso>ltToday()?' (ahead)':''}</option>`; }).join('');
+  const row=r=>{ const l=Remarks.forWeek(r.name,D.we).filter(x=>(x.status||'approved')!=='rejected'), last=l[l.length-1];
+    return `<tr><td class="mw-nm"><i class="mw-d ${cls(r.pct)}"></i><button type="button" class="tr-nm" data-mw-open="${E(r.name)}">${E(r.name)}</button><small>${E(r.branch||'')}${r.branch?' · ':''}${E(r.division)}</small></td>
+      <td class="mw-n"><b>${N(r.sched)}</b> of ${N(r.target)}</td><td><span class="mw-p ${cls(r.pct)}">${Math.round(r.pct)}%</span></td>
+      <td class="mw-n">${r.short?`<b class="mw-sh">${N(r.short)}</b> short`:'<span class="mw-okt">✓ reached</span>'}</td>
+      <td class="mw-rm">${last?`<span title="${E(last.remark)}">💬 ${E(last.remark)}</span>`:(r.pct<100?'<span class="mw-none">No remark yet</span>':'')}</td>
+      <td><button type="button" class="tr-rm${last?' done':''}" data-mw-add="${E(r.name)}">${last?'✓ Remark':'＋ Remark'}</button></td></tr>`; };
+  const head=`<thead><tr><th>Recruiter</th><th>Schedules till ${short}</th><th>% of target</th><th>Gap</th><th>Remark</th><th></th></tr></thead>`;
+  const sec=(key,dot,title,sub,L,open)=>`<section class="mw-card"><header><i style="background:${dot}"></i><h3>${title} · ${L.length}</h3><small>${sub}</small><span class="tr-sp"></span>
+      ${L.length?`<button type="button" class="tr-bbtn" data-mw-copy="${key}">📋 Copy</button><button type="button" class="tr-bbtn" data-mw-xl="${key}">⬇ Excel</button>`:''}
+      ${key==='ok'?`<button type="button" class="link-btn" id="mwOkTg">${open?'Hide':'Show'}</button>`:''}</header>
+      ${open?(L.length?`<div class="mw-scroll"><table class="mw-t">${head}<tbody>${L.map(row).join('')}</tbody></table></div>`:`<p class="tr-empty">${q||st.div||st.team?'No match.':key==='off'?'Everyone is on track. 🎉':'Nobody yet.'}</p>`):''}</section>`;
+  const pctAll=tT?Math.round(tS/tT*100):0, okPct=list.length?Math.round(ok.length/list.length*100):0;
+  host.innerHTML=`<div class="mw">
+    <div class="mw-bar"><div class="inc-mon"><button type="button" data-mw-w="-1" ${wi<=0?'disabled':''} aria-label="Previous week">‹</button><b>Wk ${wk} · ${E(fmtDate(D.ws))} – ${E(fmtDate(D.we))}</b><button type="button" data-mw-w="1" ${wi>=D.weeks.length-1?'disabled':''} aria-label="Next week">›</button></div>
+      <label class="mw-asof">As of <select id="mwDay" aria-label="As of day">${dayOpts}</select></label>
+      ${D.future?'<span class="inc-tag">This day hasn’t happened yet — showing up to today</span>':''}</div>
+    <div class="inc-rule">🎯 <span><b>Target till ${E(D.dayName)}</b> = each person’s daily goal (weekly goal ÷ 5) × working days from Monday to ${E(D.dayName)}, skipping holidays and days off. <b>On track</b> = schedules have reached that target.</span></div>
+    <div class="inc-tiles">
+      <button type="button" class="inc-tile" data-mw-go="ok"><b class="cg">${N(ok.length)}<em> of ${N(list.length)}</em></b><span>✅ On track</span><small>${okPct}% of recruiters reached their target till ${short}</small></button>
+      <button type="button" class="inc-tile" data-mw-go="off"><b class="cr">${N(off.length)}</b><span>⛔ Not on track</span><small>${N(off.filter(r=>r.pct>=80).length)} close (80–99%) · ${N(off.filter(r=>r.pct<80).length)} under 80%</small></button>
+      <button type="button" class="inc-tile" data-mw-go="off"><b class="ca">${N(noRem)}</b><span>💬 Need a remark</span><small>not on track and no remark yet this week</small></button>
+      <div class="inc-tile mw-tot"><b class="${pctAll>=100?'cg':pctAll>=80?'ca':'cr'}">${pctAll}%</b><span>📊 Everyone together</span><small>${N(tS)} of ${N(tT)} schedules till ${short}</small></div></div>
+    <div class="tr-tools"><label class="tr-search"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input type="search" id="mwQ" value="${E(st.q)}" placeholder="Search a recruiter or branch" aria-label="Search a recruiter or branch"></label>
+      <select id="mwDiv" aria-label="Division"><option value="">All divisions</option>${divs.map(d=>`<option ${st.div===d?'selected':''}>${E(d)}</option>`).join('')}</select>
+      ${teams.length?`<select id="mwTeam" aria-label="Team"><option value="">All teams</option>${teams.map(t=>`<option value="${E(t.id)}" ${st.team===t.id?'selected':''}>${E(t.lead)}’s team</option>`).join('')}</select>`:''}
+      <span class="tr-sp"></span><span class="mw-key"><i class="mw-d g"></i>reached <i class="mw-d a"></i>80–99% <i class="mw-d r"></i>under 80%</span></div>
+    ${sec('off','#ff3b30','Not on track',`below their target till ${E(D.dayName)} — lowest first`,off,true)}
+    ${sec('ok','#34c759','On track',`reached their target till ${E(D.dayName)}`,ok,st.showOk)}
+    ${alertsRemarksSectionHtml({week:D.we, rvf:st.rv.rvf, rvOpen:st.rv.rvOpen}, D.rows, q)}
+  </div>`;
+  const rr=()=>renderHighlightsView();
+  host.querySelectorAll('[data-mw-w]').forEach(b=>b.onclick=()=>{ const w=D.weeks[wi+(+b.dataset.mwW)]; if(w){ st.week=w; st.day=null; rr(); } });
+  host.querySelector('#mwDay')?.addEventListener('change',e=>{ st.day=+e.target.value; rr(); });
+  host.querySelector('#mwDiv')?.addEventListener('change',e=>{ st.div=e.target.value; rr(); });
+  host.querySelector('#mwTeam')?.addEventListener('change',e=>{ st.team=e.target.value; rr(); });
+  host.querySelector('#mwOkTg')?.addEventListener('click',()=>{ st.showOk=!st.showOk; rr(); });
+  host.querySelectorAll('[data-mw-go]').forEach(b=>b.onclick=()=>{ if(b.dataset.mwGo==='ok'&&!st.showOk){ st.showOk=true; rr(); } setTimeout(()=>{ const el=document.querySelector(`[data-mw-copy="${b.dataset.mwGo}"]`)?.closest('.mw-card')||document.querySelector('.mw-card'); el?.scrollIntoView({behavior:'smooth',block:'start'}); },50); });
+  const qi=host.querySelector('#mwQ'); if(qi){ let t; qi.addEventListener('input',()=>{ clearTimeout(t); t=setTimeout(()=>{ st.q=qi.value; const pos=qi.selectionStart; rr(); const n=document.getElementById('mwQ'); if(n){ n.focus(); try{ n.setSelectionRange(pos,pos); }catch(e){} } },250); }); }
+  const opt=key=>({goalLabel:`GOALS of Schedules (till ${D.dayName})`, sheet:key==='off'?'Not on track':'On track', file:`performance-review-wk${wk}-till-${short.toLowerCase()}-${key==='off'?'not-on-track':'on-track'}.xlsx`});
+  host.querySelectorAll('[data-mw-copy]').forEach(b=>b.onclick=()=>{ const k=b.dataset.mwCopy; copyRemarksTable(k==='off'?off:ok, D.we, k==='off'?'below':'good', true, opt(k)); });
+  host.querySelectorAll('[data-mw-xl]').forEach(b=>b.onclick=()=>{ const k=b.dataset.mwXl; downloadRemarksTable(k==='off'?off:ok, D.we, k==='off'?'below':'good', true, opt(k)); });
+  host.querySelectorAll('[data-mw-open]').forEach(b=>b.onclick=()=>openRemarksModal(b.dataset.mwOpen, D.we));
+  host.querySelectorAll('[data-mw-add]').forEach(b=>b.onclick=()=>{ const r=D.rows.find(x=>x.name===b.dataset.mwAdd); openRemarksModal(b.dataset.mwAdd, D.we, r?`${r.sched} of ${r.target} schedules till ${D.dayName} (${Math.round(r.pct)}%)`:''); });
+  try{ wireRemarkReviews(host, rr); }catch(e){}
+  host.querySelectorAll('[data-rvf]').forEach(b=>b.onclick=()=>{ st.rv.rvf=b.dataset.rvf; st.rv.rvOpen=true; rr(); });
+  host.querySelector('#alRvOpen')?.addEventListener('click',()=>{ st.rv.rvOpen=!(st.rv.rvOpen===true); rr(); });
+  host.querySelectorAll('[data-rv-open]').forEach(b=>b.onclick=()=>openRemarksModal(b.dataset.rvOpen, D.we));
+}
+function renderHighlightsViewOld(){
   const host=document.getElementById('view-highlights'); if(!host) return;
   if(trState.peers===undefined){ try{ trState.peers=lsGet('ipd_al_peers')!=='0'; }catch(e){ trState.peers=true; } }
   const extra=document.getElementById('topbarExtra'); if(extra&&extra.innerHTML) extra.innerHTML='';   // the page has its own division filter
@@ -17699,7 +17804,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&currentVi
 
 
 /* ============================= INIT ============================= */
-const APP_VERSION = '2026.12.25.6';   // not shown anywhere; lets open pages notice a newer file (keep in step with What’s new)
+const APP_VERSION = '2026.12.25.7';   // not shown anywhere; lets open pages notice a newer file (keep in step with What’s new)
 // Everyone gets the latest look: the page checks the published file for a newer version — right after it opens
 // (switches straight over) and every few minutes / when the tab comes back (offers an Update button).
 const AppUpdate=(()=>{
@@ -20534,7 +20639,7 @@ document.addEventListener('click',e=>{
     {key:'rep', label:'Custom Reports', icon:'chart', subs:[{view:'pivot',label:'Custom Reports'}]},
     {key:'alerts', label:'Needs Attention', icon:'bell', view:'alerts'},
     {key:'highlights', label:'Performance Review', icon:'trend', view:'highlights'},
-    {key:'incentives', label:'Incentives', icon:'gift', view:'incentives'},
+    {key:'incentives', label:'Qualifiers', icon:'gift', view:'incentives'},
     {key:'settings', label:'Settings', icon:'gear', settings:true}
   ];
   const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -21153,8 +21258,10 @@ const CandTable=(function(){
 <script>
 // ── What's new: updates named by date (Version YYYY.MM.DD.n), each change under NEW / FIXED / REMOVED
 const WHATS_NEW=[
+ {v:'2026.12.25.7', d:'2026-12-25', items:[
+   ['new','Performance Review is now a mid-week check','Pick a week and a day (Wednesday by default) to see who has reached their target till that day and who hasn’t. Target till that day = daily goal × working days so far. Add remarks right there, and copy or download either list as Excel in the usual remarks format.']]},
  {v:'2026.12.25.6', d:'2026-12-25', items:[
-   ['new','Incentives','A new page (menu → Incentives) shows who qualifies for each month’s incentive, by real name. Anyone who misses their weekly schedule goal more than once in the month is marked Not eligible; one miss with weeks still to go is At risk. A week counts in the month that has most of its working days, and days someone covers another seat count toward that person. Admins can override with a reason and change the rule. Copy or download as Excel.'],
+   ['new','Qualifiers','A new page (menu → Qualifiers) shows who qualifies for each month’s incentive, by real name. Anyone who misses their weekly schedule goal more than once in the month is marked Not eligible; one miss with weeks still to go is At risk. A week counts in the month that has most of its working days, and days someone covers another seat count toward that person. Admins can override with a reason and change the rule. Copy or download as Excel.'],
    ['fixed','Target to date switch','On Performance Review it now always responds: if you’re looking at last week, it moves to this week and compares with the goal so far.']]},
  {v:'2026.12.25.5', d:'2026-12-25', items:[
    ['fixed','Smaller “Below 50% of goal”','Each recruiter is now one short line (%, name, branch, schedules, latest remark, same-branch result and a Remark button), two columns side by side, with the switches and Copy / Excel on the heading line.']]},
