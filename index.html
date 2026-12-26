@@ -4832,6 +4832,35 @@ html body .lt-fix-empty{background:#f2f2f7;box-shadow:none}
 html body .lt-fix-h b,html body .lt-fix>b{display:block;font-size:14.5px}html body .lt-fix-h span,html body .lt-fix>span{font-size:13px;color:#6e6e73;line-height:1.45}
 html body .lt-fix-r{display:flex;align-items:center;gap:10px;background:#fff;border-radius:12px;padding:8px 12px}
 html body .lt-fix-r>div{flex:1;min-width:0}html body .lt-fix-r>div b{display:block;font-size:14px}html body .lt-fix-r>div small{display:block;font-size:12px;color:#8e8e93;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ---------- AOA sparkline + pop-up ---------- */
+html body .gl-bigrow{display:flex;align-items:center;gap:12px;margin-top:4px}html body .gl-bigrow>b{margin-top:0!important}
+html body .aoa-sp-wrap{position:relative;flex:1;min-width:60px;height:44px;display:block}
+html body .aoa-spark{width:100%;height:44px;display:block;overflow:visible}
+html body .aoa-sp-dot{position:absolute;width:7px;height:7px;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 1.5px #eef0f3;pointer-events:none}
+html body .aoa-sp-tip{position:absolute;bottom:calc(100% + 4px);transform:translateX(-50%);background:#1c1c1e;color:#fff;font-size:11.5px;font-weight:600;padding:3px 8px;border-radius:7px;white-space:nowrap;pointer-events:none;z-index:3}
+html body .gl-gs{font-style:normal;text-transform:none;letter-spacing:0;font-weight:600}
+html body .aoat-wrap{position:fixed;inset:0;z-index:10040;background:rgba(0,0,0,.28);display:grid;place-items:center;padding:20px;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+html body .aoat{width:min(880px,100%);max-height:calc(100vh - 40px);overflow:auto;background:#fff;border-radius:22px;box-shadow:0 20px 60px rgba(0,0,0,.2);padding:22px 26px 18px}
+html body .aoat-load{padding:40px;text-align:center;color:#8e8e93}
+html body .aoat-h{display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap}html body .aoat-h h2{margin:0;font-size:20px;letter-spacing:-.01em}
+html body .aoat-now{display:flex;align-items:baseline;gap:12px;margin-top:8px;flex-wrap:wrap}html body .aoat-now b{font-size:34px;font-weight:800;letter-spacing:-.02em}html body .aoat-now small{color:#8e8e93;font-size:13px}
+html body .aoat .up{color:#1a7f37;font-weight:700}html body .aoat .dn{color:#c4161c;font-weight:700}html body .aoat-ch{font-size:15px;color:#6e6e73;font-weight:700}
+html body .aoat-seg{display:inline-flex;background:#eeeef0;border-radius:10px;padding:2px;margin-left:auto}
+html body .aoat-seg button{border:0;background:none;padding:6px 14px;font:600 13px inherit;color:#3a3a3c;border-radius:8px;cursor:pointer}html body .aoat-seg button.on{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+html body .aoat-x{border:0;width:30px;height:30px;border-radius:50%;background:#f2f2f7;color:#8e8e93;font-weight:700;cursor:pointer}
+html body .aoat-chart{position:relative;margin-top:14px;min-height:250px}html body .aoat-chart svg{display:block;width:100%;height:auto;touch-action:pan-y}
+html body .aoat-tip{position:absolute;transform:translateX(-50%);background:#1c1c1e;color:#fff;border-radius:9px;padding:6px 10px;font-size:12px;text-align:center;pointer-events:none;white-space:nowrap}
+html body .aoat-tip b{display:block}html body .aoat-tip .up{color:#7ee29a}html body .aoat-tip .dn{color:#ff8a80}
+html body .aoat-tbl{margin-top:12px;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px rgba(60,60,67,.1)}
+html body .aoat-tbl table{width:100%;border-collapse:collapse;font-size:13.5px}
+html body .aoat-tbl th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:#6e6e73;text-align:left;padding:8px 14px;background:#fafafa}
+html body .aoat-tbl td{padding:8px 14px;border-top:1px solid rgba(60,60,67,.07)}html body .aoat-tbl .n{text-align:right}
+html body .aoat-so{font-size:11px;background:#fff4e5;color:#b25000;border-radius:6px;padding:1px 6px;margin-left:6px;font-weight:700}
+html body .aoat-note{font-size:12px;color:#8e8e93;margin:10px 2px 0}
+html body .aoat-ft{display:flex;gap:8px;margin-top:12px;align-items:center}
+html body .aoat{position:relative}html body .aoat-tbl td:first-child{white-space:nowrap}
+@media (max-width:640px){ html body .aoat{padding:18px 16px} html body .aoat-seg{margin-left:0;width:100%} html body .aoat-seg button{flex:1;padding:6px 4px} html body .aoat-x{position:absolute;top:14px;right:14px} html body .aoat-tbl th,html body .aoat-tbl td{padding:8px 10px} html body .aoat-tbl th{white-space:normal} html body .aoat-tbl table{font-size:13px} }
 </style>
 
 </head>
@@ -13316,7 +13345,7 @@ const BK_TABLES=[['dash_onboarding','Onboarding calls'],['dash_onb_links','Onboa
  // recruiter identity (employees first: seat mapping points at them), logs and history
  ['dash_employees','Employees'],['dash_rec_assign','Seat mapping'],['dash_cand_attr_weeks','Credited weeks'],['dash_cand_attr','Candidate credits'],['dash_identity_audit','Identity history'],
  ['dash_activity_log','Activity log'],['dash_notices','Notifications'],['dash_alerts_log','Alerts'],['dash_uploads','Upload history'],['dash_week_removals','Removed weeks'],
- ['dash_divreport_weeks','Division report weeks'],['dash_divreport_rows','Division report rows'],['dash_name_keys','Name key']];
+ ['dash_aoa_daily','AOA daily snapshots'],['dash_divreport_weeks','Division report weeks'],['dash_divreport_rows','Division report rows'],['dash_name_keys','Name key']];
 const BK_ROWCOLS=[['s','In Created On file'],['sw','Created On week'],['so','Created On order'],['v','In Date Of file'],['vw','Date Of week'],['vo','Date Of order'],['excluded','Excluded']];
 let bkState=null;
 function renderServerDownload(){ setTimeout(()=>{ try{ if(!document.getElementById('bkPassPanel')) renderBackupPasscodes(); }catch(e){} },0);
@@ -17886,7 +17915,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&currentVi
 
 
 /* ============================= INIT ============================= */
-const APP_VERSION = '2026.12.25.10';   // not shown anywhere; lets open pages notice a newer file (keep in step with What’s new)
+const APP_VERSION = '2026.12.26.1';   // not shown anywhere; lets open pages notice a newer file (keep in step with What’s new)
 // Everyone gets the latest look: the page checks the published file for a newer version — right after it opens
 // (switches straight over) and every few minutes / when the tab comes back (offers an Update button).
 const AppUpdate=(()=>{
@@ -20940,6 +20969,111 @@ document.addEventListener('click',e=>{
 </script>
 
 <script>
+/* ============================ AOA trend: daily snapshots (database) → 30-day sparkline + monthly pop-up ============================ */
+const AOAT=(()=>{
+  let cache=null, sig='', busy=null;
+  const estToday=()=>{ try{ return new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()); }catch(e){ return ltToday(); } };
+  const addD=(d,n)=>{ const x=new Date(d+'T12:00:00Z'); x.setUTCDate(x.getUTCDate()+n); return x.toISOString().slice(0,10); };
+  const entries=()=>{ const v=(typeof KV!=='undefined')?KV.get('aoaCounts'):null; return (Array.isArray(v)?v:[]).filter(x=>x&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&Number.isFinite(+x.count)).map(x=>({d:x.date,c:Math.round(+x.count)})).sort((a,b)=>a.d.localeCompare(b.d)); };
+  const sigNow=()=>{ const L=entries(); return L.length+'|'+L.map(x=>x.d+':'+x.c).join(',').length+'|'+(L.at(-1)?L.at(-1).d+L.at(-1).c:'')+'|'+estToday(); };
+  // same rule as the database: each day = the entry that day, or the last one before it
+  const local=()=>{ const L=entries(), t=estToday(); if(!L.length) return {today:t, map:new Map(), first:null};
+    const m=new Map(); let i=0, cur=null; for(let d=L[0].d; d<=t; d=addD(d,1)){ while(i<L.length&&L[i].d<=d){ cur=L[i].c; i++; } if(cur!=null) m.set(d,cur); }
+    return {today:t, map:m, first:L[0].d, local:true}; };
+  const data=()=>{ if(cache&&sig===sigNow()) return cache; return local(); };
+  function ensure(){ if(cache&&sig===sigNow()) return Promise.resolve(cache); if(busy) return busy; const want=sigNow();
+    busy=Server.rpc('dash_aoa_daily_list',{p_from:null}).then(r=>{ const m=new Map(); (r&&r.days||[]).forEach(([d,c])=>m.set(String(d).slice(0,10),+c));
+        const t=String(r&&r.today||estToday()).slice(0,10), loc=local(); loc.map.forEach((c,d)=>{ if(!m.has(d)) m.set(d,c); });   // fill any day the database doesn't have yet
+        cache={today:t, map:m, first:[...m.keys()].sort()[0]||null}; sig=want; return cache; })
+      .catch(()=>{ cache=local(); sig=want; return cache; }).finally(()=>{ busy=null; });
+    return busy; }
+  const at=(D,d)=>{ if(D.map.has(d)) return D.map.get(d); let best=null, bd=''; D.map.forEach((c,k)=>{ if(k<=d&&k>bd){ bd=k; best=c; } }); return best; };
+  function last30(D){ D=D||data(); const out=[]; for(let i=29;i>=0;i--){ const d=addD(D.today,-i), c=at(D,d); if(c!=null) out.push({d,c}); } return out; }
+  function months(D){ D=D||data(); if(!D.first) return []; const out=[]; let y=+D.first.slice(0,4), m=+D.first.slice(5,7); const ty=+D.today.slice(0,4), tm=+D.today.slice(5,7);
+    while(y<ty||(y===ty&&m<=tm)){ const key=y+'-'+String(m).padStart(2,'0'), end=(y===ty&&m===tm)?D.today:addD((m===12?(y+1)+'-01':y+'-'+String(m+1).padStart(2,'0'))+'-01',-1);
+      const c=at(D,end); if(c!=null) out.push({key, end, c, now:y===ty&&m===tm}); m++; if(m>12){ m=1; y++; } }
+    out.forEach((x,i)=>{ x.ch=i?x.c-out[i-1].c:null; }); return out; }
+  const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const mLabel=(k,full)=>MN[+k.slice(5,7)-1]+(full?' '+k.slice(0,4):'');
+  const dLabel=d=>MN[+d.slice(5,7)-1]+' '+(+d.slice(8,10));
+  // ---- sparkline ----
+  function sparkSvg(pts){ if(pts.length<2) return '';
+    const w=150,h=44,lo=Math.min(...pts.map(p=>p.c)),hi=Math.max(...pts.map(p=>p.c)),pad=Math.max(0,(Math.max(lo,1)*.02-(hi-lo))/2),mn=lo-pad,mx=hi+pad;
+    const sx=i=>3+i*(w-6)/(pts.length-1), sy=v=>h-4-(v-mn)/((mx-mn)||1)*(h-8);
+    const first=pts[0].c, last=pts.at(-1).c, col=last>first?'#34c759':last<first?'#ff3b30':'#8e8e93';
+    const d=pts.map((p,i)=>(i?'L':'M')+sx(i).toFixed(1)+' '+sy(p.c).toFixed(1)).join(' ');
+    return `<svg class="aoa-spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" role="img" aria-label="Last 30 days: ${fmtNum(first)} to ${fmtNum(last)}" data-pts='${JSON.stringify(pts.map(p=>[p.d,p.c]))}' data-col="${col}">
+      <path d="${d}" fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+      <circle class="aoa-sp-hi" r="3" fill="${col}" style="display:none" vector-effect="non-scaling-stroke"/></svg><i class="aoa-sp-dot" style="background:${col};left:calc(100% - 3px);top:${(sy(last)/h*100).toFixed(1)}%"></i>`; }
+  function sparkHtml(){ return `<span class="aoa-sp-wrap" data-aoa-spark>${sparkSvg(last30())}<span class="aoa-sp-tip" hidden></span></span>`; }
+  function wireSpark(){ document.querySelectorAll('[data-aoa-spark]').forEach(w=>{ if(w.__w) return; w.__w=true;
+      let touch=false;
+      const show=(e)=>{ const svg=w.querySelector('svg'); if(!svg) return; const pts=JSON.parse(svg.dataset.pts||'[]'); if(!pts.length) return; const r=svg.getBoundingClientRect();
+        const i=Math.max(0,Math.min(pts.length-1,Math.round((e.clientX-r.left-3*r.width/150)/((r.width-6*r.width/150)/(pts.length-1)))));
+        const tip=w.querySelector('.aoa-sp-tip'), x=3+i*(144)/(pts.length-1), lo=Math.min(...pts.map(p=>p[1])),hi=Math.max(...pts.map(p=>p[1])),pad=Math.max(0,(Math.max(lo,1)*.02-(hi-lo))/2),y=44-4-(pts[i][1]-(lo-pad))/(((hi+pad)-(lo-pad))||1)*36;
+        const c=svg.querySelector('.aoa-sp-hi'); c.setAttribute('cx',x); c.setAttribute('cy',y); c.style.display='';
+        tip.textContent=dLabel(pts[i][0])+' · '+fmtNum(pts[i][1]); tip.hidden=false; tip.style.left=(x/150*100)+'%'; };
+      const hide=()=>{ const t=w.querySelector('.aoa-sp-tip'); if(t) t.hidden=true; const c=w.querySelector('.aoa-sp-hi'); if(c) c.style.display='none'; };
+      w.addEventListener('pointermove',e=>{ if(e.pointerType==='mouse') show(e); });
+      w.addEventListener('pointerleave',hide);
+      w.addEventListener('pointerdown',e=>{ touch=e.pointerType!=='mouse'; if(touch) show(e); });
+      w.addEventListener('click',e=>{ if(touch){ e.stopPropagation(); e.preventDefault(); touch=false; setTimeout(hide,2200); } }, true); }); }
+  function refreshTile(){ ensure().then(()=>{ document.querySelectorAll('[data-aoa-spark]').forEach(w=>{ w.__w=false; w.innerHTML=sparkSvg(last30())+'<span class="aoa-sp-tip" hidden></span>'; }); wireSpark(); }); }
+  // ---- pop-up ----
+  const RANGES=[['6','6 months'],['12','12 months'],['24','2 years'],['all','All']];
+  let pr='12';
+  function open(){ document.querySelector('.aoat-wrap')?.remove();
+    const w=document.createElement('div'); w.className='aoat-wrap'; w.innerHTML=`<div class="aoat" role="dialog" aria-modal="true" aria-label="Active on assignment"><div class="aoat-load">Loading…</div></div>`;
+    document.body.appendChild(w);
+    const close=()=>{ w.remove(); document.removeEventListener('keydown',key,true); }; const key=e=>{ if(e.key==='Escape'&&!document.querySelector('.bb-pop')){ e.stopPropagation(); close(); } };
+    document.addEventListener('keydown',key,true); w.addEventListener('mousedown',e=>{ if(e.target===w) close(); });
+    ensure().then(D=>draw(w,D,close)); }
+  function draw(w,D,close){ const E=escapeHtml, N=fmtNum, all=months(D), box=w.querySelector('.aoat');
+    if(!all.length){ box.innerHTML=`<div class="aoat-h"><h2>Active on assignment</h2><button type="button" class="aoat-x" aria-label="Close">✕</button></div><p class="hint">No counts entered yet. Add the first one with “Edit counts”.</p><div class="aoat-ft"><span class="tr-sp"></span><button type="button" class="btn btn-secondary btn-sm" data-aoat-edit>✎ Edit counts</button></div>`;
+      box.querySelector('.aoat-x').onclick=close; box.querySelector('[data-aoat-edit]').onclick=()=>{ close(); aoaEditor(); }; return; }
+    const n=pr==='all'?all.length:Math.min(all.length,+pr+1), shown=all.slice(-n), cur=all.at(-1), base=shown[0], diff=cur.c-base.c;
+    const span=pr==='all'?'since '+mLabel(base.key,true):'in '+RANGES.find(r=>r[0]===pr)[1];
+    const chTxt=shown.length>1?`<span class="aoat-ch ${diff>0?'up':diff<0?'dn':''}">${diff>0?'▲':diff<0?'▼':'●'} ${N(Math.abs(diff))} ${E(span)}</span>`:'';
+    box.innerHTML=`<div class="aoat-h"><div><h2>Active on assignment</h2><div class="aoat-now"><b>${N(cur.c)}</b>${chTxt}<small>as of ${E(dLabel(D.today))}, ${D.today.slice(0,4)}</small></div></div>
+        <div class="aoat-seg" role="radiogroup" aria-label="Period">${RANGES.map(([k,l])=>`<button type="button" role="radio" aria-checked="${pr===k}" data-aoat-r="${k}" class="${pr===k?'on':''}">${l}</button>`).join('')}</div>
+        <button type="button" class="aoat-x" aria-label="Close">✕</button></div>
+      <div class="aoat-chart" id="aoatChart"></div>
+      <div class="aoat-tbl"><table><thead><tr><th>Month</th><th class="n">AOA (month end)</th><th class="n">Change</th></tr></thead><tbody>
+        ${shown.slice().reverse().map(x=>`<tr><td>${E(mLabel(x.key,true))}${x.now?'<span class="aoat-so">so far</span>':''}</td><td class="n"><b>${N(x.c)}</b></td><td class="n">${x.ch==null?'–':`<span class="${x.ch>0?'up':x.ch<0?'dn':''}">${x.ch>0?'▲':x.ch<0?'▼':'●'} ${N(Math.abs(x.ch))}</span>`}</td></tr>`).join('')}</tbody></table></div>
+      <p class="aoat-note">Month end = the last daily count of each month (Eastern time). Days without a new count carry the last one forward.</p>
+      <div class="aoat-ft"><button type="button" class="btn btn-secondary btn-sm" data-aoat-copy>⧉ Copy table</button><button type="button" class="btn btn-secondary btn-sm" data-aoat-edit>✎ Edit counts</button><span class="tr-sp"></span><button type="button" class="btn btn-primary btn-sm" data-aoat-all>See all people →</button></div>`;
+    box.querySelector('.aoat-x').onclick=close;
+    box.querySelectorAll('[data-aoat-r]').forEach(b=>b.onclick=()=>{ pr=b.dataset.aoatR; draw(w,D,close); });
+    box.querySelector('[data-aoat-edit]').onclick=()=>{ close(); aoaEditor(); };
+    box.querySelector('[data-aoat-all]').onclick=()=>{ close(); const t=document.createElement('span'); t.dataset.gl='aoalist'; t.hidden=true; document.body.appendChild(t); t.click(); t.remove(); };
+    box.querySelector('[data-aoat-copy]').onclick=async()=>{ const rows=[['Month','AOA (month end)','Change'],...shown.slice().reverse().map(x=>[mLabel(x.key,true)+(x.now?' (so far)':''),x.c,x.ch==null?'':x.ch])];
+      const tsv=rows.map(r=>r.join('\t')).join('\n'), html='<table>'+rows.map((r,i)=>'<tr>'+r.map(v=>i?`<td>${E(String(v))}</td>`:`<th>${E(String(v))}</th>`).join('')+'</tr>').join('')+'</table>';
+      try{ if(window.ClipboardItem&&navigator.clipboard.write) await navigator.clipboard.write([new ClipboardItem({'text/plain':new Blob([tsv],{type:'text/plain'}),'text/html':new Blob([html],{type:'text/html'})})]); else await navigator.clipboard.writeText(tsv); showToast('Copied — paste into Excel.'); }
+      catch(e){ try{ await navigator.clipboard.writeText(tsv); showToast('Copied — paste into Excel.'); }catch(x){ showToast('Your browser blocked copying.'); } } };
+    chart(box.querySelector('#aoatChart'), shown); }
+  function chart(host, M){ const W=Math.max(320,host.clientWidth||760), H=250, L=58, R=18, T=14, B=30, E=escapeHtml, N=fmtNum;
+    const lo=Math.min(...M.map(x=>x.c)), hi=Math.max(...M.map(x=>x.c)), step=(()=>{ const r=(hi-lo)||Math.max(10,hi*.05), raw=r/4, p=Math.pow(10,Math.floor(Math.log10(raw))); return [1,2,2.5,5,10].map(k=>k*p).find(k=>k>=raw); })();
+    const mn=Math.floor((lo-(hi===lo?step:0))/step)*step, mx=Math.ceil((hi+(hi===lo?step:0))/step)*step;
+    const sx=i=>M.length===1?(L+W-R)/2:L+i*(W-L-R)/(M.length-1), sy=v=>T+(1-(v-mn)/((mx-mn)||1))*(H-T-B);
+    const every=Math.max(1,Math.ceil(M.length/Math.max(2,Math.floor((W-L-R)/58))));
+    const up=M.at(-1).c>=M[0].c, col=M.length<2?'#007aff':M.at(-1).c>M[0].c?'#34c759':M.at(-1).c<M[0].c?'#ff3b30':'#8e8e93';
+    let g=''; for(let v=mn; v<=mx+1e-9; v+=step) g+=`<line x1="${L}" x2="${W-R}" y1="${sy(v)}" y2="${sy(v)}" stroke="rgba(60,60,67,.09)"/><text x="${L-8}" y="${sy(v)+4}" text-anchor="end" font-size="11" fill="#8e8e93">${N(Math.round(v))}</text>`;
+    M.forEach((x,i)=>{ if(i%every===0||i===M.length-1){ const yr=i===0||x.key.endsWith('-01'); g+=`<text x="${sx(i)}" y="${H-8}" text-anchor="middle" font-size="11" fill="#8e8e93">${E(mLabel(x.key)+(yr?' '+x.key.slice(2,4):''))}</text>`; } });
+    const path=M.map((x,i)=>(i?'L':'M')+sx(i).toFixed(1)+' '+sy(x.c).toFixed(1)).join(' ');
+    if(M.length>1) g+=`<path d="${path} L${sx(M.length-1)} ${H-B} L${sx(0)} ${H-B}Z" fill="${col}" opacity=".08"/><path d="${path}" fill="none" stroke="${col}" stroke-width="2.5" stroke-linejoin="round"/>`;
+    M.forEach((x,i)=>g+=`<circle cx="${sx(i)}" cy="${sy(x.c)}" r="${i===M.length-1?5:M.length>30?0:3.5}" fill="#fff" stroke="${col}" stroke-width="2"/>`);
+    host.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Active on assignment by month">${g}<g class="aoat-hv"></g></svg><div class="aoat-tip" hidden></div>`;
+    const svg=host.querySelector('svg'), hv=svg.querySelector('.aoat-hv'), tip=host.querySelector('.aoat-tip');
+    const at=e=>{ const r=svg.getBoundingClientRect(), x=(e.clientX-r.left)*W/r.width; let i=0,b=1e9; M.forEach((m,k)=>{ const d=Math.abs(sx(k)-x); if(d<b){ b=d; i=k; } }); return i; };
+    const show=i=>{ const x=M[i]; hv.innerHTML=`<line x1="${sx(i)}" x2="${sx(i)}" y1="${T}" y2="${H-B}" stroke="rgba(60,60,67,.3)" stroke-dasharray="3 3"/><circle cx="${sx(i)}" cy="${sy(x.c)}" r="5.5" fill="${col}" stroke="#fff" stroke-width="2"/>`;
+      const prev=i>0?M[i-1]:null; tip.innerHTML=`<b>${E(mLabel(x.key,true))}${x.now?' · so far':''} · ${N(x.c)}</b>${x.ch!=null?`<span class="${x.ch>0?'up':x.ch<0?'dn':''}">${x.ch>0?'▲':x.ch<0?'▼':'●'} ${N(Math.abs(x.ch))} from ${E(prev?mLabel(prev.key):MN[(+x.key.slice(5,7)+10)%12])}</span>`:''}`;
+      tip.hidden=false; const px=sx(i)/W*host.clientWidth; tip.style.left=Math.max(70,Math.min(host.clientWidth-70,px))+'px'; tip.style.top=Math.max(0,sy(x.c)-62)+'px'; };
+    svg.addEventListener('pointermove',e=>show(at(e))); svg.addEventListener('pointerdown',e=>show(at(e)));
+    svg.addEventListener('pointerleave',e=>{ if(e.pointerType==='mouse'){ hv.innerHTML=''; tip.hidden=true; } }); }
+  return {ensure, data, last30, months, sparkHtml, wireSpark, refreshTile, open, estToday};
+})();
+window.AOAT=AOAT;
+
 /* ============================ Active on assignment (AOA) ============================
    Admins enter how many candidates are active on assignment — due every Monday, Wednesday and Friday.
    Stored as the shared setting "aoaCounts" [{date, count, by, at}], shown on the Recruiting overview as a line chart. */
@@ -21340,6 +21474,8 @@ const CandTable=(function(){
 <script>
 // ── What's new: updates named by date (Version YYYY.MM.DD.n), each change under NEW / FIXED / REMOVED
 const WHATS_NEW=[
+ {v:'2026.12.26.1', d:'2026-12-26', items:[
+   ['new','Active on assignment trend','The AOA card on Overview now has a 30-day trend line beside the number (green up, red down, grey flat — hover a point for its date and count). Click the card for a pop-up with the monthly trend (6 months, 12 months, 2 years or All), a month-by-month table you can copy into Excel, and links to edit the counts or see every entry. A count is saved for every day in the database (Eastern date), carrying the last entered number forward.']]},
  {v:'2026.12.25.10', d:'2026-12-25', items:[
    ['fixed','Teams after moving to a new database','Team Leads now finds teams that are saved but lost their team lead (their login wasn’t carried over) and lets an admin pick who leads each one. Backups now also keep each team lead’s name, and a restore links teams to their lead by name when the login ids differ.']]},
  {v:'2026.12.25.9', d:'2026-12-25', items:[
@@ -21652,7 +21788,9 @@ window.ovGlance=function(c){
   const seg=`<div class="ov-seg" role="tablist" aria-label="Layout">${[['A','Rings'],['B','Activity'],['C','By area']].map(([k,l])=>`<button type="button" role="tab" data-ov-style="${k}" class="${st===k?'on':''}" aria-selected="${st===k}" title="${k===T.style?'Default view (set by an admin)':''}">${l}${k===T.style?'<i class="ov-def" aria-label="default"></i>':''}</button>`).join('')}</div>`;
   const behindT=tile('beh','gl4','⚠️','Behind goal',N(behind.length), `recruiters under 70% of goal`,'People');
   const aoaT=(()=>{ const v=KV.get('aoaCounts'); const L=(Array.isArray(v)?v:[]).filter(x=>x&&x.date).sort((a,b)=>a.date.localeCompare(b.date)), al=L[L.length-1], ap=L[L.length-2];
-      return tile('aoa','gl9','👷','Active on assignment', al?N(al.count):'–', al?`${ap?(al.count-ap.count>=0?'▲ ':'▼ ')+N(Math.abs(al.count-ap.count))+' since '+nice(ap.date):'as of '+nice(al.date)}`:'not entered yet','People'); })();
+      const h=tile('aoa','gl9 gl-aoa','👷','Active on assignment', al?N(al.count):'–', al?`${ap?(al.count-ap.count>=0?'▲ ':'▼ ')+N(Math.abs(al.count-ap.count))+' since '+nice(ap.date):'as of '+nice(al.date)}`:'not entered yet','People');
+      setTimeout(()=>{ try{ AOAT.wireSpark(); AOAT.refreshTile(); }catch(e){} },0);
+      return al?h.replace(`<b>${N(al.count)}</b>`,`<span class="gl-bigrow"><b>${N(al.count)}</b>${AOAT.sparkHtml()}</span>`).replace('<i class="gl-g">People</i>','<i class="gl-g">People <em class="gl-gs">· last 30 days</em></i>'):h; })();
   const holT=tile('hol','gl10','🗓️','Next holiday', hol?nice(hol):'None', hol?`${E(holidayName(hol))} · goals ${DEFAULT_WEEKLY_GOAL} → ${Math.round(DEFAULT_WEEKLY_GOAL*workDaysInWeek(weekOfDate(hol).weekEnd)/5)}`:'set one in Settings → Holidays','People');
   const rs=(keys,size,w)=>`<span class="ov-rs" data-rs="${keys.filter(has).join(',')}" data-size="${size}"${w?` data-w="${w}"`:''}>${ovRingSvg(keys.filter(has),size,w)}</span>`;
   const valOf={sch:reach!=null?reach.toFixed(0)+'%':'–', show:sr!=null?sr.toFixed(1)+'%':'–', hpr:hpr!=null?hpr.toFixed(1):'–'};
@@ -21861,7 +21999,8 @@ function tileClick(k){
   };
   if(k==='seat'){ if(c.seats) DP.open({title:'Seats need someone', note:`${fmtNum(c.seats.wait.length)} active employees are waiting for a seat. Assign them in Settings → Recruiter identity → Mapping.`, rows:c.seats.open.map(p=>({seat:p})), cols:[{k:'seat',l:'Seat (pseudonym)'}], name:'seat', open:()=>goSettings('identity','Mapping')}); else goSettings('identity','Mapping'); return; }
   if(k==='hol'){ goSettings('holidays'); return; }
-  if(k==='aoa'){ aoaEditor(); return; }
+  if(k==='aoa'){ AOAT.open(); return; }
+  if(k==='aoalist'){ const o=cfg.aoa&&cfg.aoa(); if(o){ o.title='Active on assignment — entered counts'; DP.open(o); } return; }
   const R=c.range||{}, rl=R.a?`· ${nice(R.a)} – ${nice(R.b)}`:'';
   if(k==='oe'||k==='oeday'){ DP.report('Order Entry', rl, host=>OrderEntry.showReport(host, R.a, R.b)); return; }
   if(k==='onbdone'){ DP.report('Onboarding', rl, host=>Onboarding.showReport(host, R.a, R.b)); return; }
