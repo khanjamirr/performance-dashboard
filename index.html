@@ -4861,6 +4861,66 @@ html body .aoat-note{font-size:12px;color:#8e8e93;margin:10px 2px 0}
 html body .aoat-ft{display:flex;gap:8px;margin-top:12px;align-items:center}
 html body .aoat{position:relative}html body .aoat-tbl td:first-child{white-space:nowrap}
 @media (max-width:640px){ html body .aoat{padding:18px 16px} html body .aoat-seg{margin-left:0;width:100%} html body .aoat-seg button{flex:1;padding:6px 4px} html body .aoat-x{position:absolute;top:14px;right:14px} html body .aoat-tbl th,html body .aoat-tbl td{padding:8px 10px} html body .aoat-tbl th{white-space:normal} html body .aoat-tbl table{font-size:13px} }
+
+html body .gl-grid.ov-row2{grid-template-columns:repeat(2,minmax(0,1fr))}html body .gl-grid.ov-row3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:700px){ html body .gl-grid.ov-row2,html body .gl-grid.ov-row3{grid-template-columns:1fr} }
+
+/* ---------- Overview: combined area cards with interactive rings ---------- */
+html body .ov2.ov-areas{grid-template-columns:repeat(auto-fit,minmax(320px,1fr));align-items:stretch}
+html body .ov2-card{display:flex;flex-direction:column;gap:10px;container-type:inline-size}
+html body .ov2-card .ov-ab{gap:14px}
+html body .ov-rw{position:relative;flex:none;width:124px;height:124px;display:block}
+html body .ov-rw .ov-rs{display:block}
+html body .ov-ctr{position:absolute;inset:0;display:grid;place-items:center;text-align:center;pointer-events:none}
+html body .ov-ctr .ov-ctrm,html body .ov-ctr .ov-ctrv{display:flex;flex-direction:column;align-items:center;background:none!important;padding:0!important;box-shadow:none!important}
+html body .ov-ctr b{font-size:15px;font-weight:800;letter-spacing:-.02em;color:#1c1c1e;line-height:1.1}html body .ov-ctr small{font-size:9.5px;color:#8e8e93;font-weight:600;max-width:64px;line-height:1.15}
+html body .ov-ctr [hidden]{display:none!important}
+html body .ov-rings g[data-rk]{cursor:pointer;transition:opacity .18s}
+html body .ov2-card[data-focus] .ov-rings g[data-rk]:not(.on){opacity:.25}
+html body .ov-rings g.on .ov-rf{filter:drop-shadow(0 0 3px rgba(0,0,0,.18))}
+html body .ov-hit{pointer-events:stroke}
+html body .ov-animate .ov-rf{animation:ovFill .8s cubic-bezier(.2,.7,.2,1) both}
+@keyframes ovFill{from{stroke-dashoffset:var(--c)}}
+@media (prefers-reduced-motion:reduce){ html body .ov-animate .ov-rf{animation:none} }
+html body .ov2-card ul{gap:4px;grid-template-columns:minmax(0,1fr);min-width:0;flex:1}html body .ov2-card li[data-rk]{min-width:0}
+html body .ov2-card li[data-rk]{display:flex;align-items:center;gap:9px;padding:6px 8px;border-radius:11px;cursor:pointer;transition:opacity .18s,background .18s}
+html body .ov2-card li[data-rk]>i{width:9px;height:9px;border-radius:50%;flex:none}
+html body .ov2-card li[data-rk] .ov-lt{flex:1;min-width:0;font-size:13.5px;font-weight:600;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .ov2-card li[data-rk] .ov-lt small{display:block;font-weight:500;color:#8e8e93;font-size:11.5px;overflow:hidden;text-overflow:ellipsis}
+html body .ov2-card li[data-rk]>b{font-size:17px;letter-spacing:-.01em;white-space:nowrap}
+html body .ov2-card li[data-rk]:hover,html body .ov2-card li[data-rk].on{background:#f2f2f7}
+html body .ov2-card[data-focus] li[data-rk]:not(.on){opacity:.4}
+html body .ov2-card li[data-rk]:focus-visible{outline:2px solid #007aff;outline-offset:1px}
+html body .ov-bar{display:block;height:4px;border-radius:2px;background:#ececf0;margin-top:5px;overflow:hidden}html body .ov-bar i{display:block;height:100%;width:0;border-radius:2px;transition:width .6s ease}
+html body .ov-tip{position:fixed;z-index:10060;background:#1c1c1e;color:#fff;border-radius:10px;padding:8px 11px;font-size:12.5px;line-height:1.45;box-shadow:0 8px 24px rgba(0,0,0,.22);pointer-events:none;max-width:280px}
+html body .ov-tip b{display:block}html body .ov-tip .g{color:#7ee29a}html body .ov-tip .r{color:#ff8a80}html body .ov-tip small{display:block;color:#a1a1a6;margin-top:2px;font-size:11px}
+html body .ov-det{background:#f7f7f9;border-radius:16px;padding:12px 14px}
+html body .ov-dh{display:flex;align-items:center;gap:8px}html body .ov-dh>i{width:9px;height:9px;border-radius:50%}html body .ov-dh b{font-size:14px}
+html body .ov-dx{margin-left:auto;border:0;background:#e9e9ee;width:26px;height:26px;border-radius:50%;color:#6e6e73;font-weight:700;cursor:pointer}
+html body .ov-det>p{margin:3px 0 8px;font-size:12px;color:#6e6e73}
+html body .ov-dseg{display:inline-flex;background:#e9e9ee;border-radius:9px;padding:2px;margin-bottom:8px}
+html body .ov-dseg button{border:0;background:none;font:600 12px inherit;padding:5px 11px;border-radius:7px;color:#3a3a3c;cursor:pointer}html body .ov-dseg button.on{background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+html body .ov-dl{display:grid;gap:6px}html body .ov-dl>div{display:flex;align-items:center;gap:8px;font-size:12.5px}
+html body .ov-dl>div>span:first-child{width:110px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+html body .ov-dt{flex:1;height:8px;background:#e6e6eb;border-radius:4px;overflow:hidden}html body .ov-dt i{display:block;height:100%;border-radius:4px}
+html body .ov-dl b{width:48px;text-align:right}html body .ov-dn{font-size:12.5px;color:#8e8e93;margin:0}html body .ov-dall{margin-top:6px}
+html body .ov-sts{margin:0}html body .ov-sts.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+html body .ov-aoa{display:flex;align-items:center;gap:12px;border:0;background:#f5f5f7;border-radius:14px;padding:10px 12px;font:inherit;color:#1c1c1e;text-align:left;cursor:pointer;width:100%}
+html body .ov-aoa:hover{box-shadow:0 0 0 2px rgba(0,122,255,.25)}
+html body .ov-aoa-l{display:flex;align-items:center;gap:8px;min-width:0;flex:0 1 auto;font-size:12.5px;font-weight:600;color:#3a3a3c}
+html body .ov-aoa-l em{width:26px;height:26px;border-radius:8px;background:#fff;display:grid;place-items:center;font-style:normal;flex:none}
+html body .ov-aoa-l small{display:block;font-weight:500;color:#8e8e93;font-size:11px}
+html body .ov-aoa>b{font-size:20px;font-weight:800;letter-spacing:-.02em;margin-left:auto}
+html body .ov-aoa .aoa-sp-wrap{flex:0 1 120px;min-width:70px}html body .ov-aoa .aoa-sp-dot{box-shadow:0 0 0 1.5px #f5f5f7}
+html body .ov-chart{min-height:20px;margin-top:auto}
+html body #glOnbBody,html body #glOeBody{display:flex;flex-direction:column;gap:10px;flex:1}
+html body #glOnbBody>.gl-sub,html body #glOeBody>.gl-sub{margin-top:auto}
+html body .ov2-card li.ov-more{font-size:12px;color:#8e8e93;padding:2px 8px;cursor:default}
+html body .ov-wk{display:flex;align-items:flex-end;gap:6px;height:110px;margin-top:8px}
+html body .ov-wk>div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:3px}
+html body .ov-wk b{font-size:10.5px;color:#3a3a3c}html body .ov-wk i{display:block;width:100%;border-radius:5px 5px 2px 2px}html body .ov-wk small{font-size:10px;color:#8e8e93}
+@container (max-width:430px){ html body .ov2-card .ov-ab{flex-direction:column;align-items:stretch} html body .ov2-card .ov-rw{width:150px;height:150px;margin:0 auto} html body .ov2-card .ov-rw svg{width:150px;height:150px} html body .ov2-card .ov-ctr b{font-size:17px} }
+@media (max-width:520px){ html body .ov-sts.n3{grid-template-columns:1fr 1fr} }
 </style>
 
 </head>
@@ -17915,7 +17975,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&currentVi
 
 
 /* ============================= INIT ============================= */
-const APP_VERSION = '2026.12.26.1';   // not shown anywhere; lets open pages notice a newer file (keep in step with What’s new)
+const APP_VERSION = '2026.12.27.2';   // not shown anywhere; lets open pages notice a newer file (keep in step with What’s new)
 // Everyone gets the latest look: the page checks the published file for a newer version — right after it opens
 // (switches straight over) and every few minutes / when the tab comes back (offers an Update button).
 const AppUpdate=(()=>{
@@ -21474,6 +21534,12 @@ const CandTable=(function(){
 <script>
 // ── What's new: updates named by date (Version YYYY.MM.DD.n), each change under NEW / FIXED / REMOVED
 const WHATS_NEW=[
+ {v:'2026.12.27.2', d:'2026-12-27', items:[
+   ['new','Overview: one card per area, with rings you can explore','Recruiting, Onboarding and Order Entry are each one card now: rings, key numbers and the by-day chart together. Hover a ring (or its row) to light it up and see the detail — schedules left to reach the goal, no-shows, hires against target, candidates not started or not finished, each agent’s orders. Click it for the lowest and highest people (or divisions), and on Recruiting the chart switches to that measure. Active on assignment now sits inside the Recruiting card.'],
+   ['new','New ring targets','Settings → Goals → Overview rings now has hires per recruiter a week. Order Entry has no goal — one ring per agent compares them with each other.'],
+   ['removed','Layout switch, Next holiday, extra boxes','Only the By-area rings remain (the Rings and Activity layouts are gone). The Next holiday card, Behind goal, No-shows, No answer, Top agent and the RC / CRM counts are no longer on the Overview.']]},
+ {v:'2026.12.27.1', d:'2026-12-27', items:[
+   ['new','Behind goal and Hires are in the Recruiting rings','On Overview, Hires and Behind goal are now part of the Recruiting rings instead of separate cards. Hires shows the total with hires per recruiter under it; Behind goal shows how many recruiters are under 70% of their goal, and its ring fills with the share of recruiters on pace.']]},
  {v:'2026.12.26.1', d:'2026-12-26', items:[
    ['new','Active on assignment trend','The AOA card on Overview now has a 30-day trend line beside the number (green up, red down, grey flat — hover a point for its date and count). Click the card for a pop-up with the monthly trend (6 months, 12 months, 2 years or All), a month-by-month table you can copy into Excel, and links to edit the counts or see every entry. A count is saved for every day in the database (Eastern date), carrying the last entered number forward.']]},
  {v:'2026.12.25.10', d:'2026-12-25', items:[
@@ -21664,21 +21730,19 @@ const holSt={showPast:false};
 // Overview rings: the default layout for everyone, and the targets for Onboarding and Order Entry
 function renderOvTargets(){
   const host=document.getElementById('ovTargetsEditor'); if(!host) return;
-  const T=window.ovTargets?ovTargets():{onbReached:80,onbDone:70,oePerDay:90,style:'A'}, adm=Server.isAdmin();
-  const L=[['A','Rings','A ring on each card'],['B','Activity','One big Activity card for everything'],['C','By area','Rings for Recruiting, Onboarding and Order Entry']];
-  host.innerHTML=`<section class="panel ovt"><h3>Overview rings</h3><p class="hint">How “At a glance” looks for everyone, and the targets that fill the rings. A full ring means the target is met. Each person can still switch layout on the Overview.</p>
-   <div class="ovt-lay" role="radiogroup" aria-label="Default layout">${L.map(([k,l,d])=>`<button type="button" class="ovt-opt${T.style===k?' on':''}" data-ovt-style="${k}" aria-pressed="${T.style===k}" ${adm?'':'disabled'}><b>${l}</b><small>${d}</small>${T.style===k?'<span>Default</span>':''}</button>`).join('')}</div>
-   <div class="ovt-grid"><label>Onboarding · reached<span><input type="number" id="ovtR" min="1" max="100" value="${T.onbReached}" ${adm?'':'disabled'}>%</span><small>of candidates spoken to</small></label>
-    <label>Onboarding · completed<span><input type="number" id="ovtD" min="1" max="100" value="${T.onbDone}" ${adm?'':'disabled'}>%</span><small>EB and I-9 done</small></label>
-    <label>Order Entry · orders per day<span><input type="number" id="ovtO" min="1" max="100000" value="${T.oePerDay}" ${adm?'':'disabled'}></span><small>whole team, per working day</small></label></div>
+  const T=window.ovTargets?ovTargets():{onbReached:80,onbDone:70,oePerDay:90,hprWeek:15,oePerAgent:25}, adm=Server.isAdmin(), dis=adm?'':'disabled';
+  host.innerHTML=`<section class="panel ovt"><h3>Overview rings</h3><p class="hint">The targets behind the rings on the Overview. A full ring means the target is met. Schedules always aim for 100% of the goal; the show-rate ring fills with shows out of all interviews (70% counts as met).</p>
+   <div class="ovt-grid"><label>Recruiting · hires per recruiter<span><input type="number" id="ovtH" min="0.1" max="1000" step="0.1" value="${T.hprWeek}" ${dis}></span><small>a week, per recruiter</small></label>
+    <label>Onboarding · started vs reached<span><input type="number" id="ovtR" min="1" max="100" value="${T.onbReached}" ${dis}>%</span><small>reached candidates who started onboarding</small></label>
+    <label>Onboarding · completed vs started<span><input type="number" id="ovtD" min="1" max="100" value="${T.onbDone}" ${dis}>%</span><small>started candidates who completed</small></label>
+</div>
+   <p class="hint" style="margin-top:8px">Order Entry has no goal: its rings compare the agents with each other.</p>
    ${adm?'<div class="ovt-foot"><span class="ovt-msg" id="ovtMsg" role="status"></span><button type="button" class="btn btn-primary" id="ovtSave">Save</button></div>':'<p class="hint">Only admins can change these.</p>'}</section>`;
   if(!adm) return;
-  let style=T.style;
-  host.querySelectorAll('[data-ovt-style]').forEach(b=>b.onclick=()=>{ style=b.dataset.ovtStyle; host.querySelectorAll('[data-ovt-style]').forEach(x=>{ const on=x===b; x.classList.toggle('on',on); x.setAttribute('aria-pressed',on); }); host.querySelector('#ovtMsg').textContent='Not saved yet'; });
-  host.querySelector('#ovtSave').onclick=async()=>{ const r=+host.querySelector('#ovtR').value, d=+host.querySelector('#ovtD').value, o=+host.querySelector('#ovtO').value, msg=t=>host.querySelector('#ovtMsg').textContent=t;
-    if(!(r>=1&&r<=100)||!(d>=1&&d<=100)) return msg('Onboarding targets must be 1–100%.'); if(!(o>=1)) return msg('Orders per day must be 1 or more.');
-    const next={style, onbReached:Math.round(r), onbDone:Math.round(d), oePerDay:Math.round(o)};
-    try{ await storageSet('ovTargets', next); KV.set('ovTargets', next); showToast('Overview rings saved'); const h=document.getElementById('glHost'); if(h) h.dataset.sig=''; renderOvTargets(); try{ refreshUI(); }catch(e){} }catch(e){ msg('Couldn’t save: '+cleanErr(e)); } };
+  host.querySelector('#ovtSave').onclick=async()=>{ const h=+host.querySelector('#ovtH').value, r=+host.querySelector('#ovtR').value, d=+host.querySelector('#ovtD').value, msg=t=>host.querySelector('#ovtMsg').textContent=t;
+    if(!(h>0)) return msg('Hires per recruiter must be more than 0.'); if(!(r>=1&&r<=100)||!(d>=1&&d<=100)) return msg('Onboarding targets must be 1–100%.');
+    const next={...(KV.get('ovTargets')||{}), hprWeek:Math.round(h*10)/10, onbReached:Math.round(r), onbDone:Math.round(d)};
+    try{ await storageSet('ovTargets', next); KV.set('ovTargets', next); showToast('Overview rings saved'); const g=document.getElementById('glHost'); if(g) g.dataset.sig=''; renderOvTargets(); try{ refreshUI(); }catch(e){} }catch(e){ msg('Couldn’t save: '+cleanErr(e)); } };
 }
 function renderHolidays(){
   const host=document.getElementById('holidaysEditor'); if(!host) return;
@@ -21774,72 +21838,128 @@ function ovRange(){ const c=G||{}, ws=(c.weeks||[]).filter(w=>w&&w.weekEndDate);
     const t=ltToday(); return {a:wa, b:wb<t?wb:t}; }
   if(pick) return pick; const t=ltToday(); return {a:weekOfDate(t).weekStart, b:t}; }
 window.ovGlance=function(c){
-  G=c; const t=c.t, rec=Object.values(c.byRec||{}).filter(r=>r.schedules||r.scheduledDateOf||r.placed);
-  const reach=P(t.schedules,c.goal), sr=P(t.shows,t.scheduledDateOf);
-  const behind=rec.filter(r=>{ const g=c.goals[r.name]; return g>0&&r.schedules/g<.7; });
-  const hol=Object.keys(holidayMap()).filter(d=>d>=ltToday()&&isWeekday(d)).sort()[0];
-  const ident=ok(()=>identityAllowed()), onbOn=ok(()=>OverviewX.has('onboarding')), oeOn=ok(()=>OverviewX.has('orderentry'));
+  G=c; const t=c.t;
+  const reach=P(t.schedules,c.goal), sr=P(t.shows,t.scheduledDateOf), nsr=P(t.noShows,t.scheduledDateOf);
+  const onbOn=ok(()=>OverviewX.has('onboarding')), oeOn=ok(()=>OverviewX.has('orderentry'));
   const R=ovRange(); G.range=R;
-  const tile=(k,cls,ic,lbl,big,sub,grp)=>`<button type="button" class="gl-tile ${cls}" data-gl="${k}"><span class="gl-t"><em>${ic}</em>${lbl}</span><b>${big}</b><span class="gl-c">${sub}</span><span class="gl-s">${grp?`<i class="gl-g">${grp}</i>`:''}See all →</span></button>`;
-  const wait=k=>`<span data-gl-${k}>…</span>`, waitS=k=>`<span data-gl-${k}-sub>loading</span>`;
-  const T=ovTargets(), st=ovStyle(), hpr=c.hpr&&c.hpr.value!=null?c.hpr.value:null;
+  const T=ovTargets(), hpr=c.hpr&&c.hpr.value!=null?c.hpr.value:null;
+  // hires target per recruiter a week (Settings), scaled to the working days so far when the week is still going
+  const wks=(c.weeks||[]).map(w=>w&&w.weekEndDate).filter(Boolean).sort(), nW=wks.length||1, ref=wks[wks.length-1]||weekOfDate(R.b).weekEnd, today=ltToday();
+  const inProg=ref>=today, doneDays=inProg?Math.max(1,tgDays(tgShift(ref,-6),today).filter(isWorkDay).length):workDaysInWeek(ref);
+  const hT=T.hprWeek*((nW-1)+Math.min(5,doneDays)/5)/nW*(workDaysInWeek(ref)/5); G.hT=hT;
   G.vals={...(G.vals||{}), sch:reach, show:sr, hpr};
-  const has=k=>k.startsWith('onb')?onbOn:k.startsWith('oe')?oeOn:true;
-  const seg=`<div class="ov-seg" role="tablist" aria-label="Layout">${[['A','Rings'],['B','Activity'],['C','By area']].map(([k,l])=>`<button type="button" role="tab" data-ov-style="${k}" class="${st===k?'on':''}" aria-selected="${st===k}" title="${k===T.style?'Default view (set by an admin)':''}">${l}${k===T.style?'<i class="ov-def" aria-label="default"></i>':''}</button>`).join('')}</div>`;
-  const behindT=tile('beh','gl4','⚠️','Behind goal',N(behind.length), `recruiters under 70% of goal`,'People');
-  const aoaT=(()=>{ const v=KV.get('aoaCounts'); const L=(Array.isArray(v)?v:[]).filter(x=>x&&x.date).sort((a,b)=>a.date.localeCompare(b.date)), al=L[L.length-1], ap=L[L.length-2];
-      const h=tile('aoa','gl9 gl-aoa','👷','Active on assignment', al?N(al.count):'–', al?`${ap?(al.count-ap.count>=0?'▲ ':'▼ ')+N(Math.abs(al.count-ap.count))+' since '+nice(ap.date):'as of '+nice(al.date)}`:'not entered yet','People');
-      setTimeout(()=>{ try{ AOAT.wireSpark(); AOAT.refreshTile(); }catch(e){} },0);
-      return al?h.replace(`<b>${N(al.count)}</b>`,`<span class="gl-bigrow"><b>${N(al.count)}</b>${AOAT.sparkHtml()}</span>`).replace('<i class="gl-g">People</i>','<i class="gl-g">People <em class="gl-gs">· last 30 days</em></i>'):h; })();
-  const holT=tile('hol','gl10','🗓️','Next holiday', hol?nice(hol):'None', hol?`${E(holidayName(hol))} · goals ${DEFAULT_WEEKLY_GOAL} → ${Math.round(DEFAULT_WEEKLY_GOAL*workDaysInWeek(weekOfDate(hol).weekEnd)/5)}`:'set one in Settings → Holidays','People');
-  const rs=(keys,size,w)=>`<span class="ov-rs" data-rs="${keys.filter(has).join(',')}" data-size="${size}"${w?` data-w="${w}"`:''}>${ovRingSvg(keys.filter(has),size,w)}</span>`;
-  const valOf={sch:reach!=null?reach.toFixed(0)+'%':'–', show:sr!=null?sr.toFixed(1)+'%':'–', hpr:hpr!=null?hpr.toFixed(1):'–'};
+  const ok1=v=>v!=null&&isFinite(v);
+  G.tips={...(G.tips||{}),
+    sch:`<b>Schedules vs goal</b>${N(t.schedules)} of ${N(c.goal||0)} goal${c.goal?(t.schedules>=c.goal?`<br><span class="g">Goal met · ${N(t.schedules-c.goal)} over</span>`:`<br><span class="r">${N(c.goal-t.schedules)} left to reach the goal</span>`):'<br>No goal for these dates'}`,
+    show:`<b>Shows vs interviews</b>${N(t.shows)} showed of ${N(t.scheduledDateOf)} interviews<br><span class="r">No-shows ${N(t.noShows)}${ok1(nsr)?' · '+nsr.toFixed(1)+'%':''}</span>`,
+    hpr:`<b>Hires per recruiter</b>${ok1(hpr)?hpr.toFixed(1):'–'} vs target ${hT.toFixed(1)}${inProg?' so far':''}<br>${N(t.placed)} hires${ok1(hpr)&&hpr<hT?`<br><span class="r">${(hT-hpr).toFixed(1)} per recruiter short</span>`:ok1(hpr)?'<br><span class="g">Target met</span>':''}`};
+  const valOf={sch:ok1(reach)?Math.round(reach)+'%':'–', show:ok1(sr)?sr.toFixed(1)+'%':'–', hpr:ok1(hpr)?hpr.toFixed(1):'–'};
+  G.valTxt={...(G.valTxt||{}), ...valOf};
   const vv=k=>valOf[k]!=null?valOf[k]:`<span data-gl-${k}v>…</span>`;
-  const tgtTxt={sch:`${N(t.schedules)} of ${N(c.goal||0)} · target 90%`, show:`target 70% · ${N(t.shows)} shows`, hpr:`${N(t.placed)} hires · target 15 a week`, onbreach:`<span data-gl-onbreachv-sub>target ${T.onbReached}%</span>`, onbdone:`<span data-gl-onbdonev-sub>target ${T.onbDone}%</span>`, oeday:`<span data-gl-oedayv-sub>target ${T.oePerDay} a day</span>`, oedays:`<span data-gl-oedaysv-sub>working days with orders</span>`};
-  const glk={sch:'sch',show:'shw',hpr:'hir',onbreach:'onb',onbdone:'onbdone',oeday:'oe',oedays:'oe'};
-  let body='';
-  if(st==='A'){
-    const rt=(k,grp,ic,lbl,big,sub)=>`<button type="button" class="gl-tile ov-rt" data-gl="${glk[k]}"><span class="ov-rtr">${rs([k],84,10)}<b class="ov-rtc">${vv(k)}</b></span><span class="ov-rtx"><i class="gl-g">${grp}</i><span class="gl-t"><em>${ic}</em>${lbl}</span><b>${big}</b><span class="gl-c">${sub}</span></span></button>`;
-    body=`<div class="gl-grid ov-a">${rt('sch','Recruiting','📅','Schedules',`${N(t.schedules)}`, reach!=null?`${reach.toFixed(1)}% of ${N(c.goal||0)} goal · target 90%`:'no schedules yet for these dates')}
-      ${rt('show','Recruiting','✅','Show rate', sr!=null?sr.toFixed(1)+'%':'–', `target 70% · ${N(t.shows)} shows · ${N(t.noShows)} no-shows`)}
-      ${rt('hpr','Recruiting','🤝','Hires',N(t.placed), hpr!=null?`${hpr.toFixed(1)} per recruiter · target 15`:'–')}
-      ${onbOn?rt('onbdone','Onboarding','🎉','Onboarding complete',wait('onbdone'),waitS('onbdone')):''}
-      ${oeOn?rt('oeday','Order Entry','🧾','Orders entered',wait('oe'),waitS('oe')):''}
-      ${behindT}${aoaT}${holT}</div>`;
-  } else if(st==='B'){
-    const keys=['sch','show','hpr','onbdone','oeday'].filter(has);
-    const lbl={sch:'Schedules vs goal',show:'Show rate',hpr:'Hires per recruiter',onbdone:'Onboarding complete',oeday:'Orders per day'};
-    body=`<div class="ov-hero">${rs(keys,232,17)}<div class="ov-hl"><div class="ov-met ov-metd" data-met="${keys.join(',')}"></div><div class="ov-hgrid">${keys.map(k=>`<button type="button" class="ov-hi" data-gl="${glk[k]}"><i style="background:${OV_COL[k]}"></i><span><span class="ov-hl1">${lbl[k]}</span><b style="color:${OV_COL[k]}">${vv(k)}</b><small>${tgtTxt[k]}</small></span></button>`).join('')}</div></div></div>
-      <div class="gl-grid ov-row">${behindT}${aoaT}${holT}${onbOn?tile('onb','gl8','📞','Candidates reached',`<span data-gl-onbreachn>…</span>`,`<span data-gl-onbreachn-sub>loading</span>`,'Onboarding'):tile('hir','gl2','🤝','Hires',N(t.placed),hpr!=null?`${hpr.toFixed(1)} per recruiter`:'–','Recruiting')}</div>`;
-  } else {
-    const area=(title,open,keys,lbls)=>{ keys=keys.filter(has); if(!keys.length) return '';
-      return `<section class="ov-area"><header><h3>${title}</h3><button type="button" class="gl-open" data-gl="${open}">Full report →</button></header><div class="ov-ab">${rs(keys,128,13)}<ul>${keys.map((k,i)=>`<li><button type="button" data-gl="${glk[k]}"><i style="background:${OV_COL[k]}"></i><span>${lbls[i]}<small>${tgtTxt[k]}</small></span><b>${vv(k)}</b></button></li>`).join('')}</ul></div><div class="ov-met" data-met="${keys.join(',')}"></div></section>`; };
-    body=`<div class="ov-areas">${area('Recruiting','recfull',['sch','show','hpr'],['Schedules vs goal','Show rate','Hires / recruiter'])}${onbOn?area('Onboarding','onb',['onbreach','onbdone'],['Reached','Completed']):''}${oeOn?area('Order Entry','oe',['oedays','oeday'],['Days entered','Orders per day']):''}</div>
-      <div class="gl-grid ov-row">${behindT}${aoaT}${holT}${tile('hir','gl2','🤝','Hires',N(t.placed),hpr!=null?`${hpr.toFixed(1)} per recruiter · target 15`:'–','Recruiting')}</div>`;
-  }
-  return `<div class="gl ov-st${st}"><div class="gl-lbl">At a glance <span>· ${E(dateRangeLabel(R.a,R.b).replace(/ · .*$/,''))} · a full ring = target met</span>${seg}</div>${body}</div>`;
+  const sub={sch:`${N(t.schedules)} of ${N(c.goal||0)} · target 100%`, show:`${N(t.shows)} of ${N(t.scheduledDateOf)} interviews`, hpr:`${N(t.placed)} hires · target ${hT.toFixed(1)}${inProg?' so far':Math.abs(hT-T.hprWeek)<.05?' a week':' (short week)'}`,
+    onbstart:`<span data-gl-onbstartv-sub>target ${T.onbReached}%</span>`, onbcomp:`<span data-gl-onbcompv-sub>target ${T.onbDone}%</span>`, oeagent:`<span data-gl-oeagentv-sub>target ${T.oePerAgent} a day</span>`};
+  const lbl={sch:'Schedules vs goal', show:'Shows vs interviews', hpr:'Hires per recruiter', onbstart:'Started vs reached', onbcomp:'Completed vs started', oeagent:'Orders per agent'};
+  const rs=(keys,size,w)=>`<span class="ov-rs" data-rs="${keys.join(',')}" data-size="${size}" data-w="${w}">${ovRingSvg(keys,size,w)}</span>`;
+  const area=(id,title,open,keys,body)=>`<section class="ov-area ov2-card" data-area="${id}"><header><h3>${title}</h3><button type="button" class="gl-open" data-gl="${open}">Full report →</button></header>
+     ${!keys.length?`<div class="ov-ab" id="glOeTop"><p class="gl-none">Loading orders…</p></div><div class="ov-det" hidden></div>${body}</section>`:`<div class="ov-ab"><span class="ov-rw">${rs(keys,124,keys.length>2?10:keys.length>1?12:14)}<span class="ov-ctr"><span class="ov-met ov-ctrm" data-met="${keys.join(',')}"></span><span class="ov-ctrv" hidden></span></span></span>
+     <ul>${keys.map(k=>`<li data-rk="${k}" tabindex="0" role="button" aria-label="${lbl[k]} — show details" title="${lbl[k]}"><i style="background:${OV_COL[k]}"></i><span class="ov-lt">${lbl[k]}<small>${sub[k]}</small><span class="ov-bar"><i data-bar="${k}" style="background:${OV_COL[k]}"></i></span></span><b>${vv(k)}</b></li>`).join('')}</ul></div>
+     <div class="ov-det" hidden></div>${body}</section>`}`;
+  // Active on assignment, inside the Recruiting card
+  const aoa=(()=>{ const v=KV.get('aoaCounts'); const L=(Array.isArray(v)?v:[]).filter(x=>x&&x.date).sort((a,b)=>a.date.localeCompare(b.date)), al=L[L.length-1], ap=L[L.length-2];
+    setTimeout(()=>{ try{ AOAT.wireSpark(); AOAT.refreshTile(); }catch(e){} },0);
+    return `<button type="button" class="ov-aoa" data-gl="aoa"><span class="ov-aoa-l"><em>👷</em><span>Active on assignment<small>${al?(ap?(al.count-ap.count>=0?'▲ ':'▼ ')+N(Math.abs(al.count-ap.count))+' since '+nice(ap.date):'as of '+nice(al.date)):'not entered yet'} · last 30 days</small></span></span><b>${al?N(al.count):'–'}</b>${al?AOAT.sparkHtml():''}</button>`; })();
+  const days=dayStats();
+  const schChart=`<div class="gl-sub">Schedules by day <span>· dashed line = the day’s goal</span></div>${miniBars(days.map(d=>({d:d.d, v:d.n, g:d.g, hol:d.hol, fut:d.fut, wk:d.wk})),{unit:'schedules', low:true, click:'day', empty:'No schedules uploaded for these dates yet.'})}`;
+  G.schChart=schChart;
+  const recBody=`<div class="gl-sts ov-sts">${stat('Interviews',N(t.scheduledDateOf))}${stat('Hires',N(t.placed),ok1(hpr)?hpr.toFixed(1)+' per recruiter':'')}</div>${aoa}<div class="ov-chart" data-chart="rec">${schChart}</div>`;
+  const body=`<div class="ov-areas ov2 n${1+(onbOn?1:0)+(oeOn?1:0)}">${area('rec','Recruiting','recfull',['sch','show','hpr'],recBody)}
+    ${onbOn?area('onb','Onboarding','onb',['onbstart','onbcomp'],'<div id="glOnbBody"><p class="gl-none">Loading onboarding…</p></div>'):''}
+    ${oeOn?area('oe','Order Entry','oe',[],'<div id="glOeBody"></div>'):''}</div>`;
+  return `<div class="gl ov-stC"><div class="gl-lbl">At a glance <span>· ${E(dateRangeLabel(R.a,R.b).replace(/ · .*$/,''))} · a full ring = target met · hover or click a ring</span></div>${body}</div>`;
 };
-// rings: which colour each measure uses, and how full its ring is
-const OV_COL={sch:'#ff2d55', show:'#34c759', hpr:'#5e5ce6', onbdone:'#ff9f0a', onbreach:'#ffcc00', oeday:'#0a84ff', oedays:'#64d2ff'};
-function ovTargets(){ const v=KV.get('ovTargets')||{}; return {onbReached:+v.onbReached||80, onbDone:+v.onbDone||70, oePerDay:+v.oePerDay||90, style:['A','B','C'].includes(v.style)?v.style:'A'}; }
+// rings: colour, how full, and when a ring counts as "goal met"
+const OV_COL={sch:'#ff2d55', show:'#34c759', hpr:'#5e5ce6', onbstart:'#ffcc00', onbcomp:'#ff9f0a', oeagent:'#0a84ff', oeA0:'#0a84ff', oeA1:'#5ac8fa', oeA2:'#30b0c7', oeA3:'#7d7aff'};
+function ovTargets(){ const v=KV.get('ovTargets')||{}; return {onbReached:+v.onbReached||80, onbDone:+v.onbDone||70, oePerDay:+v.oePerDay||90, hprWeek:+v.hprWeek||15, oePerAgent:+v.oePerAgent||25, style:'C'}; }
 window.ovTargets=ovTargets;
-function ovStyle(){ let s=''; try{ s=localStorage.getItem('bb.ovStyle:'+(Server.user&&Server.user.id))||''; }catch(e){} return ['A','B','C'].includes(s)?s:ovTargets().style; }
+function ovStyle(){ return 'C'; }
 function ovProg(k,v){ if(v==null||!isFinite(v)) return 0; const T=ovTargets();
-  return k==='sch'?v/90:k==='show'?v/70:k==='hpr'?v/15:k==='onbreach'?v/T.onbReached:k==='onbdone'?v/T.onbDone:k==='oeday'?v/T.oePerDay:k==='oedays'?v/100:0; }
-function ovRingSvg(keys,size,w){ const V=(G&&G.vals)||{}; return activityRings(keys.map(k=>[ovProg(k,V[k]),OV_COL[k]]),size,w); }
+  return k==='sch'||k==='show'||k==='onbstart'||k==='onbcomp'||/^oeA/.test(k)?v/100:k==='hpr'?v/((G&&G.hT)||T.hprWeek):k==='oeagent'?v/T.oePerAgent:0; }
+function ovMet(k,v){ if(v==null||!isFinite(v)) return false; const T=ovTargets();
+  return k==='sch'?v>=100:k==='show'?v>=70:k==='hpr'?v>=((G&&G.hT)||T.hprWeek):k==='onbstart'?v>=T.onbReached:k==='onbcomp'?v>=T.onbDone:k==='oeagent'?v>=T.oePerAgent:false; }
+function ovRingSvg(keys,size,w){ const V=(G&&G.vals)||{}, gap=3, c=size/2; let r=c-w/2-3;
+  return `<svg class="act-rings ov-rings" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img" aria-label="${keys.length} rings">${keys.map(k=>{ const rr=r; r-=w+gap; if(rr<=w/2) return ''; const C=2*Math.PI*rr, p=Math.max(0,Math.min(1,ovProg(k,V[k]))), col=OV_COL[k];
+    return `<g data-rk="${k}"><circle cx="${c}" cy="${c}" r="${rr}" fill="none" stroke="${col}" stroke-opacity=".18" stroke-width="${w}"/>${p>0?`<circle class="ov-rf" cx="${c}" cy="${c}" r="${rr}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${C.toFixed(2)}" stroke-dashoffset="${(C*(1-p)).toFixed(2)}" style="--c:${C.toFixed(2)}" transform="rotate(-90 ${c} ${c})"/>`:''}<circle cx="${c}" cy="${c}" r="${rr}" fill="none" stroke="transparent" stroke-width="${w+gap}" class="ov-hit"/></g>`; }).join('')}</svg>`; }
 function ovRedraw(root){ const V=(G&&G.vals)||{};
   (root||document).querySelectorAll('.ov-rs[data-rs]').forEach(el=>{ const keys=el.dataset.rs.split(',').filter(Boolean); const h=ovRingSvg(keys,+el.dataset.size,+el.dataset.w||0); if(el.dataset.svg!==h){ el.innerHTML=h; el.dataset.svg=h; } });
-  (root||document).querySelectorAll('.ov-met[data-met]').forEach(el=>{ const keys=el.dataset.met.split(',').filter(Boolean), known=keys.filter(k=>V[k]!=null), n=known.filter(k=>ovProg(k,V[k])>=1).length;
-    const h=known.length<keys.length?'<span class="ov-metw">…</span>':`🎯 <b>${n} of ${keys.length}</b> goals met`; if(el.innerHTML!==h){ el.innerHTML=h; el.className='ov-met'+(el.classList.contains('ov-metd')?' ov-metd':'')+' m'+(keys.length?Math.round(n/keys.length*4):0); } }); }
+  (root||document).querySelectorAll('[data-bar]').forEach(el=>{ const w=Math.round(Math.max(0,Math.min(1,ovProg(el.dataset.bar,V[el.dataset.bar])))*100)+'%'; if(el.style.width!==w) el.style.width=w; });
+  (root||document).querySelectorAll('.ov-met[data-met]').forEach(el=>{ const keys=el.dataset.met.split(',').filter(Boolean), known=keys.filter(k=>V[k]!=null), n=known.filter(k=>ovMet(k,V[k])).length;
+    const ctr=el.classList.contains('ov-ctrm');
+    const h=known.length<keys.length?'<span class="ov-metw">…</span>':ctr?`<b>${n} of ${keys.length}</b><small>goal${keys.length===1?'':'s'} met</small>`:`🎯 <b>${n} of ${keys.length}</b> goals met`;
+    if(el.innerHTML!==h){ el.innerHTML=h; } el.dataset.m=keys.length?Math.round(n/keys.length*4):0; });
+  (root||document).querySelectorAll('.ov2-card[data-focus]').forEach(card=>ovFocus(card,card.dataset.focus,true)); }
+// ---- interactive rings: hover lights one up, click opens its details ----
+function ovFocus(card,k,keep){ if(!card) return; if(!k){ delete card.dataset.focus; card.querySelectorAll('[data-rk]').forEach(x=>x.classList.remove('on')); const v=card.querySelector('.ov-ctrv'), m=card.querySelector('.ov-ctrm'); if(v) v.hidden=true; if(m) m.hidden=false; return; }
+  card.dataset.focus=k; card.querySelectorAll('[data-rk]').forEach(x=>x.classList.toggle('on',x.dataset.rk===k));
+  const v=card.querySelector('.ov-ctrv'), m=card.querySelector('.ov-ctrm'), li=card.querySelector(`li[data-rk="${k}"] > b`);
+  if(v&&li){ v.innerHTML=`<b style="color:${OV_COL[k]}">${li.innerHTML}</b><small>${{sch:'of goal',show:'showed',hpr:'per recruiter',onbstart:'started',onbcomp:'completed',oeagent:'a day each'}[k]||(/^oeA/.test(k)?'a day':'')}</small>`; v.hidden=false; if(m) m.hidden=true; } }
+function ovTipEl(){ let t=document.getElementById('ovTip'); if(!t){ t=document.createElement('div'); t.id='ovTip'; t.className='ov-tip'; t.hidden=true; document.body.appendChild(t); } return t; }
+function ovTip(k,x,y){ const t=ovTipEl(), h=G&&G.tips&&G.tips[k]; if(!h){ t.hidden=true; return; } t.innerHTML=h+'<small>Click for highest and lowest</small>'; t.hidden=false;
+  const r=t.getBoundingClientRect(); t.style.left=Math.max(8,Math.min(innerWidth-r.width-8,x+14))+'px'; t.style.top=Math.max(8,Math.min(innerHeight-r.height-8,y+14))+'px'; }
+document.addEventListener('pointerover',e=>{ const el=e.target.closest&&e.target.closest('.ov2-card [data-rk]'); if(!el) return; const card=el.closest('.ov2-card'); if(card.dataset.pin) return; ovFocus(card,el.dataset.rk); });
+document.addEventListener('pointermove',e=>{ const el=e.target.closest&&e.target.closest('.ov2-card [data-rk]'); if(!el||e.pointerType!=='mouse'){ const t=document.getElementById('ovTip'); if(t&&!el) t.hidden=true; return; } ovTip(el.dataset.rk,e.clientX,e.clientY); });
+document.addEventListener('pointerout',e=>{ const el=e.target.closest&&e.target.closest('.ov2-card [data-rk]'); if(!el) return; if(e.relatedTarget&&el.contains(e.relatedTarget)) return; const card=el.closest('.ov2-card'); const t=document.getElementById('ovTip'); if(t) t.hidden=true; if(!card.dataset.pin) ovFocus(card,null); else ovFocus(card,card.dataset.pin); });
+document.addEventListener('focusin',e=>{ const el=e.target.closest&&e.target.closest('.ov2-card li[data-rk]'); if(el){ const card=el.closest('.ov2-card'); if(!card.dataset.pin) ovFocus(card,el.dataset.rk); } });
+document.addEventListener('keydown',e=>{ if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.ov2-card li[data-rk]')){ e.preventDefault(); e.target.click(); } });
+document.addEventListener('click',e=>{ const x=e.target.closest&&e.target.closest('[data-ovd-x]'); if(x){ const card=x.closest('.ov2-card'); ovDetail(card,null); return; }
+  const md=e.target.closest&&e.target.closest('[data-ovd-m]'); if(md){ const card=md.closest('.ov2-card'); ovDetail(card,card.dataset.pin,md.dataset.ovdM); return; }
+  const el=e.target.closest&&e.target.closest('.ov2-card [data-rk]'); if(!el) return; const card=el.closest('.ov2-card'), k=el.dataset.rk; const t=document.getElementById('ovTip'); if(t) t.hidden=true;
+  ovDetail(card, card.dataset.pin===k?null:k); });
+function ovRank(k,mode){ const c=G, R=c.range||ovRange(), N=fmtNum, rows=[];
+  const divOf=n=>ok(()=>getEffectiveRecruiterDivision(n,R.b))||'Unassigned';
+  if(['sch','show','hpr'].includes(k)){ const rec=Object.values(c.byRec||{});
+    const get=r=>{ const hires=r.i9!=null?r.i9:(r.placed||0); if(k==='sch'){ const g=c.goals[r.name]; return g>0?{v:r.schedules/g*100, s:`${N(r.schedules)} of ${N(Math.round(g))}`, num:r.schedules, den:g}:null; }
+      if(k==='show') return (r.scheduledDateOf||0)>=3?{v:r.shows/r.scheduledDateOf*100, s:`${N(r.shows)} of ${N(r.scheduledDateOf)} · ${N(r.noShows||0)} no-shows`, num:r.shows, den:r.scheduledDateOf}:null;
+      return (r.schedules||r.scheduledDateOf||hires)?{v:hires/Math.max(1,(c.weeks||[]).length||1), s:`${N(hires)} hires`, num:hires, den:Math.max(1,(c.weeks||[]).length||1)}:null; };
+    if(mode==='div'){ const by={}; rec.forEach(r=>{ const x=get(r); if(!x) return; const d=divOf(r.name); by[d]=by[d]||{n:d,num:0,den:0,ppl:0}; by[d].num+=x.num; by[d].den+=x.den; by[d].ppl++; });
+      Object.values(by).forEach(d=>rows.push({n:d.n, v:k==='hpr'?d.num/Math.max(1,d.ppl)/Math.max(1,(c.weeks||[]).length||1)*Math.max(1,(c.weeks||[]).length||1)/Math.max(1,(c.weeks||[]).length||1):d.den?d.num/d.den*100:0, s:`${d.ppl} recruiter${d.ppl===1?'':'s'}`})); }
+    else rec.forEach(r=>{ const x=get(r); if(x) rows.push({n:r.name, ...x}); }); }
+  else if(k==='onbstart'||k==='onbcomp'){ const O=G.onb; if(O){ let per=O.per; if(!per){ try{ per=O.per=Onboarding.perOnboarder(O.C,O.rows); }catch(e){ per=[]; } }
+      per.forEach(p=>{ const by=p.by||{}, done=(by.complete||0)+(by.finalized||0), started=done+(by.in_process||0)+(by.i9||0), reached=p.reached||0;
+        if(k==='onbstart'&&reached) rows.push({n:p.o, v:started/reached*100, s:`${N(started)} of ${N(reached)} reached`}); if(k==='onbcomp'&&started) rows.push({n:p.o, v:done/started*100, s:`${N(done)} of ${N(started)} started`}); }); } }
+  else if(k==='oeagent'||/^oeA/.test(k)){ (G.oe&&G.oe.rows||[]).forEach(a=>{ if(a.days) rows.push({n:a.agent, v:a.total/a.days, s:`${N(a.total)} orders · ${a.days} day${a.days===1?'':'s'}`}); }); }
+  rows.sort((a,b)=>mode==='high'?b.v-a.v:a.v-b.v); return rows; }
+function ovDetail(card,k,mode){ if(!card) return; if(k&&/^oeA/.test(k)&&!mode&&!card.dataset.mode) mode='high'; const det=card.querySelector('.ov-det'); if(!det) return;
+  if(!k){ delete card.dataset.pin; det.hidden=true; det.innerHTML=''; ovFocus(card,null); ovChart(card,null); return; }
+  card.dataset.pin=k; ovFocus(card,k); mode=mode||card.dataset.mode||'low'; card.dataset.mode=mode;
+  const isRec=['sch','show','hpr'].includes(k), E=escapeHtml, col=OV_COL[k];
+  const L=ovRank(k,mode), max=Math.max(100,...L.map(r=>r.v||0)), fmt=v=>k==='hpr'||k==='oeagent'||/^oeA/.test(k)?v.toFixed(1):Math.round(v)+'%';
+  const lb={sch:'Schedules vs goal',show:'Shows vs interviews',hpr:'Hires per recruiter',onbstart:'Started vs reached',onbcomp:'Completed vs started',oeagent:'Orders per agent a day'}[k]||'Orders a day, by agent';
+  const modes=[['low','Lowest'],['high','Highest']].concat(isRec?[['div','By division']]:[]);
+  const scale=k==='hpr'?Math.max(((G&&G.hT)||15)*1.2,...L.map(r=>r.v)):(k==='oeagent'||/^oeA/.test(k))?Math.max(1,...L.map(r=>r.v)):max;
+  const tipTxt=(/^oeA/.test(k)?'Orders a day for each agent, over the days they entered orders.':(G.tips&&G.tips[k]||'')).replace(/^<b>[^<]*<\/b>/,'').replace(/<br>/g,' · ').replace(/<[^>]+>/g,'').replace(/^ · /,'');
+  det.innerHTML=`<div class="ov-dh"><i style="background:${col}"></i><b>${lb}</b><button type="button" class="ov-dx" data-ovd-x aria-label="Close details">✕</button></div><p>${E(tipTxt)}</p>
+    <div class="ov-dseg" role="radiogroup">${modes.map(([m,l])=>`<button type="button" role="radio" aria-checked="${m===mode}" class="${m===mode?'on':''}" data-ovd-m="${m}">${l}</button>`).join('')}</div>
+    ${L.length?`<div class="ov-dl">${L.slice(0,6).map(r=>`<div><span title="${E(r.n)}">${E(r.n)}</span><span class="ov-dt"><i style="width:${Math.max(2,Math.min(100,r.v/scale*100))}%;background:${col}"></i></span><b>${fmt(r.v)}</b></div>`).join('')}</div>`:'<p class="ov-dn">Nothing to rank for these dates yet.</p>'}
+    ${L.length>6?`<button type="button" class="link-btn ov-dall" data-gl="${{sch:'sch',show:'shw',hpr:'hir',onbstart:'onb',onbcomp:'onbdone',oeagent:'oe'}[k]||'oe'}">See all ${L.length} →</button>`:''}`;
+  det.hidden=false; if(isRec) ovChart(card,k); }
+// the Recruiting chart follows the ring you picked
+function ovChart(card,k){ const box=card.querySelector('.ov-chart[data-chart="rec"]'); if(!box) return;
+  if(!k||k==='sch'){ if(box.dataset.k){ box.innerHTML=G.schChart||''; delete box.dataset.k; } return; }
+  const R=G.range||ovRange(), we=weekOfDate(R.b).weekEnd;
+  const pts=ok(()=>kpiSeries({weekEndDate:we}, t=>k==='show'?(t.scheduledDateOf?t.shows/t.scheduledDateOf*100:0):(t.i9||0), true))||[];
+  const col=OV_COL[k], mx=Math.max(1,...pts.map(p=>p.y));
+  box.dataset.k=k;
+  box.innerHTML=`<div class="gl-sub">${k==='show'?'Show rate by week':'Hires by week'} <span>· following the ring you picked</span></div>
+    ${pts.length?`<div class="ov-wk">${pts.map(p=>`<div title="Week ${p.x}: ${k==='show'?p.y.toFixed(1)+'%':fmtNum(p.y)+' hires'}"><b>${k==='show'?Math.round(p.y)+'%':fmtNum(p.y)}</b><i style="height:${Math.max(3,p.y/mx*100)}%;background:${col}"></i><small>Wk ${p.x}</small></div>`).join('')}</div>`:'<p class="gl-none">No weeks to show yet.</p>'}`; }
 document.addEventListener('click',e=>{ const b=e.target.closest('[data-ov-style]'); if(!b) return; e.stopPropagation(); try{ localStorage.setItem('bb.ovStyle:'+(Server.user&&Server.user.id), b.dataset.ovStyle); }catch(x){} const h=document.getElementById('glHost'); if(h) h.dataset.sig=''; try{ refreshUI(); }catch(x){} }, true);
 window.ovGlanceMount=function(html){
   let h=document.getElementById('glHost');
   if(!h){ const aoa=document.getElementById('aoaPanel'), wk=document.getElementById('view-weekly'); const ref=aoa||wk; if(!ref) return; h=document.createElement('div'); h.id='glHost'; ref.parentNode.insertBefore(h, ref); }
   if(DP.moved) return;   // the full recruiting report is open in the pop-up
-  const full=html? html+sections() : '';
+  const full=html||'';
   document.body.classList.toggle('ov-mgmt', !!html); h.hidden=!html;
   // redraws with nothing new leave the cards alone (they used to blink back to “…”)
-  if(h.dataset.sig!==full){ h.innerHTML=full; h.dataset.sig=full; pinEnd(h); }
+  if(h.dataset.sig!==full){ h.innerHTML=full; h.dataset.sig=full; pinEnd(h); if(!window.__ovAnim){ window.__ovAnim=1; h.classList.add('ov-animate'); setTimeout(()=>h.classList.remove('ov-animate'),1400); } }
   if(!html) return;
   applyCache(h); ovRedraw(h);
   const R=G.range||ovRange(), c=GC[R.a+'|'+R.b];
@@ -21851,7 +21971,7 @@ function applyCache(root){ const R=(G&&G.range)||ovRange(), c=GC[R.a+'|'+R.b]; i
   Object.entries(c.tiles).forEach(([k,[v,sub]])=>{ const x=root.querySelector(`[data-gl-${k}]`); if(x&&x.innerHTML!==v) x.innerHTML=v; const y=root.querySelector(`[data-gl-${k}-sub]`); if(y&&y.innerHTML!==sub) y.innerHTML=sub; });
   Object.entries(c.cards).forEach(([id,html])=>{ const el=root.querySelector('#'+id); if(el&&el.dataset.sig!==html){ el.innerHTML=html; el.dataset.sig=html; pinEnd(el); } });
   if(c.oe!==undefined) G.oe=c.oe; if(c.onb) G.onb=c.onb; if(c.seats) G.seats=c.seats;
-  if(c.vals) G.vals={...(G.vals||{}), ...c.vals}; ovRedraw(root); }
+  if(c.vals) G.vals={...(G.vals||{}), ...c.vals}; if(c.tips) G.tips={...(G.tips||{}), ...c.tips}; ovRedraw(root); }
 function dayStats(){
   const c=G; if(!c) return []; const R=c.range||ovRange();
   if(c._ds&&c._dsK===R.a+'|'+R.b) return c._ds;
@@ -21916,7 +22036,7 @@ document.addEventListener('click',e=>{ const b=e.target.closest('[data-gl-day]')
 async function fillAsync(root){
   if(!G) return; const R=G.range||ovRange(), a=R.a, b=R.b, key=a+'|'+b;
   if(GF[key]) return GF[key].then(()=>applyCache(document.getElementById('glHost')||root));   // already fetching these dates
-  const C=GC[key]||{tiles:{}, cards:{}, at:0, vals:{}}; const NEW={tiles:{...C.tiles}, cards:{...C.cards}, vals:{...(C.vals||{})}, at:0};
+  const C=GC[key]||{tiles:{}, cards:{}, at:0, vals:{}, tips:{}}; const NEW={tiles:{...C.tiles}, cards:{...C.cards}, vals:{...(C.vals||{})}, tips:{...(C.tips||{})}, at:0};
   const put=(k,v,sub)=>{ NEW.tiles[k]=[String(v),String(sub)]; };
   const setCard=(id,html)=>{ NEW.cards[id]=html; };
   GF[key]=(async()=>{
@@ -21927,15 +22047,19 @@ async function fillAsync(root){
       const done=(by.complete||0)+(by.finalized||0);
       G.onb={rows, C, S};
       put('onbdone', `${N(done)}${n?` <small>/ ${N(n)}</small>`:''}`, n?`${pc(done)} complete · <span class="gl-em">${N(S.reached)}</span> reached (${pc(S.reached)})`:'no onboarding calls yet');
-      { const Tg=ovTargets(), rp=n?S.reached/n*100:null, dp=n?done/n*100:null; NEW.vals.onbreach=rp; NEW.vals.onbdone=dp;
+      { const Tg=ovTargets(), started=done+(by.in_process||0)+(by.i9||0), sp=S.reached?Math.min(100,started/S.reached*100):null, cp=started?done/started*100:null;
+        NEW.vals.onbstart=sp; NEW.vals.onbcomp=cp;
+        put('onbstartv', sp==null?'–':(sp>=99.95?'100':sp.toFixed(1))+'%', `${N(started)} started of ${N(S.reached)} reached · target ${Tg.onbReached}%`);
+        put('onbcompv', cp==null?'–':cp.toFixed(1)+'%', `${N(done)} completed of ${N(started)} started · target ${Tg.onbDone}%`);
+        NEW.tips.onbstart=`<b>Started vs reached</b>${N(started)} started onboarding of ${N(S.reached)} reached${S.reached>started?`<br><span class="r">${N(S.reached-started)} reached but not started</span>`:''}`;
+        NEW.tips.onbcomp=`<b>Completed vs started</b>${N(done)} completed of ${N(started)} started${started>done?`<br><span class="r">${N(started-done)} still in between</span>`:''}`; }
+      { const Tg=ovTargets(), rp=n?S.reached/n*100:null, dp=n?done/n*100:null;
         put('onbreachv', rp==null?'–':Math.round(rp)+'%', `${N(S.reached)} of ${N(n)} · target ${Tg.onbReached}%`); put('onbdonev', dp==null?'–':Math.round(dp)+'%', `${N(done)} of ${N(n)} · target ${Tg.onbDone}%`);
         put('onbreachn', N(S.reached), n?`${pc(S.reached)} of ${N(n)} called`:'no onboarding calls yet'); }
       const perDay=days.map(d=>{ const rs=rows.filter(r=>r.call_date===d); const cs=Onboarding.candidates(rs); const dn=cs.filter(x=>x.calls.some(y=>['complete','finalized'].includes(Onboarding.catOf(y.status,y.call_type)))).length; return {d, v:dn, v2:Math.max(0,cs.length-dn), hol:isHoliday(d), fut:d>t}; });
-      setCard('glOnb',`<header><h3>Onboarding</h3><button type="button" class="gl-open" data-gl="onb">Full report →</button></header>
-        <div class="gl-head"><b>${pc(done)}</b><span>completed onboarding · ${N(done)} of ${N(n)} candidates</span></div>
-        <div class="gl-sts">${stat('Reached',N(S.reached),pc(S.reached))}${stat('Finalized',N(by.finalized),'EB / I-9 done')}${stat('In between',N(by.in_process))}${stat('No answer',N((by.lvm||0)+(by.no_response||0)),'LVM or never responded')}</div>
+      setCard('glOnbBody',`<div class="gl-sts ov-sts n3">${stat('Reached',N(S.reached),pc(S.reached)+' of '+N(n))}${stat('Finalized',N(by.finalized),'EB / I-9 done')}${stat('In between',N((by.in_process||0)+(by.i9||0)),'started, not finished')}</div>
         <div class="gl-sub">Candidates called by day <span>· <i class="gl-k g"></i>completed · <i class="gl-k l"></i>still going</span></div>${miniBars(perDay,{unit:'candidates', empty:'No onboarding calls for these dates.'})}`); NEW.onb=G.onb; }
-    catch(e){ put('onbdone','–','couldn’t load'); ['onbreachv','onbdonev','onbreachn'].forEach(k=>put(k,'–','couldn’t load')); setCard('glOnb',`<header><h3>Onboarding</h3></header><p class="gl-none">Couldn’t load onboarding: ${E(cleanErr(e))}</p>`); } })());
+    catch(e){ put('onbdone','–','couldn’t load'); ['onbreachv','onbdonev','onbreachn','onbstartv','onbcompv'].forEach(k=>put(k,'–','couldn’t load')); setCard('glOnbBody',`<p class="gl-none">Couldn’t load onboarding: ${E(cleanErr(e))}</p>`); } })());
   if(ok(()=>OverviewX.has('orderentry'))) jobs.push((async()=>{
     try{ const {rows}=await OrderEntry.fetchRange(a,b); const by={}; let rc=0, crm=0; const dayT={};
       rows.forEach(r=>{ const x=+r.rc||0, y=+r.crm||0, d=String(r.day).slice(0,10); rc+=x; crm+=y; const k=r.agent||'?'; by[k]=by[k]||{agent:k,rc:0,crm:0,days:new Set()}; by[k].rc+=x; by[k].crm+=y; if(x||y) by[k].days.add(d); dayT[d]=dayT[d]||{rc:0,crm:0}; dayT[d].rc+=x; dayT[d].crm+=y; });
@@ -21944,12 +22068,15 @@ async function fillAsync(root){
       G.oe={rows:list, a, b};
       put('oe', N(tot), tot?`<span class="gl-em">${perDay.toFixed(1)}</span> a day · RC ${N(rc)} · CRM ${N(crm)}`:'no orders entered yet');
       { const Tg=ovTargets(), wd=days.filter(d=>d<=t&&!isHoliday(d)).length; NEW.vals.oeday=perDay; NEW.vals.oedays=wd?Math.min(100,worked/wd*100):null;
-        put('oedayv', perDay!=null?perDay.toFixed(1):'–', `${N(tot)} orders · target ${Tg.oePerDay} a day`); put('oedaysv', wd?`${worked} / ${wd}`:'–', 'working days with orders entered'); }
-      setCard('glOe',`<header><h3>Order Entry</h3><button type="button" class="gl-open" data-gl="oe">Full report →</button></header>
-        <div class="gl-head"><b>${N(tot)}</b><span>orders entered${perDay!=null?` · ${perDay.toFixed(1)} a day`:''}</span></div>
-        <div class="gl-sts">${stat('Recruitment Cloud',N(rc),tot?Math.round(rc/tot*100)+'%':'')}${stat('CRM',N(crm),tot?Math.round(crm/tot*100)+'%':'')}${stat('Top agent',top?E(top.agent):'–',top?N(top.total)+' orders':'')}${stat('Agents',N(list.length))}</div>
+        put('oedayv', perDay!=null?perDay.toFixed(1):'–', `${N(tot)} orders · target ${Tg.oePerDay} a day`); put('oedaysv', wd?`${worked} / ${wd}`:'–', 'working days with orders entered');
+        const act=list.filter(x=>x.total>0), ag=act.length, pa=ag&&worked?tot/ag/worked:null, top=act.slice(0,4), mx=top[0]?top[0].total:1, keys=top.map((x,i)=>'oeA'+i), rw=keys.length>3?9:keys.length>2?10:keys.length>1?12:14;
+        top.forEach((a,i)=>{ NEW.vals['oeA'+i]=a.total/mx*100; NEW.tips['oeA'+i]=`<b>${E(a.agent)}</b>${N(a.total)} orders · ${a.days} day${a.days===1?'':'s'}<br>${(a.total/Math.max(1,a.days)).toFixed(1)} a day · ${tot?Math.round(a.total/tot*100):0}% of all orders`; });
+        setCard('glOeTop', ag?`<span class="ov-rw"><span class="ov-rs" data-rs="${keys.join(',')}" data-size="124" data-w="${rw}">${ovRingSvg(keys,124,rw)}</span><span class="ov-ctr"><span class="ov-ctrm"><b>${pa==null?'–':pa.toFixed(1)}</b><small>per agent / day</small></span><span class="ov-ctrv" hidden></span></span></span>
+          <ul>${top.map((a,i)=>`<li data-rk="oeA${i}" tabindex="0" role="button" title="${E(a.agent)}" aria-label="${E(a.agent)} — show details"><i style="background:${OV_COL['oeA'+i]}"></i><span class="ov-lt">${E(a.agent)}<small>${N(a.total)} orders · ${tot?Math.round(a.total/tot*100):0}% of all</small><span class="ov-bar"><i data-bar="oeA${i}" style="background:${OV_COL['oeA'+i]}"></i></span></span><b>${(a.total/Math.max(1,a.days)).toFixed(1)}</b></li>`).join('')}
+          ${ag>4?`<li class="ov-more">+${ag-4} more agent${ag-4===1?'':'s'} — click a ring to see all</li>`:''}</ul>`:'<p class="gl-none">No orders entered for these dates yet.</p>'); }
+      setCard('glOeBody',`<div class="gl-sts ov-sts">${stat('Orders entered',N(tot),perDay!=null?perDay.toFixed(1)+' a day':'')}${stat('Agents',N(list.filter(x=>x.total>0).length))}</div>
         <div class="gl-sub">Orders by day <span>· <i class="gl-k b"></i>Recruitment Cloud · <i class="gl-k t"></i>CRM</span></div>${miniBars(days.map(d=>({d, v:(dayT[d]||{}).rc||0, v2:(dayT[d]||{}).crm||0, hol:isHoliday(d), fut:d>t})),{unit:'orders', empty:'No orders for these dates.'})}`); NEW.oe=G.oe; }
-    catch(e){ put('oe','–','couldn’t load'); ['oedayv','oedaysv'].forEach(k=>put(k,'–','couldn’t load')); G.oe=null; NEW.oe=null; setCard('glOe',`<header><h3>Order Entry</h3></header><p class="gl-none">Couldn’t load orders: ${E(cleanErr(e))}</p>`); } })());
+    catch(e){ put('oe','–','couldn’t load'); ['oedayv','oedaysv'].forEach(k=>put(k,'–','couldn’t load')); G.oe=null; NEW.oe=null; setCard('glOeTop',`<p class="gl-none">Couldn’t load orders: ${E(cleanErr(e))}</p>`); setCard('glOeBody',''); } })());
   if(root.querySelector('[data-gl-seat]')) jobs.push((async()=>{ try{ const d=await Server.rpc('dash_emp_list')||{}; const now=etNowIso(), A=(d.assignments||[]).filter(x=>!x.voided);
       const seats=new Set(); (weeksData||[]).slice(-8).forEach(w=>Object.keys(w.byRecruiter||{}).forEach(k=>{ if(!excludedRecruitersSet.has(k)) seats.add(k); })); A.forEach(x=>seats.add(x.pseudonym));
       const cur=p=>{ const L=A.filter(x=>x.pseudonym===p&&x.kind!=='backup'&&x.start_at<=now&&(!x.end_at||x.end_at>=now)).sort((x,y)=>String(x.start_at).localeCompare(String(y.start_at))); return L[L.length-1]; };
@@ -21961,7 +22088,7 @@ async function fillAsync(root){
     catch(e){ put('seat','–','couldn’t load'); } })());
   // a request that never answers can’t leave a card on “loading”
   await Promise.race([Promise.all(jobs), new Promise(r=>setTimeout(r,25000))]);
-  ['onbdone','oe','seat','onbreachv','onbdonev','onbreachn','oedayv','oedaysv'].forEach(k=>{ if(root.querySelector(`[data-gl-${k}]`)&&!NEW.tiles[k]) NEW.tiles[k]=['–','took too long — click ↻ Refresh']; });
+  ['onbdone','oe','seat','onbreachv','onbdonev','onbreachn','oedayv','oedaysv','onbstartv','onbcompv'].forEach(k=>{ if(root.querySelector(`[data-gl-${k}]`)&&!NEW.tiles[k]) NEW.tiles[k]=['–','took too long — click ↻ Refresh']; });
   NEW.at=Date.now(); GC[key]=NEW;
   })().finally(()=>{ delete GF[key]; });
   await GF[key]; applyCache(document.getElementById('glHost')||root);
