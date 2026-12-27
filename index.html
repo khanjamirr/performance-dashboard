@@ -4875,15 +4875,15 @@ html body .ov-ctr{position:absolute;inset:0;display:grid;place-items:center;text
 html body .ov-ctr .ov-ctrm,html body .ov-ctr .ov-ctrv{display:flex;flex-direction:column;align-items:center;background:none!important;padding:0!important;box-shadow:none!important}
 html body .ov-ctr b{font-size:15px;font-weight:800;letter-spacing:-.02em;color:#1c1c1e;line-height:1.1}html body .ov-ctr small{font-size:9.5px;color:#8e8e93;font-weight:600;max-width:64px;line-height:1.15}
 html body .ov-ctr [hidden]{display:none!important}
-html body .ov-rings g[data-rk]{cursor:pointer;transition:opacity .18s}
+html body .ov-rings{pointer-events:none}html body .ov-rings g[data-rk]{opacity:1}
 html body .ov2-card[data-focus] .ov-rings g[data-rk]:not(.on){opacity:.25}
-html body .ov-rings g.on .ov-rf{filter:drop-shadow(0 0 3px rgba(0,0,0,.18))}
+
 html body .ov-hit{pointer-events:stroke}
 html body .ov-animate .ov-rf{animation:ovFill .8s cubic-bezier(.2,.7,.2,1) both}
 @keyframes ovFill{from{stroke-dashoffset:var(--c)}}
 @media (prefers-reduced-motion:reduce){ html body .ov-animate .ov-rf{animation:none} }
 html body .ov2-card ul{gap:4px;grid-template-columns:minmax(0,1fr);min-width:0;flex:1}html body .ov2-card li[data-rk]{min-width:0}
-html body .ov2-card li[data-rk]{display:flex;align-items:center;gap:9px;padding:6px 8px;border-radius:11px;cursor:pointer;transition:opacity .18s,background .18s}
+html body .ov2-card li[data-rk]{display:flex;align-items:center;gap:9px;padding:6px 8px;border-radius:11px;cursor:pointer}
 html body .ov2-card li[data-rk]>i{width:9px;height:9px;border-radius:50%;flex:none}
 html body .ov2-card li[data-rk] .ov-lt{flex:1;min-width:0;font-size:13.5px;font-weight:600;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html body .ov2-card li[data-rk] .ov-lt small{display:block;font-weight:500;color:#8e8e93;font-size:11.5px;overflow:hidden;text-overflow:ellipsis}
@@ -4891,7 +4891,7 @@ html body .ov2-card li[data-rk]>b{font-size:17px;letter-spacing:-.01em;white-spa
 html body .ov2-card li[data-rk]:hover,html body .ov2-card li[data-rk].on{background:#f2f2f7}
 html body .ov2-card[data-focus] li[data-rk]:not(.on){opacity:.4}
 html body .ov2-card li[data-rk]:focus-visible{outline:2px solid #007aff;outline-offset:1px}
-html body .ov-bar{display:block;height:4px;border-radius:2px;background:#ececf0;margin-top:5px;overflow:hidden}html body .ov-bar i{display:block;height:100%;width:0;border-radius:2px;transition:width .6s ease}
+html body .ov-bar{display:block;height:4px;border-radius:2px;background:#ececf0;margin-top:5px;overflow:hidden}html body .ov-bar i{display:block;height:100%;width:0;border-radius:2px}
 html body .ov-tip{position:fixed;z-index:10060;background:#1c1c1e;color:#fff;border-radius:10px;padding:8px 11px;font-size:12.5px;line-height:1.45;box-shadow:0 8px 24px rgba(0,0,0,.22);pointer-events:none;max-width:280px}
 html body .ov-tip b{display:block}html body .ov-tip .g{color:#7ee29a}html body .ov-tip .r{color:#ff8a80}html body .ov-tip small{display:block;color:#a1a1a6;margin-top:2px;font-size:11px}
 html body .ov-det{background:#f7f7f9;border-radius:16px;padding:12px 14px}
@@ -21862,12 +21862,12 @@ window.ovGlance=function(c){
   const rs=(keys,size,w)=>`<span class="ov-rs" data-rs="${keys.join(',')}" data-size="${size}" data-w="${w}">${ovRingSvg(keys,size,w)}</span>`;
   const area=(id,title,open,keys,body)=>`<section class="ov-area ov2-card" data-area="${id}"><header><h3>${title}</h3><button type="button" class="gl-open" data-gl="${open}">Full report →</button></header>
      ${!keys.length?`<div class="ov-ab" id="glOeTop"><p class="gl-none">Loading orders…</p></div><div class="ov-det" hidden></div>${body}</section>`:`<div class="ov-ab"><span class="ov-rw">${rs(keys,124,keys.length>2?10:keys.length>1?12:14)}<span class="ov-ctr"><span class="ov-met ov-ctrm" data-met="${keys.join(',')}"></span><span class="ov-ctrv" hidden></span></span></span>
-     <ul>${keys.map(k=>`<li data-rk="${k}" tabindex="0" role="button" aria-label="${lbl[k]} — show details" title="${lbl[k]}"><i style="background:${OV_COL[k]}"></i><span class="ov-lt">${lbl[k]}<small>${sub[k]}</small><span class="ov-bar"><i data-bar="${k}" style="background:${OV_COL[k]}"></i></span></span><b>${vv(k)}</b></li>`).join('')}</ul></div>
+     <ul>${keys.map(k=>`<li data-rk="${k}" tabindex="0" role="button" aria-label="${lbl[k]} — show details"><i style="background:${OV_COL[k]}"></i><span class="ov-lt">${lbl[k]}<small>${sub[k]}</small><span class="ov-bar"><i data-bar="${k}" style="background:${OV_COL[k]}"></i></span></span><b>${vv(k)}</b></li>`).join('')}</ul></div>
      <div class="ov-det" hidden></div>${body}</section>`}`;
   // Active on assignment, inside the Recruiting card
   const aoa=(()=>{ const v=KV.get('aoaCounts'); const L=(Array.isArray(v)?v:[]).filter(x=>x&&x.date).sort((a,b)=>a.date.localeCompare(b.date)), al=L[L.length-1], ap=L[L.length-2];
     setTimeout(()=>{ try{ AOAT.wireSpark(); AOAT.refreshTile(); }catch(e){} },0);
-    return `<button type="button" class="ov-aoa" data-gl="aoa"><span class="ov-aoa-l"><em>👷</em><span>Active on assignment<small>${al?(ap?(al.count-ap.count>=0?'▲ ':'▼ ')+N(Math.abs(al.count-ap.count))+' since '+nice(ap.date):'as of '+nice(al.date)):'not entered yet'} · last 30 days</small></span></span><b>${al?N(al.count):'–'}</b>${al?AOAT.sparkHtml():''}</button>`; })();
+    return `<button type="button" class="ov-aoa" data-gl="aoa"><span class="ov-aoa-l"><em>👷</em><span>Active on assignment<small>${al?(ap?(al.count-ap.count>=0?'▲ ':'▼ ')+N(Math.abs(al.count-ap.count))+' since '+nice(ap.date):'as of '+nice(al.date)):'not entered yet'} · last 30 days</small></span></span><b>${al?N(al.count):'–'}</b>${al?'<span class="aoa-sp-wrap" data-aoa-spark></span>':''}</button>`; })();
   const days=dayStats();
   const schChart=`<div class="gl-sub">Schedules by day <span>· dashed line = the day’s goal</span></div>${miniBars(days.map(d=>({d:d.d, v:d.n, g:d.g, hol:d.hol, fut:d.fut, wk:d.wk})),{unit:'schedules', low:true, click:'day', empty:'No schedules uploaded for these dates yet.'})}`;
   G.schChart=schChart;
@@ -21892,28 +21892,45 @@ function ovRingSvg(keys,size,w){ const V=(G&&G.vals)||{}, gap=3, c=size/2; let r
 function ovRedraw(root){ const V=(G&&G.vals)||{};
   (root||document).querySelectorAll('.ov-rs[data-rs]').forEach(el=>{ const keys=el.dataset.rs.split(',').filter(Boolean); const h=ovRingSvg(keys,+el.dataset.size,+el.dataset.w||0); if(el.dataset.svg!==h){ el.innerHTML=h; el.dataset.svg=h; } });
   (root||document).querySelectorAll('[data-bar]').forEach(el=>{ const w=Math.round(Math.max(0,Math.min(1,ovProg(el.dataset.bar,V[el.dataset.bar])))*100)+'%'; if(el.style.width!==w) el.style.width=w; });
+  (root||document).querySelectorAll('[data-aoa-spark]:empty').forEach(()=>{ try{ AOAT.refreshTile(); }catch(e){} });
   (root||document).querySelectorAll('.ov-met[data-met]').forEach(el=>{ const keys=el.dataset.met.split(',').filter(Boolean), known=keys.filter(k=>V[k]!=null), n=known.filter(k=>ovMet(k,V[k])).length;
     const ctr=el.classList.contains('ov-ctrm');
     const h=known.length<keys.length?'<span class="ov-metw">…</span>':ctr?`<b>${n} of ${keys.length}</b><small>goal${keys.length===1?'':'s'} met</small>`:`🎯 <b>${n} of ${keys.length}</b> goals met`;
-    if(el.innerHTML!==h){ el.innerHTML=h; } el.dataset.m=keys.length?Math.round(n/keys.length*4):0; });
+    if(el.dataset.h!==h){ el.innerHTML=h; el.dataset.h=h; } const m=String(keys.length?Math.round(n/keys.length*4):0); if(el.dataset.m!==m) el.dataset.m=m; });
   (root||document).querySelectorAll('.ov2-card[data-focus]').forEach(card=>ovFocus(card,card.dataset.focus,true)); }
+
 // ---- interactive rings: hover lights one up, click opens its details ----
-function ovFocus(card,k,keep){ if(!card) return; if(!k){ delete card.dataset.focus; card.querySelectorAll('[data-rk]').forEach(x=>x.classList.remove('on')); const v=card.querySelector('.ov-ctrv'), m=card.querySelector('.ov-ctrm'); if(v) v.hidden=true; if(m) m.hidden=false; return; }
-  card.dataset.focus=k; card.querySelectorAll('[data-rk]').forEach(x=>x.classList.toggle('on',x.dataset.rk===k));
+function ovFocus(card,k,keep){ if(!card) return; if(!k){ if(card.dataset.focus!=null) delete card.dataset.focus; card.querySelectorAll('[data-rk].on').forEach(x=>x.classList.remove('on')); const v=card.querySelector('.ov-ctrv'), m=card.querySelector('.ov-ctrm'); if(v&&!v.hidden) v.hidden=true; if(m&&m.hidden) m.hidden=false; return; }
+  if(card.dataset.focus!==k) card.dataset.focus=k; card.querySelectorAll('[data-rk]').forEach(x=>{ const on=x.dataset.rk===k; if(x.classList.contains('on')!==on) x.classList.toggle('on',on); });
   const v=card.querySelector('.ov-ctrv'), m=card.querySelector('.ov-ctrm'), li=card.querySelector(`li[data-rk="${k}"] > b`);
-  if(v&&li){ v.innerHTML=`<b style="color:${OV_COL[k]}">${li.innerHTML}</b><small>${{sch:'of goal',show:'showed',hpr:'per recruiter',onbstart:'started',onbcomp:'completed',oeagent:'a day each'}[k]||(/^oeA/.test(k)?'a day':'')}</small>`; v.hidden=false; if(m) m.hidden=true; } }
+  if(v&&li){ const hv=`<b style="color:${OV_COL[k]}">${li.innerHTML}</b><small>${{sch:'of goal',show:'showed',hpr:'per recruiter',onbstart:'started',onbcomp:'completed',oeagent:'a day each'}[k]||(/^oeA/.test(k)?'a day':'')}</small>`; if(v.dataset.h!==hv){ v.innerHTML=hv; v.dataset.h=hv; } if(v.hidden) v.hidden=false; if(m&&!m.hidden) m.hidden=true; } }
 function ovTipEl(){ let t=document.getElementById('ovTip'); if(!t){ t=document.createElement('div'); t.id='ovTip'; t.className='ov-tip'; t.hidden=true; document.body.appendChild(t); } return t; }
-function ovTip(k,x,y){ const t=ovTipEl(), h=G&&G.tips&&G.tips[k]; if(!h){ t.hidden=true; return; } t.innerHTML=h+'<small>Click for highest and lowest</small>'; t.hidden=false;
-  const r=t.getBoundingClientRect(); t.style.left=Math.max(8,Math.min(innerWidth-r.width-8,x+14))+'px'; t.style.top=Math.max(8,Math.min(innerHeight-r.height-8,y+14))+'px'; }
-document.addEventListener('pointerover',e=>{ const el=e.target.closest&&e.target.closest('.ov2-card [data-rk]'); if(!el) return; const card=el.closest('.ov2-card'); if(card.dataset.pin) return; ovFocus(card,el.dataset.rk); });
-document.addEventListener('pointermove',e=>{ const el=e.target.closest&&e.target.closest('.ov2-card [data-rk]'); if(!el||e.pointerType!=='mouse'){ const t=document.getElementById('ovTip'); if(t&&!el) t.hidden=true; return; } ovTip(el.dataset.rk,e.clientX,e.clientY); });
-document.addEventListener('pointerout',e=>{ const el=e.target.closest&&e.target.closest('.ov2-card [data-rk]'); if(!el) return; if(e.relatedTarget&&el.contains(e.relatedTarget)) return; const card=el.closest('.ov2-card'); const t=document.getElementById('ovTip'); if(t) t.hidden=true; if(!card.dataset.pin) ovFocus(card,null); else ovFocus(card,card.dataset.pin); });
+function ovTip(k,x,y,row){ const t=ovTipEl(), h=G&&G.tips&&G.tips[k]; if(!h){ t.hidden=true; return; } const html=h+'<small>Click for highest and lowest</small>'; if(t.dataset.h!==html){ t.innerHTML=html; t.dataset.h=html; } t.hidden=false;
+  const r=t.getBoundingClientRect();
+  if(row){ const b=row.getBoundingClientRect(); let top=b.bottom+6; if(top+r.height>innerHeight-8) top=b.top-r.height-6; t.style.left=Math.max(8,Math.min(innerWidth-r.width-8,b.left+8))+'px'; t.style.top=Math.max(8,top)+'px'; return; }
+  t.style.left=Math.max(8,Math.min(innerWidth-r.width-8,x+16))+'px'; t.style.top=Math.max(8,Math.min(innerHeight-r.height-8,y+18))+'px'; }
+// which ring is under the pointer: worked out from the distance to the centre, so edges and gaps never flicker
+function ovRingAt(rw,x,y){ const svg=rw.querySelector('svg.ov-rings'); if(!svg) return null; const r=svg.getBoundingClientRect(), sc=r.width/(+svg.getAttribute('width')||r.width);
+  const d=Math.hypot(x-(r.left+r.width/2), y-(r.top+r.height/2))/sc; let best=null, bd=1e9;
+  svg.querySelectorAll('g[data-rk]').forEach(g=>{ const c=g.querySelector('circle'); if(!c) return; const rr=+c.getAttribute('r'), w=+c.getAttribute('stroke-width'); const off=Math.abs(d-rr); if(off<=w/2+2&&off<bd){ bd=off; best=g.dataset.rk; } });
+  return best; }
+let ovLeaveT=0;
+function ovHover(card,k){ clearTimeout(ovLeaveT); if(card.dataset.pin) return; if(card.dataset.focus!==k) ovFocus(card,k); }
+function ovUnhover(card){ clearTimeout(ovLeaveT); ovLeaveT=setTimeout(()=>{ const t=document.getElementById('ovTip'); if(t) t.hidden=true; if(card.dataset.pin) ovFocus(card,card.dataset.pin); else if(card.dataset.focus) ovFocus(card,null); },140); }
+document.addEventListener('pointermove',e=>{ if(!e.target.closest) return;
+  const rw=e.target.closest('.ov2-card .ov-rw'), li=!rw&&e.target.closest('.ov2-card li[data-rk]'), t=document.getElementById('ovTip');
+  if(rw){ const card=rw.closest('.ov2-card'), k=ovRingAt(rw,e.clientX,e.clientY); rw.style.cursor=k?'pointer':''; rw.dataset.k=k||'';
+    if(k){ ovHover(card,k); if(e.pointerType==='mouse') ovTip(k,e.clientX,e.clientY); } else { if(t) t.hidden=true; ovUnhover(card); } return; }
+  if(li){ const card=li.closest('.ov2-card'); ovHover(card,li.dataset.rk); if(e.pointerType==='mouse'&&!card.dataset.pin) ovTip(li.dataset.rk,0,0,li); else if(t) t.hidden=true; return; }
+  if(t&&!t.hidden) t.hidden=true; });
+document.addEventListener('pointerleave',e=>{ const el=e.target; if(!(el instanceof Element)) return; if(el.matches('.ov2-card .ov-rw')||el.matches('.ov2-card li[data-rk]')){ const card=el.closest('.ov2-card'); if(card) ovUnhover(card); } },true);
 document.addEventListener('focusin',e=>{ const el=e.target.closest&&e.target.closest('.ov2-card li[data-rk]'); if(el){ const card=el.closest('.ov2-card'); if(!card.dataset.pin) ovFocus(card,el.dataset.rk); } });
 document.addEventListener('keydown',e=>{ if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.ov2-card li[data-rk]')){ e.preventDefault(); e.target.click(); } });
 document.addEventListener('click',e=>{ const x=e.target.closest&&e.target.closest('[data-ovd-x]'); if(x){ const card=x.closest('.ov2-card'); ovDetail(card,null); return; }
   const md=e.target.closest&&e.target.closest('[data-ovd-m]'); if(md){ const card=md.closest('.ov2-card'); ovDetail(card,card.dataset.pin,md.dataset.ovdM); return; }
-  const el=e.target.closest&&e.target.closest('.ov2-card [data-rk]'); if(!el) return; const card=el.closest('.ov2-card'), k=el.dataset.rk; const t=document.getElementById('ovTip'); if(t) t.hidden=true;
-  ovDetail(card, card.dataset.pin===k?null:k); });
+  const rw=e.target.closest&&e.target.closest('.ov2-card .ov-rw'), el=!rw&&e.target.closest&&e.target.closest('.ov2-card li[data-rk]');
+  const k=rw?ovRingAt(rw,e.clientX,e.clientY):el?el.dataset.rk:null; if(!k) return; const card=(rw||el).closest('.ov2-card'); const t=document.getElementById('ovTip'); if(t) t.hidden=true;
+  clearTimeout(ovLeaveT); ovDetail(card, card.dataset.pin===k?null:k); });
 function ovRank(k,mode){ const c=G, R=c.range||ovRange(), N=fmtNum, rows=[];
   const divOf=n=>ok(()=>getEffectiveRecruiterDivision(n,R.b))||'Unassigned';
   if(['sch','show','hpr'].includes(k)){ const rec=Object.values(c.byRec||{});
@@ -21959,7 +21976,8 @@ window.ovGlanceMount=function(html){
   const full=html||'';
   document.body.classList.toggle('ov-mgmt', !!html); h.hidden=!html;
   // redraws with nothing new leave the cards alone (they used to blink back to “…”)
-  if(h.dataset.sig!==full){ h.innerHTML=full; h.dataset.sig=full; pinEnd(h); if(!window.__ovAnim){ window.__ovAnim=1; h.classList.add('ov-animate'); setTimeout(()=>h.classList.remove('ov-animate'),1400); } }
+  const busy=h.querySelector('.ov2-card[data-focus],.ov2-card[data-pin]')&&h.matches(':hover')&&window.__quietRedraw;
+  if(h.dataset.sig!==full&&!busy){ h.innerHTML=full; h.dataset.sig=full; pinEnd(h); if(!window.__ovAnim){ window.__ovAnim=1; h.classList.add('ov-animate'); setTimeout(()=>h.classList.remove('ov-animate'),1400); } }
   if(!html) return;
   applyCache(h); ovRedraw(h);
   const R=G.range||ovRange(), c=GC[R.a+'|'+R.b];
@@ -22072,7 +22090,7 @@ async function fillAsync(root){
         const act=list.filter(x=>x.total>0), ag=act.length, pa=ag&&worked?tot/ag/worked:null, top=act.slice(0,4), mx=top[0]?top[0].total:1, keys=top.map((x,i)=>'oeA'+i), rw=keys.length>3?9:keys.length>2?10:keys.length>1?12:14;
         top.forEach((a,i)=>{ NEW.vals['oeA'+i]=a.total/mx*100; NEW.tips['oeA'+i]=`<b>${E(a.agent)}</b>${N(a.total)} orders · ${a.days} day${a.days===1?'':'s'}<br>${(a.total/Math.max(1,a.days)).toFixed(1)} a day · ${tot?Math.round(a.total/tot*100):0}% of all orders`; });
         setCard('glOeTop', ag?`<span class="ov-rw"><span class="ov-rs" data-rs="${keys.join(',')}" data-size="124" data-w="${rw}">${ovRingSvg(keys,124,rw)}</span><span class="ov-ctr"><span class="ov-ctrm"><b>${pa==null?'–':pa.toFixed(1)}</b><small>per agent / day</small></span><span class="ov-ctrv" hidden></span></span></span>
-          <ul>${top.map((a,i)=>`<li data-rk="oeA${i}" tabindex="0" role="button" title="${E(a.agent)}" aria-label="${E(a.agent)} — show details"><i style="background:${OV_COL['oeA'+i]}"></i><span class="ov-lt">${E(a.agent)}<small>${N(a.total)} orders · ${tot?Math.round(a.total/tot*100):0}% of all</small><span class="ov-bar"><i data-bar="oeA${i}" style="background:${OV_COL['oeA'+i]}"></i></span></span><b>${(a.total/Math.max(1,a.days)).toFixed(1)}</b></li>`).join('')}
+          <ul>${top.map((a,i)=>`<li data-rk="oeA${i}" tabindex="0" role="button" aria-label="${E(a.agent)} — show details"><i style="background:${OV_COL['oeA'+i]}"></i><span class="ov-lt">${E(a.agent)}<small>${N(a.total)} orders · ${tot?Math.round(a.total/tot*100):0}% of all</small><span class="ov-bar"><i data-bar="oeA${i}" style="background:${OV_COL['oeA'+i]}"></i></span></span><b>${(a.total/Math.max(1,a.days)).toFixed(1)}</b></li>`).join('')}
           ${ag>4?`<li class="ov-more">+${ag-4} more agent${ag-4===1?'':'s'} — click a ring to see all</li>`:''}</ul>`:'<p class="gl-none">No orders entered for these dates yet.</p>'); }
       setCard('glOeBody',`<div class="gl-sts ov-sts">${stat('Orders entered',N(tot),perDay!=null?perDay.toFixed(1)+' a day':'')}${stat('Agents',N(list.filter(x=>x.total>0).length))}</div>
         <div class="gl-sub">Orders by day <span>· <i class="gl-k b"></i>Recruitment Cloud · <i class="gl-k t"></i>CRM</span></div>${miniBars(days.map(d=>({d, v:(dayT[d]||{}).rc||0, v2:(dayT[d]||{}).crm||0, hol:isHoliday(d), fut:d>t})),{unit:'orders', empty:'No orders for these dates.'})}`); NEW.oe=G.oe; }
