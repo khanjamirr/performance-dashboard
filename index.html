@@ -20418,12 +20418,18 @@ const DatePick=(()=>{
   st={...cfg, anchor, view:(cfg.mode==='range'||cfg.mode==='period'?(cfg.to||cfg.from):cfg.value)||today(), a:cfg.from||null, b:cfg.to||null, hover:null};
   if(cfg.mode==='month') st.view=(cfg.value||today()).slice(0,4)+'-01-01'; else focusMonth(st.view);
   pop=document.createElement('div'); pop.className='dp-pop'; pop.setAttribute('role','dialog'); pop.setAttribute('aria-label',cfg.title||'Pick a date');
+  { const r0=anchor&&anchor.getBoundingClientRect(); if(r0&&(r0.width||r0.height)) st.r0={left:r0.left,top:r0.top,bottom:r0.bottom,right:r0.right,width:r0.width,height:r0.height}; st.anchorId=anchor&&anchor.id||''; }
   document.body.appendChild(pop); draw(); place();
   pop.addEventListener('mousedown',e=>e.stopPropagation());
   setTimeout(()=>document.addEventListener('keydown',onKey,true),0);
  }
  function place(){
-  if(!pop||!st) return; const r=st.anchor.getBoundingClientRect(), w=pop.offsetWidth, h=pop.offsetHeight, vw=innerWidth, vh=innerHeight;
+  if(!pop||!st) return;
+  // the button may have been moved into the top bar or redrawn since it was clicked: find it again, else use where it was
+  const vis=el=>{ if(!el||!el.isConnected) return null; const q=el.getBoundingClientRect(); return (q.width||q.height)?q:null; };
+  let r=vis(st.anchor)||(st.anchorId&&vis(document.getElementById(st.anchorId)))||st.r0;
+  if(!r){ const alt=[...document.querySelectorAll('#periodPickerBtn,#abCtl button,#tbSlot button')].map(vis).find(Boolean); r=alt||{left:innerWidth-pop.offsetWidth-16,top:56,bottom:56,right:innerWidth-16,width:0,height:0}; }
+  const w=pop.offsetWidth, h=pop.offsetHeight, vw=innerWidth, vh=innerHeight;
   if(vw<=640){ pop.classList.add('sheet'); return; }
   let left=Math.min(Math.max(8,r.left), vw-w-8), top=r.bottom+6; if(top+h>vh-8) top=Math.max(8,r.top-h-6);
   pop.style.left=left+'px'; pop.style.top=top+'px';
