@@ -4921,6 +4921,24 @@ html body .ov-wk>div{flex:1;display:flex;flex-direction:column;align-items:cente
 html body .ov-wk b{font-size:10.5px;color:#3a3a3c}html body .ov-wk i{display:block;width:100%;border-radius:5px 5px 2px 2px}html body .ov-wk small{font-size:10px;color:#8e8e93}
 @container (max-width:430px){ html body .ov2-card .ov-ab{flex-direction:column;align-items:stretch} html body .ov2-card .ov-rw{width:150px;height:150px;margin:0 auto} html body .ov2-card .ov-rw svg{width:150px;height:150px} html body .ov2-card .ov-ctr b{font-size:17px} }
 @media (max-width:520px){ html body .ov-sts.n3{grid-template-columns:1fr 1fr} }
+
+/* ---------- Team Leads: schedules vs goal only ---------- */
+html body .tl1-top{margin-bottom:12px}
+html body .tl1-sum{display:flex;align-items:center;gap:20px;background:#f5f5f7;border-radius:18px;padding:16px 20px}
+html body .tl1-ring{position:relative;display:grid;place-items:center;flex:none}html body .tl1-ring>b{position:absolute;font-size:24px;font-weight:800;letter-spacing:-.02em}
+html body .tl1-ring.s>b{display:none}
+html body .tl1-sum>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+html body .tl1-sum strong{font-size:26px;letter-spacing:-.02em}html body .tl1-sum strong small{font-size:14px;color:#6e6e73;font-weight:600}
+html body .tl1-sum>div>small{font-size:12.5px;color:#6e6e73}
+html body .tl1-sum .tl-bar,html body .tl1-m .tl-bar{display:block;height:6px;border-radius:3px;background:#e5e5ea;overflow:hidden}
+html body .tl1-sum .tl-bar i,html body .tl1-m .tl-bar i{display:block;height:100%;border-radius:3px;background:#8e8e93}
+html body .tl-g .tl-bar i{background:#34c759}html body .tl-a .tl-bar i{background:#ff9f0a}html body .tl-r .tl-bar i{background:#ff3b30}
+html body .tl-g .tl1-ring>b,html body .tl1-m.tl-g>b{color:#1a7f37}html body .tl-a .tl1-ring>b,html body .tl1-m.tl-a>b{color:#b25000}html body .tl-r .tl1-ring>b,html body .tl1-m.tl-r>b{color:#d70015}
+html body .tl1-hrow,html body .tl1-row{display:grid;grid-template-columns:40px minmax(180px,1.1fr) minmax(260px,2fr) 20px;align-items:center;gap:14px}
+html body .tl1-hrow{padding:8px 16px;font-size:12px;font-weight:700;color:#3a3a3c;border-bottom:1px solid rgba(60,60,67,.08)}html body .tl1-hrow small{font-weight:500;color:#8e8e93;margin-left:4px}
+html body .tl1-m{display:flex;align-items:center;gap:12px;min-width:0}html body .tl1-m>b{font-size:20px;font-weight:800;min-width:56px}
+html body .tl1-mx{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}html body .tl1-mx small{font-size:12px;color:#6e6e73}
+@media (max-width:700px){ html body .tl1-hrow{display:none} html body .tl1-row{grid-template-columns:32px 1fr 16px} html body .tl1-row .tl1-m{grid-column:2/3} html body .tl1-sum{flex-direction:column;align-items:flex-start} }
 </style>
 
 </head>
@@ -17604,7 +17622,7 @@ async function ltFixFill(force){
 }
 function ltLeadsHtmlBuild(p,cutoff,mode,today,division){
  if(!canViewLeads()) return '';
- const head=`<div class="lt-section-head"><h3>Team scorecard</h3><span class="hint">Every lead’s team for the same ${mode} and division, against the targets</span><label class="rtl-chk basis-sw" style="margin-left:auto" title="${p.to>=today&&p.from<=today?'On: the goal for the working days up to and including today (Eastern Time); the hires target scales the same way · Off: the goal for the whole '+mode:'Only while the '+mode+' is still going'}"><button type="button" class="switch" role="switch" id="ltBasisSw" aria-checked="${leadsState.basis==='today'&&p.to>=today&&p.from<=today}" ${p.to>=today&&p.from<=today?'':'disabled'}><i></i></button>Target to date</label><button class="btn btn-secondary btn-sm" id="ltLeadsRefresh">↻ Refresh</button></div>`;
+ const head=`<div class="lt-section-head"><h3>Team scorecard</h3><span class="hint">Every lead’s team for the same ${mode} and division, against the schedule goal</span><label class="rtl-chk basis-sw" style="margin-left:auto" title="${p.to>=today&&p.from<=today?'On: the goal for the working days up to and including today (Eastern Time); the hires target scales the same way · Off: the goal for the whole '+mode:'Only while the '+mode+' is still going'}"><button type="button" class="switch" role="switch" id="ltBasisSw" aria-checked="${leadsState.basis==='today'&&p.to>=today&&p.from<=today}" ${p.to>=today&&p.from<=today?'':'disabled'}><i></i></button>Target to date</label><button class="btn btn-secondary btn-sm" id="ltLeadsRefresh">↻ Refresh</button></div>`;
  if(ltLeads.owner!==String(Server.user.id)||!ltLeads.teams){ setTimeout(()=>ltLoadLeads(),0); return `<section class="panel ta" data-section="team.leads">${head}<p class="hint">${ltLeads.error?'Could not load teams: '+escapeHtml(ltLeads.error):'Loading every team…'}</p></section>`; }
  setTimeout(()=>ltFixFill(),0);
  if(!ltLeads.teams.length) return `<section class="panel ta" data-section="team.leads">${head}<div id="ltFixHost"><p class="hint">No teams have been assigned yet.</p></div></section>`;
@@ -17667,40 +17685,23 @@ function ltLeadsHtmlBuild(p,cutoff,mode,today,division){
  const clashes=ltAllConflicts(ltLeads.teams).filter(c=>c.from<=p.to&&ltEnd(c.to)>=p.from);
  return `<section class="panel ta" data-section="team.leads">${head}<div id="ltFixHost"></div>${clashes.length?`<div class="warn-note la-conflicts" role="alert"><strong>${clashes.length} recruiter${clashes.length===1?' is':'s are'} on more than one team in this period</strong> — their numbers count twice. Fix in Settings → Users → Team assignments.<ul>${clashes.map(c=>`<li><b>${escapeHtml(c.name)}</b>: ${escapeHtml(c.lead)} and ${escapeHtml(c.other)} · ${escapeHtml(ltRangeText(c.from,c.to))}</li>`).join('')}</ul></div>`:''}
  ${(()=>{
-   // iOS look: a summary of every team on top, then one row per team lead
-   const tgt={goal:90, show:70, noshow:20, hpr:hprT};
-   const RCx={goal:'#ff2d55', show:'#34c759', noshow:'#ff9f0a', hpr:'#5e5ce6'};
-   const fill=(k,v)=>v==null?0:k==='noshow'?Math.max(4,Math.min(100,100-(v-0)*2.5)):Math.max(4,Math.min(100,v/(k==='hpr'?tgt.hpr:100)*100));
-   const val=(k,v)=>v==null?'–':k==='hpr'?v.toFixed(1):v.toFixed(0)+'%';
-   const lbl={goal:'Schedules vs goal', show:'Show rate', noshow:'No-show rate', hpr:'Hires / recruiter'};
-   const tl={goal:`target 90%+${soFar?' so far':''}`, show:'target 70%+', noshow:'target under 20%', hpr:soFar&&hprScale<1?`target ${tN(hprT)}+ so far`:'target 15+ a week'};
-   const metric=(k,v,T,pace,den,big)=>{ const b=band[k](v)||'n';
-     return `<div class="tl-m tl-${b}${big?' big':''}" data-tip="${escapeHtml(tipOf(k,T,pace,den))}"><span class="tl-ml"><i class="tl-dot" style="background:${RCx[k]}"></i>${lbl[k]}</span><b>${val(k,v)}</b><span class="tl-bar"><i style="width:${fill(k,v)}%"></i></span><small>${big?tl[k]:subOf(k,T,pace)}</small></div>`; };
-   const den=rows.reduce((a,r)=>a+(r.hprDen||0),0);
-   const allT={schedules:all.schedules,scheduledDateOf:all.scheduledDateOf,shows:all.shows,noShows:all.noShows,i9:all.i9};
-   const A={goal:rate(all.schedules,all.pace), show:rate(all.shows,all.scheduledDateOf,3), noshow:rate(all.noShows,all.scheduledDateOf,3), hpr:den?all.i9/den:null};
-   const ini=n=>String(n||'?').trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
-   const hue=n=>{ let h=0; for(const c of String(n)) h=(h*31+c.charCodeAt(0))%360; return h; };
-   const me=String(ltState.viewingId||Server.user.id);
-   // Activity-style rings: each ring fills up as the team gets to the target (full ring = goal met)
-   const RC={goal:'#ff2d55', show:'#34c759', noshow:'#ff9f0a', hpr:'#5e5ce6'};
-   const prog=(k,v)=>v==null?0:k==='goal'?v/90:k==='show'?v/70:k==='noshow'?(v<=20?1:Math.max(0,(40-v)/20)):v/(hprT||15);
-   const rings=(V,size)=>{ const w=size>80?10:6, gap=size>80?3:2, c=size/2; let r=c-w/2;
-     return `<svg class="tl-rings" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true">${['goal','show','noshow','hpr'].map(k=>{ const rr=r; r-=w+gap; const C=2*Math.PI*rr, pv=Math.max(0,Math.min(1,prog(k,V[k])));
-       return `<circle cx="${c}" cy="${c}" r="${rr}" fill="none" stroke="${RC[k]}" stroke-opacity=".18" stroke-width="${w}"/>${pv>0?`<circle cx="${c}" cy="${c}" r="${rr}" fill="none" stroke="${RC[k]}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${C.toFixed(2)}" stroke-dashoffset="${(C*(1-pv)).toFixed(2)}" transform="rotate(-90 ${c} ${c})"/>`:''}`; }).join('')}</svg>`; };
-   const met=V=>['goal','show','noshow','hpr'].filter(k=>band[k](V[k])==='g').length;
-   const metChip=V=>{ const n=met(V); return `<span class="tl-met m${n}">🎯 ${n} of 4 goals met</span>`; };
-   const ringTip=V=>['goal','show','noshow','hpr'].map(k=>`${lbl[k]}: ${val(k,V[k])} (${tl[k]})`).join(' · ');
-   return `<div class="tl-top"><div class="tl-ringcard" data-tip="${escapeHtml(ringTip(A))}">${rings(A,124)}<div><span class="tl-ml">All teams</span><b>${met(A)} of 4</b><small>goals met</small>
-     <ul class="tl-rkey">${['goal','show','noshow','hpr'].map(k=>`<li><i style="background:${RC[k]}"></i>${lbl[k]}</li>`).join('')}</ul></div></div>
-    <div class="tl-sum">${['goal','show','noshow','hpr'].map(k=>metric(k,A[k],allT,all.pace,den,true)).join('')}</div>
-   </div><div class="tl-sumcap">All teams · ${fmtNum(rows.reduce((a,r)=>a+r.people,0))} recruiters on ${rows.length} team${rows.length===1?'':'s'}</div>
-   <div class="tl-list" id="ltLeadsTable" role="list">
-    <div class="tl-hrow" aria-hidden="true"><span></span><span>Team lead</span>${['goal','show','noshow','hpr'].map(k=>`<span><i class="tl-dot" style="background:${RCx[k]}"></i>${lbl[k]}<small>${tl[k]}</small></span>`).join('')}<span></span></div>
-    ${sorted.map((r,i)=>`<div class="tl-row${r.tm.id===me?' mine':''}" role="listitem" tabindex="0" data-lt-lead="${escapeHtml(r.tm.id)}" aria-label="Open ${escapeHtml(r.tm.lead)}’s team">
+   // just schedules vs goal: one summary on top, then one row per team lead
+   const pctTxt=v=>v==null?'–':Math.round(v)+'%';
+   const ring=(v,size,w)=>{ const c=size/2, r=c-w/2-1, C=2*Math.PI*r, pv=v==null?0:Math.max(0,Math.min(1,v/100)), col=v==null?'#c7c7cc':v>=90?'#34c759':v>=50?'#ff9f0a':'#ff3b30';
+     return `<svg class="tl-rings" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true"><circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="${col}" stroke-opacity=".16" stroke-width="${w}"/>${pv>0?`<circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${C.toFixed(2)}" stroke-dashoffset="${(C*(1-pv)).toFixed(2)}" transform="rotate(-90 ${c} ${c})"/>`:''}</svg>`; };
+   const due=x=>tgNumber(x||0), short=(T,pace)=>{ const need=Math.ceil((pace||0)*.9)-(T.schedules||0); return need>0?`${fmtNum(need)} short of 90%`:'target reached ✓'; };
+   const A=rate(all.schedules,all.pace), onT=rows.filter(r=>r.goal!=null&&r.goal>=90).length, me=String(ltState.viewingId||Server.user.id);
+   const bandOf=v=>band.goal(v)||'n';
+   return `<div class="tl1-top"><div class="tl1-sum tl-${bandOf(A)}"><span class="tl1-ring">${ring(A,112,12)}<b>${pctTxt(A)}</b></span>
+      <div><span class="tl-ml">All teams · schedules vs goal</span><strong>${fmtNum(all.schedules||0)} <small>of ${due(all.pace)} due</small></strong>
+        <span class="tl-bar"><i style="width:${A==null?0:Math.max(2,Math.min(100,A))}%"></i></span>
+        <small>target 90%${soFar?' so far':''} · ${short({schedules:all.schedules},all.pace)} · ${onT} of ${rows.length} team${rows.length===1?'':'s'} on target · ${fmtNum(rows.reduce((a,r)=>a+r.people,0))} recruiters</small></div></div></div>
+   <div class="tl-list tl1-list" id="ltLeadsTable" role="list">
+    <div class="tl1-hrow" aria-hidden="true"><span></span><span>Team lead</span><span>Schedules vs goal <small>target 90%${soFar?' so far':''}</small></span><span></span></div>
+    ${sorted.map((r,i)=>`<div class="tl-row tl1-row${r.tm.id===me?' mine':''}" role="listitem" tabindex="0" data-lt-lead="${escapeHtml(r.tm.id)}" aria-label="Open ${escapeHtml(r.tm.lead)}’s team">
       <span class="tl-rank r${i+1}">${i+1}</span>
-      <span class="tl-who"><span class="tl-ringwrap" data-tip="${escapeHtml(ringTip(r))}">${rings(r,58)}</span><span><b>${escapeHtml(r.tm.lead)}${r.tm.id===me?' <em>You</em>':''}</b><small data-tip="${escapeHtml(r.members.map(m=>m.label).sort().join(' · '))}">${escapeHtml(r.tm.a.team_name||'')} · ${r.people} recruiter${r.people===1?'':'s'}</small>${metChip(r)}</span></span>
-      ${metric('goal',r.goal,r.T,r.pace)}${metric('show',r.show,r.T)}${metric('noshow',r.noshow,r.T)}${metric('hpr',r.hpr,r.T,0,r.hprDen)}
+      <span class="tl-who"><span><b>${escapeHtml(r.tm.lead)}${r.tm.id===me?' <em>You</em>':''}</b><small data-tip="${escapeHtml(r.members.map(m=>m.label).sort().join(' · '))}">${escapeHtml(r.tm.a.team_name||'')} · ${r.people} recruiter${r.people===1?'':'s'}${r.behind?` · ${r.behind} under 50% pace`:''}</small></span></span>
+      <span class="tl1-m tl-${bandOf(r.goal)}" data-tip="${escapeHtml(tipOf('goal',r.T,r.pace))}"><span class="tl1-ring s">${ring(r.goal,44,6)}</span><b>${pctTxt(r.goal)}</b><span class="tl1-mx"><span class="tl-bar"><i style="width:${r.goal==null?0:Math.max(2,Math.min(100,r.goal))}%"></i></span><small>${fmtNum(r.T.schedules||0)} of ${due(r.pace)} · ${short(r.T,r.pace)}</small></span></span>
       <span class="tl-chev" aria-hidden="true">›</span></div>`).join('')}
    </div>`; })()}
  <p class="tl-legend"><span><i class="g"></i>Meets the target</span><span><i class="a"></i>Close</span><span><i class="r"></i>Below</span><span class="tl-lh">Tap a team lead to open their team on My Team · point at a number to see the counts</span></p></section>`;
@@ -17975,7 +17976,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&currentVi
 
 
 /* ============================= INIT ============================= */
-const APP_VERSION = '2026.12.27.2';   // not shown anywhere; lets open pages notice a newer file (keep in step with What’s new)
+const APP_VERSION = '2026.12.27.3';   // not shown anywhere; lets open pages notice a newer file (keep in step with What’s new)
 // Everyone gets the latest look: the page checks the published file for a newer version — right after it opens
 // (switches straight over) and every few minutes / when the tab comes back (offers an Update button).
 const AppUpdate=(()=>{
@@ -21540,6 +21541,8 @@ const CandTable=(function(){
 <script>
 // ── What's new: updates named by date (Version YYYY.MM.DD.n), each change under NEW / FIXED / REMOVED
 const WHATS_NEW=[
+ {v:'2026.12.27.3', d:'2026-12-27', items:[
+   ['fixed','Team Leads is simpler','The Team Leads scorecard now shows only schedules vs goal: one summary for all teams, then each team lead with their %, schedules against the goal and how many short of 90%. Show rate, no-show rate, hires and the “goals met” rings are gone from this page.']]},
  {v:'2026.12.27.2', d:'2026-12-27', items:[
    ['new','Overview: one card per area, with rings you can explore','Recruiting, Onboarding and Order Entry are each one card now: rings, key numbers and the by-day chart together. Hover a ring (or its row) to light it up and see the detail — schedules left to reach the goal, no-shows, hires against target, candidates not started or not finished, each agent’s orders. Click it for the lowest and highest people (or divisions), and on Recruiting the chart switches to that measure. Active on assignment now sits inside the Recruiting card.'],
    ['new','New ring targets','Settings → Goals → Overview rings now has hires per recruiter a week. Order Entry has no goal — one ring per agent compares them with each other.'],
