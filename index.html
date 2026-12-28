@@ -4939,6 +4939,23 @@ html body .tl1-hrow{padding:8px 16px;font-size:12px;font-weight:700;color:#3a3a3
 html body .tl1-m{display:flex;align-items:center;gap:12px;min-width:0}html body .tl1-m>b{font-size:20px;font-weight:800;min-width:56px}
 html body .tl1-mx{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}html body .tl1-mx small{font-size:12px;color:#6e6e73}
 @media (max-width:700px){ html body .tl1-hrow{display:none} html body .tl1-row{grid-template-columns:32px 1fr 16px} html body .tl1-row .tl1-m{grid-column:2/3} html body .tl1-sum{flex-direction:column;align-items:flex-start} }
+
+/* ---------- own seat vs covering ---------- */
+html body .inc-tiles.mw-t5{grid-template-columns:repeat(5,minmax(0,1fr))}
+html body .mw .cp{color:#8944ab}html body .own-tile{box-shadow:0 0 0 1.5px rgba(175,82,222,.35)}
+html body .own-seg{display:inline-flex;background:#eeeef0;border-radius:9px;padding:2px}
+html body .own-seg button{border:0;background:none;font:600 12.5px inherit;padding:5px 11px;border-radius:7px;color:#3a3a3c;cursor:pointer;white-space:nowrap}html body .own-seg button.on{background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.12);color:#6a2fb5}
+html body .own-nm{display:block;font-size:14px}html body .own-card h3{white-space:nowrap}
+html body .own-seat{display:inline-block;background:#efe7fb;color:#6a2fb5;font-weight:700;border-radius:6px;padding:1px 7px;font-size:11.5px}html body .own-seat.cv{background:#f2f2f7;color:#3a3a3c;font-weight:600}
+html body .own-cv div{margin:2px 0;font-size:12.5px;white-space:nowrap}
+html body .own-t td.own-on,html body .own-t th.own-on{background:rgba(175,82,222,.06)}
+html body .own-b{display:inline-block;margin-top:4px;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px}html body .own-b.ok{background:#e8f8ed;color:#1a7f37}html body .own-b.no{background:#ffeceb;color:#c4161c}
+html body .own-chip{display:inline-flex;align-items:center;gap:5px;border:0;font:700 12px inherit;border-radius:999px;padding:4px 10px;background:#f3ecff;color:#6a2fb5;cursor:pointer;white-space:nowrap}
+html body .own-chip.zero{background:#f2f2f7;color:#8e8e93}
+@media (max-width:1100px){ html body .inc-tiles.mw-t5{grid-template-columns:repeat(3,minmax(0,1fr))} }
+
+html body .own-qbar{gap:10px;flex-wrap:wrap}html body .own-ql{font-size:13px;font-weight:600;color:#3a3a3c}html body .own-qn{font-size:12px;color:#8e8e93}
+html body .tl1-row .own-chip{margin-top:5px}
 </style>
 
 </head>
@@ -8380,16 +8397,16 @@ const RealNames=(()=>{
     if(!data||!data.segs) return null; const w=String(when||''); if(!/^\d{4}-\d{2}-\d{2}/.test(w)) return null;
     const t=w.length>=16&&w.slice(11,16)!=='00:00'?w.slice(0,10)+'T'+w.slice(11,16):w.slice(0,10)+'T12:00';
     const segs=data.segs.filter(x=>x.p===ps&&x.s<=t&&(!x.t||x.t>t));
-    const bk=segs.filter(x=>x.k==='backup'&&x.e); if(bk.length) return {e:bk[bk.length-1].e, n:bk[bk.length-1].n};
+    const bk=segs.filter(x=>x.k==='backup'&&x.e); if(bk.length) return {e:bk[bk.length-1].e, n:bk[bk.length-1].n, k:'backup'};
     const base=segs.filter(x=>x.k!=='backup').sort((a,b)=>a.s.localeCompare(b.s)); const m=base[base.length-1];
-    return m&&m.e&&m.k!=='unassigned'?{e:m.e,n:m.n}:null;
+    return m&&m.e&&m.k!=='unassigned'?{e:m.e,n:m.n,k:'own'}:null;
   }
   const nkey=n=>String(n||'').trim().toLowerCase().replace(/\s+/g,' ');
   function people(){ const m=new Map(); ((data&&data.segs)||[]).forEach(x=>{ if(!x.e||!x.n) return; const k=nkey(x.n);
       if(!m.has(k)) m.set(k,{e:'n:'+k, n:x.n, ids:new Set(), seats:new Set(), roles:[]});
       const o=m.get(k); o.ids.add(x.e); o.seats.add(x.p); o.roles.push({p:x.p, k:x.k, s:x.s, t:x.t}); });
     return [...m.values()].sort((a,b)=>a.n.localeCompare(b.n)); }
-  return {sync, load, chartName, whoAt, people, nkey, get scope(){ return data?data.scope:null; }, refresh(){ loadedAt=0; if(on) load(true); }, get on(){ return on; }};
+  return {sync, load, chartName, whoAt, people, nkey, get ready(){ return !!(data&&data.segs); }, get scope(){ return data?data.scope:null; }, refresh(){ loadedAt=0; if(on) load(true); }, get on(){ return on; }};
 })();
 
 // My account is a small sheet (opened from your name at the bottom of the menu), not a Settings page
@@ -15202,7 +15219,7 @@ function downloadRemarksTable(rows, week, band, soFar, opt={}){
   const d=new Date(week+'T12:00:00'), we=String(d.getDate()).padStart(2,'0')+'-'+d.toLocaleString('en-US',{month:'short'})+'-'+String(d.getFullYear()).slice(2);
   const remarkOf=n=>{ const all=Remarks.forWeek(n,week), ap=all.filter(r=>(r.status||'approved')==='approved'); return (ap.length?ap:all).map(r=>r.remark).join(' | '); };
   const H=['Recruiter Name','Week-End Date','# of Pipelines',opt.goalLabel||(soFar?'GOALS of Schedules (so far)':'GOALS of Schedules'),'# of Schedules','% Achieved vs Goals','Remarks'];
-  const data=rows.map(r=>{ const g=soFar?Math.round(r.expected):r.goal, pct=g?Math.round(r.sched/g*100):null; return [opt.nameOf?opt.nameOf(r.name):r.name,we,r.interviews||0,g||'NA',r.sched==null?'NA':r.sched,pct==null?'NA':pct+'%',remarkOf(r.name)]; });
+  const data=rows.map(r=>{ const g=soFar?Math.round(r.expected):r.goal, pct=g?Math.round(r.sched/g*100):null; return [opt.nameOf?opt.nameOf(r.name):r.name,we,r.interviews||0,g||'NA',r.sched==null?'NA':r.sched,pct==null?'NA':pct+'%',[remarkOf(opt.remarkName?opt.remarkName(r):r.name), opt.extra?opt.extra(r):''].filter(Boolean).join(' | ')]; });
   const ws=XLSX.utils.aoa_to_sheet([H,...data]); ws['!cols']=[{wch:26},{wch:13},{wch:14},{wch:22},{wch:14},{wch:19},{wch:70}];
   const wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, opt.sheet||(band==='below'?'Below 50%':'Remarks'));
   XLSX.writeFile(wb, opt.file||`remarks-${band==='below'?'below-50':band}-wk${weekOfDate(week).number}-${week}.xlsx`);
@@ -15213,7 +15230,7 @@ async function copyRemarksTable(rows, week, band, soFar, opt={}){
   const d=new Date(week+'T12:00:00'), we=String(d.getDate()).padStart(2,'0')+'-'+d.toLocaleString('en-US',{month:'short'})+'-'+String(d.getFullYear()).slice(2);
   const remarkOf=n=>{ const all=Remarks.forWeek(n,week), ap=all.filter(r=>(r.status||'approved')==='approved'); return (ap.length?ap:all).map(r=>r.remark).join(' | '); };
   const H=['Recruiter Name','Week-End Date','# of Pipelines',opt.goalLabel||(soFar?'GOALS of Schedules (so far)':'GOALS of Schedules'),'# of Schedules','% Achieved vs Goals','Remarks'];
-  const data=rows.map(r=>{ const g=soFar?Math.round(r.expected):r.goal, pct=g?Math.round(r.sched/g*100):null; return [opt.nameOf?opt.nameOf(r.name):r.name,we,r.interviews||0,g||'NA',r.sched==null?'NA':r.sched,pct==null?'NA':pct+'%',remarkOf(r.name)]; });
+  const data=rows.map(r=>{ const g=soFar?Math.round(r.expected):r.goal, pct=g?Math.round(r.sched/g*100):null; return [opt.nameOf?opt.nameOf(r.name):r.name,we,r.interviews||0,g||'NA',r.sched==null?'NA':r.sched,pct==null?'NA':pct+'%',[remarkOf(opt.remarkName?opt.remarkName(r):r.name), opt.extra?opt.extra(r):''].filter(Boolean).join(' | ')]; });
   const th='background:#1f5f8b;color:#ffffff;font-weight:700;text-transform:none;letter-spacing:0;font-family:Calibri,Arial,sans-serif;font-size:11pt;border:1px solid #000;padding:4px 8px;text-align:left;vertical-align:middle';
   const td='font-family:Calibri,Arial,sans-serif;font-size:11pt;border:1px solid #000;padding:3px 8px;vertical-align:top';
   const pctBg=band==='below'?'#ffff00':band==='good'?'#c6efce':'#ffeb9c';
@@ -15375,7 +15392,7 @@ function trRemarkWeek(D){ return trState.period==='this'?(D.cur||D.done[D.done.l
 function trHasRemark(name,we){ try{ return (Remarks.list||[]).some(r=>r.recruiter===name&&r.week_end_date===we&&(r.status||'approved')!=='rejected'); }catch(e){ return false; } }
 
 /* ---- Incentives: one miss a month is allowed; two or more and the person isn't eligible that month (by real name) ---- */
-const incState={month:null, q:'', div:'', team:'', show:{not:true, risk:true, ok:false}};
+const incState={month:null, q:'', div:'', team:'', show:{not:true, risk:true, ok:false}, seatMode:'all'};
 function incRule(){ const v=KV.get('incentiveRule')||{}; return {maxMiss:Number.isFinite(+v.maxMiss)?+v.maxMiss:1, pct:+v.pct||100}; }
 // a week belongs to the month holding most of its working days (Mon–Fri); a tie goes to the month it ends in
 function incWeekMonth(we){ const st=weekOfDate(we).weekStart, c={}; for(let i=0;i<7;i++){ const d=tgShift(st,i), w=new Date(d+'T12:00:00Z').getUTCDay(); if(w===0||w===6) continue; const m=d.slice(0,7); c[m]=(c[m]||0)+1; }
@@ -15386,7 +15403,8 @@ function incSeatDays(rec){ const out={}; const dl=rec&&rec.daily&&Object.keys(re
   if(use) Object.entries(use).forEach(([d,x])=>{ const n=+((x&&x.schedules)||0); if(n) out[String(d).slice(0,10)]=(out[String(d).slice(0,10)]||0)+n; });
   else L.forEach(x=>{ const d=String(x.date||'').slice(0,10); if(d) out[d]=(out[d]||0)+1; });
   return out; }
-function incCompute(month, rnd){
+function incCompute(month, rnd, mode){
+  mode=mode||'all';
   const only=rnd&&rnd.scope==='team'?new Set(rnd.team||[]):null;   // team leads: their team's seats only
   const rule=incRule(), today=ltToday(), curStart=weekOfDate(today).weekStart;
   const weeks=[...new Set((weeksData||[]).map(w=>w.weekEndDate))].sort().filter(we=>incWeekMonth(we)===month);
@@ -15395,6 +15413,7 @@ function incCompute(month, rnd){
     Object.entries(W.byRecruiter||{}).forEach(([seat,rec])=>{ if(seat==='Unassigned'||excludedRecruitersSet.has(seat)||(only&&!only.has(seat))) return; const days=incSeatDays(rec);
       for(let i=0;i<7;i++){ const d=tgShift(st,i); if(d>today) break; const wd=new Date(d+'T12:00:00Z').getUTCDay(), g=(wd===0||wd===6)?0:+(ltDailyGoal(seat,d)||0), n=days[d]||0; if(!g&&!n) continue;
         const who=RealNames.whoAt(seat,d+'T12:00');
+        if(who&&mode==='own'&&who.k==='backup') continue; if(who&&mode==='cover'&&who.k!=='backup') continue;
         if(!who){ const x=noName.get(seat)||{seat, days:0, sched:0}; x.days++; x.sched+=n; noName.set(seat,x); continue; }
         const key=RealNames.nkey(who.n); if(!P.has(key)) P.set(key,{key, name:who.n, seats:new Map(), weeks:{}, division:rec.division||'', branch:rec.branch||''});
         const p=P.get(key); const wk=p.weeks[we]||(p.weeks[we]={sched:0, goal:0, done, seats:new Set()}); wk.sched+=n; wk.goal+=g; wk.seats.add(seat);
@@ -15421,7 +15440,7 @@ async function renderIncentivesView(){
   if(!rnd||rnd.scope==='none'){ host.innerHTML='<div class="panel"><p class="hint" style="margin:0;">Qualifiers are worked out by real name, and you don’t have access to real names. Ask an admin for the Recruiter identity right.</p></div>'; return; }
   try{ if(typeof ltLoadLeads==='function'&&canViewLeads()&&!ltLeads.teams&&!st.teamsAsked){ st.teamsAsked=true; Promise.resolve(ltLoadLeads()).then(()=>{ if(currentView==='incentives') renderIncentivesView(); }).catch(()=>{}); } }catch(e){}
   const months=[...new Set((weeksData||[]).map(w=>incWeekMonth(w.weekEndDate)))].sort();
-  const C=incCompute(st.month, rnd), rule=C.rule, teams=trTeams();
+  const C=incCompute(st.month, rnd, st.seatMode), rule=C.rule, teams=trTeams();
   const q=st.q.trim().toLowerCase(), endDay=C.weeks[C.weeks.length-1]||ltToday();
   const inTeam=p=>!st.team||[...p.seats.keys()].some(seat=>(trTeamOf(seat,endDay)||{}).id===st.team);
   const list=C.people.filter(p=>(!st.div||p.division===st.div)&&inTeam(p)&&(!q||p.name.toLowerCase().includes(q)||[...p.seats.keys()].some(x=>x.toLowerCase().includes(q))));
@@ -15439,10 +15458,12 @@ async function renderIncentivesView(){
   const sec=(k,dot,title,sub)=>{ const L=G[k], open=st.show[k]!==false&&(k!=='ok'||st.show.ok);
     return `<section class="inc-card"><header><i style="background:${dot}"></i><h3>${title} · ${L.length}</h3><small>${sub}</small><span class="tr-sp"></span><button type="button" class="link-btn" data-inc-tg="${k}">${open?'Hide':'Show'}</button></header>
       ${open?(L.length?`<div class="inc-scroll"><table class="inc-t">${head}<tbody>${L.map(row).join('')}</tbody></table></div>`:'<p class="tr-empty">Nobody here.</p>'):''}</section>`; };
-  const ruleTxt=`<b>The rule:</b> anyone who misses their weekly schedule goal${rule.pct!==100?` (under ${rule.pct}%)`:''} <b>more than ${rule.maxMiss===0?'zero times':rule.maxMiss===1?'once':rule.maxMiss+' times'}</b> in the month isn’t eligible. A week counts in the month that has most of its working days${C.weeks.length?` (${E(incMonthLabel(st.month).split(' ')[0])}: Wk ${weekOfDate(C.weeks[0]).number}–${weekOfDate(C.weeks[C.weeks.length-1]).number})`:''}. Days someone covered another seat count toward that person.`;
+  const ruleTxt=`<b>The rule:</b> anyone who misses their weekly schedule goal${rule.pct!==100?` (under ${rule.pct}%)`:''} <b>more than ${rule.maxMiss===0?'zero times':rule.maxMiss===1?'once':rule.maxMiss+' times'}</b> in the month isn’t eligible. A week counts in the month that has most of its working days${C.weeks.length?` (${E(incMonthLabel(st.month).split(' ')[0])}: Wk ${weekOfDate(C.weeks[0]).number}–${weekOfDate(C.weeks[C.weeks.length-1]).number})`:''}. ${st.seatMode==='own'?'Only days on their own seat count.':st.seatMode==='cover'?'Only days covering other seats count.':'Days someone covered another seat count toward that person.'}`;
   host.innerHTML=`<div class="inc">
     <div class="inc-bar"><div class="inc-mon"><button type="button" data-inc-m="-1" ${mi<=0?'disabled':''} aria-label="Previous month">‹</button><b>${E(incMonthLabel(st.month))}</b><button type="button" data-inc-m="1" ${mi>=months.length-1?'disabled':''} aria-label="Next month">›</button></div>
       ${C.monthDone?'<span class="inc-tag done">Month finished</span>':'<span class="inc-tag">Month in progress — results can still change</span>'}</div>
+    <div class="inc-bar own-qbar"><span class="own-ql">Count schedules from</span><span class="own-seg" role="radiogroup" aria-label="Count schedules from">${[['all','All seats'],['own','Own seat'],['cover','Covering others']].map(([k,l])=>`<button type="button" role="radio" aria-checked="${st.seatMode===k}" class="${st.seatMode===k?'on':''}" data-inc-sm="${k}">${l}</button>`).join('')}</span>
+      <small class="own-qn">${st.seatMode==='own'?'Only days on their own seat — covers don’t help or hurt.':st.seatMode==='cover'?'Only days spent covering other seats.':'Own seat and covers together (the usual way).'}</small></div>
     <div class="inc-rule">🎯 <span>${ruleTxt}</span>${adm?'<button type="button" class="link-btn" id="incRuleBtn">Change rule</button>':''}</div>
     <div class="inc-tiles">
       <button type="button" class="inc-tile" data-inc-go="ok"><b class="cg">${N(G.ok.length)}</b><span>✅ Eligible</span><small>missed goal ${rule.maxMiss===0?'never':rule.maxMiss===1?'0 or 1 time':'up to '+rule.maxMiss+' times'}</small></button>
@@ -15463,6 +15484,7 @@ async function renderIncentivesView(){
   // wiring
   const rr=()=>{ incState.self=true; return renderIncentivesView(); };
   host.querySelectorAll('[data-inc-m]').forEach(b=>b.onclick=()=>{ const i=months.indexOf(st.month)+(+b.dataset.incM); if(months[i]){ st.month=months[i]; rr(); } });
+  host.querySelectorAll('[data-inc-sm]').forEach(b=>b.onclick=()=>{ st.seatMode=b.dataset.incSm; rr(); });
   host.querySelectorAll('[data-inc-tg]').forEach(b=>b.onclick=()=>{ const k=b.dataset.incTg; const open=st.show[k]!==false&&(k!=='ok'||st.show.ok); st.show[k]=!open; rr(); });
   host.querySelectorAll('[data-inc-go]').forEach(b=>b.onclick=()=>{ const k=b.dataset.incGo; if(k!=='seats'){ st.show[k]=true; rr(); } setTimeout(()=>{ const el=k==='seats'?document.getElementById('incSeats'):[...document.querySelectorAll('.inc-card')].find(x=>x.querySelector(`[data-inc-tg="${k}"]`)); el?.scrollIntoView({behavior:'smooth',block:'start'}); },50); });
   const qi=host.querySelector('#incQ'); if(qi){ let t; qi.addEventListener('input',()=>{ clearTimeout(t); t=setTimeout(()=>{ st.q=qi.value; const pos=qi.selectionStart; rr().then(()=>{ const n=document.getElementById('incQ'); if(n){ n.focus(); try{ n.setSelectionRange(pos,pos); }catch(e){} } }); },250); }); }
@@ -15472,7 +15494,7 @@ async function renderIncentivesView(){
   const table=()=>{ const H=['Person','Seats',...C.weeks.map(we=>'Wk '+weekOfDate(we).number+' %'),'Missed','Weeks judged','Status','Override reason'];
     const rows=[...G.not,...G.risk,...G.ok].map(p=>[p.name,p.own.map(x=>x.seat).join(', '),...p.ws.map(w=>w.none?'':!w.done?'so far '+N(w.sched)+'/'+N(Math.round(w.goal)):Math.round(w.pct)+'%'),p.miss,p.judged,p.status==='not'?'Not eligible':p.status==='risk'?'At risk':'Eligible',p.override?p.override.reason||'':'']); return {H,rows}; };
   host.querySelector('#incCopy')?.addEventListener('click',async()=>{ const {H,rows}=table(); const tsv=[H,...rows].map(r=>r.map(v=>String(v).replace(/[\t\r\n]+/g,' ')).join('\t')).join('\n'); try{ await navigator.clipboard.writeText(tsv); showToast('Copied '+rows.length+' people — paste into email or Excel.'); }catch(e){ showToast('Your browser blocked copying.'); } });
-  host.querySelector('#incXl')?.addEventListener('click',()=>{ if(typeof XLSX==='undefined'){ showToast('The Excel tools are still loading — try again in a moment.'); return; } const {H,rows}=table(); const ws=XLSX.utils.aoa_to_sheet([H,...rows]); ws['!cols']=H.map((h,i)=>({wch:i===0?24:i===1?34:i===H.length-1?40:12})); const wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,ws,'Qualifiers'); XLSX.writeFile(wb,'qualifiers-'+st.month+'.xlsx'); });
+  host.querySelector('#incXl')?.addEventListener('click',()=>{ if(typeof XLSX==='undefined'){ showToast('The Excel tools are still loading — try again in a moment.'); return; } const {H,rows}=table(); const ws=XLSX.utils.aoa_to_sheet([H,...rows]); ws['!cols']=H.map((h,i)=>({wch:i===0?24:i===1?34:i===H.length-1?40:12})); const wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,ws,'Qualifiers'); XLSX.writeFile(wb,'qualifiers-'+st.month+(st.seatMode==='all'?'':st.seatMode==='own'?'-own-seat':'-covering')+'.xlsx'); });
   host.querySelector('#incRuleBtn')?.addEventListener('click',()=>incRuleDialog());
   host.querySelectorAll('[data-inc-ov]').forEach(b=>b.onclick=()=>{ const p=C.people.find(x=>x.key===b.dataset.incOv); if(p) incOverrideDialog(st.month,p); });
 }
@@ -15580,7 +15602,27 @@ function bbPick(anchor, items, cur, onPick){
 function bbWirePick(host, key, items, cur, onPick){ const b=host.querySelector(`.bb-pick[data-pick="${key}"]`); if(!b) return; b.onclick=()=>{ if(document.querySelector('.bb-pop')&&b.getAttribute('aria-expanded')==='true'){ document.querySelector('.bb-pop')._close(); return; } bbPick(b, items, cur, onPick); }; }
 
 /* ---- Performance Review = the mid-week check: as of a day (Wednesday by default), who has reached their target till that day ---- */
-const mwState={week:null, day:null, q:'', div:'', team:'', teamInit:false, showOk:false, rv:{rvf:'todo',rvOpen:false}};
+document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-own-team]'); if(!b) return; e.stopPropagation(); e.preventDefault();
+  mwState.team=b.dataset.ownTeam; mwState.teamInit=true; mwState.seatMode='own'; mwState.week=weekOfDate(b.dataset.ownTo).weekEnd; mwState.day=null;
+  const go=()=>{ const nb=document.querySelector('#navList button[data-view="highlights"]'); if(nb) nb.click(); setTimeout(()=>document.getElementById('mwOwn')?.scrollIntoView({behavior:'smooth',block:'start'}),400); };
+  if(typeof RealNames!=='undefined'&&!RealNames.on){ const sw=document.querySelector('#rnSwitch input'); if(sw) sw.click(); setTimeout(go,300); } else go(); },true);
+/* ---- own seat vs covering: per real name, what they did on their own seat and on seats they covered ---- */
+function rnSplit(from, cut){
+  const out=new Map(); if(!(typeof RealNames!=='undefined'&&RealNames.ready)) return out;
+  (weeksData||[]).forEach(W=>{ const st=weekOfDate(W.weekEndDate).weekStart; if(W.weekEndDate<from||st>cut) return;
+    Object.entries(W.byRecruiter||{}).forEach(([seat,rec])=>{ if(seat==='Unassigned'||excludedRecruitersSet.has(seat)) return; const days=incSeatDays(rec);
+      for(let i=0;i<7;i++){ const d=tgShift(st,i); if(d<from||d>cut) continue; const wd=new Date(d+'T12:00:00Z').getUTCDay(), g=(wd===0||wd===6)?0:+(ltDailyGoal(seat,d)||0), n=days[d]||0; if(!g&&!n) continue;
+        const who=RealNames.whoAt(seat,d+'T12:00'); if(!who||!who.n) continue;
+        const key=RealNames.nkey(who.n); let P=out.get(key); if(!P){ P={key, name:who.n, own:{s:0,g:0,seats:new Map()}, cover:{s:0,g:0,seats:new Map()}, division:'', branch:''}; out.set(key,P); }
+        const part=who.k==='backup'?P.cover:P.own; part.s+=n; part.g+=g; const sm=part.seats.get(seat)||{seat,s:0,g:0,days:[]}; sm.s+=n; sm.g+=g; sm.days.push(d); part.seats.set(seat,sm);
+        if(who.k!=='backup'&&!P.division){ P.division=rec.division||''; P.branch=rec.branch||''; } } }); });
+  out.forEach(P=>{ P.all={s:P.own.s+P.cover.s, g:P.own.g+P.cover.g}; ['own','cover','all'].forEach(k=>{ const x=P[k]; x.pct=x.g>0?x.s/x.g*100:null; });
+    P.ownSeat=([...P.own.seats.values()].sort((a,b)=>b.days.length-a.days.length)[0]||{}).seat||null; if(!P.division){ const c=[...P.cover.seats.keys()][0]; const W=(weeksData||[]).find(w=>w.byRecruiter&&w.byRecruiter[c]); if(W){ P.division=W.byRecruiter[c].division||''; } } });
+  return out; }
+const SEAT_MODES=[['own','Own seat'],['cover','Covering others'],['all','All seats']];
+function seatDaysTxt(days){ const L=[...new Set(days)].sort(), w=d=>['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][new Date(d+'T12:00:00Z').getUTCDay()];
+  if(!L.length) return ''; if(L.length===1) return w(L[0]); const run=L.every((d,i)=>!i||tgShift(L[i-1],1)===d||new Date(L[i-1]+'T12:00:00Z').getUTCDay()===5&&tgShift(L[i-1],3)===d); return run?w(L[0])+'–'+w(L[L.length-1]):L.map(w).join(', '); }
+const mwState={week:null, day:null, q:'', div:'', team:'', teamInit:false, showOk:false, seatMode:'own', rv:{rvf:'todo',rvOpen:false}};
 const MW_DAYS=['Monday','Tuesday','Wednesday','Thursday','Friday'];
 function mwData(){
   const st=mwState, weeks=[...new Set((weeksData||[]).map(w=>w.weekEndDate))].sort(), today=ltToday();
@@ -15628,21 +15670,48 @@ function renderHighlightsView(){
       ${key==='ok'?`<button type="button" class="link-btn" id="mwOkTg">${open?'Hide':'Show'}</button>`:''}</header>
       ${open?(L.length?`<div class="mw-scroll"><table class="mw-t">${head}<tbody>${L.map(row).join('')}</tbody></table></div>`:`<p class="tr-empty">${q||st.div||st.team?'No match.':key==='off'?'Everyone is on track. 🎉':'Nobody yet.'}</p>`):''}</section>`;
   const pctAll=tT?Math.round(tS/tT*100):0, okPct=list.length?Math.round(ok.length/list.length*100):0;
+  // own seat vs covering others (only with Real names on and access to them)
+  const rnOn=typeof RealNames!=='undefined'&&RealNames.on&&(RealNames.scope==null||RealNames.scope!=='none');
+  if(rnOn&&!RealNames.ready&&!st.rnAsked){ st.rnAsked=true; Promise.resolve(RealNames.load()).then(()=>{ if(currentView==='highlights') rr(); }).catch(()=>{}); }
+  const SP=rnOn?[...rnSplit(D.ws, D.asOf>ltToday()?ltToday():D.asOf).values()]:[];
+  const spIn=SP.filter(P=>(!st.div||P.division===st.div)&&(!st.team||(P.ownSeat&&(trTeamOf(P.ownSeat,D.asOf)||{}).id===st.team)||[...P.cover.seats.keys()].some(x=>(trTeamOf(x,D.asOf)||{}).id===st.team))&&(!q||P.name.toLowerCase().includes(q)||[...P.own.seats.keys(),...P.cover.seats.keys()].some(x=>x.toLowerCase().includes(q))));
+  const ownShort=spIn.filter(P=>P.own.g>0&&P.own.pct<100), madeUp=ownShort.filter(P=>P.all.pct>=100).length;
+  const sm=st.seatMode||'own';
+  const spList=(sm==='own'?ownShort:sm==='cover'?spIn.filter(P=>P.cover.g>0||P.cover.s>0):spIn.filter(P=>P.all.g>0&&P.all.pct<100)).slice().sort((a,b)=>(a[sm].pct??999)-(b[sm].pct??999));
+  const pp=x=>x.pct==null?'<span class="mw-n">–</span>':`<span class="mw-p ${cls(x.pct)}">${Math.round(x.pct)}%</span> <span class="mw-n"><b>${N(x.s)}</b> of ${N(Math.round(x.g))}${x.pct<100?` · ${N(Math.max(0,Math.ceil(x.g-x.s)))} short`:''}</span>`;
+  const seatRow=P=>{ const rk=P.ownSeat, l=rk?Remarks.forWeek(rk,D.we).filter(x=>(x.status||'approved')!=='rejected'):[], last=l[l.length-1];
+    const tm=P.ownSeat&&trTeamOf(P.ownSeat,D.asOf);
+    const badge=P.own.g>0&&P.own.pct<100?(P.all.pct>=100?'<span class="own-b ok">✓ reached with covers</span>':'<span class="own-b no">✗ still short</span>'):'';
+    return `<tr><td class="mw-nm"><b class="own-nm" data-no-rn>${E(P.name)}</b><small>${[P.division,tm?tm.lead+'’s team':''].filter(Boolean).map(E).join(' · ')}</small></td>
+      <td>${[...P.own.seats.values()].map(x=>`<span class="own-seat" data-no-rn>${E(x.seat)}</span>`).join(' ')||'<span class="mw-n">–</span>'}</td>
+      <td class="${sm==='own'?'own-on':''}">${pp(P.own)}</td>
+      <td class="own-cv ${sm==='cover'?'own-on':''}">${P.cover.seats.size?[...P.cover.seats.values()].map(x=>`<div><span class="own-seat cv" data-no-rn>${E(x.seat)}</span> ${E(seatDaysTxt(x.days))} · ${N(x.s)} of ${N(Math.round(x.g))}</div>`).join('')+(sm==='cover'?`<div>${pp(P.cover)}</div>`:''):'<span class="mw-n">no covers</span>'}</td>
+      <td class="${sm==='all'?'own-on':''}">${pp(P.all)}${badge?'<br>'+badge:''}</td>
+      <td class="mw-rm">${last?`<span title="${E(last.remark)}">💬 ${E(last.remark)}</span>`:(P[sm].pct!=null&&P[sm].pct<100?'<span class="mw-none">No remark yet</span>':'')}</td>
+      <td>${rk?`<button type="button" class="tr-rm${last?' done':''}" data-own-add="${E(P.key)}">${last?'✓ Remark':'＋ Remark'}</button>`:''}</td></tr>`; };
+  const ownTitle=sm==='own'?'Short on their own seat':sm==='cover'?'Covering others':'Short across all seats';
+  const ownSub=sm==='own'?`below their own seat’s target till ${E(D.dayName)} — even if covers made up the difference`:sm==='cover'?`schedules made while covering other seats, against those seats’ target till ${E(D.dayName)}`:`own seat and covers together, below target till ${E(D.dayName)}`;
+  const ownSec=rnOn?`<section class="mw-card own-card" id="mwOwn"><header><i style="background:#af52de"></i><h3>${ownTitle} · ${spList.length}</h3><small>${ownSub}</small><span class="tr-sp"></span>
+      <span class="own-seg" role="radiogroup" aria-label="Numbers to show">${SEAT_MODES.map(([k,l])=>`<button type="button" role="radio" aria-checked="${sm===k}" class="${sm===k?'on':''}" data-own-m="${k}">${l}</button>`).join('')}</span>
+      ${spList.length?`<button type="button" class="tr-bbtn" data-own-copy>📋 Copy</button><button type="button" class="tr-bbtn" data-own-xl>⬇ Excel</button>`:''}</header>
+      ${!RealNames.ready?'<p class="tr-empty">Loading real names…</p>':spList.length?`<div class="mw-scroll"><table class="mw-t own-t"><thead><tr><th>Person</th><th>Own seat</th><th class="${sm==='own'?'own-on':''}">Own seat till ${short}</th><th class="${sm==='cover'?'own-on':''}">Covered seats</th><th class="${sm==='all'?'own-on':''}">All seats together</th><th>Remark</th><th></th></tr></thead><tbody>${spList.map(seatRow).join('')}</tbody></table></div>`:`<p class="tr-empty">${sm==='own'?'Everyone has reached their own seat’s target. 🎉':sm==='cover'?'Nobody covered another seat in these days.':'Nobody is short across all seats.'}</p>`}</section>`:'';
   host.innerHTML=`<div class="mw">
     <div class="mw-bar"><div class="inc-mon"><button type="button" data-mw-w="-1" ${wi<=0?'disabled':''} aria-label="Previous week">‹</button><b>Wk ${wk} · ${E(fmtDate(D.ws))} – ${E(fmtDate(D.we))}</b><button type="button" data-mw-w="1" ${wi>=D.weeks.length-1?'disabled':''} aria-label="Next week">›</button></div>
       <span class="mw-asof">As of ${bbPickBtn('mwDay', dayItems[st.day].label, 'As of day')}</span>
       ${D.future?'<span class="inc-tag">This day hasn’t happened yet — showing up to today</span>':''}</div>
     <div class="inc-rule">🎯 <span><b>Target till ${E(D.dayName)}</b> = each person’s daily goal (weekly goal ÷ 5) × working days from Monday to ${E(D.dayName)}, skipping holidays and days off. <b>On track</b> = schedules have reached that target.</span></div>
-    <div class="inc-tiles">
+    <div class="inc-tiles${rnOn?' mw-t5':''}">
       <button type="button" class="inc-tile" data-mw-go="ok"><b class="cg">${N(ok.length)}<em> of ${N(list.length)}</em></b><span>✅ On track</span><small>${okPct}% of recruiters reached their target till ${short}</small></button>
       <button type="button" class="inc-tile" data-mw-go="off"><b class="cr">${N(off.length)}</b><span>⛔ Not on track</span><small>${N(off.filter(r=>r.pct>=80).length)} close (80–99%) · ${N(off.filter(r=>r.pct<80).length)} under 80%</small></button>
       <button type="button" class="inc-tile" data-mw-go="off"><b class="ca">${N(noRem)}</b><span>💬 Need a remark</span><small>not on track and no remark yet this week</small></button>
+      ${rnOn?`<button type="button" class="inc-tile own-tile" data-own-go><b class="cp">${RealNames.ready?N(ownShort.length):'…'}</b><span>🪑 Short on own seat</span><small>${N(madeUp)} made it up by covering other seats</small></button>`:''}
       <div class="inc-tile mw-tot"><b class="${pctAll>=100?'cg':pctAll>=80?'ca':'cr'}">${pctAll}%</b><span>📊 Everyone together</span><small>${N(tS)} of ${N(tT)} schedules till ${short}</small></div></div>
     <div class="tr-tools"><label class="tr-search"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input type="search" id="mwQ" value="${E(st.q)}" placeholder="Search a recruiter, real name or branch" aria-label="Search a recruiter, real name or branch"></label>
       ${bbPickBtn('mwDiv', (divItems.find(x=>x.value===st.div)||divItems[0]).label, 'Division')}
       ${teams.length?bbPickBtn('mwTeam', (teamItems.find(x=>String(x.value)===String(st.team))||teamItems[0]).label, 'Team'):''}
       <span class="tr-sp"></span><span class="mw-key"><i class="mw-d g"></i>reached <i class="mw-d a"></i>80–99% <i class="mw-d r"></i>under 80%</span></div>
     ${sec('off','#ff3b30','Not on track',`below their target till ${E(D.dayName)} — lowest first`,off,true)}
+    ${ownSec}
     ${sec('ok','#34c759','On track',`reached their target till ${E(D.dayName)}`,ok,st.showOk)}
     ${alertsRemarksSectionHtml({week:D.we, rvf:st.rv.rvf, rvOpen:st.rv.rvOpen}, D.rows, q)}
   </div>`;
@@ -15658,6 +15727,16 @@ function renderHighlightsView(){
   host.querySelectorAll('[data-mw-copy]').forEach(b=>b.onclick=()=>{ const k=b.dataset.mwCopy; copyRemarksTable(k==='off'?off:ok, D.we, k==='off'?'below':'good', true, opt(k)); });
   host.querySelectorAll('[data-mw-xl]').forEach(b=>b.onclick=()=>{ const k=b.dataset.mwXl; downloadRemarksTable(k==='off'?off:ok, D.we, k==='off'?'below':'good', true, opt(k)); });
   host.querySelectorAll('[data-mw-open]').forEach(b=>b.onclick=()=>openRemarksModal(b.dataset.mwOpen, D.we));
+  host.querySelectorAll('[data-own-m]').forEach(b=>b.onclick=()=>{ st.seatMode=b.dataset.ownM; rr(); });
+  host.querySelector('[data-own-go]')?.addEventListener('click',()=>{ st.seatMode='own'; rr(); setTimeout(()=>document.getElementById('mwOwn')?.scrollIntoView({behavior:'smooth',block:'start'}),50); });
+  host.querySelectorAll('[data-own-add]').forEach(b=>b.onclick=()=>{ const P=spList.find(x=>x.key===b.dataset.ownAdd); if(!P||!P.ownSeat) return;
+    openRemarksModal(P.ownSeat, D.we, `${P.name} · own seat ${Math.round(P.own.pct||0)}% (${P.own.s} of ${Math.round(P.own.g)})${P.cover.seats.size?' · covered '+[...P.cover.seats.values()].map(x=>x.seat+' '+seatDaysTxt(x.days)+' ('+x.s+')').join(', '):''} · all seats ${Math.round(P.all.pct||0)}%`); });
+  const ownRows=()=>spList.map(P=>({name:P.key, interviews:'–', sched:P[sm].s, expected:P[sm].g, goal:P[sm].g, pct:P[sm].pct}));
+  const ownOpt={nameOf:k=>{ const P=spList.find(x=>x.key===k); return P?P.name+(P.ownSeat?' ('+P.ownSeat+')':''):k; }, remarkName:r=>{ const P=spList.find(x=>x.key===r.name); return P&&P.ownSeat||''; },
+    extra:r=>{ const P=spList.find(x=>x.key===r.name); if(!P) return ''; const cv=[...P.cover.seats.values()].map(x=>`covered ${x.seat} ${seatDaysTxt(x.days)}: ${x.s} of ${Math.round(x.g)}`); return [sm!=='own'&&P.own.g?`own seat ${Math.round(P.own.pct||0)}%`:'', ...cv, sm!=='all'&&P.cover.seats.size?`all seats ${Math.round(P.all.pct||0)}%`:''].filter(Boolean).join('; '); },
+    goalLabel:`GOALS of Schedules (${sm==='own'?'own seat':sm==='cover'?'covering':'all seats'}, till ${D.dayName})`, sheet:sm==='own'?'Own seat':sm==='cover'?'Covering others':'All seats', file:`performance-review-wk${wk}-till-${short.toLowerCase()}-${sm==='own'?'own-seat':sm==='cover'?'covering':'all-seats'}.xlsx`};
+  host.querySelector('[data-own-copy]')?.addEventListener('click',()=>copyRemarksTable(ownRows(), D.we, 'below', true, ownOpt));
+  host.querySelector('[data-own-xl]')?.addEventListener('click',()=>downloadRemarksTable(ownRows(), D.we, 'below', true, ownOpt));
   host.querySelectorAll('[data-mw-add]').forEach(b=>b.onclick=()=>{ const r=D.rows.find(x=>x.name===b.dataset.mwAdd); openRemarksModal(b.dataset.mwAdd, D.we, r?`${r.sched} of ${r.target} schedules till ${D.dayName} (${Math.round(r.pct)}%)`:''); });
   try{ wireRemarkReviews(host, rr); }catch(e){}
   host.querySelectorAll('[data-rvf]').forEach(b=>b.onclick=()=>{ st.rv.rvf=b.dataset.rvf; st.rv.rvOpen=true; rr(); });
@@ -17691,6 +17770,12 @@ function ltLeadsHtmlBuild(p,cutoff,mode,today,division){
      return `<svg class="tl-rings" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true"><circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="${col}" stroke-opacity=".16" stroke-width="${w}"/>${pv>0?`<circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${C.toFixed(2)}" stroke-dashoffset="${(C*(1-pv)).toFixed(2)}" transform="rotate(-90 ${c} ${c})"/>`:''}</svg>`; };
    const due=x=>tgNumber(x||0), short=(T,pace)=>{ const need=Math.ceil((pace||0)*.9)-(T.schedules||0); return need>0?`${fmtNum(need)} short of 90%`:'target reached ✓'; };
    const A=rate(all.schedules,all.pace), onT=rows.filter(r=>r.goal!=null&&r.goal>=90).length, me=String(ltState.viewingId||Server.user.id);
+   // own seat check (needs real names)
+   const rnOK=typeof RealNames!=='undefined'&&RealNames.ready&&RealNames.scope&&RealNames.scope!=='none';
+   if(typeof RealNames!=='undefined'&&!RealNames.ready&&!window.__ltRnAsked){ window.__ltRnAsked=1; Promise.resolve(RealNames.load()).then(()=>{ try{ ltLeadsMemo.key=''; }catch(e){} if(currentView==='leads') renderLeadsView(); }).catch(()=>{}); }
+   const SPL=rnOK?[...rnSplit(p.from,cutoff).values()]:[];
+   const ownOf=r=>{ const seats=new Set(r.members.map(m=>m.label)); const L=SPL.filter(P=>P.ownSeat&&seats.has(P.ownSeat)&&P.own.g>0&&P.own.pct<100); return {n:L.length, up:L.filter(P=>P.all.pct>=100).length, names:L.map(P=>`${P.name}: own seat ${Math.round(P.own.pct)}%${P.cover.seats.size?`, all seats ${Math.round(P.all.pct)}%`:''}`)}; };
+   const ownChip=r=>{ if(!rnOK) return ''; const o=ownOf(r); return `<button type="button" class="own-chip${o.n?'':' zero'}" data-own-team="${escapeHtml(r.tm.id)}" data-own-to="${escapeHtml(p.to)}" title="${escapeHtml(o.n?o.names.join(' · '):'Everyone reached their own seat’s target')}">🪑 ${o.n?`${o.n} short on own seat${o.up?` · ${o.up} made up by covers`:''}`:'all on target on own seat'}</button>`; };
    const bandOf=v=>band.goal(v)||'n';
    return `<div class="tl1-top"><div class="tl1-sum tl-${bandOf(A)}"><span class="tl1-ring">${ring(A,112,12)}<b>${pctTxt(A)}</b></span>
       <div><span class="tl-ml">All teams · schedules vs goal</span><strong>${fmtNum(all.schedules||0)} <small>of ${due(all.pace)} due</small></strong>
@@ -17700,7 +17785,7 @@ function ltLeadsHtmlBuild(p,cutoff,mode,today,division){
     <div class="tl1-hrow" aria-hidden="true"><span></span><span>Team lead</span><span>Schedules vs goal <small>target 90%${soFar?' so far':''}</small></span><span></span></div>
     ${sorted.map((r,i)=>`<div class="tl-row tl1-row${r.tm.id===me?' mine':''}" role="listitem" tabindex="0" data-lt-lead="${escapeHtml(r.tm.id)}" aria-label="Open ${escapeHtml(r.tm.lead)}’s team">
       <span class="tl-rank r${i+1}">${i+1}</span>
-      <span class="tl-who"><span><b>${escapeHtml(r.tm.lead)}${r.tm.id===me?' <em>You</em>':''}</b><small data-tip="${escapeHtml(r.members.map(m=>m.label).sort().join(' · '))}">${escapeHtml(r.tm.a.team_name||'')} · ${r.people} recruiter${r.people===1?'':'s'}${r.behind?` · ${r.behind} under 50% pace`:''}</small></span></span>
+      <span class="tl-who"><span><b>${escapeHtml(r.tm.lead)}${r.tm.id===me?' <em>You</em>':''}</b><small data-tip="${escapeHtml(r.members.map(m=>m.label).sort().join(' · '))}">${escapeHtml(r.tm.a.team_name||'')} · ${r.people} recruiter${r.people===1?'':'s'}${r.behind?` · ${r.behind} under 50% pace`:''}</small>${ownChip(r)}</span></span>
       <span class="tl1-m tl-${bandOf(r.goal)}" data-tip="${escapeHtml(tipOf('goal',r.T,r.pace))}"><span class="tl1-ring s">${ring(r.goal,44,6)}</span><b>${pctTxt(r.goal)}</b><span class="tl1-mx"><span class="tl-bar"><i style="width:${r.goal==null?0:Math.max(2,Math.min(100,r.goal))}%"></i></span><small>${fmtNum(r.T.schedules||0)} of ${due(r.pace)} · ${short(r.T,r.pace)}</small></span></span>
       <span class="tl-chev" aria-hidden="true">›</span></div>`).join('')}
    </div>`; })()}
@@ -17976,7 +18061,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&currentVi
 
 
 /* ============================= INIT ============================= */
-const APP_VERSION = '2026.12.27.3';   // not shown anywhere; lets open pages notice a newer file (keep in step with What’s new)
+const APP_VERSION = '2026.12.28.1';   // not shown anywhere; lets open pages notice a newer file (keep in step with What’s new)
 // Everyone gets the latest look: the page checks the published file for a newer version — right after it opens
 // (switches straight over) and every few minutes / when the tab comes back (offers an Update button).
 const AppUpdate=(()=>{
@@ -21541,6 +21626,8 @@ const CandTable=(function(){
 <script>
 // ── What's new: updates named by date (Version YYYY.MM.DD.n), each change under NEW / FIXED / REMOVED
 const WHATS_NEW=[
+ {v:'2026.12.28.1', d:'2026-12-28', items:[
+   ['new','Own seat vs covering others','With Real names on, Performance Review shows who is short on their own seat — even when covering other seats made up the difference (“✓ reached with covers”). One click switches the numbers between Own seat, Covering others and All seats; Copy and Excel follow the switch. Team Leads shows a 🪑 chip with how many on each team are short on their own seat — click it to open that list. Qualifiers can count schedules from all seats, own seat only, or covering only.']]},
  {v:'2026.12.27.3', d:'2026-12-27', items:[
    ['fixed','Team Leads is simpler','The Team Leads scorecard now shows only schedules vs goal: one summary for all teams, then each team lead with their %, schedules against the goal and how many short of 90%. Show rate, no-show rate, hires and the “goals met” rings are gone from this page.']]},
  {v:'2026.12.27.2', d:'2026-12-27', items:[
