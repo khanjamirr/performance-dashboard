@@ -5018,6 +5018,10 @@ html body .ovw-r em{font-style:normal;color:#8e8e93;font-size:12px;white-space:n
 html body .ovw-more{color:#8e8e93;font-size:12px;padding-top:4px}html body .ovw-none{margin:6px 0 2px;color:#8e8e93;font-size:12.5px}
 html body .ovw-lk{padding-top:6px}html body .ovw-lk .link-btn{font-weight:600;font-size:12.5px}
 html body .ov-tip{white-space:nowrap;font-size:12px;padding:5px 9px;border-radius:8px;max-width:none}
+
+html body .ge-short{display:flex;gap:8px;align-items:flex-start;margin:0 0 12px;padding:10px 14px;border-radius:12px;background:#fff8e6;color:#5c4400;font-size:13px;line-height:1.45}
+html body .ge-eff{white-space:nowrap}html body .ge-effv{font-weight:700;font-size:14px;color:#1c1c1e}html body .ge-effv.short{color:#b25000}
+html body .ge-eff small{margin-left:7px;color:#8e8e93;font-size:12px}
 </style>
 
 </head>
@@ -7661,6 +7665,14 @@ function renderDivisionNameSettings(){
 // Weekly schedule goals per recruiter. Any recruiter/week without a saved goal uses
 // DEFAULT_WEEKLY_GOAL (50). Saved as goals:<week-ending Saturday>.
 const goalsEditorState = {week:null};
+// the goal that actually counts for this week: the full-week goal less a fifth for each holiday and day off
+function geEffCell(n, we, typed){
+  const base = typed!=null&&Number.isFinite(typed) ? typed : (()=>{ const c=goalsFor(we)[n]; return c!=null&&c!==''&&Number.isFinite(Number(c))?Number(c):DEFAULT_WEEKLY_GOAL; })();
+  const hol = holidaysInWeek(we), ab = (typeof absentWeekdays==='function') ? absentWeekdays(n, we) : hol, off = Math.max(0, ab-hol), days = Math.max(0, 5-ab);
+  const v = Math.round(base*days/5);
+  if(!ab) return `<span class="ge-effv">${v}</span>`;
+  const why = [hol?`${hol} holiday${hol===1?'':'s'}`:'', off?`${off} day${off===1?'':'s'} off`:''].filter(Boolean).join(' · ');
+  return `<span class="ge-effv short">${v}</span><small>${why}</small>`; }
 function renderGoalsEditor(){
   const host = document.getElementById('goalsEditor'); if(!host) return;
   const st = goalsEditorState;
@@ -7694,10 +7706,12 @@ function renderGoalsEditor(){
     <div class="goals-filter"><div class="header-search ge-search"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input type="search" id="geSearch" placeholder="Find a recruiter or division…" value="${escapeHtml(st.q||'')}" autocomplete="off"></div>
       <div class="ua-filter" role="tablist">${[['all','All · '+allList.length],['recent','Active lately · '+nRecent],['inactive','Not active lately · '+(allList.length-nRecent)]].map(([k,l])=>`<button type="button" data-ge-show="${k}" class="${show===k?'on':''}">${l}</button>`).join('')}</div>
       <span class="hint">Week ${w.number}: Sun ${fmtDate(w.weekStart)} – Sat ${fmtDate(w.weekEnd)} · showing ${list.length} of ${allList.length}</span></div>
-    <div class="goals-wrap"><table class="users-table goals-table"><thead><tr><th>Recruiter</th><th>Division</th><th style="width:130px;">Goal</th><th>Schedules that week</th></tr></thead><tbody>
+    ${(()=>{ const ws=w.weekStart, hd=[1,2,3,4,5].map(i=>tgShift(tgShift(st.week,-6),i)).filter(isHoliday); if(!hd.length) return '';
+      const wd=5-hd.length; return `<div class="ge-short">🌴 <span><b>Short week — ${wd} working day${wd===1?'':'s'}.</b> ${hd.map(d=>`${escapeHtml(holidayName(d))} (${new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{weekday:'short',timeZone:'UTC'})} ${fmtDate(d)})`).join(', ')} ${hd.length===1?'is a holiday':'are holidays'}, so each goal this week is ${wd}/5 of the full-week goal — ${DEFAULT_WEEKLY_GOAL} becomes ${Math.round(DEFAULT_WEEKLY_GOAL*wd/5)}. Keep the full-week goal in the box: it carries forward to the next weeks, and the short week is worked out for you.</span></div>`; })()}
+    <div class="goals-wrap"><table class="users-table goals-table"><thead><tr><th>Recruiter</th><th>Division</th><th style="width:130px;">Full-week goal</th><th style="width:150px;">Goal this week</th><th>Schedules that week</th></tr></thead><tbody>
     ${allList.map(n=>{ const has = saved[n]!==undefined && saved[n]!==null && saved[n]!==''; const wk = weeksData.find(x=>x.weekEndDate===st.week); const sch = wk && wk.byRecruiter && wk.byRecruiter[n] ? fmtNum(wk.byRecruiter[n].schedules||0) : '–';
       return `<tr ${list.includes(n)?'':'hidden'}><td>${escapeHtml(n)}${isRecent(n)?'':`<span class="ge-idle" title="No schedules or interviews in the 5 weeks up to this week">${lastSeen[n]?'last active Wk '+weekOfDate(lastSeen[n]).number:'no activity yet'}</span>`}</td><td class="hint ge-div" data-div="${escapeHtml(getEffectiveRecruiterDivision(n, st.week)||'Unassigned')}">${canEdit?(()=>{ const ov=recruiterDivisionOverrides()[n]||'', auto=autoRecruiterDivision(n, st.week)||'Unassigned';
-        return `<select class="ge-divsel${ov?' set':''}" data-ge-div="${escapeHtml(n)}" aria-label="Division for ${escapeHtml(n)}" title="${ov?'Set by hand':'From their branch'}"><option value="" ${ov?'':'selected'}>${escapeHtml(auto)} · auto</option>${DIVISIONS.map(d=>`<option value="${escapeHtml(d)}" ${ov===d?'selected':''}>${escapeHtml(d)}</option>`).join('')}${ov&&!DIVISIONS.includes(ov)?`<option value="${escapeHtml(ov)}" selected>${escapeHtml(ov)}</option>`:''}</select>`; })():escapeHtml(getEffectiveRecruiterDivision(n, st.week)||'Unassigned')}</td><td><input type="number" min="0" step="1" class="goal-input" data-name="${escapeHtml(n)}" value="${has?Number(saved[n]):''}" placeholder="${(()=>{ const c=goalsFor(tgShift(st.week,-7))[n]; return c!=null?c:DEFAULT_WEEKLY_GOAL; })()}" title="${has?'Set for this week':'Blank — uses '+((()=>{ const c=goalsFor(tgShift(st.week,-7))[n]; return c!=null?'their last goal ('+c+')':'the default ('+DEFAULT_WEEKLY_GOAL+')'; })())}" ${canEdit?'':'disabled'} aria-label="Goal for ${escapeHtml(n)}"></td><td>${sch}</td></tr>`; }).join('') || '<tr><td colspan="4" class="hint" style="padding:14px;">No recruiters yet — upload data first.</td></tr>'}
+        return `<select class="ge-divsel${ov?' set':''}" data-ge-div="${escapeHtml(n)}" aria-label="Division for ${escapeHtml(n)}" title="${ov?'Set by hand':'From their branch'}"><option value="" ${ov?'':'selected'}>${escapeHtml(auto)} · auto</option>${DIVISIONS.map(d=>`<option value="${escapeHtml(d)}" ${ov===d?'selected':''}>${escapeHtml(d)}</option>`).join('')}${ov&&!DIVISIONS.includes(ov)?`<option value="${escapeHtml(ov)}" selected>${escapeHtml(ov)}</option>`:''}</select>`; })():escapeHtml(getEffectiveRecruiterDivision(n, st.week)||'Unassigned')}</td><td><input type="number" min="0" step="1" class="goal-input" data-name="${escapeHtml(n)}" value="${has?Number(saved[n]):''}" placeholder="${(()=>{ const c=goalsFor(tgShift(st.week,-7))[n]; return c!=null?c:DEFAULT_WEEKLY_GOAL; })()}" title="${has?'Set for this week':'Blank — uses '+((()=>{ const c=goalsFor(tgShift(st.week,-7))[n]; return c!=null?'their last goal ('+c+')':'the default ('+DEFAULT_WEEKLY_GOAL+')'; })())}" ${canEdit?'':'disabled'} aria-label="Goal for ${escapeHtml(n)}"></td><td class="ge-eff" data-ge-eff="${escapeHtml(n)}">${geEffCell(n, st.week, has?Number(saved[n]):null)}</td><td>${sch}</td></tr>`; }).join('') || '<tr><td colspan="5" class="hint" style="padding:14px;">No recruiters yet — upload data first.</td></tr>'}
     </tbody></table></div>
     ${canEdit && allList.length?`<div class="goals-actions"><span class="hint" id="geMsg"></span><button class="btn btn-primary btn-sm" id="geSave">Save goals for week ${w.number}</button></div>`:''}
   </div>
@@ -7730,6 +7744,7 @@ function renderGoalsEditor(){
   const inputs = ()=>[...host.querySelectorAll('.goal-input')];
   const dirty = ()=>{ const m=host.querySelector('#geMsg'); if(m) m.textContent='Unsaved changes'; };
   inputs().forEach(i=>i.addEventListener('input', dirty));
+  inputs().forEach(i=>i.addEventListener('input', ()=>{ const c=host.querySelector(`[data-ge-eff="${CSS.escape(i.dataset.name)}"]`); if(c) c.innerHTML=geEffCell(i.dataset.name, st.week, i.value===''?null:Number(i.value)); }));
   // a hand-picked division saves straight away; "(from branch)" goes back to the automatic one
   host.querySelectorAll('[data-ge-div]').forEach(sel=>sel.onchange=async()=>{ const n=sel.dataset.geDiv, v=sel.value; const m={...recruiterDivisionOverrides()}; if(v) m[n]=v; else delete m[n];
     sel.disabled=true; const ok=await storageSet('recruiterDivisions',m); sel.disabled=false;
@@ -18239,7 +18254,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&currentVi
 
 
 /* ============================= INIT ============================= */
-const APP_VERSION = '2026.12.28.3';   // not shown anywhere; lets open pages notice a newer file (keep in step with What’s new)
+const APP_VERSION = '2026.12.28.4';   // not shown anywhere; lets open pages notice a newer file (keep in step with What’s new)
 // Everyone gets the latest look: the page checks the published file for a newer version — right after it opens
 // (switches straight over) and every few minutes / when the tab comes back (offers an Update button).
 const AppUpdate=(()=>{
@@ -21804,6 +21819,8 @@ const CandTable=(function(){
 <script>
 // ── What's new: updates named by date (Version YYYY.MM.DD.n), each change under NEW / FIXED / REMOVED
 const WHATS_NEW=[
+ {v:'2026.12.28.4', d:'2026-12-28', items:[
+   ['fixed','Goals page shows the short-week goal','Settings → Goals now has a “Goal this week” column next to the full-week goal, so a holiday week shows 40 instead of 50 (and fewer again for days off), with a note naming the holiday. The box still holds the full-week goal, because it carries forward to the next weeks.']]},
  {v:'2026.12.28.3', d:'2026-12-28', items:[
    ['new','Overview rings, Activity style','Each Overview card now has compact Activity-style rings with the main number in the middle and a legend beside them. Hover for a one-line summary; click a ring or a row to see who is behind it — recruiters below the schedule goal, under a 70% show rate or below the hires target, each onboarder’s numbers, or an agent’s orders by day — with names that open the recruiter’s history. Nothing uploaded shows grey rings; a weekend day shows 🌴.'],
    ['new','Access rights follow the menu','Every page in the side menu — Overview, Recruiters, Daily Tracker, Team Leads, Candidates, Onboarding, Order Entry, Custom Reports, Performance Review and Qualifiers — now has its own row in the same order, so each can be given or taken away on its own.'],
